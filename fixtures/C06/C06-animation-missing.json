@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "animation-index"},
+ "expectedSha256": "8501aa5b500dfe5d005ff7e56dca9a93d73c618e588a5d0157df4b783f71b584",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-animation-missing",
+ "input": {"animation": "Nothing", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 0},
+ "kind": "frame",
+ "label": "characterruntime",
+ "rules": ["RT §8"],
+ "title": "An animation the character does not have"
+}

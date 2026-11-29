@@ -1,0 +1,111 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 400000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "speak", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 100000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "speak", "request": 2, "t": 100000, "type": "request-started"},
+   {"agent": "a", "duration": 300000, "lipSync": "approximate", "request": 2, "t": 100000, "text": "Hello", "type": "speech-started", "voice": "Conformance English"},
+   {
+    "agent": "a",
+    "anchor": [6000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 0,
+    "t": 100000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello"]
+   },
+   {"agent": "a", "length": 5, "request": 2, "start": 0, "t": 100000, "type": "speech-word", "word": 0},
+   {
+    "agent": "a",
+    "anchor": [6000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 5,
+    "t": 100000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello"]
+   },
+   {"agent": "a", "request": 2, "shape": 1, "t": 100000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 3, "t": 151000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 202000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 6, "t": 304000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 355000, "type": "mouth"},
+   {"agent": "a", "completed": true, "request": 2, "t": 400000, "type": "speech-ended"},
+   {
+    "agent": "a",
+    "anchor": [6000, 0],
+    "complete": true,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 5,
+    "t": 400000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello"]
+   },
+   {"agent": "a", "kind": "speak", "request": 2, "t": 400000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 0, "balloon": true, "blank": false, "frame": 0, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0/1", "mouth": 1, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0/3", "mouth": 3, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0/1", "mouth": 1, "t": 250000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0/6", "mouth": 6, "t": 350000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 400000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/0": "bdcdf4316a6485151c524234e181e32efcdcb21c25d8c4ffbb10d82710900235",
+    "0/0/1": "6d3448e28decc8f87d51a394552c5ab90edc76562957dc51d2250a5075c09718",
+    "0/0/3": "6d3448e28decc8f87d51a394552c5ab90edc76562957dc51d2250a5075c09718",
+    "0/0/6": "ee918cda9851152352e30028b4ddc05c3d6aa450832442d58895f0d7cee52dc8"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 100000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 400000, "id": 2, "kind": "speak", "reason": "completed", "started": 100000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "cc75d3e0d8ba3edf8e917cf3446fe9daa1a20acd77e7de4f0eb84fad5fbc6dcf",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-voice-explicit",
+ "input": {
+  "agents": [
+   {
+    "character": "meta",
+    "characterSha256": "8456a5f589ac1ab23d5ca4b00ab167ea687fc199f8a7912e65ee041337a87725",
+    "id": "a",
+    "seed": 0,
+    "speechProvider": true,
+    "visible": true,
+    "voice": "conformance-en-US-female"
+   }
+  ],
+  "steps": [
+   {"animation": "RestPose", "op": "play"},
+   {"op": "speak", "speech": {"durationMs": 300, "words": [[0, 0, 5]]}, "text": "Hello"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §16.2"],
+ "title": "An explicit voice id overrides the legacy metadata"
+}

@@ -1,0 +1,18 @@
+{
+ "expected": {"error": "image-limit"},
+ "expectedSha256": "c8d8f9485a268682160c90b458eb3168d52b7f35a21cec6aab59711f8aecd235",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-layer-dimension-over-policy",
+ "input": {
+  "animation": "Layers",
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "frame": 0,
+  "mutations": [{"offset": 1597, "op": "u16", "value": 2049}]
+ },
+ "kind": "frame",
+ "label": "characterruntime",
+ "rules": ["RT §8", "ACS §7"],
+ "title": "A layer whose image is wider than 2,048 pixels: the frame is not composed (image-limit)"
+}

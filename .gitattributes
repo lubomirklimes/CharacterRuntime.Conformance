@@ -1,0 +1,2 @@
+# Fixtures, inputs and vectors are hashed and read by implementations in several languages: identical bytes (LF) on every checkout.
+* text=auto eol=lf

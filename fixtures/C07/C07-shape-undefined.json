@@ -1,0 +1,12 @@
+{
+ "expected": {"refusal": "mouth-shape"},
+ "expectedSha256": "2228a01b46fad05cddfa02263cbe3a33552ad8406b4b1743429a264f54fe991c",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-shape-undefined",
+ "input": {"animation": "Rest", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 0, "shape": 7},
+ "kind": "mouth",
+ "label": "characterruntime",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "Shape 7 does not exist"
+}

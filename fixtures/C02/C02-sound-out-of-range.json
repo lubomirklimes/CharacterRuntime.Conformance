@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "asset-reference"},
+ "expectedSha256": "b172bbbeb23b5ed606036db779b34a914dc57abadf4c1b6a53fb80aa71fa596b",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-sound-out-of-range",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"offset": 471, "op": "u16", "value": 99}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "A frame that names sound 99"
+}

@@ -1,0 +1,30 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 300000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 3, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 3, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 3, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 100000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 3, "balloon": false, "blank": false, "frame": 0, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [{"agent": "a", "animation": 3, "blank": false, "frame": 0, "image": "3/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}],
+  "images": {"a": {"3/0": "3fb4f488e05782098d9481e0d6d9325aa152afcd5eeb2037d68ad38b55b38170"}},
+  "requests": [{"agent": "a", "code": null, "ended": 100000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "adf181a9edbe8328f6b4b270e3f2c5ef2ead5e6ae6d952f26cff292ff2ec7368",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-present-rempty0",
+ "input": {
+  "agents": [{"character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "id": "a", "seed": 0, "visible": true}],
+  "steps": [{"animation": "REmpty0", "op": "play"}, {"maxMs": 30000, "op": "runUntilIdle", "step": 50}, {"ms": 200, "op": "advance"}]
+ },
+ "kind": "script",
+ "label": "verified-native",
+ "rules": ["RT §7"],
+ "title": "Presentation after REmpty0: unchanged by a zero-duration image-less frame"
+}

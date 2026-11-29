@@ -1,0 +1,12 @@
+{
+ "expected": {"state": [2065550767, 3793791033, 2713282036, 1853398634], "values": [0, 1, 2, 0, 2, 74, 944, 606668309]},
+ "expectedSha256": "925759cb88553f5d7165a5e17764305533750a3edd75eb219bc2404d6a4bcc29",
+ "format": "characterruntime-conformance/1",
+ "group": "C9",
+ "id": "C09-random-bounds-seed-0",
+ "input": {"draws": [1, 2, 3, 7, 10, 100, 1000, 2147483647], "seed": 0},
+ "kind": "random",
+ "label": "characterruntime",
+ "rules": ["RT §3"],
+ "title": "Random generator seed 0: bounded integers 1, 2, 3, 7, 10, 100, 1000, 2^31-1 in sequence"
+}

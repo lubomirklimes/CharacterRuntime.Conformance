@@ -1,0 +1,17 @@
+{
+ "expected": {
+  "height": 20,
+  "indices": "ead82f1fba1b1a8a60b5c72d7f2b5c7cb70e6bfd18ab69f284827b318a8cfabe",
+  "rgba": "91c58e5beb57504a8112843806a9cce562990a76ee87c69836874dc892be6a12",
+  "width": 24
+ },
+ "expectedSha256": "1eabcaa9011b2d343c1dfd02b0258e04fc52ec93194be077895f4cfb59646564",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-baseline-image-6",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "image": 6},
+ "kind": "image",
+ "label": "binary-fact",
+ "rules": ["ACS §7"],
+ "title": "LZ 24 × 20 full canvas"
+}

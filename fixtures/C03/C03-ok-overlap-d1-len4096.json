@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 4115, "sha256": "c33911772f4c31b14ebd2b331fdd646088172af50cf1c59c10145601d4065111"},
+ "expectedSha256": "277861fcea612ab143d069b13bf5005cc9faed5e29059540d9fc58eb8a3411a2",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-overlap-d1-len4096",
+ "input": {
+  "modelSha256": "c33911772f4c31b14ebd2b331fdd646088172af50cf1c59c10145601d4065111",
+  "size": 4115,
+  "stream": "AEaEuPWnkCZEoT4D/u//ltijZshSjRGbgkj+//////////8="
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "An overlapping copy: distance 1, length 4096 (copied byte by byte)"
+}

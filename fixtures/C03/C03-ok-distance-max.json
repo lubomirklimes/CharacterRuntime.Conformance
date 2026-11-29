@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 1055328, "sha256": "83030447e89217ed11b22dbd85a6e6fad8f57319b369193b22bb54f3a85847ab"},
+ "expectedSha256": "664ea11dad6e5f12ce78866be16ca0f8f5e25828df47d83e6a66829129f5b75c",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-distance-max",
+ "input": {
+  "modelSha256": "83030447e89217ed11b22dbd85a6e6fad8f57319b369193b22bb54f3a85847ab",
+  "size": 1055328,
+  "stream": "AL7ZimPhwwUdhqYg8dFiXbZXQd6xOpIiFSB3HIwIEFOFzK9Hiqh0kmRgDZcYMza5KeQg0KNnJEp1edZOXLdI0xJFOrXl2zAmgIQVWDLmWDpp4TY5ukVnXrgu4Ii0SEFgnqFg1JKxcmWIkTxeuTY1wJcvmxsyRtbAwEXAzQNFfMCcwbXISrUqZKr0kUIMiYNx6bC00zNOTJAKuyJ0m5HrFZsmmNQ9YUcL2TM+8TJdgVFOwbR6yMhow5BGC648EVxgshcmB51SnvDA0eTrViMefqrEQxEI2aJ0GUAAslPBUh1q43BYc2IEGKMTA1TB+9XJGAtM8rwBw+BMm6xMxz4s6PSrD7UJl758AHTI3CFzK5SsQOTHzC4NIl7hsZOExY1GibLcykbF2YccPp6YSFJsyrxYcLocQJaiGAFOHuRlcWaL1zBy9wrwYWdEhi4POIiZcXGsjzZSWMbgSiEnyJVNmKaNKTVszq9g+QLI+LUqDYhY6WiI68OllakTyU7wWFAhVLI0NEJFE8OohqQSNsxAK8at0xgF6wZYciIIxh4DOuTgaJPPkiUDyo7ZywfoRyo71ZAZIhJInh9VHzr8ykbsFwY8JQIkS4XlDYUaSuJcSVCuHCccwW6scjCi3AAhiWZJCdBD2oNE7U7t4mIoCTYT79LJkaGKVQEFHwZIO3aGkZ4acb79iHJOShFvsqBM+MPKTyIfEqbJsnaiCYMO6LS1A7MiWp9NimR0SwOvQz4EZKjQQXPKWSdvZwwxWARsWJccEKpQmaIpkRpxQBjQE9VK2AcuwXrIGxADxrUP1kBYokFhRK0mCyL1MKNpHZAq6moVUmTFhjlq+erN2KRjkAgVdkapObcLF54hr4bFEJcHGyQwpWaEOtSFlKZkrMAliyMtSIVfpZzc0sEOCyImL/C120UOSrZQwZyxSoWh3rQrHXT94cRjGZxJ9eg9MkYhyZJ3geYkSvXNWLFDmeT84pJMlxIz7Ip14sbkjrNdVahcC6EIEyAj6vhQ60SCQjprRorMERIniAoh5lAFmiQjyYIFSPgoqDN/GPB//z8W+L//nwT83/8PA/7v/3cE//f/Y4L/+/8hwf/9/5bg//5/R/B//z8h+L//Hw783/9vCv7v/+cB//f/y4H/+//dwP/9/5rg//5/CvB//z8k+L//3xj83/8PBP7v/zcF//f/A4H/+/+Fwf/9/yTg//5/NPB//z8G+L//HxP83//PCv7v/+cA//f/g4D/+/8RwP/9/yzg//5/DvB//z8Q+L//nxL83//PCf7v/1cA//f/o4L/+/91wf/9/1jg//5/JfB//78T+L//nxX83//PCv7v/9cB//f/G4P/+//pwP/9/0Lg//5/G/B//z8s+L//XwD83/8PC/7v/7cA//f/c4H/+//RwP/9/2rg//5/FPB//z8R+L//nwL83/+PB/7v/8cD//f/E4D/+/8Nwf/9/zjg//5/MPB//z8i+L//XwP83/+PCP7v/2cD//f/w4H/+/+1wP/9/7Tg//5/D/B//z8p+L//HxH83/9vDP7v/wcD//f/s4H/+/8VwP/9/5Tg//5/DfB//78L+L//3wv83/9PAf7v/wcG//f/+4L/+/9Rwf/9/17g//5/B/B//78L+L//Hwj83/9PC/7v/1cF//f/64H/+/91wf/9/0zg//5/TPB//z8R+L//nwv83/+vAv7v/6cF//f/w4L/+/+Nwf/9/xjg//5/OPB//78m+L//3wX83//vBv7v/2cF//f/Y4D/+//ZwP/9/yTg//5/OfB//z8o+L//XwT83/9vBv7v/7cA//f/y4H/+//JwP/9/0Lg//5/U/B//78k+L//3wr83//vAv7v/5cB//f/c4D/+/8Rwf/9/zDg//5/M/B//z8F+L//nwP83/+PBP7v/+cF//f/S4H/+/9Zwf/9/xrg//5/KPB//z8D+L//nxT83/8vCv7v/3cF//f/I4D/+/81wf/9/4Lg//5/HPB//78u+L//3wL83/8vCP7v/zcF//f/o4D/+/+Bwf/9/xrg//5/UfB//78N+L//3xH83/9vDP7v//cE//f/e4D/+/+5wP/9/17g//5/MPB//78U+L//nwb83/8vDP7v/0cA//f/e4L/+/8xwP/9/zLg//5/JvB//78k+L//3wL83/+PBf7v/3cC//f/M4D/+/8pwf/9/wjg//5/W/B//78Z+L//XwT83//vAv7v/7cD//f/O4H/+/8twP/9/4jg//5/Y/B//78w+L//Hw/83/8vC/7v/0cF//f/E4P/+/+JwP/9/0Tg//5/H/B//78n+L//nwn83/9vB/7v/0cB//f/44D/+/8Fwf/9/4Dg//5/OPB//z8m+L//XwL83//PBP7v//cD//f/64L/+/8Bwf/9/2rg//5/BfB//78B+L//nwz83/+PB/7v/zcG//f/O4H/+/+NwP/9/7Dg//5/O/B//78W+L//3w/83/+PBv7v/9cD//f/A4D/+/9RwP/9/2Lg//5/OfB//78x+L//nwf83/8PC/7v/wcC//f/+4H/+/8twf/9/2bg//5/C/B//78L+L//XwT83/9vC/7v/1cD//f/U4D/+/+FwP/9/8Dg//5/OfB//z8G+L//Hxf83/+PCf7v/ycD//f/e4L/+/+Bwf/9/wbg//5/IvB//78f+L//nwj83/8PC/7v/5cC//f/A4L/+//lwP/9/4Tg//5/LvB/tH////+f89///6////////////8="
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "The largest distance 1,053,247 (far value 0xFFFFE) and 1,053,246"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 2, "frames": 1600, "pcm16": "897e35ce1de2194692076a001f8b02e9afe73cd8b116cc12a1c583706e77520a", "sampleRate": 8000},
+ "expectedSha256": "006d9e83cfee65c5f93a490fce002f343ab9a668bf8ae8719d61d8a6d59591f0",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-ms-adpcm",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "sound": 1},
+ "kind": "audio",
+ "label": "verified-native",
+ "rules": ["ACS §9"],
+ "title": "Microsoft ADPCM (format tag 2), mono"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 2, "frames": 6, "pcm16": "39d406cc8d43a4fcde39d0270e8b23c6fd6762dada206a02cc2698b4d618757f", "sampleRate": 8000},
+ "expectedSha256": "8c165e0875be393c920efe6a86c40da6345746292788fba4515d640bdb06266b",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-ms-adpcm-partial-block",
+ "input": {"wave": "UklGRlYAAABXQVZFZm10IDIAAAACAAEAQB8AAKAPAAAIAAQAIAAEAAcAAAEAAAACAP8AAAAAwABAAPAAAADMATD/iAEY/2RhdGEPAAAAARAAZAAyAB8AEAAHAAkAAA=="},
+ "kind": "audio",
+ "label": "verified-native",
+ "rules": ["ACS §9"],
+ "title": "Microsoft ADPCM: a trailing partial block decodes the samples its bytes contain (here its two header samples)"
+}

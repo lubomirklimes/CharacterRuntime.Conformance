@@ -1,0 +1,82 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [
+   {"agent": "a", "kind": "move", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "move", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "duration": 0, "from": [0, 0], "request": 1, "t": 0, "to": [30000, 40000], "type": "move-started"},
+   {"agent": "a", "completed": true, "position": [30000, 40000], "request": 1, "t": 0, "type": "move-ended"},
+   {"agent": "a", "kind": "move", "request": 1, "t": 0, "type": "request-completed"},
+   {"agent": "a", "kind": "move", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "move", "request": 2, "t": 0, "type": "request-started"},
+   {"agent": "a", "duration": 0, "from": [30000, 40000], "request": 2, "t": 0, "to": [30000, 40000], "type": "move-started"},
+   {"agent": "a", "completed": true, "position": [30000, 40000], "request": 2, "t": 0, "type": "move-ended"},
+   {"agent": "a", "kind": "move", "request": 2, "t": 0, "type": "request-completed"},
+   {"agent": "b", "kind": "move", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "b", "animation": -1, "kind": "move", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "b", "duration": 0, "from": [50000, 0], "request": 1, "t": 0, "to": [90000, 10000], "type": "move-started"},
+   {"agent": "b", "completed": true, "position": [90000, 10000], "request": 1, "t": 0, "type": "move-ended"},
+   {"agent": "b", "kind": "move", "request": 1, "t": 0, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {
+    "active": null,
+    "animation": -1,
+    "balloon": false,
+    "blank": false,
+    "frame": -1,
+    "idleLevel": 1,
+    "paused": false,
+    "queued": 0,
+    "visibility": "visible",
+    "x": 30000,
+    "y": 40000
+   },
+   "b": {
+    "active": null,
+    "animation": -1,
+    "balloon": false,
+    "blank": false,
+    "frame": -1,
+    "idleLevel": 1,
+    "paused": false,
+    "queued": 0,
+    "visibility": "hidden",
+    "x": 90000,
+    "y": 10000
+   }
+  },
+  "frames": [
+   {"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 0, "visible": true, "x": 30000, "y": 40000},
+   {"agent": "b", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 0, "visible": false, "x": 90000, "y": 10000}
+  ],
+  "images": {},
+  "requests": [
+   {"agent": "a", "code": null, "ended": 0, "id": 1, "kind": "move", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 0, "id": 2, "kind": "move", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "b", "code": null, "ended": 0, "id": 1, "kind": "move", "reason": "completed", "started": 0, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "c9da031b458935cfbc48e3c6392a16c867eb26c55255da8739817fe18ea2ca7d",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-move-instant",
+ "input": {
+  "agents": [
+   {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a", "seed": 0, "visible": true},
+   {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "b", "seed": 0, "visible": false, "x": 50}
+  ],
+  "steps": [
+   {"agent": "a", "op": "moveTo", "speed": 0, "x": 30, "y": 40},
+   {"agent": "a", "op": "moveTo", "speed": 400, "x": 30, "y": 40},
+   {"agent": "b", "op": "moveTo", "speed": 400, "x": 90, "y": 10},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §13.2"],
+ "title": "Speed 0, zero distance and a hidden agent move instantly without an animation"
+}

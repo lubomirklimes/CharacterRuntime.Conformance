@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 20, "image": 2, "replace": false, "rgba": "91c58e5beb57504a8112843806a9cce562990a76ee87c69836874dc892be6a12", "width": 24, "x": 3, "y": 3},
+ "expectedSha256": "c9d0a56e9f7543263e1048cc9f53119db91770fe920a26d8b56b2ae435c234f6",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-overlay-undecodable-image",
+ "input": {"animation": "Rest", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 1, "shape": 2},
+ "kind": "mouth",
+ "label": "characterruntime",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "An overlay whose image is undecodable: the frame is drawn without it"
+}

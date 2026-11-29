@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "limit"},
+ "expectedSha256": "605d3cf671982c6815e25de73bd488b21e520fee57b78e9d278a52c64ac6de08",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-animation-count-excessive",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"offset": 7361, "op": "u32", "value": 1048576}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "An animation count larger than the index can hold"
+}

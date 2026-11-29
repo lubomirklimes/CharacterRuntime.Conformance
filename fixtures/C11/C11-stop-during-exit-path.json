@@ -1,0 +1,70 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "cancel", "result": true, "step": 2}, {"op": "cancel", "result": true, "step": 5}],
+  "end": 950000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 30, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 30, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 30, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "play", "reason": "cancelled-by-caller", "request": 1, "t": 250000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 250000, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 2, "t": 250000, "type": "request-started"},
+   {"agent": "a", "animation": 30, "cause": "interrupt-exit", "frame": 1, "request": 2, "t": 250000, "type": "animation-started"},
+   {"agent": "a", "animation": 30, "frame": 1, "request": 2, "resting": false, "return": true, "t": 250000, "type": "frame"},
+   {"agent": "a", "kind": "play", "reason": "cancelled-by-caller", "request": 2, "t": 350000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 450000, "type": "request-queued"},
+   {"agent": "a", "animation": 1, "kind": "play", "request": 3, "t": 450000, "type": "request-started"},
+   {"agent": "a", "animation": 30, "cause": "interrupt-exit", "frame": 2, "request": 3, "t": 450000, "type": "animation-started"},
+   {"agent": "a", "animation": 30, "frame": 2, "request": 3, "resting": false, "return": true, "t": 450000, "type": "frame"},
+   {"agent": "a", "animation": 1, "cause": "animation", "frame": 0, "request": 3, "t": 750000, "type": "animation-started"},
+   {"agent": "a", "animation": 1, "frame": 0, "request": 3, "resting": false, "return": false, "t": 750000, "type": "frame"},
+   {"agent": "a", "animation": 1, "frame": 1, "request": 3, "resting": false, "return": false, "t": 850000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 950000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 1, "balloon": false, "blank": true, "frame": 1, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 30, "blank": false, "frame": 0, "image": "30/0", "mouth": null, "t": 250000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 30, "blank": false, "frame": 1, "image": "30/1", "mouth": null, "t": 350000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 30, "blank": false, "frame": 2, "image": "30/2", "mouth": null, "t": 450000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 1, "blank": false, "frame": 0, "image": "1/0", "mouth": null, "t": 750000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 1, "blank": true, "frame": 1, "image": null, "mouth": null, "t": 850000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "1/0": "3fb4f488e05782098d9481e0d6d9325aa152afcd5eeb2037d68ad38b55b38170",
+    "30/0": "3fb4f488e05782098d9481e0d6d9325aa152afcd5eeb2037d68ad38b55b38170",
+    "30/1": "a0ff2a68314b475b7432503fac4b59444a9c45abd8d5f32ad2c3c3eeb4a7435b",
+    "30/2": "28b5a9231634e20a90790a2d90dad0151b0b8e4aafb0d5a4bc643104f2eb94a0"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 250000, "id": 1, "kind": "play", "reason": "cancelled-by-caller", "started": 0, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 350000, "id": 2, "kind": "play", "reason": "cancelled-by-caller", "started": 250000, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 950000, "id": 3, "kind": "play", "reason": "completed", "started": 450000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "daf8efb5b30ee6f3adffea7b002902ea045d539b1dd4e619c9afb75d92c885c8",
+ "format": "characterruntime-conformance/1",
+ "group": "C11",
+ "id": "C11-stop-during-exit-path",
+ "input": {
+  "agents": [{"character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "id": "a", "seed": 0, "visible": true}],
+  "steps": [
+   {"animation": "ExitChain", "op": "play"},
+   {"ms": 250, "op": "advance"},
+   {"op": "cancel", "request": 1},
+   {"animation": "RG", "op": "play"},
+   {"ms": 100, "op": "advance"},
+   {"op": "cancel", "request": 2},
+   {"ms": 100, "op": "advance"},
+   {"animation": "REmpty", "op": "play"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "verified-native",
+ "rules": ["RT §6"],
+ "title": "Stopping the request that is playing exit frames keeps the path pending, continued from the interrupted frame's own exit value"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"refusal": "mouth-shape-duplicate"},
+ "expectedSha256": "e8397fc7cdda8370a3b12a924b3b8ed86055c3edd55c5f676e8a8093ba481f2c",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-shape-duplicate",
+ "input": {"animation": "Rest", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 2, "shape": 0},
+ "kind": "mouth",
+ "label": "characterruntime",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "Two records of one shape: not drawn"
+}

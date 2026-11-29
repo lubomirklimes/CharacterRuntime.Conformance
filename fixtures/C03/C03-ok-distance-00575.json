@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 637, "sha256": "fd8cfe253089c33a9657e814edf8e527bfe674a8eb04314123184f9729501335"},
+ "expectedSha256": "675b2c55203cba7260eb7afe117fcbe6182b755c6c79254b4940602f218a77b3",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-distance-00575",
+ "input": {
+  "modelSha256": "fd8cfe253089c33a9657e814edf8e527bfe674a8eb04314123184f9729501335",
+  "size": 637,
+  "stream": "AFSlGxfi3Jhzi6iYezDuV4gxs5zZQ4YmxqoB5G5xa5PKAjQhCKqZUaSBSyhu7Bx0UwePl7Zr1Cb0kdVK04wUZmqVo5ZnQa5kfSKdW8NjjB0F7kw1q+UtUyFXqSY8OoZo1awe0zTEYLJjnp531IAlq6JnlgNakh51s7OgEbs4UoxUYsKBmwRXW1yVypPpVL4IY8SIamavEbE9R/KM0VVARANYi5ZhqdPhzyUl3WRFYBUvkI0kxvSAuNLFz6tmIQ6B22HuT5wBdtIkCCMOXa8ezPpw6RCCT6Qc6MLxsHJMEyIi58CpapKklAJsPi69KFJITaMBp7BogqRoyh0/5ubhucGIhihMURbZYzOlUaNshkwAGXSHyzwktLhkSZMMxDFY3uYNo0MMFYNQxLTgkmPqgCNciU4ZSRGL2Z1fZWAwA5NOW6VWJpIRmLdii6ZPGeI9gMcqWCIDTM68EyFqmR8H3vCcElSP1TBuJmwA68bnghZASFrlaZXKmrVvy2S5ArLq3QktC9YJ6tRBD7hMJChJw3SF1oMIQ2z1AtELT7A6TNhtgHJAAwEiX6J5SZSFhrwGMLB4yOEEj58uYhqcuLJjh4AFMzx4yCML2RgumcRp6yKH0SVQQmpZaDWozx90c7wwKwMMmpZmOjR8M5IKHbNFidIssLJHi5AISKoRgpAtQYdxpibEwMQhR7BpyDD0itXthjUFvnIJeHSnk6MUPjSEQeLhx4YUq2y4U2cuBYJ7UdD1yqGKzq8s3NoZCRIsFgVyJkgRkgciFy4JoG7V8QPkVCRwM5oBqaElVyFF1sCR+nQOyg5IiqJQiaXoypcPoFpZmWPlwq1fNIaQCoQr1SgDZ3TwEKVsmAcr0SCA+SI2/w80gGTnnDknA2xIgjCHg5AKXhZQSETp1aF4Ibhh2WEsBhkXSKJoaBHLxIIj33T+//////////8="
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "Match at distance 575 (class 2)"
+}

@@ -1,0 +1,272 @@
+{
+ "expected": {
+  "animations": [
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Greet",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "GREET",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Wave",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "WAVE",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Appear",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "APPEAR",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Vanish",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "VANISH",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {
+      "branches": [[0, 100]],
+      "exit": 1,
+      "layers": [[0, 0, 0]],
+      "mouths": [[0, 0, 1, 2, 2, 0, 0], [1, 0, 2, 2, 2, 0, 0], [2, 0, 1, 2, 2, 0, 0], [3, 0, 2, 2, 2, 0, 0], [4, 0, 1, 2, 2, 0, 0], [5, 0, 2, 2, 2, 0, 0], [6, 0, 1, 2, 2, 0, 0]],
+      "ms": 100,
+      "sound": -1
+     },
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Talk",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "TALK",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[0, 100]], "exit": 1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "WalkLeft",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "WALKLEFT",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[0, 100]], "exit": 1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "WalkRight",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "WALKRIGHT",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[0, 100]], "exit": 1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "WalkUp",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "WALKUP",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[0, 100]], "exit": 1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "WalkDown",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "WALKDOWN",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "PointLeft",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "POINTLEFT",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "PointRight",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "POINTRIGHT",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "PointUp",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "POINTUP",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "PointDown",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "POINTDOWN",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "Idle1a",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "IDLE1A",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "Idle1b",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "IDLE1B",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "Idle2",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "IDLE2",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "Idle3",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "IDLE3",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {
+      "branches": [],
+      "exit": -1,
+      "layers": [[0, 0, 0]],
+      "mouths": [[0, 0, 1, 2, 2, 0, 0], [1, 0, 2, 2, 2, 0, 0], [2, 0, 1, 2, 2, 0, 0], [3, 0, 2, 2, 2, 0, 0], [4, 0, 1, 2, 2, 0, 0], [5, 0, 2, 2, 2, 0, 0], [6, 0, 1, 2, 2, 0, 0]],
+      "ms": 100,
+      "sound": -1
+     }
+    ],
+    "name": "RestPose",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "RESTPOSE",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": 0},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Chime",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "CHIME",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[0, 100]], "exit": 1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Forever",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "FOREVER",
+    "trailingBytes": 0
+   }
+  ],
+  "balloon": null,
+  "balloonMalformed": false,
+  "format": "acs2",
+  "guid": "a5b2c3d4-0000-4000-8000-00000000600a",
+  "headerWord": 2,
+  "height": 20,
+  "imageCount": 3,
+  "names": [{"description": "Synthetic regression character", "extra": "", "language": 1033, "name": "Baseline"}],
+  "palette": {"count": 4, "sha256": "17a5591ad358c42dbadb3d27454b0863ad9282b13336d96acbbe0c45844bab08"},
+  "retained": [{"kind": "icon", "length": 1, "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"}],
+  "soundCount": 1,
+  "states": [
+   {"animations": ["PointDown"], "name": "GESTURINGDOWN"},
+   {"animations": ["PointLeft"], "name": "GESTURINGLEFT"},
+   {"animations": ["PointRight"], "name": "GESTURINGRIGHT"},
+   {"animations": ["PointUp"], "name": "GESTURINGUP"},
+   {"animations": ["Greet", "Wave", "Missing"], "name": "GREETINGS"},
+   {"animations": ["Vanish"], "name": "HIDING"},
+   {"animations": ["Idle1a", "Idle1b"], "name": "IDLINGLEVEL1"},
+   {"animations": ["Idle2"], "name": "IDLINGLEVEL2"},
+   {"animations": ["Idle3"], "name": "IDLINGLEVEL3"},
+   {"animations": ["WalkDown"], "name": "MOVINGDOWN"},
+   {"animations": ["WalkLeft"], "name": "MOVINGLEFT"},
+   {"animations": ["WalkRight"], "name": "MOVINGRIGHT"},
+   {"animations": ["WalkUp"], "name": "MOVINGUP"},
+   {"animations": ["Appear"], "name": "SHOWING"},
+   {"animations": ["Talk"], "name": "SPEAKING"}
+  ],
+  "style": 272,
+  "transparentIndex": 0,
+  "tts": null,
+  "ttsMalformed": false,
+  "unavailable": [],
+  "version": [2, 1],
+  "width": 24
+ },
+ "expectedSha256": "51b31db42664d598f268cc7defb1749bbcc8d09bcdd8a1e42095d232f364cbf5",
+ "format": "characterruntime-conformance/1",
+ "group": "C1",
+ "id": "C01-parse-runtime",
+ "input": {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908"},
+ "kind": "parse",
+ "label": "binary-fact",
+ "rules": ["ACS §2–§7", "ACS §11"],
+ "title": "ACS 2.1: the runtime-services character (states for every runtime request kind)"
+}

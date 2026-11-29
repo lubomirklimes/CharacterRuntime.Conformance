@@ -1,0 +1,17 @@
+{
+ "expected": {
+  "height": 6,
+  "indices": "5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e",
+  "rgba": "7800d2d1da03b4afb4b8079c78c9ae79ae96b9eb8b9303f09dae62c389d8bd1a",
+  "width": 8
+ },
+ "expectedSha256": "1bb24c94572b2ce16a4bce2dcc5110fe930fef49678e4c4e1d4f3f0f1e468dfb",
+ "format": "characterruntime-conformance/1",
+ "group": "C5",
+ "id": "C05-solid-opaque",
+ "input": {"character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "image": 0},
+ "kind": "image",
+ "label": "binary-fact",
+ "rules": ["ACS §6"],
+ "title": "A solid image: every pixel opaque"
+}

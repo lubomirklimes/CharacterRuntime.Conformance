@@ -1,0 +1,12 @@
+{
+ "expected": {"state": [2065550767, 3793791033, 2713282036, 1853398634], "values": [3737715805, 2584255861, 2876756834, 3286328325]},
+ "expectedSha256": "9be6c103a823ea3323be3514cf90ebe331a83bef0d05ad4c94e41c5013e6280a",
+ "format": "characterruntime-conformance/1",
+ "group": "C9",
+ "id": "C09-random-words-seed-0",
+ "input": {"draws": [0, 0, 0, 0], "seed": 0},
+ "kind": "random",
+ "label": "characterruntime",
+ "rules": ["RT §3"],
+ "title": "Random generator seed 0: state after seeding and four 32-bit words"
+}

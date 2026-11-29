@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 3, "frames": 1, "pcm16": "b8811852747cfa3620c3dd2af5d59498c240f208e689b4052bac934c29faf094", "sampleRate": 11025},
+ "expectedSha256": "24c5ebdfbd53c3e976894d33ae1ba82adcdc4114ecdf454f1728c772432977fd",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-float32-partial-last-frame",
+ "input": {"wave": "UklGRiwAAABXQVZFZm10IBIAAAADAAEAESsAAESsAAAEACAAAABkYXRhBgAAAAAAAD8BAg=="},
+ "kind": "audio",
+ "label": "characterruntime",
+ "rules": ["ACS §9"],
+ "title": "IEEE float with a partial last frame: the partial frame is dropped"
+}

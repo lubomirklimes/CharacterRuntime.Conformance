@@ -1,0 +1,12 @@
+{
+ "expected": {"refusal": "mouth-replace-flag"},
+ "expectedSha256": "1a958c8c17cc0c7a82e68ffac33dd2b2dee014135d46a772e4d87adfcea90b7d",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-replace-flag-2",
+ "input": {"animation": "Rest", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 2, "shape": 4},
+ "kind": "mouth",
+ "label": "characterruntime",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "Replace byte 2: not drawn"
+}

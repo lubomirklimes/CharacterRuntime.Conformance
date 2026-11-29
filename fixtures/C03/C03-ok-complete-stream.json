@@ -1,0 +1,17 @@
+{
+ "expected": {"length": 128, "sha256": "8d9cb5bfd5a3e1baeeb436e1c387765bc4c61feb2370c6fce308f1ac654a2961"},
+ "expectedSha256": "3e3d130eabf16cc0a8d5a942f12aed3ee8f9523d1f3de03884cf9cc81f1da0a3",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-complete-stream",
+ "input": {
+  "complete": true,
+  "modelSha256": "8d9cb5bfd5a3e1baeeb436e1c387765bc4c61feb2370c6fce308f1ac654a2961",
+  "size": 128,
+  "stream": "APRIyzMnXT0ihsyFoxKMW60mB8iUUzAEyKFMNgZFK1AB2QQTZ87wMTHryg97ni5Q6DPMVqo7g6S1caXD0B1tzTrtWWHU9B2suiUx8O0SJAaKwkEgF+RIlizRIAkzdaqIOGJTLqkJ+f//////////"
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "A complete stream (end marker, 1-padding, guard) when completeness is required"
+}

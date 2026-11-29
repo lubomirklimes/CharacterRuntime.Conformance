@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 1, "frames": 2000, "pcm16": "fc19b1997119425765295aeab72d76faa6927d4f83985d328c26f20468d6cc76", "sampleRate": 8000},
+ "expectedSha256": "eaf3abee6eda991be8c6b3034752bb5623fdad736871b5580b9c0ee045cca945",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-runtime-pcm8",
+ "input": {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "sound": 0},
+ "kind": "audio",
+ "label": "binary-fact",
+ "rules": ["ACS §9"],
+ "title": "8-bit PCM silence of 250 ms (value 0x80)"
+}

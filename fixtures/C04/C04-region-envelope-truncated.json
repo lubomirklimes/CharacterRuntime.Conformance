@@ -1,0 +1,17 @@
+{
+ "expected": {"error": "unsupported-region"},
+ "expectedSha256": "1566161e5c7d611549b6ea1376287ba520b905534ba5c342d6e4c77b8e166a03",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-region-envelope-truncated",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "image": 1,
+  "mutations": [{"offset": 7607, "op": "u32", "value": 112}]
+ },
+ "kind": "image",
+ "label": "characterruntime",
+ "rules": ["ACS §7", "ACS §10"],
+ "title": "A region suffix shorter than its envelope declares"
+}

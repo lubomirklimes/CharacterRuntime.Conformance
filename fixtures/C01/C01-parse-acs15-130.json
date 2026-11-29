@@ -1,0 +1,67 @@
+{
+ "expected": {
+  "animations": [
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Show",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "Show",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[2, 0, 0]], "mouths": [], "ms": 100, "sound": -1}, {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "Hide",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "Hide",
+    "trailingBytes": 0
+   }
+  ],
+  "balloon": {
+   "backColor": 16777215,
+   "borderColor": 4214880,
+   "charsPerLine": 30,
+   "fontHeight": -12,
+   "fontName": "Arial",
+   "fontWeight": 700,
+   "foreColor": 1056816,
+   "lines": 3,
+   "unknownWord1": 0,
+   "unknownWord2": 0
+  },
+  "balloonMalformed": false,
+  "format": "acs15",
+  "guid": "11111111-2222-3333-4444-555555555555",
+  "headerWord": 0,
+  "height": 16,
+  "imageCount": 3,
+  "names": [{"description": "Synthetic ACS 1.30 fixture", "extra": "", "language": 1033, "name": "Fixture130"}],
+  "palette": {"count": 16, "sha256": "bd136c5d3a214c650598b2bea8c989629bb6b8184ac273ba1bf96003f6d3f38e"},
+  "retained": [
+   {"kind": "tts", "length": 39, "sha256": "434021e387eda59ae6fede827a3778ec9f4cab4973b3e8e221a8387953ddaa7a"},
+   {"kind": "balloon", "length": 40, "sha256": "63058731a7346ab8cefafb8c51bba32f34d6915a47ad6faf7377b07c0204f22e"}
+  ],
+  "soundCount": 0,
+  "states": [{"animations": ["Hide"], "name": "Hiding"}, {"animations": ["Show"], "name": "Showing"}],
+  "style": 4640,
+  "transparentIndex": 0,
+  "tts": {"engine": "1b6bf831-9299-101b-8a19-265d428c60ff", "mode": "1b6bf831-9299-101b-8a19-265d428c6001", "pitch": -1, "speed": 140, "voice": null},
+  "ttsMalformed": false,
+  "unavailable": [],
+  "version": [1, 30],
+  "width": 16
+ },
+ "expectedSha256": "38c0fe0e1b2e0925f53480927619ddb61f13359dcb12939efd6aaf18cc5945f7",
+ "format": "characterruntime-conformance/1",
+ "group": "C1",
+ "id": "C01-parse-acs15-130",
+ "input": {"character": "acs15-fixture130", "characterSha256": "3f82bb71cc7d92a1f34d04f5b7cafd6e68a81752873ffd2799f035a714653ad6"},
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS15 §2–§6"],
+ "title": "ACS 1.5 (1.30): three-byte balloon tail, Style bit 0x1000"
+}

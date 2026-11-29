@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "sound-index"},
+ "expectedSha256": "3fc502f4114fe64d846a3f3efce824a0c1632db4e0ad65997ff70f5a85394ff9",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-sound-index-out-of-range",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "sound": 3},
+ "kind": "audio",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "A sound index beyond the sound count"
+}

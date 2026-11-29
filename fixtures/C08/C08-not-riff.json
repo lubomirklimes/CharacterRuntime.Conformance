@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "not-supported"},
+ "expectedSha256": "3316b1ef8d826cce388f5ac396dd9b90b4c3f313f8226a9eddde1b63b48659a4",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-not-riff",
+ "input": {"wave": "UklGWC4uLi5XQVZFZm10IA=="},
+ "kind": "audio",
+ "label": "characterruntime",
+ "rules": ["ACS §9"],
+ "title": "Bytes that are not a RIFF/WAVE file"
+}

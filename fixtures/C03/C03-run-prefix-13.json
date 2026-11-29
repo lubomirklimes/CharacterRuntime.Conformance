@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "compression"},
+ "expectedSha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-run-prefix-13",
+ "input": {"size": 8223, "stream": "AARYGTHvDqpa5xLVe6ACSwNtPIzFE7VpAKUTP+7xekCqGULA/wcA/v//////////"},
+ "kind": "lz",
+ "label": "verified-native+characterruntime",
+ "rules": ["ACS §8"],
+ "title": "Run prefix k = 13: refused (Microsoft Agent 6.1 stops decoding at the token)"
+}

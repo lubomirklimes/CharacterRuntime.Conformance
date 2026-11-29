@@ -1,0 +1,130 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 2900000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 17, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 17, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 17, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "speak", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 100000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "speak", "request": 2, "t": 100000, "type": "request-started"},
+   {"agent": "a", "duration": 1200000, "lipSync": "approximate", "request": 2, "t": 100000, "text": "Hello world", "type": "speech-started", "voice": null},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 0,
+    "t": 100000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "source": "speech-audio", "t": 100000, "type": "runtime-error"},
+   {"agent": "a", "length": 5, "request": 2, "start": 0, "t": 100000, "type": "speech-word", "word": 0},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 5,
+    "t": 100000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "request": 2, "shape": 1, "t": 100000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 3, "t": 158650, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 217300, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 6, "t": 334600, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 393250, "type": "mouth"},
+   {"agent": "a", "length": 5, "request": 2, "start": 6, "t": 445000, "type": "speech-word", "word": 1},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 11,
+    "t": 445000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "request": 2, "shape": 6, "t": 445000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 755000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 1220000, "type": "mouth"},
+   {"agent": "a", "completed": true, "request": 2, "t": 1300000, "type": "speech-ended"},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": true,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 11,
+    "t": 1300000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "kind": "speak", "request": 2, "t": 1300000, "type": "request-completed"},
+   {"agent": "a", "t": 2800000, "type": "balloon", "visible": false}
+  ],
+  "final": {
+   "a": {"active": null, "animation": 17, "balloon": false, "blank": false, "frame": 0, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/3", "mouth": 3, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 250000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/6", "mouth": 6, "t": 350000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 400000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/6", "mouth": 6, "t": 450000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 800000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 1250000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "17/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "17/0/1": "9caf7a8bae705102fe4f156c96af8b3a92521ef7d53995b8534f1539e7a0ae92",
+    "17/0/3": "9caf7a8bae705102fe4f156c96af8b3a92521ef7d53995b8534f1539e7a0ae92",
+    "17/0/6": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 100000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 1300000, "id": 2, "kind": "speak", "reason": "completed", "started": 100000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "b1c0bd50c419733df046ed07827a6a03d3568a1a8d6030bb446c05b689560d3a",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-speak-no-provider",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [{"animation": "RestPose", "op": "play"}, {"op": "speak", "text": "Hello world"}, {"maxMs": 30000, "op": "runUntilIdle", "step": 50}, {"ms": 1600, "op": "advance"}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §16.1", "RT §15.1", "RT §14.1"],
+ "title": "Speak without a provider: reading-time pacing, approximate lip-sync, a speech-audio error record, no audio"
+}

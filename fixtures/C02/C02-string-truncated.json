@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "bounds"},
+ "expectedSha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-string-truncated",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"offset": 7365, "op": "u32", "value": 4000}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "A string longer than its block"
+}

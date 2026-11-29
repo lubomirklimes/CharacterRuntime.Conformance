@@ -1,0 +1,17 @@
+{
+ "expected": {
+  "height": 8,
+  "indices": "d6fc60eb0da63fb5280d69bf82c985d4d5668731329c0fe3e87743f8cac40fb8",
+  "rgba": "122d70f39ac7a08cedce1e68d7394671d00a931b9e931f22a6e73294d6eac0ef",
+  "width": 10
+ },
+ "expectedSha256": "7785876e285d2b83f6c05c2aa5a34768f3bc2d2173c2c6ff1a4b5f7ed3d6bb59",
+ "format": "characterruntime-conformance/1",
+ "group": "C5",
+ "id": "C05-nonzero-key-index",
+ "input": {"character": "meta", "characterSha256": "8456a5f589ac1ab23d5ca4b00ab167ea687fc199f8a7912e65ee041337a87725", "image": 0},
+ "kind": "image",
+ "label": "binary-fact",
+ "rules": ["ACS §6"],
+ "title": "Key index 3: index 0 is an ordinary color"
+}

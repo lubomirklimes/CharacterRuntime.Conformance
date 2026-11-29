@@ -1,0 +1,17 @@
+{
+ "expected": {"error": "image-bounds"},
+ "expectedSha256": "92f67f4a8ee220edca21ed903bf75ab52bfeeb3e2313925843cc3fe9c0afaa8d",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-payload-exceeds-block",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "image": 0,
+  "mutations": [{"offset": 1544, "op": "u32", "value": 5000}]
+ },
+ "kind": "image",
+ "label": "characterruntime",
+ "rules": ["ACS §7", "ACS §10"],
+ "title": "A payload length beyond the image block"
+}

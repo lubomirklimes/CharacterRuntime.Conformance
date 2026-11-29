@@ -1,0 +1,17 @@
+{
+ "expected": {
+  "height": 3,
+  "indices": "59cc4c70bf100299f2444df3c019a7061576b6b7233ff065bbd8f517cda3b3c1",
+  "rgba": "2d2530f406cfcde0060f0b678f2f3bf2f01777b7e450319be18641d7ed0021c8",
+  "width": 6
+ },
+ "expectedSha256": "56a517fd6a28097ca87635a2c86530e0874fe3f4355c8be82f4dbc20cb285307",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-acs15-mouth-image",
+ "input": {"character": "acs15-fixture131", "characterSha256": "5145ac691e619526db84498842cd5e26b0e2ae5ce09950d1f62c334eed8e60e8", "image": 3},
+ "kind": "image",
+ "label": "characterruntime",
+ "rules": ["ACS15 §6"],
+ "title": "ACS 1.5: an inline mouth bitmap"
+}

@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 25414, "sha256": "2c68155a3116ae62777628a7f3a0c52e79bc6ec9ad9d9524fe72690d4ec2c4d5"},
+ "expectedSha256": "46a92ca3d7b0bde2c86d53139ba781887e077b0987a6e221d8d088d928e24aaf",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-length-boundaries",
+ "input": {
+  "modelSha256": "2c68155a3116ae62777628a7f3a0c52e79bc6ec9ad9d9524fe72690d4ec2c4d5",
+  "size": 25414,
+  "stream": "ANjoaiSvFzBice4UGyGKzJEyCwgZmxDhCK1HbYgQMJUqFS5u0nI04LKLxqFi7FR0O/Bu2wJzDQy5qcXECQMD9UwlacQJUpkvYLBN4TJMiodSRDQwO1aP0bp5fXjYQNQOBisRNjZE+7XiUgYIDHhksUPimgNz3tAFIPLJmiIwo4Z0aUTIBCU/KZzUsbZNxKlOk9T5+aNHHJd2HnpYwGHAgaBou5oMOaSsyg4NLF5FMLGIBAUyfJw9cQOJWDNMEuC1c0dhSDZuuLiUqFcoCxxaopS9OnUBwa1IyuJUEDFqz4B4GFBU0AOHh7IgvVRlYXJCFJ9VBH6AeVGjGQgD3/I0QoJNDJoXAii9GFOlyJdJPyoEgkUv2SNS4BJ9eMUNSRNY5f44iTELFI0sQMrIkXLBFp8pa95hIwWJGrsycrLRasDnFpN2KhSZcNJNCDhHw76xAwJnFohRAco1UbFGiKVXLEysgsLK1htKU0Y8yIItHjk1KFykmtAqQDYFRLiVcPBMiy8tiyzp0kZukaoE+RhMMGMPFJxG9T4cOhUAGSxfQt5oi7EIySwfPcBYuSbCmLYuLpJE85IigTJ13rQM0zVqnZshdeK5ySImVqN7aQw5InEkQJBd51rlKHEvHp9hYI6tMEeBkjQ86C4kaYJE2IogVsyQiSXJ1q5gLNIEc4YtEYkv4vLgmwYuSyo5He6Z08LrRShF3kSRKfVkzyIk8n6McwZIxzRScy51y/MHlR8uLdg8qNXMA7xwI0Ld8fAAkCMbWtKgsgTnlKkh7w7c4GUmGYs8kKJxMEcMVT5Ae1rQIKdjyokDeojU+FWnWAxEelQJsdKuzi13AQIkaRBKyitQgQbp0AVpzo0ekThUmQDulhhlLwbY8DCn3KFpQU5ZmKEthRwNFj440nEnE4gwjyYEsTNqlDIKruTRuTKiCpA6Bm4Q2rMiy4BmLWzdiGbFnZNWhHQFsTMA0Bchn+Zd2pBnViYajqA8gBHIji4IqZgR0nQqRLcAWVBp2lKlDDpENAS8M4AFWrMbZhJh+FGjEBhP3mpBIkF+BfB//78o+L//3w381jsNBu40YuBOowruNIaCO40t4U7jIOFO4y7iTuOBiDuN90LuND4g5E7j+4LuNH6AoDuN3y/wTuMPIPBO4+8v4E7jH4CAO41//wLuNP4DIOBO47//Au40/geAgDuN//0v4E7j/wAg4E7j//zv/07j//4v4P//////////"
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "Every run-prefix boundary k = 0…11 with length bias 1 (lengths 2 … 4,096)"
+}

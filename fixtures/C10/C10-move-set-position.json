@@ -1,0 +1,54 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 600000,
+  "events": [
+   {"agent": "a", "kind": "move", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 5, "kind": "move", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 5, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "duration": 500000, "from": [0, 0], "request": 1, "t": 0, "to": [200000, 0], "type": "move-started"},
+   {"agent": "a", "animation": 5, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 5, "frame": 0, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 5, "frame": 0, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "position": [0, 100000], "t": 200000, "type": "position"},
+   {"agent": "a", "animation": 5, "frame": 0, "request": 1, "resting": false, "return": false, "t": 300000, "type": "frame"},
+   {"agent": "a", "animation": 5, "frame": 0, "request": 1, "resting": false, "return": false, "t": 400000, "type": "frame"},
+   {"agent": "a", "animation": 5, "cause": "release-exit", "frame": 1, "request": 1, "t": 500000, "type": "animation-started"},
+   {"agent": "a", "animation": 5, "frame": 1, "request": 1, "resting": false, "return": false, "t": 500000, "type": "frame"},
+   {"agent": "a", "completed": true, "position": [200000, 0], "request": 1, "t": 600000, "type": "move-ended"},
+   {"agent": "a", "kind": "move", "request": 1, "t": 600000, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": 5, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 200000, "y": 0}
+  },
+  "frames": [
+   {"agent": "a", "animation": 5, "blank": false, "frame": 0, "image": "5/0", "mouth": null, "t": 200000, "visible": true, "x": 80000, "y": 0},
+   {"agent": "a", "animation": 5, "blank": false, "frame": 0, "image": "5/0", "mouth": null, "t": 200000, "visible": true, "x": 0, "y": 100000},
+   {"agent": "a", "animation": 5, "blank": false, "frame": 0, "image": "5/0", "mouth": null, "t": 300000, "visible": true, "x": 66667, "y": 66667},
+   {"agent": "a", "animation": 5, "blank": false, "frame": 0, "image": "5/0", "mouth": null, "t": 400000, "visible": true, "x": 133333, "y": 33333},
+   {"agent": "a", "animation": 5, "blank": false, "frame": 1, "image": "5/1", "mouth": null, "t": 500000, "visible": true, "x": 200000, "y": 0}
+  ],
+  "images": {
+   "a": {"5/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1", "5/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}
+  },
+  "requests": [{"agent": "a", "code": null, "ended": 600000, "id": 1, "kind": "move", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "7adc2b963a011be8e3857484097b6932aebeda4a06bbb69816853dca946e047d",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-move-set-position",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a", "seed": 0, "visible": true}],
+  "steps": [
+   {"op": "moveTo", "speed": 400, "x": 200, "y": 0},
+   {"ms": 200, "op": "advance"},
+   {"op": "setPosition", "x": 0, "y": 100},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 100}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §13.2"],
+ "title": "SetPosition during a move: the move continues from there for the remaining time"
+}

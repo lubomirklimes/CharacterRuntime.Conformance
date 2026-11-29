@@ -1,0 +1,47 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "stopAll", "result": 0, "step": 2}],
+  "end": 400000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 1, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 1, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 1, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 1, "frame": 1, "request": 1, "resting": false, "return": false, "t": 40000, "type": "frame"},
+   {"agent": "a", "animation": 1, "frame": 0, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 1, "frame": 1, "request": 1, "resting": false, "return": false, "t": 140000, "type": "frame"},
+   {"agent": "a", "animation": 1, "frame": 0, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "animation": 1, "frame": 1, "request": 1, "resting": false, "return": false, "t": 240000, "type": "frame"},
+   {"agent": "a", "animation": 1, "frame": 2, "request": 1, "resting": false, "return": false, "t": 300000, "type": "frame"},
+   {"agent": "a", "animation": 1, "frame": 3, "request": 1, "resting": false, "return": false, "t": 350000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 380000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 1, "balloon": false, "blank": false, "frame": 3, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 1, "blank": false, "frame": 0, "image": "1/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 1, "blank": false, "frame": 2, "image": "1/2", "mouth": null, "t": 300000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 1, "blank": false, "frame": 3, "image": "1/3", "mouth": null, "t": 400000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "1/0": "37668b0d10cacb475538d27d386f7f6b7c4191d7a694c6d42b8754ba3be14ba8",
+    "1/2": "4ee7b767b54499409c9bc6206018711573801cfe892e0eea497b604c170a3de1",
+    "1/3": "48eecbcabf4ea816284ad1b093f7cbad9e9298d280589400ff6698e5f06d50ee"
+   }
+  },
+  "requests": [{"agent": "a", "code": null, "ended": 380000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "00f565b1672cd3cfce9bf2fbe73ce7adc8972c9e3206830f2e8901f9db4bfb63",
+ "format": "characterruntime-conformance/1",
+ "group": "C9",
+ "id": "C09-seeded-baseline-branchy-seed-7",
+ "input": {
+  "agents": [{"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "id": "a", "seed": 7, "visible": true}],
+  "steps": [{"animation": "Branchy", "op": "play"}, {"maxMs": 5000, "op": "runUntilIdle", "step": 100}, {"op": "stopAll"}]
+ },
+ "kind": "script",
+ "label": "verified-native+characterruntime",
+ "rules": ["RT §5", "RT §3"],
+ "title": "The baseline character's Branchy animation with seed 7"
+}

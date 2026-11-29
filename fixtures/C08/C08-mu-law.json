@@ -1,0 +1,14 @@
+{
+ "expected": {"channels": 1, "codec": 7, "frames": 256, "pcm16": "3dab54339e520bb2c924826e3b72a917a2b612e9fd12fc867500f1d983a75827", "sampleRate": 8000},
+ "expectedSha256": "3007e05aa7a9f6da279eedff32c8a6690d318e7482d8949b24daba77665db68d",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-mu-law",
+ "input": {
+  "wave": "UklGRiYBAABXQVZFZm10IBIAAAAHAAEAQB8AAEAfAAABAAgAAABkYXRhAAEAAAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXF1eX2BhYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ent8fX5/gIGCg4SFhoeIiYqLjI2Oj5CRkpOUlZaXmJmam5ydnp+goaKjpKWmp6ipqqusra6vsLGys7S1tre4ubq7vL2+v8DBwsPExcbHyMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5ufo6err7O3u7/Dx8vP09fb3+Pn6+/z9/v8="
+ },
+ "kind": "audio",
+ "label": "characterruntime",
+ "rules": ["ACS §9"],
+ "title": "G.711 µ-law (format tag 7): every code 0–255"
+}

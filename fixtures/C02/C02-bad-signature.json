@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "signature"},
+ "expectedSha256": "7806a1dd56dcf59fc7996383cfe12011498d037c0b9af2ca017d90370813c1e9",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-bad-signature",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"hex": "00000000", "offset": 0, "op": "set"}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "An unknown signature"
+}

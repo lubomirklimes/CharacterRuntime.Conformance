@@ -1,0 +1,23 @@
+{
+ "expected": {"error": "invalid-argument"},
+ "expectedSha256": "31efcfcd1a1a04183ce19af69689b919ba8175720c20c1410f1dc5a3d6894f71",
+ "format": "characterruntime-conformance/1",
+ "group": "C14",
+ "id": "C14-duplicate-animation-names-no-agent",
+ "input": {
+  "agents": [
+   {
+    "character": "duplicate-animation",
+    "characterSha256": "eb987a6990b577e96da61c5f86500de7a77c5e29e7670d4a83b8c2248f147c25",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [{"animation": "Wave", "op": "play"}, {"maxMs": 30000, "op": "runUntilIdle", "step": 100}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["ACS §3"],
+ "title": "A character with two animations of the same name (ignoring case) cannot get an agent: the script result is an error"
+}

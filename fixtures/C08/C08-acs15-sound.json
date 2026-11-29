@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 1, "frames": 301, "pcm16": "075aebd25ff715cca203ddb2012087ac4838b280234cd45b0684347da3edde7f", "sampleRate": 11025},
+ "expectedSha256": "1c001a8d670866bc1f2345afc8b235aeef155db00b35c846852755a4f029918d",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-acs15-sound",
+ "input": {"character": "acs15-fixture131", "characterSha256": "5145ac691e619526db84498842cd5e26b0e2ae5ce09950d1f62c334eed8e60e8", "sound": 0},
+ "kind": "audio",
+ "label": "characterruntime",
+ "rules": ["ACS15 §6"],
+ "title": "ACS 1.5: a sound stored inside an animation stream"
+}

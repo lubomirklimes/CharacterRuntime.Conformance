@@ -1,0 +1,17 @@
+{
+ "expected": {
+  "height": 18,
+  "indices": "a6d05c335ffe05bac952cedea0bc9970be25c3a3d0052397da9d29849c1b4f91",
+  "rgba": "640d2c2769c0d81fa06c17a44200666a4deaff267a78bcd95611b0f28a0ea8f3",
+  "width": 22
+ },
+ "expectedSha256": "90b8f47749b66c4290a2b0a661248e23b49b673b97a90b72f7d45dc20d69bca3",
+ "format": "characterruntime-conformance/1",
+ "group": "C5",
+ "id": "C05-acs15-key-index-7",
+ "input": {"character": "acs15-fixture131", "characterSha256": "5145ac691e619526db84498842cd5e26b0e2ae5ce09950d1f62c334eed8e60e8", "image": 1},
+ "kind": "image",
+ "label": "characterruntime",
+ "rules": ["ACS15 §6"],
+ "title": "ACS 1.5 with key index 7 and a 256-entry palette"
+}

@@ -1,0 +1,43 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [
+   {"agent": "a", "kind": "gesture", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "gesture", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "kind": "gesture", "request": 1, "t": 0, "type": "request-completed"},
+   {"agent": "b", "kind": "gesture", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "b", "animation": -1, "kind": "gesture", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "b", "kind": "gesture", "request": 1, "t": 0, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "hidden", "x": 0, "y": 0},
+   "b": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [
+   {"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 0, "visible": false, "x": 0, "y": 0},
+   {"agent": "b", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {},
+  "requests": [
+   {"agent": "a", "code": null, "ended": 0, "id": 1, "kind": "gesture", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "b", "code": null, "ended": 0, "id": 1, "kind": "gesture", "reason": "completed", "started": 0, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "9cd577d5f2f63bca8b26d51f184a54921541f5c573b3362efdd1bee064f0a549",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-gesture-hidden-or-missing",
+ "input": {
+  "agents": [
+   {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a", "seed": 0, "visible": false},
+   {"character": "runtime-nostates", "characterSha256": "6b3a3d0bea65aaa45e7fba76c7d86e92539d18ed175be6e0f429d471bdd68f2e", "id": "b", "seed": 0, "visible": true}
+  ],
+  "steps": [{"agent": "a", "op": "gestureAt", "x": -100, "y": 10}, {"agent": "b", "op": "gestureAt", "x": -100, "y": 10}, {"maxMs": 30000, "op": "runUntilIdle", "step": 100}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §13.3"],
+ "title": "A hidden agent or a character without the state completes GestureAt without an animation"
+}

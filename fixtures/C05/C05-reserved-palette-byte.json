@@ -1,0 +1,17 @@
+{
+ "expected": {
+  "height": 3,
+  "indices": "e1d0391dac8ce6676d75f540a7a97c1d86b7af3a1eab4a4f9a915cd21bff1db5",
+  "rgba": "d03c44bcb45299895708a2fd09f3d33a33d3dd845aae64d013ca2f45603908e6",
+  "width": 5
+ },
+ "expectedSha256": "fcdd6dd569a53b5731e2468dc62aa600796e59c700d05cfc322ebdf5369b6648",
+ "format": "characterruntime-conformance/1",
+ "group": "C5",
+ "id": "C05-reserved-palette-byte",
+ "input": {"character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "image": 7},
+ "kind": "image",
+ "label": "binary-fact",
+ "rules": ["ACS §6"],
+ "title": "The reserved high byte of a palette word is not alpha"
+}

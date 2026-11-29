@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 1, "frames": 33, "pcm16": "90ff7a243b2522ce8bbe0466dcb69f09b29d72ee09170849af6d79df438741c8", "sampleRate": 8000},
+ "expectedSha256": "13f81156fc3739c1ec1e742899511f4677af05ab6344d9fdc7c5a8f706430589",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-pcm-odd-chunk",
+ "input": {"wave": "UklGRkYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSEAAAAABw4VHCMqMTg/Rk1UW2JpcHd+hYyTmqGor7a9xMvS2eAA"},
+ "kind": "audio",
+ "label": "binary-fact",
+ "rules": ["ACS §9"],
+ "title": "A data chunk of odd length is followed by a padding byte"
+}

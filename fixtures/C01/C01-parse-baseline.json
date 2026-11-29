@@ -1,0 +1,163 @@
+{
+ "expected": {
+  "animations": [
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 2, 2], [1, 4, 3], [6, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, -2, 18], [0, 20, -3]], "mouths": [], "ms": 80, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 1, 1], [2, 3, 3], [0, 5, 5]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 0, "sound": -1},
+     {"branches": [], "exit": -2, "layers": [[3, 10, 10]], "mouths": [], "ms": 50, "sound": -1}
+    ],
+    "name": "Layers",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "LAYERS",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[2, 0], [1, 40]], "exit": 3, "layers": [[0, 0, 0]], "mouths": [], "ms": 40, "sound": -1},
+     {"branches": [[0, 50], [2, 25]], "exit": -2, "layers": [[1, 2, 2]], "mouths": [], "ms": 60, "sound": -1},
+     {"branches": [[0, 30]], "exit": -1, "layers": [[3, 4, 4]], "mouths": [], "ms": 50, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 1, 1]], "mouths": [], "ms": 30, "sound": -1}
+    ],
+    "name": "Branchy",
+    "returnName": "",
+    "returnType": 1,
+    "storedName": "BRANCHY",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -2, "layers": [[0, 0, 0]], "mouths": [], "ms": 50, "sound": -1},
+     {"branches": [[3, 100]], "exit": -2, "layers": [], "mouths": [], "ms": 0, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 0, 0]], "mouths": [], "ms": 50, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 2, 2]], "mouths": [], "ms": 50, "sound": -1}
+    ],
+    "name": "ExitMinus2",
+    "returnName": "",
+    "returnType": 1,
+    "storedName": "EXITMINUS2",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[6, 0, 0]], "mouths": [], "ms": 40, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 3, 3]], "mouths": [], "ms": 40, "sound": -1}
+    ],
+    "name": "NamedReturn",
+    "returnName": "Rest",
+    "returnType": 0,
+    "storedName": "NAMEDRETURN",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {
+      "branches": [],
+      "exit": -1,
+      "layers": [[0, 2, 2], [6, 0, 0]],
+      "mouths": [[0, 0, 4, 6, 7, 0, -1], [1, 0, 5, 7, 8, 3, -1], [2, 0, 4, 8, 9, 6, -1], [3, 0, 5, 9, 7, 9, -1], [4, 0, 4, 10, 8, 12, -1], [5, 0, 5, 11, 9, 15, -1], [6, 0, 4, 12, 7, 18, -1]],
+      "ms": 60,
+      "sound": -1
+     },
+     {"branches": [], "exit": -1, "layers": [[6, 0, 0]], "mouths": [[0, 1, 4, 5, 5, 0, 0], [1, 0, 5, 9, 4, 0, 0], [2, 0, 2, 3, 3, 0, 0]], "ms": 60, "sound": -1},
+     {
+      "branches": [],
+      "exit": -1,
+      "layers": [[0, 2, 2]],
+      "mouths": [[0, 0, 4, 2, 2, 0, 0], [0, 0, 5, 3, 3, 0, 0], [1, 0, 65540, 1, 1, 0, 0], [3, 0, 16777220, 1, 1, 0, 0], [4, 2, 4, 1, 1, 0, 0]],
+      "ms": 60,
+      "sound": -1
+     },
+     {
+      "branches": [],
+      "exit": -1,
+      "layers": [],
+      "mouths": [[0, 0, 4, 6, 7, 0, -1], [1, 0, 5, 7, 8, 3, -1], [2, 0, 4, 8, 9, 6, -1], [3, 0, 5, 9, 7, 9, -1], [4, 0, 4, 10, 8, 12, -1], [5, 0, 5, 11, 9, 15, -1], [6, 0, 4, 12, 7, 18, -1]],
+      "ms": 40,
+      "sound": -1
+     }
+    ],
+    "name": "Rest",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "REST",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": 0},
+     {"branches": [], "exit": -1, "layers": [[1, 0, 0]], "mouths": [], "ms": 100, "sound": 1},
+     {"branches": [], "exit": -1, "layers": [[3, 0, 0]], "mouths": [], "ms": 100, "sound": 2},
+     {"branches": [], "exit": -1, "layers": [[0, 1, 1]], "mouths": [], "ms": 100, "sound": 0}
+    ],
+    "name": "Sounds",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "SOUNDS",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 50, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 3, 3]], "mouths": [], "ms": 50, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 50, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 0, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 50, "sound": -1}
+    ],
+    "name": "Hold",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "HOLD",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 30, "sound": -1},
+     {"branches": [[0, 70]], "exit": -1, "layers": [[3, 0, 0]], "mouths": [], "ms": 30, "sound": -1}
+    ],
+    "name": "Looping",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "LOOPING",
+    "trailingBytes": 0
+   }
+  ],
+  "balloon": null,
+  "balloonMalformed": false,
+  "format": "acs2",
+  "guid": "a5b2c3d4-0000-4000-8000-00000000f00d",
+  "headerWord": 2,
+  "height": 20,
+  "imageCount": 7,
+  "names": [{"description": "Synthetic regression character", "extra": "", "language": 1033, "name": "Baseline"}],
+  "palette": {"count": 7, "sha256": "cad8a57953bbcbb1f42dbf4aa9fda32bb5251f27d77ec4bea9b067112f02c17e"},
+  "retained": [{"kind": "icon", "length": 1, "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"}],
+  "soundCount": 3,
+  "states": [
+   {"animations": ["Nothing"], "name": "GESTURINGDOWN"},
+   {"animations": ["Rest"], "name": "IDLINGLEVEL1"},
+   {"animations": ["Hold"], "name": "SHOWING"},
+   {"animations": ["Missing", "Rest", "Layers"], "name": "SPEAKING"}
+  ],
+  "style": 272,
+  "transparentIndex": 0,
+  "tts": null,
+  "ttsMalformed": false,
+  "unavailable": [],
+  "version": [2, 1],
+  "width": 24
+ },
+ "expectedSha256": "2f54f6d2f77a1472c6ced627e0d10db572360bf2ba3a3cdc3cf0acebf37db210",
+ "format": "characterruntime-conformance/1",
+ "group": "C1",
+ "id": "C01-parse-baseline",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4"},
+ "kind": "parse",
+ "label": "binary-fact",
+ "rules": ["ACS §2–§7", "ACS §11"],
+ "title": "ACS 2.1: layers, branches, exits, returns, states, mouth records, three sound formats"
+}

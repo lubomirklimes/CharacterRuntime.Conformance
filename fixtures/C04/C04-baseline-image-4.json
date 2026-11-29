@@ -1,0 +1,17 @@
+{
+ "expected": {
+  "height": 2,
+  "indices": "03fe8b5df51817f8559206bf5d78139991aec6972d72fbbeab1c9558ab1f87c8",
+  "rgba": "1c145ec3cbf4fe9e2d247c7e78686649ee18f7c03c5c3123226a31ae153d968a",
+  "width": 4
+ },
+ "expectedSha256": "2f143f2e2a76f27660111890238948bdad788cda9f2caf5ac1cde567322fccf0",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-baseline-image-4",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "image": 4},
+ "kind": "image",
+ "label": "binary-fact",
+ "rules": ["ACS §7"],
+ "title": "LZ 4 × 2"
+}

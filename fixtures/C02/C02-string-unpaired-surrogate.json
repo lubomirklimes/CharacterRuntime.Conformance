@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "unsupported-string"},
+ "expectedSha256": "0b3ced9667033fd7ee54914f30fce18bb7eda8d60e1f6ff582d7893215713529",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-string-unpaired-surrogate",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"hex": "00d8", "offset": 7369, "op": "set"}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "A string with an unpaired UTF-16 surrogate"
+}

@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "limit"},
+ "expectedSha256": "605d3cf671982c6815e25de73bd488b21e520fee57b78e9d278a52c64ac6de08",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-palette-count-257",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"offset": 77, "op": "u32", "value": 257}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "A palette of 257 entries"
+}

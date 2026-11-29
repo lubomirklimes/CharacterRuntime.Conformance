@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 12, "rgba": "83696d082b8fd91d2f449ef9efbc78adf8e177062f74642859ed4488e067c068", "width": 16},
+ "expectedSha256": "49af9c546ba5d6c3bdd8a2e20dc991e1c47a9ae327e0d837ac309ed405bd6866",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-behavior-undecodable-palette",
+ "input": {"animation": "Compose", "character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "frame": 0},
+ "kind": "frame",
+ "label": "characterruntime",
+ "rules": ["RT §8"],
+ "title": "A layer whose pixels are outside the palette stops the drawing of the layers in front"
+}

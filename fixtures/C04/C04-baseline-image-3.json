@@ -1,0 +1,17 @@
+{
+ "expected": {
+  "height": 3,
+  "indices": "f4c46a6b8fcbe893a0e16e74fcb6e660c4280aa8e780af32b51d7685d55399a2",
+  "rgba": "3fc2ce23d3062322a49d3bacc2c933337b1136f09d5b06906fcf50c6077b5bf8",
+  "width": 5
+ },
+ "expectedSha256": "19b6cf4c61a21973bc4caa40f7fa2e1f7ca3aa4ce99f5bcf69a1a9d6a936db8b",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-baseline-image-3",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "image": 3},
+ "kind": "image",
+ "label": "binary-fact",
+ "rules": ["ACS §7"],
+ "title": "Uncompressed 5 × 3 (odd width, three padding bytes per row)"
+}

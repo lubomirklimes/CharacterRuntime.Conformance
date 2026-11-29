@@ -1,0 +1,502 @@
+{
+ "expected": {
+  "animations": [
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "RG",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "RG",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1}, {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "REmpty",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "REMPTY",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 0, "sound": -1}
+    ],
+    "name": "RG0",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "RG0",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1}, {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 0, "sound": -1}],
+    "name": "REmpty0",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "REMPTY0",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 0, "sound": -1}
+    ],
+    "name": "REmptyEmpty0",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "REMPTYEMPTY0",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 0, "sound": -1}
+    ],
+    "name": "REmptyC0",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "REMPTYC0",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[3, 100]], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 0, "sound": -1}
+    ],
+    "name": "RSkipGBEmpty0",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "RSKIPGBEMPTY0",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[3, 100]], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "RSkipGBEmpty",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "RSKIPGBEMPTY",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[3, 100]], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[4, 4, 3]], "mouths": [], "ms": 0, "sound": -1}
+    ],
+    "name": "RSkipGEmptyY0",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "RSKIPGEMPTYY0",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 0, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 0, "sound": -1}
+    ],
+    "name": "AllZero",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "ALLZERO",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 100, "sound": -1}, {"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "FirstEmpty",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "FIRSTEMPTY",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[3, 0], [2, 60]], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "BranchFirstZero",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "BRANCHFIRSTZERO",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[2, 0]], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [[3, 50]], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "BranchZeroOnly",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "BRANCHZEROONLY",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[2, 70], [3, 70]], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "BranchSum",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "BRANCHSUM",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[2, 40], [9, 40], [3, 40]], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "BranchInvalid",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "BRANCHINVALID",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[2, 30], [2, 30], [3, 20]], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "BranchDup",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "BRANCHDUP",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [[0, 50]], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "BranchBack",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "BRANCHBACK",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [[0, 50]], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "BranchLast",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "BRANCHLAST",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [[3, 50]], "exit": -1, "layers": [], "mouths": [], "ms": 0, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "BranchZeroDur",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "BRANCHZERODUR",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[1, 10], [1, 10], [1, 10], [1, 10]], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Branch4",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "BRANCH4",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "Return3",
+    "returnName": "",
+    "returnType": 3,
+    "storedName": "RETURN3",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [[0, 100]], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 0, "sound": -1}],
+    "name": "ZeroLoop",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "ZEROLOOP",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": 2, "layers": [[0, 4, 3]], "mouths": [], "ms": 500, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": 3, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "ExitJump",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "EXITJUMP",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -2, "layers": [[0, 4, 3]], "mouths": [], "ms": 500, "sound": -1},
+     {"branches": [[3, 100]], "exit": -2, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "ExitMinus2",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "EXITMINUS2",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[2, 50]], "exit": -2, "layers": [[0, 4, 3]], "mouths": [], "ms": 500, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -2, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "ExitMinus2Branch",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "EXITMINUS2BRANCH",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -3, "layers": [[0, 4, 3]], "mouths": [], "ms": 500, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "ExitBelow",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "EXITBELOW",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": 9, "layers": [[0, 4, 3]], "mouths": [], "ms": 500, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "ExitOut",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "EXITOUT",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": 1, "layers": [[0, 4, 3]], "mouths": [], "ms": 500, "sound": -1},
+     {"branches": [], "exit": 1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "ExitCycle1",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "EXITCYCLE1",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": 1, "layers": [[0, 4, 3]], "mouths": [], "ms": 500, "sound": -1},
+     {"branches": [], "exit": 2, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": 1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "ExitCycle2",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "EXITCYCLE2",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": 1, "layers": [[0, 4, 3]], "mouths": [], "ms": 500, "sound": -1},
+     {"branches": [[1, 100]], "exit": -2, "layers": [[1, 4, 3]], "mouths": [], "ms": 10, "sound": -1}
+    ],
+    "name": "ExitRandomLoop",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "EXITRANDOMLOOP",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": 1, "layers": [[0, 4, 3]], "mouths": [], "ms": 500, "sound": -1},
+     {"branches": [], "exit": 2, "layers": [[1, 4, 3]], "mouths": [], "ms": 300, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 300, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "ExitChain",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "EXITCHAIN",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": 1, "layers": [[0, 4, 3]], "mouths": [], "ms": 300, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Ret0",
+    "returnName": "RetTarget",
+    "returnType": 0,
+    "storedName": "RET0",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[2, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "RetTarget",
+    "returnName": "RetChain",
+    "returnType": 0,
+    "storedName": "RETTARGET",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[4, 4, 3]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "RetChain",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "RETCHAIN",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "RetMissing",
+    "returnName": "Nowhere",
+    "returnType": 0,
+    "storedName": "RETMISSING",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "RetSelf",
+    "returnName": "RetSelf",
+    "returnType": 0,
+    "storedName": "RETSELF",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": 1, "layers": [[0, 4, 3]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Ret1",
+    "returnName": "",
+    "returnType": 1,
+    "storedName": "RET1",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {
+      "branches": [],
+      "exit": -1,
+      "layers": [[0, 4, 3]],
+      "mouths": [[0, 0, 5, 5, 5, 0, 0], [1, 0, 5, 6, 5, 0, 0], [2, 0, 5, 7, 5, 0, 0], [3, 0, 5, 8, 5, 0, 0], [4, 0, 5, 9, 5, 0, 0], [5, 0, 5, 10, 5, 0, 0], [6, 0, 5, 11, 5, 0, 0]],
+      "ms": 100,
+      "sound": -1
+     },
+     {"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [[0, 0, 200, 5, 5, 0, 0], [1, 0, 5, 6, 6, 0, 0], [2, 1, 5, 6, 6, 0, 0]], "ms": 100, "sound": -1},
+     {
+      "branches": [],
+      "exit": -1,
+      "layers": [[2, 4, 3]],
+      "mouths": [[0, 0, 5, 5, 5, 0, 0], [1, 0, 5, 5, 5, 0, 0], [2, 0, 5, 5, 5, 0, 0], [3, 0, 5, 5, 5, 0, 0], [4, 0, 5, 5, 5, 0, 0], [5, 0, 5, 5, 5, 0, 0], [6, 0, 5, 5, 5, 0, 0], [0, 0, 5, 5, 5, 0, 0]],
+      "ms": 100,
+      "sound": -1
+     }
+    ],
+    "name": "Mouthy",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "MOUTHY",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[1, 4, 3]], "mouths": [[0, 0, 200, 5, 5, 0, 0], [1, 0, 5, 6, 6, 0, 0], [2, 1, 5, 6, 6, 0, 0]], "ms": 100, "sound": -1}],
+    "name": "MouthRest",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "MOUTHREST",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0], [6, 2, 2], [1, 6, 4]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[7, 1, 1], [0, 9, 7]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[4, -3, -2], [2, 12, 9]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Compose",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "COMPOSE",
+    "trailingBytes": 0
+   }
+  ],
+  "balloon": null,
+  "balloonMalformed": false,
+  "format": "acs2",
+  "guid": "a5b2c3d4-0000-4000-8000-0000000b0008",
+  "headerWord": 2,
+  "height": 12,
+  "imageCount": 8,
+  "names": [{"description": "Synthetic regression character", "extra": "", "language": 1033, "name": "Baseline"}],
+  "palette": {"count": 8, "sha256": "d68006a75dd906b661a8652601a581c5126a78b0dc3d660a43528b1b906eee9a"},
+  "retained": [{"kind": "icon", "length": 1, "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"}],
+  "soundCount": 0,
+  "states": [
+   {"animations": ["Nowhere"], "name": "BADSTATE"},
+   {"animations": [], "name": "EMPTYSTATE"},
+   {"animations": ["RG"], "name": "HIDING"},
+   {"animations": ["RG", "REmpty", "RG0", "Nowhere"], "name": "MULTI"},
+   {"animations": ["RG0"], "name": "SHOWING"}
+  ],
+  "style": 272,
+  "transparentIndex": 0,
+  "tts": null,
+  "ttsMalformed": false,
+  "unavailable": [],
+  "version": [2, 1],
+  "width": 16
+ },
+ "expectedSha256": "df3871f55ef452b15715eaa93fb25ef021aa8f85779becd4f87bdc7aa7a18f45",
+ "format": "characterruntime-conformance/1",
+ "group": "C1",
+ "id": "C01-parse-behavior",
+ "input": {"character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72"},
+ "kind": "parse",
+ "label": "binary-fact",
+ "rules": ["ACS §2–§7", "ACS §11"],
+ "title": "ACS 2.1: exit values below -2, out-of-range targets, branch sums above 100, four branch records, return type 3"
+}

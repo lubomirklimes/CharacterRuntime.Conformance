@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "frame-index"},
+ "expectedSha256": "2bf624055ca0f4c183e7adf4c10a8d44c2e3b07edc855a2ac851715d45ca41c9",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-frame-index-out-of-range",
+ "input": {"animation": "Layers", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 6},
+ "kind": "frame",
+ "label": "characterruntime",
+ "rules": ["RT §8"],
+ "title": "A frame index beyond the animation"
+}

@@ -1,0 +1,65 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 650000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 22, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 22, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 22, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "play", "reason": "interrupted", "request": 1, "t": 250000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "play", "reason": "interrupted", "request": 2, "t": 250000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 250000, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 3, "t": 250000, "type": "request-started"},
+   {"agent": "a", "animation": 22, "cause": "interrupt-exit", "frame": 2, "request": 3, "t": 250000, "type": "animation-started"},
+   {"agent": "a", "animation": 22, "frame": 2, "request": 3, "resting": false, "return": true, "t": 250000, "type": "frame"},
+   {"agent": "a", "animation": 22, "frame": 3, "request": 3, "resting": false, "return": true, "t": 350000, "type": "frame"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 3, "t": 450000, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 3, "resting": false, "return": false, "t": 450000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 3, "resting": false, "return": false, "t": 550000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 650000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 1, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 22, "blank": false, "frame": 0, "image": "22/0", "mouth": null, "t": 250000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 22, "blank": false, "frame": 2, "image": "22/2", "mouth": null, "t": 250000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 22, "blank": false, "frame": 3, "image": "22/3", "mouth": null, "t": 350000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 450000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 550000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/0": "3fb4f488e05782098d9481e0d6d9325aa152afcd5eeb2037d68ad38b55b38170",
+    "0/1": "a0ff2a68314b475b7432503fac4b59444a9c45abd8d5f32ad2c3c3eeb4a7435b",
+    "22/0": "3fb4f488e05782098d9481e0d6d9325aa152afcd5eeb2037d68ad38b55b38170",
+    "22/2": "28b5a9231634e20a90790a2d90dad0151b0b8e4aafb0d5a4bc643104f2eb94a0",
+    "22/3": "16e6f74f054a5920a102d03c3ab85c51ac31d23ebe38a5af0b4d99744b767c82"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 250000, "id": 1, "kind": "play", "reason": "interrupted", "started": 0, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 250000, "id": 2, "kind": "play", "reason": "interrupted", "started": null, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 650000, "id": 3, "kind": "play", "reason": "completed", "started": 250000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "24867285d6f6b688d0d910f31e7a1f1aa1461fe410505af0001781e2cfd38dc3",
+ "format": "characterruntime-conformance/1",
+ "group": "C11",
+ "id": "C11-interrupt-exit",
+ "input": {
+  "agents": [{"character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "id": "a", "seed": 0, "visible": true}],
+  "steps": [
+   {"animation": "ExitJump", "op": "play"},
+   {"animation": "REmpty", "op": "play"},
+   {"ms": 250, "op": "advance"},
+   {"animation": "RG", "interrupt": true, "op": "play"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "verified-native",
+ "rules": ["RT §6"],
+ "title": "Interrupt: the new request starts through the interrupted frame's exit path"
+}

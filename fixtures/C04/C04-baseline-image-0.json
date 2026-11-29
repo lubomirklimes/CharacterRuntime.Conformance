@@ -1,0 +1,17 @@
+{
+ "expected": {
+  "height": 6,
+  "indices": "2d4f627ef1c495ae1ca56ea1f2abe17b3c876a16e603857fdfadee4279929f89",
+  "rgba": "96155a9435e7056ec1e90206c8771813576a41d6e8610054945abd34d11c4fd7",
+  "width": 8
+ },
+ "expectedSha256": "c84eca7206cfde12fe4423be5701847d53b50710b2b07ba66fd042b57f37aae3",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-baseline-image-0",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "image": 0},
+ "kind": "image",
+ "label": "binary-fact",
+ "rules": ["ACS §7"],
+ "title": "Uncompressed 8 × 6"
+}

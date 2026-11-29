@@ -1,0 +1,172 @@
+{
+ "expected": {
+  "audio": [
+   {
+    "agent": "a",
+    "channel": "speech",
+    "duration": 600000,
+    "offset": 0,
+    "op": "play",
+    "pcm16": "e9a15a094703faaea3fdf53af7e04da21717008ab4bb228799712b2fced03c65",
+    "t": 300000
+   }
+  ],
+  "calls": [],
+  "end": 2600000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "speak", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 2, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 300000, "type": "request-completed"},
+   {"agent": "a", "animation": 4, "kind": "speak", "request": 2, "t": 300000, "type": "request-started"},
+   {"agent": "a", "animation": 4, "cause": "animation", "frame": 0, "request": 2, "t": 300000, "type": "animation-started"},
+   {
+    "agent": "a",
+    "duration": 600000,
+    "lipSync": "provider-visemes",
+    "request": 2,
+    "t": 300000,
+    "text": "Hello world",
+    "type": "speech-started",
+    "voice": "Conformance English"
+   },
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 0,
+    "t": 300000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "length": 5, "request": 2, "start": 0, "t": 300000, "type": "speech-word", "word": 0},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 5,
+    "t": 300000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "request": 2, "shape": 2, "t": 300000, "type": "mouth"},
+   {"agent": "a", "animation": 4, "frame": 0, "request": 2, "resting": false, "return": false, "t": 300000, "type": "frame"},
+   {"agent": "a", "request": 2, "shape": 5, "t": 400000, "type": "mouth"},
+   {"agent": "a", "animation": 4, "frame": 0, "request": 2, "resting": false, "return": false, "t": 400000, "type": "frame"},
+   {"agent": "a", "request": 2, "shape": null, "t": 500000, "type": "mouth"},
+   {"agent": "a", "animation": 4, "frame": 0, "request": 2, "resting": false, "return": false, "t": 500000, "type": "frame"},
+   {"agent": "a", "length": 5, "request": 2, "start": 6, "t": 600000, "type": "speech-word", "word": 1},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 11,
+    "t": 600000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "request": 2, "shape": 6, "t": 600000, "type": "mouth"},
+   {"agent": "a", "animation": 4, "frame": 0, "request": 2, "resting": false, "return": false, "t": 600000, "type": "frame"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 700000, "type": "mouth"},
+   {"agent": "a", "animation": 4, "frame": 0, "request": 2, "resting": false, "return": false, "t": 700000, "type": "frame"},
+   {"agent": "a", "request": 2, "shape": null, "t": 800000, "type": "mouth"},
+   {"agent": "a", "animation": 4, "frame": 0, "request": 2, "resting": false, "return": false, "t": 800000, "type": "frame"},
+   {"agent": "a", "completed": true, "request": 2, "t": 900000, "type": "speech-ended"},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": true,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 11,
+    "t": 900000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "animation": 4, "cause": "release-exit", "frame": 1, "request": 2, "t": 900000, "type": "animation-started"},
+   {"agent": "a", "animation": 4, "frame": 1, "request": 2, "resting": false, "return": false, "t": 900000, "type": "frame"},
+   {"agent": "a", "kind": "speak", "request": 2, "t": 1000000, "type": "request-completed"},
+   {"agent": "a", "t": 2400000, "type": "balloon", "visible": false}
+  ],
+  "final": {"a": {"active": null, "animation": 4, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 2, "image": "0/2", "mouth": null, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 4, "blank": false, "frame": 0, "image": "4/0/2", "mouth": 2, "t": 300000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 4, "blank": false, "frame": 0, "image": "4/0/5", "mouth": 5, "t": 400000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 4, "blank": false, "frame": 0, "image": "4/0", "mouth": null, "t": 500000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 4, "blank": false, "frame": 0, "image": "4/0/6", "mouth": 6, "t": 600000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 4, "blank": false, "frame": 0, "image": "4/0/1", "mouth": 1, "t": 700000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 4, "blank": false, "frame": 0, "image": "4/0", "mouth": null, "t": 800000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 4, "blank": false, "frame": 1, "image": "4/1", "mouth": null, "t": 900000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/2": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "4/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "4/0/1": "9caf7a8bae705102fe4f156c96af8b3a92521ef7d53995b8534f1539e7a0ae92",
+    "4/0/2": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a",
+    "4/0/5": "9caf7a8bae705102fe4f156c96af8b3a92521ef7d53995b8534f1539e7a0ae92",
+    "4/0/6": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a",
+    "4/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 300000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 1000000, "id": 2, "kind": "speak", "reason": "completed", "started": 300000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "90c46c3d68cc622b4a49c5610130c8b4bc6b17d39beab8d7666e9a0785f79e91",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-speak-speaking-state",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "speechEnabled": true,
+    "speechProvider": true,
+    "visible": true
+   }
+  ],
+  "steps": [
+   {"animation": "Greet", "op": "play"},
+   {
+    "op": "speak",
+    "speech": {"audio": true, "durationMs": 600, "visemes": [[0, 2], [100, 5], [200, null], [300, 6], [400, 1], [500, null]], "words": [[0, 0, 5], [300, 6, 5]]},
+    "text": "Hello world"
+   },
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50},
+   {"ms": 1600, "op": "advance"}
+  ]
+ },
+ "kind": "script",
+ "label": "verified-native+characterruntime",
+ "rules": ["RT §16.1", "RT §15.1", "RT §14.1"],
+ "title": "The shown frame has no mouth overlays: the Speaking state animation is held until the speech ends"
+}

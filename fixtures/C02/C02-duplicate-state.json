@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "duplicate-state"},
+ "expectedSha256": "05fc7b1ef8d50921940b52ceab18dfde64b891683a5e3ae767d2b5f0ce4614b7",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-duplicate-state",
+ "input": {"character": "duplicate-state", "characterSha256": "afffb11b3f226533b016a85c71f6f6d0fb6dfd0887dcea49b0ed517f556a692f", "mutations": []},
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "Two states with the same name"
+}

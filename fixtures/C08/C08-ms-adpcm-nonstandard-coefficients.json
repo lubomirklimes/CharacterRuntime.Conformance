@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "not-supported"},
+ "expectedSha256": "3316b1ef8d826cce388f5ac396dd9b90b4c3f313f8226a9eddde1b63b48659a4",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-ms-adpcm-nonstandard-coefficients",
+ "input": {"wave": "UklGRk4AAABXQVZFZm10IDIAAAACAAEAQB8AAKAPAAAIAAQAIAAEAAcAAAEAAAACAP8AAAAAwABAAPAAAADMATD/LAE4/2RhdGEIAAAAARAAZAAyAB8="},
+ "kind": "audio",
+ "label": "characterruntime",
+ "rules": ["ACS §9"],
+ "title": "Microsoft ADPCM with other predictor coefficients is not decoded"
+}

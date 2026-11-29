@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 1, "frames": 1200, "pcm16": "233bcf22e6727952fa0dfa879a81aa31fc605c3b6b944ff22d27055f312c5042", "sampleRate": 8000},
+ "expectedSha256": "4f264d23af3f79cdf6b2ba5d5c42b84f804d2239f52705de4c5840db4c4d2bb9",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-pcm8-mono",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "sound": 0},
+ "kind": "audio",
+ "label": "binary-fact",
+ "rules": ["ACS §9"],
+ "title": "8-bit PCM is widened to 16 bits as (sample - 128) × 256"
+}

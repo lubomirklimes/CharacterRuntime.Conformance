@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 15835, "sha256": "d7f2b9839798ccf437c501356e9f35a17ec2179b4d0b34cadb02d97c47094c0b"},
+ "expectedSha256": "1e0bd66a533446fd9269b196b714d5839be6c00d939722cb327013648f6c6fa4",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-mixed-transitions",
+ "input": {
+  "modelSha256": "d7f2b9839798ccf437c501356e9f35a17ec2179b4d0b34cadb02d97c47094c0b",
+  "size": 15835,
+  "stream": "AGxk8LQoxhtgY3TN4OUrSzRUhWa4q5eiyaFDFGLseWIvnxdQVvDw6vSJwShFhvJtyafhAipsrthVykSuVSB5tk5YskSKCQMjf+aEgwJNlDRqM9wE0HTvDJkHuYL4UTZhQAIpPEYEI2aoQBdJsYgMC0WIGTVYPD5U0iLEEgViJ/A1+cArWSxyHJbdMRbhVpkxFcZ0gyQoEqZa9sRsm8SrSDE1C+C9ktMFlQthyirAGkTliY1CAxKlIBMNh5lWgwQJqpQq1KsBzoQIaPZlRT5lgeKlmaXhiRx0xerVafKkAKBDHvK5GPRpjItWuJ6FOSHonQQXCwzdW/IDCidf8qAlKZIkT65jxkSMILGo1x1jqeJkCiYjVwwPjVAJ4JWAwb1r54QAm1bN3a901PCJYSavnBcG6jQFk3WCzAU5dGrdoWPCXjRtq0wAmSAPXCwbDUw18ZOGTw81UYCVE9IplR5GgxiVuCLgl5pu89YNyYdkjKsTDj6V6gbhyLRJrUyNiSHOUgwmtZodIPGkio4v3FasaSMrAisdoNbouvckUK4eVpiFAHeNAaxBDAysyUaHwSRrMURciBZIkodjvqLwmqLtkyY5NNppGwYsiIpZNSZ8W8CCnLJSAmaNUlEI2SpfHarBYUUq3YVBu7BxeLCNUgEhqFLIewLP1LVLMVoIMWMNmqNRfgDV81EGDaQeE7hkM8CBnSBmHA45YsJgD6NBerAw0bHIVLMLBSAMS3aF2LV7dCbhwGWCRqJV0U6UmibkmYIrvCQM+nbtiRlOL7ykIdMNXRp14RzU0pIsXIFIuua1e7Al2IYVoLJEqHDOjTwk3VBUmWfnQZEjprCcA9fmSJct53hA2vbrkjNQZrrZEfZg3oI1i27pGsKl0KM0B0YhmbRqGCN0+VyY0dEOG7wGhtwIqvZoFhsYhkwViuLMw7YdDtAsyCPMmgczRhCREYckDz0CiTKEowGFnAYBl9bgQ+aAhpFdoMzBo0ZJDRhUTeqx2xRFApwDuKR1k6KjFR8dDu5QwRWsxh5BCMjsilSp1oh31mixU3NwBfB//78f+N8sbGTwDNre1v3H0j0R+KPyfdsA+E9I+BszJS/6DnnHNTh279vff7xJb/4/AP4d7dOfzOfOfqL70aT+BZf87TD/yGupf5uz9hMfcQD+E3op+wPJ32z95yLwco36T3q9/jIn8b/zBPy/KBec/1l4VQH4D+GfAcB/GgW8zQD8W+p+9l0B8GfY17/AYw3AP7ALu3/UrwkAf41HDYB/w///////////"
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "Every transition between literals and the four match classes"
+}

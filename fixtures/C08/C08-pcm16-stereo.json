@@ -1,0 +1,14 @@
+{
+ "expected": {"channels": 2, "codec": 1, "frames": 200, "pcm16": "db0fca88bef75d5fa0050f9ab2b723d4ee4a4e01c9cff8939fd621c13185aef6", "sampleRate": 22050},
+ "expectedSha256": "aa4391b9c99db8907b2585970b104b40728b13ab0337f3d66cf7cd7194936d05",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-pcm16-stereo",
+ "input": {
+  "wave": "UklGRkQDAABXQVZFZm10IBAAAAABAAIAIlYAAIhYAQAEABAAZGF0YSADAAArDK90+HM76pST2pcsk4/BGphmOnZFEgboMOBuGqozFpcJ1p0K+3bQiThAyRQYxRYqdcKcPhCl4cPtmQdFbHMzSpyrj1CO99zL3OU09qP45EMp2arBX83rTo0PHMUy1uf1lxKQXLQyEa/RyeZpxcov9e986KSZSiZW/DU4FDpHs0w78SOXmBn8FPMZ5zdy7dDeuYFmqUeiEnYcZwY7rt6XWfe5YNtuAmCzUqS1sLqyQPHXS69hAtnBHkrvmsnw/cgZGF8b5QnrB1Lk2Tz35EJZsUqI1E0yU+oeSFON3epNGR8v9nIREbPyLyLdDu9ZwUfR7t3xUPBuuYdanTruMIzE3fLRwo+sZDqR/b/i0RjYSqdsp2wTEvO5gAxbkh6rsmGL77SqHex6HS91lZSxSfMgn6qG5lS2gRtSyoiN5TZJzExGcBiQ7qhTpmjlENv3Czztwk8yG55fdDQd8OJEvitBtbhQbfHg/J1EzdPj/S1nNtXujpLtrq1GTc4vl4dmt1d7KYwdmFBao5AmWtkZlATHbfDn9WDPema6ULLppnBGBcoY01CoBYUlARYqRU6Zbcx7Mu2n8zmKOelrayjClhQPabWJ1R8A+aVGYRUU8d7mY5TXNGM8PZAqX8DfkVttw0SMEdUEeBGrEpLd014LZQb5DAYvHMamvq5mWFdg6bVa/NsEiRAmHO0QltrVkxo69iJBi/NHQDg/r+4Owrl3rSeXFlBgOVA4LZQFZ662mxP0q06kKQxnXVkqy8UibXGxaGJBWyhI14+i0238SmKJGV27q4x7SJ4gL/BIi4uu1ooimO455maYXR+/172YCQUHBZoZzbcjw2ULIlkQpAUdvOYAs6KHWsqwyxCYK337V8b8K4WW2hFCq1T72UAExwH5OwYoJrqeuT7HcKNIo8qDHY/1d06Q42BarftLkEkIOzzP2Uc4VwIODbC3rWD4MLwkXVyTAYX11dVBv+9RGtqKsctIKAXDYL0WawWYTG24dwnhFGELZU3LA0rL0OJHmU6oj2nqtkMOZEPt1PvZ4TlSUFt0vNO4Xp65KEmJKhNPA3PucQ=="
+ },
+ "kind": "audio",
+ "label": "binary-fact",
+ "rules": ["ACS §9"],
+ "title": "16-bit stereo PCM is used as stored"
+}

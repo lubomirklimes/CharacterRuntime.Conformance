@@ -1,0 +1,71 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 400000,
+  "events": [
+   {"agent": "a", "kind": "show", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 2, "kind": "show", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 2, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "t": 0, "type": "visibility", "value": "showing"},
+   {"agent": "a", "animation": 2, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "show", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "hide", "request": 3, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "hide", "request": 4, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "show", "request": 5, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 2, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "t": 200000, "type": "visibility", "value": "visible"},
+   {"agent": "a", "kind": "show", "request": 1, "t": 200000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "show", "request": 2, "t": 200000, "type": "request-started"},
+   {"agent": "a", "kind": "show", "request": 2, "t": 200000, "type": "request-completed"},
+   {"agent": "a", "animation": 3, "kind": "hide", "request": 3, "t": 200000, "type": "request-started"},
+   {"agent": "a", "animation": 3, "cause": "animation", "frame": 0, "request": 3, "t": 200000, "type": "animation-started"},
+   {"agent": "a", "t": 200000, "type": "visibility", "value": "hiding"},
+   {"agent": "a", "animation": 3, "frame": 0, "request": 3, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "animation": 3, "frame": 1, "request": 3, "resting": false, "return": false, "t": 300000, "type": "frame"},
+   {"agent": "a", "t": 400000, "type": "visibility", "value": "hidden"},
+   {"agent": "a", "kind": "hide", "request": 3, "t": 400000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "hide", "request": 4, "t": 400000, "type": "request-started"},
+   {"agent": "a", "kind": "hide", "request": 4, "t": 400000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "show", "request": 5, "t": 400000, "type": "request-started"},
+   {"agent": "a", "animation": 2, "frame": 1, "request": 5, "resting": true, "return": false, "t": 400000, "type": "frame"},
+   {"agent": "a", "t": 400000, "type": "visibility", "value": "visible"},
+   {"agent": "a", "kind": "show", "request": 5, "t": 400000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 2, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 2, "blank": false, "frame": 0, "image": "2/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 2, "blank": false, "frame": 1, "image": "2/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 3, "blank": false, "frame": 0, "image": "3/0", "mouth": null, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 3, "blank": false, "frame": 1, "image": "3/1", "mouth": null, "t": 300000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 2, "blank": false, "frame": 1, "image": "2/1", "mouth": null, "t": 400000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "2/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "2/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "3/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "3/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 200000, "id": 1, "kind": "show", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 200000, "id": 2, "kind": "show", "reason": "completed", "started": 200000, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 400000, "id": 3, "kind": "hide", "reason": "completed", "started": 200000, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 400000, "id": 4, "kind": "hide", "reason": "completed", "started": 400000, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 400000, "id": 5, "kind": "show", "reason": "completed", "started": 400000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "c446d6502f9151f467b5b5006c3343b0ce4d2e13374022238afb0b452895175e",
+ "format": "characterruntime-conformance/1",
+ "group": "C12",
+ "id": "C12-show-repeated-fifo",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a", "seed": 0, "visible": false}],
+  "steps": [{"op": "show"}, {"op": "show"}, {"op": "hide"}, {"op": "hide"}, {"fast": true, "op": "show"}, {"maxMs": 30000, "op": "runUntilIdle", "step": 50}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §10"],
+ "title": "Repeated Show and Hide are FIFO; each observes the visibility when it starts"
+}

@@ -1,0 +1,1586 @@
+{
+ "fixtures": [
+  {
+   "file": "fixtures/C01/C01-parse-acs15-130.json",
+   "id": "C01-parse-acs15-130",
+   "sha256": "38c0fe0e1b2e0925f53480927619ddb61f13359dcb12939efd6aaf18cc5945f7"
+  },
+  {
+   "file": "fixtures/C01/C01-parse-acs15-131.json",
+   "id": "C01-parse-acs15-131",
+   "sha256": "5512fec7572204d9658ceb32ea0938f0a452abdae12e9a289b6fc6eb69b828f9"
+  },
+  {
+   "file": "fixtures/C01/C01-parse-acs15-damaged.json",
+   "id": "C01-parse-acs15-damaged",
+   "sha256": "f968d6ac644dddf1eb7a0062b10cf06fad0fb339d005582e8d4dcdf3381e9f2d"
+  },
+  {
+   "file": "fixtures/C01/C01-parse-acs15-plain.json",
+   "id": "C01-parse-acs15-plain",
+   "sha256": "932726208797db5a555bcb9a5d1924600c7f6eae5c404d8ff3234fcb70ce1c88"
+  },
+  {"file": "fixtures/C01/C01-parse-baseline.json", "id": "C01-parse-baseline", "sha256": "2f54f6d2f77a1472c6ced627e0d10db572360bf2ba3a3cdc3cf0acebf37db210"},
+  {"file": "fixtures/C01/C01-parse-behavior.json", "id": "C01-parse-behavior", "sha256": "df3871f55ef452b15715eaa93fb25ef021aa8f85779becd4f87bdc7aa7a18f45"},
+  {
+   "file": "fixtures/C01/C01-parse-duplicate-animation-names.json",
+   "id": "C01-parse-duplicate-animation-names",
+   "sha256": "edaf500b43427253aad24973c6fa9e0c96327149cebe2cf5d407e825024298cd"
+  },
+  {"file": "fixtures/C01/C01-parse-meta.json", "id": "C01-parse-meta", "sha256": "7f06974700ff1ff9fa9017fea7c007d393edf4f3727a025d2784acb401c8dfe2"},
+  {
+   "file": "fixtures/C01/C01-parse-meta-nopace.json",
+   "id": "C01-parse-meta-nopace",
+   "sha256": "d88f1e17c0c98fbc88b2642d86b1d8b85bbe8cee5c2990581683237840fb57ee"
+  },
+  {"file": "fixtures/C01/C01-parse-runtime.json", "id": "C01-parse-runtime", "sha256": "51b31db42664d598f268cc7defb1749bbcc8d09bcdd8a1e42095d232f364cbf5"},
+  {
+   "file": "fixtures/C01/C01-parse-state-names-differ-in-case.json",
+   "id": "C01-parse-state-names-differ-in-case",
+   "sha256": "dae0ed08bfef16086a178f8006139ebc5b9cd5c881e5ac47e915f51bd54c7772"
+  },
+  {"file": "fixtures/C02/C02-acf-signature.json", "id": "C02-acf-signature", "sha256": "aa2b695a3bef36fba17fd4375dd216bdefb38783769d2a6d82b53e95bd5a106e"},
+  {
+   "file": "fixtures/C02/C02-acs15-not-a-character.json",
+   "id": "C02-acs15-not-a-character",
+   "sha256": "7c30c21ebfd5651af68fea14bc78c06924db1958c01618545a3c71edcbb9feeb"
+  },
+  {
+   "file": "fixtures/C02/C02-acs15-truncated.json",
+   "id": "C02-acs15-truncated",
+   "sha256": "7c30c21ebfd5651af68fea14bc78c06924db1958c01618545a3c71edcbb9feeb"
+  },
+  {
+   "file": "fixtures/C02/C02-animation-count-excessive.json",
+   "id": "C02-animation-count-excessive",
+   "sha256": "605d3cf671982c6815e25de73bd488b21e520fee57b78e9d278a52c64ac6de08"
+  },
+  {"file": "fixtures/C02/C02-bad-signature.json", "id": "C02-bad-signature", "sha256": "7806a1dd56dcf59fc7996383cfe12011498d037c0b9af2ca017d90370813c1e9"},
+  {
+   "file": "fixtures/C02/C02-duplicate-state.json",
+   "id": "C02-duplicate-state",
+   "sha256": "05fc7b1ef8d50921940b52ceab18dfde64b891683a5e3ae767d2b5f0ce4614b7"
+  },
+  {"file": "fixtures/C02/C02-empty-file.json", "id": "C02-empty-file", "sha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5"},
+  {
+   "file": "fixtures/C02/C02-header-inside-directory.json",
+   "id": "C02-header-inside-directory",
+   "sha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5"
+  },
+  {
+   "file": "fixtures/C02/C02-header-locator-out-of-file.json",
+   "id": "C02-header-locator-out-of-file",
+   "sha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5"
+  },
+  {
+   "file": "fixtures/C02/C02-layer-image-out-of-range.json",
+   "id": "C02-layer-image-out-of-range",
+   "sha256": "b172bbbeb23b5ed606036db779b34a914dc57abadf4c1b6a53fb80aa71fa596b"
+  },
+  {
+   "file": "fixtures/C02/C02-legacy-inner-signature.json",
+   "id": "C02-legacy-inner-signature",
+   "sha256": "684e2f8a5d7d01585d8a583f72fa4a46ea917aaed328d3cf1f0be08d5b0b74d6"
+  },
+  {
+   "file": "fixtures/C02/C02-major-version-1.json",
+   "id": "C02-major-version-1",
+   "sha256": "684e2f8a5d7d01585d8a583f72fa4a46ea917aaed328d3cf1f0be08d5b0b74d6"
+  },
+  {
+   "file": "fixtures/C02/C02-major-version-3.json",
+   "id": "C02-major-version-3",
+   "sha256": "684e2f8a5d7d01585d8a583f72fa4a46ea917aaed328d3cf1f0be08d5b0b74d6"
+  },
+  {
+   "file": "fixtures/C02/C02-names-locator-out-of-file.json",
+   "id": "C02-names-locator-out-of-file",
+   "sha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5"
+  },
+  {
+   "file": "fixtures/C02/C02-palette-count-257.json",
+   "id": "C02-palette-count-257",
+   "sha256": "605d3cf671982c6815e25de73bd488b21e520fee57b78e9d278a52c64ac6de08"
+  },
+  {
+   "file": "fixtures/C02/C02-sound-out-of-range.json",
+   "id": "C02-sound-out-of-range",
+   "sha256": "b172bbbeb23b5ed606036db779b34a914dc57abadf4c1b6a53fb80aa71fa596b"
+  },
+  {
+   "file": "fixtures/C02/C02-state-count-truncated.json",
+   "id": "C02-state-count-truncated",
+   "sha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5"
+  },
+  {
+   "file": "fixtures/C02/C02-string-terminator.json",
+   "id": "C02-string-terminator",
+   "sha256": "d9dbd271f7d4ef80f0007b86e90a3b2d7f374665ceca81668ab692733b08bb73"
+  },
+  {
+   "file": "fixtures/C02/C02-string-too-long.json",
+   "id": "C02-string-too-long",
+   "sha256": "605d3cf671982c6815e25de73bd488b21e520fee57b78e9d278a52c64ac6de08"
+  },
+  {
+   "file": "fixtures/C02/C02-string-truncated.json",
+   "id": "C02-string-truncated",
+   "sha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5"
+  },
+  {
+   "file": "fixtures/C02/C02-string-unpaired-surrogate.json",
+   "id": "C02-string-unpaired-surrogate",
+   "sha256": "0b3ced9667033fd7ee54914f30fce18bb7eda8d60e1f6ff582d7893215713529"
+  },
+  {
+   "file": "fixtures/C02/C02-truncated-directory.json",
+   "id": "C02-truncated-directory",
+   "sha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5"
+  },
+  {"file": "fixtures/C02/C02-truncated-file.json", "id": "C02-truncated-file", "sha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5"},
+  {
+   "file": "fixtures/C02/C02-truncated-signature.json",
+   "id": "C02-truncated-signature",
+   "sha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5"
+  },
+  {
+   "file": "fixtures/C03/C03-distance-before-start.json",
+   "id": "C03-distance-before-start",
+   "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"
+  },
+  {
+   "file": "fixtures/C03/C03-distance-before-start-far.json",
+   "id": "C03-distance-before-start-far",
+   "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"
+  },
+  {
+   "file": "fixtures/C03/C03-early-end-marker.json",
+   "id": "C03-early-end-marker",
+   "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"
+  },
+  {
+   "file": "fixtures/C03/C03-garbage-after-end-marker.json",
+   "id": "C03-garbage-after-end-marker",
+   "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"
+  },
+  {
+   "file": "fixtures/C03/C03-golden-bad-truncated.json",
+   "id": "C03-golden-bad-truncated",
+   "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"
+  },
+  {
+   "file": "fixtures/C03/C03-golden-k14-16385.json",
+   "id": "C03-golden-k14-16385",
+   "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"
+  },
+  {
+   "file": "fixtures/C03/C03-golden-mixed-transitions.json",
+   "id": "C03-golden-mixed-transitions",
+   "sha256": "5d80e3b0039e7afa5e6c0ff911334242dfb604ee15cf0078beb856ce14ae02a6"
+  },
+  {"file": "fixtures/C03/C03-guard-4ff.json", "id": "C03-guard-4ff", "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"},
+  {"file": "fixtures/C03/C03-header-byte-1.json", "id": "C03-header-byte-1", "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"},
+  {
+   "file": "fixtures/C03/C03-length-past-end.json",
+   "id": "C03-length-past-end",
+   "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"
+  },
+  {
+   "file": "fixtures/C03/C03-no-end-marker-complete.json",
+   "id": "C03-no-end-marker-complete",
+   "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"
+  },
+  {"file": "fixtures/C03/C03-ok-alignment-0.json", "id": "C03-ok-alignment-0", "sha256": "cc096e37127cf8acaad1513ae8cd2772180f5b28de588312e727e5660286db79"},
+  {"file": "fixtures/C03/C03-ok-alignment-1.json", "id": "C03-ok-alignment-1", "sha256": "18211c4a21938410ad314beef5575b44735e5a812528e5744ae50933d9483922"},
+  {"file": "fixtures/C03/C03-ok-alignment-2.json", "id": "C03-ok-alignment-2", "sha256": "867896e70dd7ea3ef9f8d31d0f69d59cb4f11a28dce2aba7be7d539035d98af8"},
+  {"file": "fixtures/C03/C03-ok-alignment-3.json", "id": "C03-ok-alignment-3", "sha256": "27aa9cd994605cdd5fa8b36b182c05fd23b7209ebdb5789e7c9eb4b79a2935ea"},
+  {"file": "fixtures/C03/C03-ok-alignment-4.json", "id": "C03-ok-alignment-4", "sha256": "d6207670aa6ea823cde892adb8400679bb33ea155cbf43fd7e4b226f5d78d057"},
+  {"file": "fixtures/C03/C03-ok-alignment-5.json", "id": "C03-ok-alignment-5", "sha256": "29a7a2ebcfdd94a1bdecc7d7ca79210950ce79d1f1f184ccc642e65679b3b4ea"},
+  {"file": "fixtures/C03/C03-ok-alignment-6.json", "id": "C03-ok-alignment-6", "sha256": "c72d6ddb6e5df6fde3acf5c200d4b37f9cd824b87ae5f691865446af5aa42ff9"},
+  {"file": "fixtures/C03/C03-ok-alignment-7.json", "id": "C03-ok-alignment-7", "sha256": "74b12f305a4b80f5b4b58b3dbccd721a4f046206f169d74b1ae058efba5fced2"},
+  {
+   "file": "fixtures/C03/C03-ok-complete-stream.json",
+   "id": "C03-ok-complete-stream",
+   "sha256": "3e3d130eabf16cc0a8d5a942f12aed3ee8f9523d1f3de03884cf9cc81f1da0a3"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-00001.json",
+   "id": "C03-ok-distance-00001",
+   "sha256": "05fbb418771ac14691e941506fa9ce246a647f68047dd3f80b1ad469d193f245"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-00002.json",
+   "id": "C03-ok-distance-00002",
+   "sha256": "ba47b5460fa9fde24a6f9dcdf1f68891311c8c26690545609227c3afbff972e2"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-00063.json",
+   "id": "C03-ok-distance-00063",
+   "sha256": "27f83a6e7637605748e9a2a25396d62d15b8ae8d6e5e196d01de75c1079e701e"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-00064.json",
+   "id": "C03-ok-distance-00064",
+   "sha256": "e7633b16e1e7eadce675ab09e94b476d2f4ded0481e1d573b59061f857a3d82a"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-00065.json",
+   "id": "C03-ok-distance-00065",
+   "sha256": "f6801eb2bacc49a9eb0f38242536f098252c1534f0056a550a670b590d19eb00"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-00066.json",
+   "id": "C03-ok-distance-00066",
+   "sha256": "96f86da968434bf01d99eec7952e0acd6f63156069da1fca1cd4ec0a9d2a48ce"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-00575.json",
+   "id": "C03-ok-distance-00575",
+   "sha256": "675b2c55203cba7260eb7afe117fcbe6182b755c6c79254b4940602f218a77b3"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-00576.json",
+   "id": "C03-ok-distance-00576",
+   "sha256": "85cb0e88d1c17df95fa5ea63ac9d318ea2d1484b0212ad9ea49fa0d3b0e8b240"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-00577.json",
+   "id": "C03-ok-distance-00577",
+   "sha256": "2f68834eb905134795e9a21559472e233899dc960cb6d8f66ea9e89217061cdf"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-00578.json",
+   "id": "C03-ok-distance-00578",
+   "sha256": "d329c5161f616b2184578a98000a2efb63473a468c6c6c1393a7aeb6430d0a0f"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-04671.json",
+   "id": "C03-ok-distance-04671",
+   "sha256": "982e0c2d2c41e4e167425d9e665326a871f849c44d18ccbb73d9cb85e2956dbd"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-04672.json",
+   "id": "C03-ok-distance-04672",
+   "sha256": "1c993976f073ede17a3c334859b48191551bd725eeba4eb5792d194da44bca06"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-04673.json",
+   "id": "C03-ok-distance-04673",
+   "sha256": "f1fc3dcbd2b6855e503a4a6424c5527244da77a8bc1dd2bbe8ce3c53920fe3c6"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-04674.json",
+   "id": "C03-ok-distance-04674",
+   "sha256": "8130f0d334004d085e5484d7706f2df8c5e2f9eed7f1fc8fcfaea9e32ed7deb4"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-08000.json",
+   "id": "C03-ok-distance-08000",
+   "sha256": "44edfd94189063a76db84a2f7347d37e75e933da7f88687e5401d048ad3301a7"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-18000.json",
+   "id": "C03-ok-distance-18000",
+   "sha256": "a546b6861f5d3b07fade9b3a0c11896fbeb2d011f3f689493af3d898d70fe416"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-distance-max.json",
+   "id": "C03-ok-distance-max",
+   "sha256": "664ea11dad6e5f12ce78866be16ca0f8f5e25828df47d83e6a66829129f5b75c"
+  },
+  {"file": "fixtures/C03/C03-ok-far-lengths.json", "id": "C03-ok-far-lengths", "sha256": "94b63648630b116e6b96041f58a2ea2f1a3ad1a04231f92e232c4d30bc2b2e16"},
+  {
+   "file": "fixtures/C03/C03-ok-garbage-after-end-marker-image.json",
+   "id": "C03-ok-garbage-after-end-marker-image",
+   "sha256": "3e3d130eabf16cc0a8d5a942f12aed3ee8f9523d1f3de03884cf9cc81f1da0a3"
+  },
+  {"file": "fixtures/C03/C03-ok-guard-5ff.json", "id": "C03-ok-guard-5ff", "sha256": "3e3d130eabf16cc0a8d5a942f12aed3ee8f9523d1f3de03884cf9cc81f1da0a3"},
+  {
+   "file": "fixtures/C03/C03-ok-length-boundaries.json",
+   "id": "C03-ok-length-boundaries",
+   "sha256": "46a92ca3d7b0bde2c86d53139ba781887e077b0987a6e221d8d088d928e24aaf"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-literals-only.json",
+   "id": "C03-ok-literals-only",
+   "sha256": "302e693a0449a13a970d70a3c844512cbb01e2410ed99d6794ca934b6c1ae65c"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-min-length-class1.json",
+   "id": "C03-ok-min-length-class1",
+   "sha256": "d7bd96427d3e4cf85b0f04cad95e1ff17fbf0b4e6b62d4d42ffe6a3801146603"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-min-length-class2.json",
+   "id": "C03-ok-min-length-class2",
+   "sha256": "ff6a6928ee0e93ac33b1dbd6ac2ab278c708b4f093dc6d2b3920fa60ff9615cb"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-min-length-class3.json",
+   "id": "C03-ok-min-length-class3",
+   "sha256": "e0ffcb05e16655763e1ae624dc2e6cbdc8b16aa6876ed8e0297232092ea7d917"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-min-length-far.json",
+   "id": "C03-ok-min-length-far",
+   "sha256": "d957d00c9a26a45c303e4db1c9380a438e42e11cb45349edbeae7ebb25327b7f"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-mixed-transitions.json",
+   "id": "C03-ok-mixed-transitions",
+   "sha256": "1e0bd66a533446fd9269b196b714d5839be6c00d939722cb327013648f6c6fa4"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-no-end-marker-6ff.json",
+   "id": "C03-ok-no-end-marker-6ff",
+   "sha256": "3e3d130eabf16cc0a8d5a942f12aed3ee8f9523d1f3de03884cf9cc81f1da0a3"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-overlap-d1-len4096.json",
+   "id": "C03-ok-overlap-d1-len4096",
+   "sha256": "277861fcea612ab143d069b13bf5005cc9faed5e29059540d9fc58eb8a3411a2"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-overlap-d2-len1001.json",
+   "id": "C03-ok-overlap-d2-len1001",
+   "sha256": "c941a612be1bd705f065af01c1beb50dc5e28b879db7f572c9ef20a293c1a552"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-overlap-d3-len17.json",
+   "id": "C03-ok-overlap-d3-len17",
+   "sha256": "b26b604334244db2fdcc1b8a2d1124f1d83cdf7eedbcb114b31f154963e3799a"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-overlap-d577-len4096.json",
+   "id": "C03-ok-overlap-d577-len4096",
+   "sha256": "1d642da95fef1e2c4f75f81b5f95bce4cdd103804f11e734650f38960be13a85"
+  },
+  {
+   "file": "fixtures/C03/C03-ok-overlap-d64-len4096.json",
+   "id": "C03-ok-overlap-d64-len4096",
+   "sha256": "2c468bce72c71045e6b5360c202366c9f86b17d090a3bef43ffe71059d2613b1"
+  },
+  {"file": "fixtures/C03/C03-run-prefix-12.json", "id": "C03-run-prefix-12", "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"},
+  {"file": "fixtures/C03/C03-run-prefix-13.json", "id": "C03-run-prefix-13", "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"},
+  {"file": "fixtures/C03/C03-run-prefix-14.json", "id": "C03-run-prefix-14", "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"},
+  {
+   "file": "fixtures/C03/C03-size-over-policy.json",
+   "id": "C03-size-over-policy",
+   "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"
+  },
+  {"file": "fixtures/C03/C03-size-zero.json", "id": "C03-size-zero", "sha256": "0942cc8b463b3b7572992b66205af037bdec6fbc78a8edd33b4f19dfc1a3e797"},
+  {
+   "file": "fixtures/C03/C03-size-zero-header-byte-1.json",
+   "id": "C03-size-zero-header-byte-1",
+   "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"
+  },
+  {"file": "fixtures/C03/C03-too-short.json", "id": "C03-too-short", "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"},
+  {"file": "fixtures/C03/C03-truncated.json", "id": "C03-truncated", "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"},
+  {"file": "fixtures/C04/C04-acs15-image.json", "id": "C04-acs15-image", "sha256": "f69eb6fc64176bc73f78cbe0c0e1a5267416e1e66a8042e6dca079e7cefd2626"},
+  {
+   "file": "fixtures/C04/C04-acs15-mouth-image.json",
+   "id": "C04-acs15-mouth-image",
+   "sha256": "56a517fd6a28097ca87635a2c86530e0874fe3f4355c8be82f4dbc20cb285307"
+  },
+  {
+   "file": "fixtures/C04/C04-baseline-image-0.json",
+   "id": "C04-baseline-image-0",
+   "sha256": "c84eca7206cfde12fe4423be5701847d53b50710b2b07ba66fd042b57f37aae3"
+  },
+  {
+   "file": "fixtures/C04/C04-baseline-image-1.json",
+   "id": "C04-baseline-image-1",
+   "sha256": "05713a4d63369ab3faf5b55326cc65a750977ecb3b30efb3e24ad58ae0e15af3"
+  },
+  {
+   "file": "fixtures/C04/C04-baseline-image-2.json",
+   "id": "C04-baseline-image-2",
+   "sha256": "3fba101ce0049787739c9d7f0edc028d6c9b208bfd171175d2cc9d46a4016f91"
+  },
+  {
+   "file": "fixtures/C04/C04-baseline-image-3.json",
+   "id": "C04-baseline-image-3",
+   "sha256": "19b6cf4c61a21973bc4caa40f7fa2e1f7ca3aa4ce99f5bcf69a1a9d6a936db8b"
+  },
+  {
+   "file": "fixtures/C04/C04-baseline-image-4.json",
+   "id": "C04-baseline-image-4",
+   "sha256": "2f143f2e2a76f27660111890238948bdad788cda9f2caf5ac1cde567322fccf0"
+  },
+  {
+   "file": "fixtures/C04/C04-baseline-image-5.json",
+   "id": "C04-baseline-image-5",
+   "sha256": "26ed466cb1548862c0c12b227300e42cac0a02168d45f582569b81ae9ea4fb6d"
+  },
+  {
+   "file": "fixtures/C04/C04-baseline-image-6.json",
+   "id": "C04-baseline-image-6",
+   "sha256": "1eabcaa9011b2d343c1dfd02b0258e04fc52ec93194be077895f4cfb59646564"
+  },
+  {
+   "file": "fixtures/C04/C04-compression-flag-2.json",
+   "id": "C04-compression-flag-2",
+   "sha256": "3fba101ce0049787739c9d7f0edc028d6c9b208bfd171175d2cc9d46a4016f91"
+  },
+  {
+   "file": "fixtures/C04/C04-dimension-over-policy.json",
+   "id": "C04-dimension-over-policy",
+   "sha256": "c8d8f9485a268682160c90b458eb3168d52b7f35a21cec6aab59711f8aecd235"
+  },
+  {"file": "fixtures/C04/C04-image-flag-2.json", "id": "C04-image-flag-2", "sha256": "3fba101ce0049787739c9d7f0edc028d6c9b208bfd171175d2cc9d46a4016f91"},
+  {
+   "file": "fixtures/C04/C04-image-index-out-of-range.json",
+   "id": "C04-image-index-out-of-range",
+   "sha256": "e0bd87effff0dfcbb38ea489326e00e9edca67a5ae7f018853e496f245cd322b"
+  },
+  {"file": "fixtures/C04/C04-lz-corrupt.json", "id": "C04-lz-corrupt", "sha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824"},
+  {
+   "file": "fixtures/C04/C04-payload-exceeds-block.json",
+   "id": "C04-payload-exceeds-block",
+   "sha256": "92f67f4a8ee220edca21ed903bf75ab52bfeeb3e2313925843cc3fe9c0afaa8d"
+  },
+  {
+   "file": "fixtures/C04/C04-region-envelope-truncated.json",
+   "id": "C04-region-envelope-truncated",
+   "sha256": "1566161e5c7d611549b6ea1376287ba520b905534ba5c342d6e4c77b8e166a03"
+  },
+  {
+   "file": "fixtures/C04/C04-region-stream-corrupt-ignored.json",
+   "id": "C04-region-stream-corrupt-ignored",
+   "sha256": "05713a4d63369ab3faf5b55326cc65a750977ecb3b30efb3e24ad58ae0e15af3"
+  },
+  {
+   "file": "fixtures/C04/C04-uncompressed-length-mismatch.json",
+   "id": "C04-uncompressed-length-mismatch",
+   "sha256": "0c83e47b26cf559973610f92ec28c06e9ca55a308623004ae1699bce779d0dbd"
+  },
+  {"file": "fixtures/C04/C04-width-zero.json", "id": "C04-width-zero", "sha256": "c8d8f9485a268682160c90b458eb3168d52b7f35a21cec6aab59711f8aecd235"},
+  {
+   "file": "fixtures/C05/C05-acs15-key-index-7.json",
+   "id": "C05-acs15-key-index-7",
+   "sha256": "90b8f47749b66c4290a2b0a661248e23b49b673b97a90b72f7d45dc20d69bca3"
+  },
+  {
+   "file": "fixtures/C05/C05-index-outside-palette.json",
+   "id": "C05-index-outside-palette",
+   "sha256": "ffd10d39503fbb86ca8e78212aae24512a87727f15178c06b94e04880a100fd3"
+  },
+  {
+   "file": "fixtures/C05/C05-key-color-duplicate-is-opaque.json",
+   "id": "C05-key-color-duplicate-is-opaque",
+   "sha256": "19b6cf4c61a21973bc4caa40f7fa2e1f7ca3aa4ce99f5bcf69a1a9d6a936db8b"
+  },
+  {
+   "file": "fixtures/C05/C05-nonzero-key-index.json",
+   "id": "C05-nonzero-key-index",
+   "sha256": "7785876e285d2b83f6c05c2aa5a34768f3bc2d2173c2c6ff1a4b5f7ed3d6bb59"
+  },
+  {
+   "file": "fixtures/C05/C05-reserved-palette-byte.json",
+   "id": "C05-reserved-palette-byte",
+   "sha256": "fcdd6dd569a53b5731e2468dc62aa600796e59c700d05cfc322ebdf5369b6648"
+  },
+  {"file": "fixtures/C05/C05-solid-opaque.json", "id": "C05-solid-opaque", "sha256": "1bb24c94572b2ce16a4bce2dcc5110fe930fef49678e4c4e1d4f3f0f1e468dfb"},
+  {
+   "file": "fixtures/C06/C06-acs15-blank-frame.json",
+   "id": "C06-acs15-blank-frame",
+   "sha256": "5c4d3d741b78143fcc77a8766198f85ac9f7612777ef8a2833508ddd77815cbb"
+  },
+  {"file": "fixtures/C06/C06-acs15-frame.json", "id": "C06-acs15-frame", "sha256": "e55c1c853b5a203a9e818b591ff694ab5e7686ab995f10d40eea50f2291382e0"},
+  {
+   "file": "fixtures/C06/C06-animation-missing.json",
+   "id": "C06-animation-missing",
+   "sha256": "8501aa5b500dfe5d005ff7e56dca9a93d73c618e588a5d0157df4b783f71b584"
+  },
+  {
+   "file": "fixtures/C06/C06-animation-name-case.json",
+   "id": "C06-animation-name-case",
+   "sha256": "bc444c41705a89c5b02b00ae41d065716670e611e08a512d36449bcacfae4e4b"
+  },
+  {
+   "file": "fixtures/C06/C06-behavior-clipped.json",
+   "id": "C06-behavior-clipped",
+   "sha256": "b48e6f7879fe6368fe2139dffd498a66bfc68a5b83851ac397e2bf02f50a3691"
+  },
+  {
+   "file": "fixtures/C06/C06-behavior-reserved-palette.json",
+   "id": "C06-behavior-reserved-palette",
+   "sha256": "80843f73fd002abfcb02e65be3b08cabe5456f45de71ac8bdf85c03cfeef92a8"
+  },
+  {
+   "file": "fixtures/C06/C06-behavior-undecodable-palette.json",
+   "id": "C06-behavior-undecodable-palette",
+   "sha256": "49af9c546ba5d6c3bdd8a2e20dc991e1c47a9ae327e0d837ac309ed405bd6866"
+  },
+  {
+   "file": "fixtures/C06/C06-frame-index-out-of-range.json",
+   "id": "C06-frame-index-out-of-range",
+   "sha256": "2bf624055ca0f4c183e7adf4c10a8d44c2e3b07edc855a2ac851715d45ca41c9"
+  },
+  {
+   "file": "fixtures/C06/C06-layer-dimension-over-policy.json",
+   "id": "C06-layer-dimension-over-policy",
+   "sha256": "c8d8f9485a268682160c90b458eb3168d52b7f35a21cec6aab59711f8aecd235"
+  },
+  {
+   "file": "fixtures/C06/C06-layer-region-envelope-error.json",
+   "id": "C06-layer-region-envelope-error",
+   "sha256": "1566161e5c7d611549b6ea1376287ba520b905534ba5c342d6e4c77b8e166a03"
+  },
+  {"file": "fixtures/C06/C06-layers-clipped.json", "id": "C06-layers-clipped", "sha256": "807dbd5f7fe7bd45c5cda88581d976247c2ebfa91a26062d65f5ddf001b9109d"},
+  {"file": "fixtures/C06/C06-layers-none.json", "id": "C06-layers-none", "sha256": "296dbf814daf5c512261dd2e62cc1994494db03426d6882f6d570f36ae610375"},
+  {"file": "fixtures/C06/C06-layers-three.json", "id": "C06-layers-three", "sha256": "bc444c41705a89c5b02b00ae41d065716670e611e08a512d36449bcacfae4e4b"},
+  {"file": "fixtures/C06/C06-meta-key-3.json", "id": "C06-meta-key-3", "sha256": "62d37b6710ebdf6fe5258bb81c4a060b928776a013cc620be43f45152ee1863d"},
+  {
+   "file": "fixtures/C06/C06-undecodable-middle.json",
+   "id": "C06-undecodable-middle",
+   "sha256": "2dcf7ac5c28ab046fd79dcb0f306f5cfbcda23b093d4da679363705d1c9ded86"
+  },
+  {
+   "file": "fixtures/C06/C06-zero-duration-frame.json",
+   "id": "C06-zero-duration-frame",
+   "sha256": "d3ee2d4977f90ebe147ea40df47a72fb5bc51b347126ffa4d910f08e728e730e"
+  },
+  {
+   "file": "fixtures/C07/C07-acs15-empty-mouth.json",
+   "id": "C07-acs15-empty-mouth",
+   "sha256": "93a49293ecf56d63e878bf016c5bcec606f6f9f16bd3a881b0b6f10bdf4aa17b"
+  },
+  {
+   "file": "fixtures/C07/C07-acs15-inline-mouth.json",
+   "id": "C07-acs15-inline-mouth",
+   "sha256": "e068662a80412f3e84a792d10f2ca71c5d1e5a29a0f3846f0d439bc1f36a63f8"
+  },
+  {
+   "file": "fixtures/C07/C07-image-index-high-byte.json",
+   "id": "C07-image-index-high-byte",
+   "sha256": "5df6cc82c874aeda3eb5cf475fb04fc0cd359d22a75f561cbada4bb9d1a26fb2"
+  },
+  {
+   "file": "fixtures/C07/C07-image-index-high-word.json",
+   "id": "C07-image-index-high-word",
+   "sha256": "5df6cc82c874aeda3eb5cf475fb04fc0cd359d22a75f561cbada4bb9d1a26fb2"
+  },
+  {
+   "file": "fixtures/C07/C07-image-out-of-range.json",
+   "id": "C07-image-out-of-range",
+   "sha256": "5df6cc82c874aeda3eb5cf475fb04fc0cd359d22a75f561cbada4bb9d1a26fb2"
+  },
+  {"file": "fixtures/C07/C07-no-layers.json", "id": "C07-no-layers", "sha256": "f5f1a1a9afc097e36646563429348b887ec7a6e37dba6604eda259bbdaeed66a"},
+  {
+   "file": "fixtures/C07/C07-overlay-shape-0.json",
+   "id": "C07-overlay-shape-0",
+   "sha256": "a0698a2dd3bd82e2ed2cc82ae2a821bcc4b53798c705b1c65fdff02c820270cb"
+  },
+  {
+   "file": "fixtures/C07/C07-overlay-shape-1.json",
+   "id": "C07-overlay-shape-1",
+   "sha256": "23b3e9fb5092f07633e72b20dc5d54236d78c81d604b3c5774c90ab524aa8318"
+  },
+  {
+   "file": "fixtures/C07/C07-overlay-shape-2.json",
+   "id": "C07-overlay-shape-2",
+   "sha256": "c5dae1a1af35d659d4b9cab43be8fa3d9e34c7b7893de30c9ef8e0a9474db6b7"
+  },
+  {
+   "file": "fixtures/C07/C07-overlay-shape-3.json",
+   "id": "C07-overlay-shape-3",
+   "sha256": "ea58f63e5ca910d9ff0aad63bce68fb557a7bec8efe6f2f946b0b9bf28e4a089"
+  },
+  {
+   "file": "fixtures/C07/C07-overlay-shape-4.json",
+   "id": "C07-overlay-shape-4",
+   "sha256": "ea76e7b02d931ee1db98b78b1330d0310832f9c28380b0f80168d5916d87da04"
+  },
+  {
+   "file": "fixtures/C07/C07-overlay-shape-5.json",
+   "id": "C07-overlay-shape-5",
+   "sha256": "cba7694ea8d20a23dfbefb69f69bac552ef4c5db24825a22370d9feef1afdeb4"
+  },
+  {
+   "file": "fixtures/C07/C07-overlay-shape-6.json",
+   "id": "C07-overlay-shape-6",
+   "sha256": "c4ef0415e027edf345349fd11171b949f78caa214bd606e5434429d47704ab0e"
+  },
+  {
+   "file": "fixtures/C07/C07-overlay-undecodable-image.json",
+   "id": "C07-overlay-undecodable-image",
+   "sha256": "c9d0a56e9f7543263e1048cc9f53119db91770fe920a26d8b56b2ae435c234f6"
+  },
+  {"file": "fixtures/C07/C07-replace-body.json", "id": "C07-replace-body", "sha256": "6ee08a248ae2d01915ff309ef8c4e9904cb808a399c9ea676de83a7060a13064"},
+  {"file": "fixtures/C07/C07-replace-flag-2.json", "id": "C07-replace-flag-2", "sha256": "1a958c8c17cc0c7a82e68ffac33dd2b2dee014135d46a772e4d87adfcea90b7d"},
+  {
+   "file": "fixtures/C07/C07-replace-in-range.json",
+   "id": "C07-replace-in-range",
+   "sha256": "931c1e59e8586da6384ee2b5f6180933f534d0042b7db7353492a14f1f099887"
+  },
+  {
+   "file": "fixtures/C07/C07-shape-duplicate.json",
+   "id": "C07-shape-duplicate",
+   "sha256": "e8397fc7cdda8370a3b12a924b3b8ed86055c3edd55c5f676e8a8093ba481f2c"
+  },
+  {"file": "fixtures/C07/C07-shape-missing.json", "id": "C07-shape-missing", "sha256": "93a49293ecf56d63e878bf016c5bcec606f6f9f16bd3a881b0b6f10bdf4aa17b"},
+  {
+   "file": "fixtures/C07/C07-shape-undefined.json",
+   "id": "C07-shape-undefined",
+   "sha256": "2228a01b46fad05cddfa02263cbe3a33552ad8406b4b1743429a264f54fe991c"
+  },
+  {
+   "file": "fixtures/C07/C07-too-many-records.json",
+   "id": "C07-too-many-records",
+   "sha256": "b60eb68741137abbe57d8ad32997a5228ea1e9820c9e1cb6250e379717c09094"
+  },
+  {"file": "fixtures/C08/C08-a-law.json", "id": "C08-a-law", "sha256": "cd6554380ede4bc2011b879bd1d657cdf7b6c7a53f4a2468c5a0f71e530cda38"},
+  {"file": "fixtures/C08/C08-acs15-sound.json", "id": "C08-acs15-sound", "sha256": "1c001a8d670866bc1f2345afc8b235aeef155db00b35c846852755a4f029918d"},
+  {
+   "file": "fixtures/C08/C08-codec-extensible.json",
+   "id": "C08-codec-extensible",
+   "sha256": "3316b1ef8d826cce388f5ac396dd9b90b4c3f313f8226a9eddde1b63b48659a4"
+  },
+  {
+   "file": "fixtures/C08/C08-codec-unsupported.json",
+   "id": "C08-codec-unsupported",
+   "sha256": "3316b1ef8d826cce388f5ac396dd9b90b4c3f313f8226a9eddde1b63b48659a4"
+  },
+  {
+   "file": "fixtures/C08/C08-fact-chunk-and-unknown-chunk.json",
+   "id": "C08-fact-chunk-and-unknown-chunk",
+   "sha256": "a2c63042acdf5fe946d6674117985657b7233664d44496ce05d98d2655900717"
+  },
+  {"file": "fixtures/C08/C08-float32.json", "id": "C08-float32", "sha256": "acd84e60fbd38786d0f85349ec0301b80f7776339b5563aff12579d1a38522a8"},
+  {
+   "file": "fixtures/C08/C08-float32-partial-last-frame.json",
+   "id": "C08-float32-partial-last-frame",
+   "sha256": "24c5ebdfbd53c3e976894d33ae1ba82adcdc4114ecdf454f1728c772432977fd"
+  },
+  {"file": "fixtures/C08/C08-ima-adpcm.json", "id": "C08-ima-adpcm", "sha256": "0825d35efdab8bf66ea77519135d36bd6fe1a03abe4a3066314d7bd563e8d557"},
+  {
+   "file": "fixtures/C08/C08-ima-adpcm-partial-block.json",
+   "id": "C08-ima-adpcm-partial-block",
+   "sha256": "03ae2df0c836faf85b2e5b841de5418f99fdf52b8e7c3d0c28eeba33d5587737"
+  },
+  {"file": "fixtures/C08/C08-ms-adpcm.json", "id": "C08-ms-adpcm", "sha256": "006d9e83cfee65c5f93a490fce002f343ab9a668bf8ae8719d61d8a6d59591f0"},
+  {
+   "file": "fixtures/C08/C08-ms-adpcm-nonstandard-coefficients.json",
+   "id": "C08-ms-adpcm-nonstandard-coefficients",
+   "sha256": "3316b1ef8d826cce388f5ac396dd9b90b4c3f313f8226a9eddde1b63b48659a4"
+  },
+  {
+   "file": "fixtures/C08/C08-ms-adpcm-partial-block.json",
+   "id": "C08-ms-adpcm-partial-block",
+   "sha256": "8c165e0875be393c920efe6a86c40da6345746292788fba4515d640bdb06266b"
+  },
+  {"file": "fixtures/C08/C08-mu-law.json", "id": "C08-mu-law", "sha256": "3007e05aa7a9f6da279eedff32c8a6690d318e7482d8949b24daba77665db68d"},
+  {
+   "file": "fixtures/C08/C08-no-format-chunk.json",
+   "id": "C08-no-format-chunk",
+   "sha256": "31efcfcd1a1a04183ce19af69689b919ba8175720c20c1410f1dc5a3d6894f71"
+  },
+  {"file": "fixtures/C08/C08-not-riff.json", "id": "C08-not-riff", "sha256": "3316b1ef8d826cce388f5ac396dd9b90b4c3f313f8226a9eddde1b63b48659a4"},
+  {"file": "fixtures/C08/C08-pcm-24-bit.json", "id": "C08-pcm-24-bit", "sha256": "31efcfcd1a1a04183ce19af69689b919ba8175720c20c1410f1dc5a3d6894f71"},
+  {
+   "file": "fixtures/C08/C08-pcm-block-align-wrong.json",
+   "id": "C08-pcm-block-align-wrong",
+   "sha256": "31efcfcd1a1a04183ce19af69689b919ba8175720c20c1410f1dc5a3d6894f71"
+  },
+  {"file": "fixtures/C08/C08-pcm-no-data.json", "id": "C08-pcm-no-data", "sha256": "31efcfcd1a1a04183ce19af69689b919ba8175720c20c1410f1dc5a3d6894f71"},
+  {"file": "fixtures/C08/C08-pcm-odd-chunk.json", "id": "C08-pcm-odd-chunk", "sha256": "13f81156fc3739c1ec1e742899511f4677af05ab6344d9fdc7c5a8f706430589"},
+  {
+   "file": "fixtures/C08/C08-pcm16-partial-last-frame.json",
+   "id": "C08-pcm16-partial-last-frame",
+   "sha256": "31efcfcd1a1a04183ce19af69689b919ba8175720c20c1410f1dc5a3d6894f71"
+  },
+  {"file": "fixtures/C08/C08-pcm16-stereo.json", "id": "C08-pcm16-stereo", "sha256": "aa4391b9c99db8907b2585970b104b40728b13ab0337f3d66cf7cd7194936d05"},
+  {"file": "fixtures/C08/C08-pcm8-mono.json", "id": "C08-pcm8-mono", "sha256": "4f264d23af3f79cdf6b2ba5d5c42b84f804d2239f52705de4c5840db4c4d2bb9"},
+  {"file": "fixtures/C08/C08-runtime-pcm8.json", "id": "C08-runtime-pcm8", "sha256": "eaf3abee6eda991be8c6b3034752bb5623fdad736871b5580b9c0ee045cca945"},
+  {
+   "file": "fixtures/C08/C08-sound-index-out-of-range.json",
+   "id": "C08-sound-index-out-of-range",
+   "sha256": "3fc502f4114fe64d846a3f3efce824a0c1632db4e0ad65997ff70f5a85394ff9"
+  },
+  {"file": "fixtures/C08/C08-truncated-riff.json", "id": "C08-truncated-riff", "sha256": "31efcfcd1a1a04183ce19af69689b919ba8175720c20c1410f1dc5a3d6894f71"},
+  {
+   "file": "fixtures/C09/C09-backward-branch.json",
+   "id": "C09-backward-branch",
+   "sha256": "9225bf13e6045fe10a7858c7706aa8a47de7f8af6b2bc97e32917b0debb365a9"
+  },
+  {
+   "file": "fixtures/C09/C09-branch-from-last-frame.json",
+   "id": "C09-branch-from-last-frame",
+   "sha256": "6613f32fe22b57e43d827af58a2d1469a70b269cd974520349a055fbf41c2a9e"
+  },
+  {
+   "file": "fixtures/C09/C09-duplicate-target-sample-59.json",
+   "id": "C09-duplicate-target-sample-59",
+   "sha256": "6f43c88ed9faeed2d5b07dabcd9fc538cea0f7eaffe77e3edd8909035ed7635a"
+  },
+  {
+   "file": "fixtures/C09/C09-duplicate-target-sample-60.json",
+   "id": "C09-duplicate-target-sample-60",
+   "sha256": "71b4748b35032bf1d436a5935f7f686a0a2a0063ae802991399069f9582eb9f8"
+  },
+  {
+   "file": "fixtures/C09/C09-duplicate-target-sample-80.json",
+   "id": "C09-duplicate-target-sample-80",
+   "sha256": "66c207734e800a459a2dc535dbeb75732fd413114defd1efaf5224ac39853d4e"
+  },
+  {
+   "file": "fixtures/C09/C09-first-weight-zero-sample-00.json",
+   "id": "C09-first-weight-zero-sample-00",
+   "sha256": "c65118540e12cc49f3fa644e936be7d19898ef17e5c74a0c44ccfc6c1d55b8d4"
+  },
+  {
+   "file": "fixtures/C09/C09-first-weight-zero-sample-59.json",
+   "id": "C09-first-weight-zero-sample-59",
+   "sha256": "c65118540e12cc49f3fa644e936be7d19898ef17e5c74a0c44ccfc6c1d55b8d4"
+  },
+  {
+   "file": "fixtures/C09/C09-first-weight-zero-sample-60.json",
+   "id": "C09-first-weight-zero-sample-60",
+   "sha256": "0c53767f1316d71d509f2ccc468dbf43fe6e342dc72696b087a7d6d1194cbc36"
+  },
+  {
+   "file": "fixtures/C09/C09-invalid-target-sample-39.json",
+   "id": "C09-invalid-target-sample-39",
+   "sha256": "5f8de24dc566fc2245dd5ebd3db9de735a7770a7b34ed0475b912c3b000fbea9"
+  },
+  {
+   "file": "fixtures/C09/C09-invalid-target-sample-40.json",
+   "id": "C09-invalid-target-sample-40",
+   "sha256": "ac796b2fb554eeb75bf02b497024c294dc79176a989f36011684348fb930a727"
+  },
+  {
+   "file": "fixtures/C09/C09-invalid-target-sample-79.json",
+   "id": "C09-invalid-target-sample-79",
+   "sha256": "ac796b2fb554eeb75bf02b497024c294dc79176a989f36011684348fb930a727"
+  },
+  {
+   "file": "fixtures/C09/C09-invalid-target-sample-80.json",
+   "id": "C09-invalid-target-sample-80",
+   "sha256": "cc3011798231ed08880d79fae69d350667e1145a89035646e919d8d83d06502d"
+  },
+  {
+   "file": "fixtures/C09/C09-random-bounds-seed-0.json",
+   "id": "C09-random-bounds-seed-0",
+   "sha256": "925759cb88553f5d7165a5e17764305533750a3edd75eb219bc2404d6a4bcc29"
+  },
+  {
+   "file": "fixtures/C09/C09-random-bounds-seed-42.json",
+   "id": "C09-random-bounds-seed-42",
+   "sha256": "106ac1dc62fd09ce5d0bcd0577f67f4567cbbf68eff59d92cbc264c3b87ee4a0"
+  },
+  {
+   "file": "fixtures/C09/C09-random-bounds-seed-minus-1.json",
+   "id": "C09-random-bounds-seed-minus-1",
+   "sha256": "3ebab9febeeedf8a63dfd434857d77b3c7339ff26a81c51ef6fef411c8690476"
+  },
+  {
+   "file": "fixtures/C09/C09-random-percent-seed-0.json",
+   "id": "C09-random-percent-seed-0",
+   "sha256": "48644b59b12a94f98f90a5b2925f46a161b5bf5d6bfc0621843d728f667e7ef1"
+  },
+  {
+   "file": "fixtures/C09/C09-random-percent-seed-42.json",
+   "id": "C09-random-percent-seed-42",
+   "sha256": "3f17a588050064092c018826adbe2912895081639212f545fa6fc3b0d09d8225"
+  },
+  {
+   "file": "fixtures/C09/C09-random-percent-seed-minus-1.json",
+   "id": "C09-random-percent-seed-minus-1",
+   "sha256": "ab621ceee5776b2fe6c08bd2753a22581c4f825b9d5d131f22722eb19332de79"
+  },
+  {
+   "file": "fixtures/C09/C09-random-words-seed-0.json",
+   "id": "C09-random-words-seed-0",
+   "sha256": "9be6c103a823ea3323be3514cf90ebe331a83bef0d05ad4c94e41c5013e6280a"
+  },
+  {
+   "file": "fixtures/C09/C09-random-words-seed-42.json",
+   "id": "C09-random-words-seed-42",
+   "sha256": "c8fc5a15945f7a6aa000ffde573a5f1ce168bfbfd339eb4c3820eb0fb224daa6"
+  },
+  {
+   "file": "fixtures/C09/C09-random-words-seed-minus-1.json",
+   "id": "C09-random-words-seed-minus-1",
+   "sha256": "eef995b483d4134531b28b7f3ac8c10ed2af65ebd1ed4091ebc368ea04e8c2c4"
+  },
+  {
+   "file": "fixtures/C09/C09-seeded-acs15-branches.json",
+   "id": "C09-seeded-acs15-branches",
+   "sha256": "f679d318e7d6617480645b8c478b5d83051dbd302185139740a7962ed445100d"
+  },
+  {
+   "file": "fixtures/C09/C09-seeded-backward-seed-0.json",
+   "id": "C09-seeded-backward-seed-0",
+   "sha256": "020d949760c51d61a7629f814029bc57c42e4b577f5ba93aff37fe849a8880cb"
+  },
+  {
+   "file": "fixtures/C09/C09-seeded-backward-seed-42.json",
+   "id": "C09-seeded-backward-seed-42",
+   "sha256": "020d949760c51d61a7629f814029bc57c42e4b577f5ba93aff37fe849a8880cb"
+  },
+  {
+   "file": "fixtures/C09/C09-seeded-baseline-branchy-seed-7.json",
+   "id": "C09-seeded-baseline-branchy-seed-7",
+   "sha256": "00f565b1672cd3cfce9bf2fbe73ce7adc8972c9e3206830f2e8901f9db4bfb63"
+  },
+  {
+   "file": "fixtures/C09/C09-seeded-baseline-looping-seed-3.json",
+   "id": "C09-seeded-baseline-looping-seed-3",
+   "sha256": "c3c76df25c4dd8ded0e25121792021c4c37e0db78af2e61386d8818076f419e8"
+  },
+  {
+   "file": "fixtures/C09/C09-sum-over-100-sample-69.json",
+   "id": "C09-sum-over-100-sample-69",
+   "sha256": "222eee8bcb911efbfcdc0b3870fb3cc7d6700c2379c016e4e6db2b5add7070fc"
+  },
+  {
+   "file": "fixtures/C09/C09-sum-over-100-sample-70.json",
+   "id": "C09-sum-over-100-sample-70",
+   "sha256": "4f9784d01f9f86cf42da7a3b95ab001d28f2768916e7afdc5b6d5d231058c6ea"
+  },
+  {
+   "file": "fixtures/C09/C09-sum-over-100-sample-99.json",
+   "id": "C09-sum-over-100-sample-99",
+   "sha256": "4f9784d01f9f86cf42da7a3b95ab001d28f2768916e7afdc5b6d5d231058c6ea"
+  },
+  {
+   "file": "fixtures/C09/C09-zero-duration-frame-branches.json",
+   "id": "C09-zero-duration-frame-branches",
+   "sha256": "80f91bb8d5ef8d3eaed3b9a05de1aaffc85a35a3b7b3f05bdc181028256f305d"
+  },
+  {
+   "file": "fixtures/C09/C09-zero-duration-frame-sequential.json",
+   "id": "C09-zero-duration-frame-sequential",
+   "sha256": "51435a47eb72258c897f6af9edfbbd099a09a0ee61b7e6c57eaf2a805beefd0d"
+  },
+  {
+   "file": "fixtures/C09/C09-zero-only-consumes-a-draw.json",
+   "id": "C09-zero-only-consumes-a-draw",
+   "sha256": "1c187fb08362306312f00f17aa77ffa51dcc203428f817a35fc2fc36f721d356"
+  },
+  {
+   "file": "fixtures/C09/C09-zero-only-then-branch.json",
+   "id": "C09-zero-only-then-branch",
+   "sha256": "a6f73572823fad8dac129d0d9db6430155b0356659835a5cb758ccfef281af40"
+  },
+  {"file": "fixtures/C10/C10-acs15-play.json", "id": "C10-acs15-play", "sha256": "ee9952f02487e2dff4db93f084301398290b0fe0c3df243109518f94e734eb9d"},
+  {
+   "file": "fixtures/C10/C10-acs15-unavailable-animation.json",
+   "id": "C10-acs15-unavailable-animation",
+   "sha256": "00bf66c99cfe97de63b0fe83fb425be987120470d1e55a5b50d4970bbe202874"
+  },
+  {
+   "file": "fixtures/C10/C10-all-kinds-one-queue.json",
+   "id": "C10-all-kinds-one-queue",
+   "sha256": "ab74da28e14c349b1fd0ca850e3ed61acd0ffd1e0ce02bfba02715b20f24a176"
+  },
+  {
+   "file": "fixtures/C10/C10-animation-name-case.json",
+   "id": "C10-animation-name-case",
+   "sha256": "f5e10a0c219706f301daec4e3e3549934eef712717a5c384530bb6b199d1551d"
+  },
+  {
+   "file": "fixtures/C10/C10-balloon-hidden-with-agent.json",
+   "id": "C10-balloon-hidden-with-agent",
+   "sha256": "18e31cc92efef47b91b9d327461e4f1b867d66748c80618ddf51e6d5ffe04aba"
+  },
+  {
+   "file": "fixtures/C10/C10-balloon-no-autopace-no-autohide.json",
+   "id": "C10-balloon-no-autopace-no-autohide",
+   "sha256": "3d909d12da55a4cc9ca5b2df66756e2e04f1f479126410b957622db4dd17483e"
+  },
+  {
+   "file": "fixtures/C10/C10-balloon-replaced-by-next.json",
+   "id": "C10-balloon-replaced-by-next",
+   "sha256": "d751b4c6f18ebc72fe21397e964b8f72376ecae773a32a334a51f0287e7fa3da"
+  },
+  {
+   "file": "fixtures/C10/C10-balloon-wrap-and-scroll.json",
+   "id": "C10-balloon-wrap-and-scroll",
+   "sha256": "ef05d703a8b6d197cc470391f7db984f7e9ca625abc03bfd477a4289932c0b32"
+  },
+  {"file": "fixtures/C10/C10-cancel-queued.json", "id": "C10-cancel-queued", "sha256": "5bb4abedf2c7bf36092a4d95c0a73e7c5bba050eca138c0b54789f947506e29f"},
+  {
+   "file": "fixtures/C10/C10-cancel-running-keeps-frame.json",
+   "id": "C10-cancel-running-keeps-frame",
+   "sha256": "038dece10006ccbcc8b3ce7bda385575b0e9f3b6ee5a63e07c1064c4ebaad232"
+  },
+  {
+   "file": "fixtures/C10/C10-effect-duration-extends-completion.json",
+   "id": "C10-effect-duration-extends-completion",
+   "sha256": "0fb282b679066dcef560106a1a2fafd3ff877824c710f05de32fd1a7233259d6"
+  },
+  {
+   "file": "fixtures/C10/C10-effects-off-no-extension.json",
+   "id": "C10-effects-off-no-extension",
+   "sha256": "3c78f2108aa07127619f3ac1931ef095de471f2ec2c9823d647d5f8d17d61b4f"
+  },
+  {
+   "file": "fixtures/C10/C10-gesture-directions.json",
+   "id": "C10-gesture-directions",
+   "sha256": "a4caf3776caaf5d4e8dccdc2cd4ceed1f8b138b118841f22134840fa624b43c5"
+  },
+  {
+   "file": "fixtures/C10/C10-gesture-hidden-or-missing.json",
+   "id": "C10-gesture-hidden-or-missing",
+   "sha256": "9cd577d5f2f63bca8b26d51f184a54921541f5c573b3362efdd1bee064f0a549"
+  },
+  {
+   "file": "fixtures/C10/C10-gesture-spelling-fallback.json",
+   "id": "C10-gesture-spelling-fallback",
+   "sha256": "cde6e633c301650c44b45a282b419d7eeffa9f5c14a1c7580b6eae72cbfe1a71"
+  },
+  {
+   "file": "fixtures/C10/C10-interrupt-cancels-queue.json",
+   "id": "C10-interrupt-cancels-queue",
+   "sha256": "024e9f5045c150d9361c1927270a7bdcdd0ae89fbe66c8f82d0a12a00d6ee453"
+  },
+  {
+   "file": "fixtures/C10/C10-layer-error-fails-request.json",
+   "id": "C10-layer-error-fails-request",
+   "sha256": "0ad9473bcf6ce959588fdbfcdf8b95fc1cb68c2deca5c638b33f9bc2a99a9c09"
+  },
+  {
+   "file": "fixtures/C10/C10-move-cancelled-midway.json",
+   "id": "C10-move-cancelled-midway",
+   "sha256": "7284b69f81ccc59b1509ad7397e59b2e8a717973760159af5ac61fa10067dc40"
+  },
+  {
+   "file": "fixtures/C10/C10-move-default-speed.json",
+   "id": "C10-move-default-speed",
+   "sha256": "4437a4cf2e5bf04c3d240990b55601ead49d0afc109ef229b07feb17919215f0"
+  },
+  {
+   "file": "fixtures/C10/C10-move-directions.json",
+   "id": "C10-move-directions",
+   "sha256": "614e59adb9cc4af4fa7d9d23f376bfcb5f9e69e2e06a3ab3676c01e656f876f2"
+  },
+  {"file": "fixtures/C10/C10-move-instant.json", "id": "C10-move-instant", "sha256": "c9da031b458935cfbc48e3c6392a16c867eb26c55255da8739817fe18ea2ca7d"},
+  {"file": "fixtures/C10/C10-move-right.json", "id": "C10-move-right", "sha256": "0b2f303e134af168d6bcae84232c6f55b562ce10c90c46164c919522f0cb4f7c"},
+  {
+   "file": "fixtures/C10/C10-move-set-position.json",
+   "id": "C10-move-set-position",
+   "sha256": "7adc2b963a011be8e3857484097b6932aebeda4a06bbb69816853dca946e047d"
+  },
+  {
+   "file": "fixtures/C10/C10-move-without-state.json",
+   "id": "C10-move-without-state",
+   "sha256": "ba7859ef08de4be04831d866d781185108395b9e380c1e1c216956177c421f41"
+  },
+  {
+   "file": "fixtures/C10/C10-play-while-hidden.json",
+   "id": "C10-play-while-hidden",
+   "sha256": "99ce406632552fee3bfafd51f3a6fbb3e8b44da2fd952f4a163b7a4b949d55d8"
+  },
+  {
+   "file": "fixtures/C10/C10-present-allzero.json",
+   "id": "C10-present-allzero",
+   "sha256": "a7ec649581c10bba830b158922a7ed7bee95be88432a346e87c494860627103a"
+  },
+  {
+   "file": "fixtures/C10/C10-present-firstempty.json",
+   "id": "C10-present-firstempty",
+   "sha256": "40c52ac7615e098612eab2cbb0d1244b4a8c8c4ee1dffea1caf691574c78270b"
+  },
+  {"file": "fixtures/C10/C10-present-rempty.json", "id": "C10-present-rempty", "sha256": "0f21a2e18ecbcd74f173b29a7bbba35014158ba8801c46c1834ab00bbdb0eb27"},
+  {
+   "file": "fixtures/C10/C10-present-rempty0.json",
+   "id": "C10-present-rempty0",
+   "sha256": "adf181a9edbe8328f6b4b270e3f2c5ef2ead5e6ae6d952f26cff292ff2ec7368"
+  },
+  {
+   "file": "fixtures/C10/C10-present-remptyc0.json",
+   "id": "C10-present-remptyc0",
+   "sha256": "7e730d155db6dd6361f39835b4b59496ad0b402c9fb7dfb2240870ffc8a15838"
+  },
+  {
+   "file": "fixtures/C10/C10-present-remptyempty0.json",
+   "id": "C10-present-remptyempty0",
+   "sha256": "7f4c3c7c9e8b9ce0fe1c53a7f92d9e7bd345fcb075be92e1e22b396ec5a976b6"
+  },
+  {"file": "fixtures/C10/C10-present-rg.json", "id": "C10-present-rg", "sha256": "41bb75d2b72485cbdfeb02ee25b81c54a12ed4fd1f24d0da032da80e67fcf4a5"},
+  {"file": "fixtures/C10/C10-present-rg0.json", "id": "C10-present-rg0", "sha256": "538eaa5942d69053d8f302aee793f196fff987ec04fb65c32cd0f1e233aba217"},
+  {
+   "file": "fixtures/C10/C10-present-rskipgbempty.json",
+   "id": "C10-present-rskipgbempty",
+   "sha256": "1454b0b87bb1142d0b813ad50b55a25cd3e94b09c4298e864a235c386845781f"
+  },
+  {
+   "file": "fixtures/C10/C10-present-rskipgbempty0.json",
+   "id": "C10-present-rskipgbempty0",
+   "sha256": "7ab09082ec714558ffdadc0c42b82bda459d2c71591ec865511206a2b7ba6e92"
+  },
+  {
+   "file": "fixtures/C10/C10-present-rskipgemptyy0.json",
+   "id": "C10-present-rskipgemptyy0",
+   "sha256": "5dfcc43b19843a7e5e9d9ddfa58c9c2b26e2c98eb5a0e0d6fd026ea1ce802ea2"
+  },
+  {"file": "fixtures/C10/C10-queue-fifo.json", "id": "C10-queue-fifo", "sha256": "65f0c0f6ef8f645b831c6054d414c6957b82e2bf357bc67f9ed052e7a83b52d5"},
+  {
+   "file": "fixtures/C10/C10-request-without-animation-keeps-frame.json",
+   "id": "C10-request-without-animation-keeps-frame",
+   "sha256": "de4dd89786690bc15ff10272038f1368771cf3db4f066bcc30d55a50209e0dd2"
+  },
+  {
+   "file": "fixtures/C10/C10-reset-immediate.json",
+   "id": "C10-reset-immediate",
+   "sha256": "ce285983eb5bdef358269e78f7bd3270505ed8ecc05243af1941a29d43a32b9b"
+  },
+  {
+   "file": "fixtures/C10/C10-show-when-visible-completes-at-submission.json",
+   "id": "C10-show-when-visible-completes-at-submission",
+   "sha256": "1bd4c4406e7618cdde3e40382e76e47aa2815ea8ab47f9b2c76fba2be2e0e08f"
+  },
+  {
+   "file": "fixtures/C10/C10-sound-cancel-stops-clip.json",
+   "id": "C10-sound-cancel-stops-clip",
+   "sha256": "d483ff6aa8ee3c44b098f13485f30403441e791f30078014ef32e4ae526a8202"
+  },
+  {"file": "fixtures/C10/C10-sound-cue.json", "id": "C10-sound-cue", "sha256": "d7d02ae8ab4d87b61c4153f089394b30ab19e28ad39c2da9e539cd8e4dadcd0f"},
+  {
+   "file": "fixtures/C10/C10-sound-three-codecs.json",
+   "id": "C10-sound-three-codecs",
+   "sha256": "d1c32626fc1c73ce33173254f30da6b3479b9eaba856ad2b8703a6c5288489f6"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-approximate-diacritics.json",
+   "id": "C10-speak-approximate-diacritics",
+   "sha256": "d31ae3da190080da7017fbe30e87d74a1691d2303db3cdd37211d65dbdb3f89e"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-balloon-off-for-call.json",
+   "id": "C10-speak-balloon-off-for-call",
+   "sha256": "d301a72640b5f7a03e22bae510d0599d3de8c25350d5c773732a84da5dafcdc0"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-cancelled.json",
+   "id": "C10-speak-cancelled",
+   "sha256": "1e5e3fa6087d19262772872412d0481e8698e1722d76225dcb9c900880e7acc3"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-disabled-explicitly.json",
+   "id": "C10-speak-disabled-explicitly",
+   "sha256": "3b3a4e7d167de3e875316252095d5338923b13cfce0b3f656771071ab19a46be"
+  },
+  {"file": "fixtures/C10/C10-speak-hidden.json", "id": "C10-speak-hidden", "sha256": "0f9a00c6c45865b23be336b51ed19e65f8a7ec72af89a6733df3a79247b116ff"},
+  {
+   "file": "fixtures/C10/C10-speak-interrupt.json",
+   "id": "C10-speak-interrupt",
+   "sha256": "401999dce0e33fd84fbf123262880d64ef094c34e8dce78c05c5b42c38ea4798"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-no-provider.json",
+   "id": "C10-speak-no-provider",
+   "sha256": "b1c0bd50c419733df046ed07827a6a03d3568a1a8d6030bb446c05b689560d3a"
+  },
+  {"file": "fixtures/C10/C10-speak-phonemes.json", "id": "C10-speak-phonemes", "sha256": "df5edb3a8329b9c1639420ea74a854242da582cc86941378315dfd770c7dde38"},
+  {
+   "file": "fixtures/C10/C10-speak-provider-failure.json",
+   "id": "C10-speak-provider-failure",
+   "sha256": "10322f99797303760f7571d7d07798923acc8200dbbf2e1c512ba59950cb3d23"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-provider-visemes.json",
+   "id": "C10-speak-provider-visemes",
+   "sha256": "73af71c97386e77c450ccdc69af267221bc571fd68ccef3c1bd80fcdbf4f611f"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-recorded-cues.json",
+   "id": "C10-speak-recorded-cues",
+   "sha256": "c15ae9c1992eab17010be8f015efc0d3ee793275232efac8c5d52d24b5117528"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-recorded-without-timing.json",
+   "id": "C10-speak-recorded-without-timing",
+   "sha256": "52091f775ebb91b1d1e445671ff2357e0151f0297c3d691d8b46b99959791416"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-speaking-state.json",
+   "id": "C10-speak-speaking-state",
+   "sha256": "90c46c3d68cc622b4a49c5610130c8b4bc6b17d39beab8d7666e9a0785f79e91"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-style-default-silent.json",
+   "id": "C10-speak-style-default-silent",
+   "sha256": "b9deaed84c46bf7e9837262350aec05cf0d1d6c0d804c02fd508067e6d72411c"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-synthesis-late.json",
+   "id": "C10-speak-synthesis-late",
+   "sha256": "ecf83a663650d3b47330823dc706828f300d8743ecd95c3ff0c42355cbf875b1"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-synthesis-ready-while-queued.json",
+   "id": "C10-speak-synthesis-ready-while-queued",
+   "sha256": "63a29fd945f2d74f97454aa9e2db5dea424dd8b328b8629b03009f0180a50f6c"
+  },
+  {
+   "file": "fixtures/C10/C10-speak-two-agents-overlap.json",
+   "id": "C10-speak-two-agents-overlap",
+   "sha256": "6d56a17be7df1eb86f2d110c37f74db0c8900d9076253b8fddaa16979b3c5c4c"
+  },
+  {
+   "file": "fixtures/C10/C10-state-request-preempted.json",
+   "id": "C10-state-request-preempted",
+   "sha256": "ac1434167ee3cf6b265df2aeddf213161b519936c2eb8ba06172b18183c06d08"
+  },
+  {
+   "file": "fixtures/C10/C10-state-request-superseded.json",
+   "id": "C10-state-request-superseded",
+   "sha256": "b97d71b4544de3e1c7cddfa0d8ac715c427c65846104f1e8ec51bbeb1aa27702"
+  },
+  {
+   "file": "fixtures/C10/C10-stopall-all-stops-show.json",
+   "id": "C10-stopall-all-stops-show",
+   "sha256": "34f19a836548cda4dae7d17abe1227503c9375ff346f243255075fd771be0acc"
+  },
+  {
+   "file": "fixtures/C10/C10-stopall-default-keeps-show.json",
+   "id": "C10-stopall-default-keeps-show",
+   "sha256": "63ff44663db4a2a00a80597187a71e849fa86fbaa421fc574c8958afbce10b9e"
+  },
+  {
+   "file": "fixtures/C10/C10-stopall-kind-mask.json",
+   "id": "C10-stopall-kind-mask",
+   "sha256": "2f4b392d889182b22f7f033e9d2762eed9a146938d45c406d30a67547758de08"
+  },
+  {
+   "file": "fixtures/C10/C10-text-too-long-throws.json",
+   "id": "C10-text-too-long-throws",
+   "sha256": "e067d141d8639bcdf8a965f40b9bbb33b28abd91b0b3e1431a976a7b4b0d906f"
+  },
+  {
+   "file": "fixtures/C10/C10-think-balloon-disabled.json",
+   "id": "C10-think-balloon-disabled",
+   "sha256": "cc6b52a1a847ddc72d36c375c37562060cf32c775cc4b631e20d951b0502157e"
+  },
+  {
+   "file": "fixtures/C10/C10-think-cancelled-closes-balloon.json",
+   "id": "C10-think-cancelled-closes-balloon",
+   "sha256": "d818d6c363cfcac3e43b61f54715df9116d39b1e4681e8186bda4f0bbf97159d"
+  },
+  {
+   "file": "fixtures/C10/C10-think-pacing-autohide.json",
+   "id": "C10-think-pacing-autohide",
+   "sha256": "7f36db9bc4d032d6814d66ab543215e04860b688a650c78f1973f5437e784e57"
+  },
+  {
+   "file": "fixtures/C10/C10-think-short-minimum.json",
+   "id": "C10-think-short-minimum",
+   "sha256": "06990387ed60ddffdb0a0b51cfc76ac095fdae892e02e72c66839ba5fd985f5d"
+  },
+  {
+   "file": "fixtures/C10/C10-two-agents-independent.json",
+   "id": "C10-two-agents-independent",
+   "sha256": "7b50ba7b16350bd008e81c05d1a6079cca6edb563ef05c94a032085f4afd8c36"
+  },
+  {
+   "file": "fixtures/C10/C10-unknown-animation-fails-at-submission.json",
+   "id": "C10-unknown-animation-fails-at-submission",
+   "sha256": "b3f9d356536e9a3d274b7908be488fcbd9bfa98471c230beb3c358353763a1b0"
+  },
+  {
+   "file": "fixtures/C10/C10-voice-by-language-and-gender.json",
+   "id": "C10-voice-by-language-and-gender",
+   "sha256": "924588f9d82d0e1b65e28f015e2bf0977d82c8118c7562c92bfe98c3b1a58695"
+  },
+  {"file": "fixtures/C10/C10-voice-explicit.json", "id": "C10-voice-explicit", "sha256": "cc75d3e0d8ba3edf8e917cf3446fe9daa1a20acd77e7de4f0eb84fad5fbc6dcf"},
+  {
+   "file": "fixtures/C10/C10-voice-explicit-not-installed.json",
+   "id": "C10-voice-explicit-not-installed",
+   "sha256": "cc75d3e0d8ba3edf8e917cf3446fe9daa1a20acd77e7de4f0eb84fad5fbc6dcf"
+  },
+  {
+   "file": "fixtures/C10/C10-wait-already-terminal.json",
+   "id": "C10-wait-already-terminal",
+   "sha256": "9d33d1059989feace3335bd12d0c4125e8cbd207310e409315a7ea2cb0548732"
+  },
+  {
+   "file": "fixtures/C10/C10-wait-cross-agent.json",
+   "id": "C10-wait-cross-agent",
+   "sha256": "7ccec2bf20bf9dc20e598cfeccb8bc79834382c435dc66e8c10d0911401a54fa"
+  },
+  {
+   "file": "fixtures/C10/C10-wait-cross-agent-reverse-order.json",
+   "id": "C10-wait-cross-agent-reverse-order",
+   "sha256": "d845c6380a048db7b8ec907d8f704ff4f419dc0e4e3f9e94aa657ec4e48a6491"
+  },
+  {"file": "fixtures/C10/C10-wait-own-queue.json", "id": "C10-wait-own-queue", "sha256": "f49893dc5ff19b2eafb05df01a3d24223837c1486defd6b0d44160323e52c6cb"},
+  {
+   "file": "fixtures/C10/C10-wait-released-by-unload.json",
+   "id": "C10-wait-released-by-unload",
+   "sha256": "e9499992813071c858d2cfbb7acaac0646d3d5e04d51cdffa5e801f7bcb6f4f5"
+  },
+  {
+   "file": "fixtures/C11/C11-exit-below-minus2.json",
+   "id": "C11-exit-below-minus2",
+   "sha256": "89eba419dc94dacacf7678923946f749a0657a884c27d2abd18acd2141fb8139"
+  },
+  {
+   "file": "fixtures/C11/C11-exit-consumed-by-hide.json",
+   "id": "C11-exit-consumed-by-hide",
+   "sha256": "08b8ebc56de3afda4694fbd87130ff56c11261f89c40943529c95523eb252bfa"
+  },
+  {
+   "file": "fixtures/C11/C11-exit-cycle-self.json",
+   "id": "C11-exit-cycle-self",
+   "sha256": "33e7cc4337e98a4a92df48ffb307e66a0385471e9ff63dc2bd351f50fd36f778"
+  },
+  {
+   "file": "fixtures/C11/C11-exit-cycle-two-frames.json",
+   "id": "C11-exit-cycle-two-frames",
+   "sha256": "7691f5ef892f0c8b920cd52a5dd68277462d729f73f814cb065807ca7db7dac1"
+  },
+  {"file": "fixtures/C11/C11-exit-jump.json", "id": "C11-exit-jump", "sha256": "393bc0c1061193226468d6855304001d2ea43c26327b84d9dc3724b4c6fed5d9"},
+  {
+   "file": "fixtures/C11/C11-exit-kept-by-fast-hide.json",
+   "id": "C11-exit-kept-by-fast-hide",
+   "sha256": "e337a94d576586f2ebe296f377a38a12bdd2bdc4dcad575ab3b06695c44cde14"
+  },
+  {
+   "file": "fixtures/C11/C11-exit-kept-by-request-without-animation.json",
+   "id": "C11-exit-kept-by-request-without-animation",
+   "sha256": "4e0c3b4aac1b67de4171c609a505731cb374f1ce409aecfd13202845abac3dcd"
+  },
+  {
+   "file": "fixtures/C11/C11-exit-minus2-branch-not-taken.json",
+   "id": "C11-exit-minus2-branch-not-taken",
+   "sha256": "061b460ccee74c461eace375e3b410c0c9ac9ba392718a55b3aac3fe77d99657"
+  },
+  {
+   "file": "fixtures/C11/C11-exit-minus2-branch-taken.json",
+   "id": "C11-exit-minus2-branch-taken",
+   "sha256": "cfe1dd19951620f38f9f93d52d7b95a755743227ba43a881e18c10739e63147e"
+  },
+  {
+   "file": "fixtures/C11/C11-exit-minus2-sequential-then-branch.json",
+   "id": "C11-exit-minus2-sequential-then-branch",
+   "sha256": "7cc84386dcbc013fad98aa9098f9c7f4b5a9dd426af74d7926198e8d7a6a9b4c"
+  },
+  {
+   "file": "fixtures/C11/C11-exit-out-of-range.json",
+   "id": "C11-exit-out-of-range",
+   "sha256": "e6895c8d94e0b41918e5e587a8b5fd484ab49251328cf2e8884b1e48791578fd"
+  },
+  {
+   "file": "fixtures/C11/C11-failed-request-keeps-return.json",
+   "id": "C11-failed-request-keeps-return",
+   "sha256": "d98a067a8395e7d256bb065b43459b081e288f7540349374146073802d64c86d"
+  },
+  {"file": "fixtures/C11/C11-interrupt-exit.json", "id": "C11-interrupt-exit", "sha256": "24867285d6f6b688d0d910f31e7a1f1aa1461fe410505af0001781e2cfd38dc3"},
+  {"file": "fixtures/C11/C11-named-return.json", "id": "C11-named-return", "sha256": "1bafe73c3a94e54912ae7d2ad15ec5b3507ed2908fbe90407d5a1035a9d5114c"},
+  {
+   "file": "fixtures/C11/C11-named-return-missing.json",
+   "id": "C11-named-return-missing",
+   "sha256": "b6fe1993c1a71a2768a4110f5a41ca80a5e0a13a379db3bdfed50bbe90dd17b2"
+  },
+  {
+   "file": "fixtures/C11/C11-named-return-self.json",
+   "id": "C11-named-return-self",
+   "sha256": "6e87a320b930624f33b9682413c8f5df6e31addc9470b7906999da7e44f7910d"
+  },
+  {"file": "fixtures/C11/C11-release-exit.json", "id": "C11-release-exit", "sha256": "bb7dcce8246f2f2556646c1c0e401102b395a7397f512db5bf9c415c4ef4e6d2"},
+  {
+   "file": "fixtures/C11/C11-return-consumed-by-state-request.json",
+   "id": "C11-return-consumed-by-state-request",
+   "sha256": "dc41553ac644c189720c5727b5fcdbc6e719a7b8496f1b7d75ee331206e8cb75"
+  },
+  {
+   "file": "fixtures/C11/C11-return-kept-by-think.json",
+   "id": "C11-return-kept-by-think",
+   "sha256": "fa5a9b20b9865e9654ca54796881d73f72e18a894924ab8cb4856f626db9211e"
+  },
+  {
+   "file": "fixtures/C11/C11-return-type-1-plays-nothing.json",
+   "id": "C11-return-type-1-plays-nothing",
+   "sha256": "56e5800be558db85d256870e12de87fa83985d7de71124629ac822edefe1195b"
+  },
+  {
+   "file": "fixtures/C11/C11-return-type-1-stopped-uses-exit.json",
+   "id": "C11-return-type-1-stopped-uses-exit",
+   "sha256": "cdf6420501cfd31e907bb8988854c8b96214600bd9ebcf8dab0b07a4f934fe3b"
+  },
+  {
+   "file": "fixtures/C11/C11-stop-drops-named-return.json",
+   "id": "C11-stop-drops-named-return",
+   "sha256": "06fe06cdcb1af4021d6a6996b31a01563c7219217efc28756da015907dccf007"
+  },
+  {
+   "file": "fixtures/C11/C11-stop-during-exit-path.json",
+   "id": "C11-stop-during-exit-path",
+   "sha256": "daf8efb5b30ee6f3adffea7b002902ea045d539b1dd4e619c9afb75d92c885c8"
+  },
+  {
+   "file": "fixtures/C12/C12-idle-default-timing.json",
+   "id": "C12-idle-default-timing",
+   "sha256": "f9f8141eff0fe3ac5b3e5216aa6b57528cefc37eabe8cc72e7c8a1ade9bb26e3"
+  },
+  {
+   "file": "fixtures/C12/C12-idle-enabled-later.json",
+   "id": "C12-idle-enabled-later",
+   "sha256": "85f5731f734a65f0bbadaa6bb4317108847cea79770a3e829077a8d42c8aa895"
+  },
+  {"file": "fixtures/C12/C12-idle-levels.json", "id": "C12-idle-levels", "sha256": "b478599ff3f89f56f70559c664453ec52e3379aa4cca65552d89ca743f452fdf"},
+  {
+   "file": "fixtures/C12/C12-idle-not-while-hidden.json",
+   "id": "C12-idle-not-while-hidden",
+   "sha256": "279947e80faad3239fd8de51a34c882a2adb0b0ceae20ee32e206977a89488fd"
+  },
+  {
+   "file": "fixtures/C12/C12-idle-preempted-by-request.json",
+   "id": "C12-idle-preempted-by-request",
+   "sha256": "2dfff5f381331b46e9a26990a357252fe982dd04b4022dfa76d93b1f56189b6d"
+  },
+  {
+   "file": "fixtures/C12/C12-idle-reset-by-request.json",
+   "id": "C12-idle-reset-by-request",
+   "sha256": "f0e9c67c08fc6227c75f1116cb1aa4fdb5d8c518a035d27a409e812d63cc7b60"
+  },
+  {
+   "file": "fixtures/C12/C12-idle-without-states.json",
+   "id": "C12-idle-without-states",
+   "sha256": "f35d869bdcc147d44939e03c2e02aab6733dcc854a03ec9a2a5e1736b0b8731c"
+  },
+  {
+   "file": "fixtures/C12/C12-show-cancelled-after-it-began.json",
+   "id": "C12-show-cancelled-after-it-began",
+   "sha256": "24e23522b9be6f82bc8a1d17229afbec15dbc84eb60383a18b94b408be27796e"
+  },
+  {
+   "file": "fixtures/C12/C12-show-fast-keeps-nothing-queued.json",
+   "id": "C12-show-fast-keeps-nothing-queued",
+   "sha256": "c0221a2306cd1d18d13c5684a962ab61650e137890a066171d48b4f13b97416f"
+  },
+  {
+   "file": "fixtures/C12/C12-show-fast-resting-timed.json",
+   "id": "C12-show-fast-resting-timed",
+   "sha256": "ab633f3f907bcbc8c655d19a2ca5c8de80fa21e606fc6d0504ad48392c2c5b12"
+  },
+  {
+   "file": "fixtures/C12/C12-show-fast-resting-zero-duration.json",
+   "id": "C12-show-fast-resting-zero-duration",
+   "sha256": "e3b8a42e0f6fd3860f888379045cf6bb979a5af97646f203265048f44ad6eb94"
+  },
+  {
+   "file": "fixtures/C12/C12-show-hide-animated.json",
+   "id": "C12-show-hide-animated",
+   "sha256": "aa1550d1b7f7bbee4ae01bf1ab0cff4925bed4c3678c2ed97c6081e5826973da"
+  },
+  {
+   "file": "fixtures/C12/C12-show-repeated-fifo.json",
+   "id": "C12-show-repeated-fifo",
+   "sha256": "c446d6502f9151f467b5b5006c3343b0ce4d2e13374022238afb0b452895175e"
+  },
+  {
+   "file": "fixtures/C12/C12-show-state-empty-animation.json",
+   "id": "C12-show-state-empty-animation",
+   "sha256": "37fb15bd85017ee8b8a1fd47563c8cd9e230c27e499a93508e4d72d0e4ac3fc3"
+  },
+  {
+   "file": "fixtures/C12/C12-show-state-missing-animation.json",
+   "id": "C12-show-state-missing-animation",
+   "sha256": "37fb15bd85017ee8b8a1fd47563c8cd9e230c27e499a93508e4d72d0e4ac3fc3"
+  },
+  {
+   "file": "fixtures/C12/C12-show-visible-hide-hidden.json",
+   "id": "C12-show-visible-hide-hidden",
+   "sha256": "acf6596b22332a13a547170e104dd1ec3d615fd292cd5e2ae1304a480cf45864"
+  },
+  {
+   "file": "fixtures/C12/C12-show-without-state.json",
+   "id": "C12-show-without-state",
+   "sha256": "fa891bf20115c092cf8b004022c022e6af653fd7eeb9232060ea66cb38f793a7"
+  },
+  {
+   "file": "fixtures/C12/C12-state-name-lookup-first-match.json",
+   "id": "C12-state-name-lookup-first-match",
+   "sha256": "3b520679b3d20881197b81bbffbfc33c4e2325430b8d871bf77067ed9961f89a"
+  },
+  {
+   "file": "fixtures/C12/C12-state-random-seed-0.json",
+   "id": "C12-state-random-seed-0",
+   "sha256": "a953dbfe076200dd4a0288ca672242d70f8037abbd6fbe4f35ce29754b4fd9b9"
+  },
+  {
+   "file": "fixtures/C12/C12-state-random-seed-1.json",
+   "id": "C12-state-random-seed-1",
+   "sha256": "13bdc1214416037f74b881d4ed3caa5dc256aec05e77002956510fadfc83d11f"
+  },
+  {
+   "file": "fixtures/C12/C12-state-random-seed-2.json",
+   "id": "C12-state-random-seed-2",
+   "sha256": "a7f15e3ed83ac33a4008650b690fb23a8850fa279f6c94272d81f6ef81656100"
+  },
+  {
+   "file": "fixtures/C12/C12-state-random-seed-3.json",
+   "id": "C12-state-random-seed-3",
+   "sha256": "79aaa7b2bb6cf4a7e0e683292e4c6c1155843361208757e789b3de09019bf4c6"
+  },
+  {"file": "fixtures/C12/C12-state-single.json", "id": "C12-state-single", "sha256": "557b4d2e132dd7247d340592fdbf1554cc1315e9203ed8a1143eb0f32a66fd5a"},
+  {
+   "file": "fixtures/C12/C12-state-three-seeded.json",
+   "id": "C12-state-three-seeded",
+   "sha256": "ce2fd1545e65b130c12c086f2611b79030e568422fcd9e316b075280a2938e3d"
+  },
+  {"file": "fixtures/C12/C12-state-unknown.json", "id": "C12-state-unknown", "sha256": "8df75efaf33852c1810157474d80f58c9dfffc742bc1d93cbf1eeba6f826bb16"},
+  {"file": "fixtures/C12/C12-state-unusable.json", "id": "C12-state-unusable", "sha256": "d571f24e910dc458e0e4bbab91cdd06e859f7f1dc74d0d9af52e08d323020792"},
+  {
+   "file": "fixtures/C13/C13-large-gap-catch-up.json",
+   "id": "C13-large-gap-catch-up",
+   "sha256": "104b4e2531cecd9f9b116120177ccc25a52052ebb749092953b07c0004325e7b"
+  },
+  {"file": "fixtures/C13/C13-large-gap-idle.json", "id": "C13-large-gap-idle", "sha256": "8e7828821c8d78c1feed7f713c5184050b9fd236f2ed5330f1fdf1e0967780cc"},
+  {
+   "file": "fixtures/C13/C13-late-sound-cue-at-clip-end.json",
+   "id": "C13-late-sound-cue-at-clip-end",
+   "sha256": "e9feb5fc2267e33c57602279cadf60941dbb14536357930b5fcff71fb9e54f06"
+  },
+  {
+   "file": "fixtures/C13/C13-late-sound-cue-skipped.json",
+   "id": "C13-late-sound-cue-skipped",
+   "sha256": "06370c5e9f8933c653c0a8cab98c09958e692a5b215d22080b4c5ef69202879e"
+  },
+  {
+   "file": "fixtures/C13/C13-late-sound-cue-within-catch-up.json",
+   "id": "C13-late-sound-cue-within-catch-up",
+   "sha256": "d511f2515d5c03e7aacfe09ccf2a72dbb8389eb6b2c8d21a2d2227c325752f5a"
+  },
+  {
+   "file": "fixtures/C13/C13-pause-balloon-hide-timer.json",
+   "id": "C13-pause-balloon-hide-timer",
+   "sha256": "f60f3dbef5eba9b990d9950248dc39167399f6da978a3e259a3aedee37a59ec0"
+  },
+  {
+   "file": "fixtures/C13/C13-pause-idle-reference.json",
+   "id": "C13-pause-idle-reference",
+   "sha256": "610eca7b9e2f6f655e06d0b3316fd85e6ebbbdf1c90042b5fb2d72c7903295f5"
+  },
+  {
+   "file": "fixtures/C13/C13-pause-resume-animation.json",
+   "id": "C13-pause-resume-animation",
+   "sha256": "b2f1ce5a0483ccc6ddce2ec7a5fca96aea290ea7f7e36d5196efb60129832ad0"
+  },
+  {
+   "file": "fixtures/C13/C13-pause-resume-move.json",
+   "id": "C13-pause-resume-move",
+   "sha256": "13731b2f3060cf4c3e7a5f37815f894af92866b07d9e67192c488e404b1022f5"
+  },
+  {
+   "file": "fixtures/C13/C13-pause-resume-speech.json",
+   "id": "C13-pause-resume-speech",
+   "sha256": "f16ebbd990697a60a80e2b74cbfb1ccbc9cdbe842c966e3247ad066ff8aed0f0"
+  },
+  {
+   "file": "fixtures/C13/C13-speech-late-tick.json",
+   "id": "C13-speech-late-tick",
+   "sha256": "f677f42f1f378f29862276cc934ab2049359c845e5d950b00c2aa02e13f67aab"
+  },
+  {
+   "file": "fixtures/C13/C13-submit-while-paused.json",
+   "id": "C13-submit-while-paused",
+   "sha256": "f8c7f0c2807aa4f42252fa20e2f1a48d428a330696dc0e677b090d6e740eb248"
+  },
+  {"file": "fixtures/C13/C13-tick-0010.json", "id": "C13-tick-0010", "sha256": "c1d2e680514ef6f14627c8013004f105ed384b01358470bb7be7a3117ce473ae"},
+  {"file": "fixtures/C13/C13-tick-0070.json", "id": "C13-tick-0070", "sha256": "8091ea3279f80151b7b3ef2b0e51ccfe69d546b034e163e3cb1c14b071e8bbba"},
+  {"file": "fixtures/C13/C13-tick-0250.json", "id": "C13-tick-0250", "sha256": "f50d35d54235d2bd50be038df6a337fe5ca3015576b5d01c197a1b28ec76d6d3"},
+  {"file": "fixtures/C13/C13-tick-1000.json", "id": "C13-tick-1000", "sha256": "6ed62bef3bfe228277d29a30760492e16a82c684aeef2bd4afcaab6e9cfdea19"},
+  {
+   "file": "fixtures/C14/C14-branch-count-above-3.json",
+   "id": "C14-branch-count-above-3",
+   "sha256": "107f2624ca0a7fc543d002bb6a9f8f9ddc9b79424f54ccbf234508f453264dbf"
+  },
+  {
+   "file": "fixtures/C14/C14-character-size-over-policy.json",
+   "id": "C14-character-size-over-policy",
+   "sha256": "c8d8f9485a268682160c90b458eb3168d52b7f35a21cec6aab59711f8aecd235"
+  },
+  {
+   "file": "fixtures/C14/C14-character-size-zero.json",
+   "id": "C14-character-size-zero",
+   "sha256": "c8d8f9485a268682160c90b458eb3168d52b7f35a21cec6aab59711f8aecd235"
+  },
+  {
+   "file": "fixtures/C14/C14-duplicate-animation-names-no-agent.json",
+   "id": "C14-duplicate-animation-names-no-agent",
+   "sha256": "31efcfcd1a1a04183ce19af69689b919ba8175720c20c1410f1dc5a3d6894f71"
+  },
+  {
+   "file": "fixtures/C14/C14-exit-path-limit.json",
+   "id": "C14-exit-path-limit",
+   "sha256": "4c39052b026af3c6d8e453d5b8c0b8a1a8cc568d90a34c4937076e82c02dc289"
+  },
+  {
+   "file": "fixtures/C14/C14-frame-count-over-block.json",
+   "id": "C14-frame-count-over-block",
+   "sha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5"
+  },
+  {
+   "file": "fixtures/C14/C14-move-duration-cap.json",
+   "id": "C14-move-duration-cap",
+   "sha256": "8e28d903589fe837207ceef88e68175f9e4d621cdc473feb506820e3e177145b"
+  },
+  {"file": "fixtures/C14/C14-queue-limit.json", "id": "C14-queue-limit", "sha256": "82cc6f4b5151672a1e405d64816eb64ce3a2d1b09dcba9a91e8c5f0d7ce3f1d0"},
+  {
+   "file": "fixtures/C14/C14-return-type-above-2.json",
+   "id": "C14-return-type-above-2",
+   "sha256": "107f2624ca0a7fc543d002bb6a9f8f9ddc9b79424f54ccbf234508f453264dbf"
+  },
+  {"file": "fixtures/C14/C14-update-limit.json", "id": "C14-update-limit", "sha256": "2e2fa80b5cb018fc909301d785802f4eb8299431ebe07e7ab8b0e501508ec647"}
+ ],
+ "format": "characterruntime-conformance/1",
+ "inputs": [
+  {
+   "file": "inputs/acs15-damaged131.b64",
+   "length": 4608,
+   "name": "acs15-damaged131",
+   "sha256": "1a270d42b3ffb82263b8fca762e157fd85e32ca0fb88a73fb81040d99bdedbb5"
+  },
+  {
+   "file": "inputs/acs15-fixture130.b64",
+   "length": 2560,
+   "name": "acs15-fixture130",
+   "sha256": "3f82bb71cc7d92a1f34d04f5b7cafd6e68a81752873ffd2799f035a714653ad6"
+  },
+  {
+   "file": "inputs/acs15-fixture131.b64",
+   "length": 7168,
+   "name": "acs15-fixture131",
+   "sha256": "5145ac691e619526db84498842cd5e26b0e2ae5ce09950d1f62c334eed8e60e8"
+  },
+  {"file": "inputs/acs15-plain131.b64", "length": 3584, "name": "acs15-plain131", "sha256": "a9c8d69d8680405157477c80fb93ee4a431dc11b52953e271229087e810e0d19"},
+  {"file": "inputs/baseline.b64", "length": 7715, "name": "baseline", "sha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4"},
+  {"file": "inputs/behavior.b64", "length": 5710, "name": "behavior", "sha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72"},
+  {
+   "file": "inputs/duplicate-animation.b64",
+   "length": 360,
+   "name": "duplicate-animation",
+   "sha256": "eb987a6990b577e96da61c5f86500de7a77c5e29e7670d4a83b8c2248f147c25"
+  },
+  {
+   "file": "inputs/duplicate-state.b64",
+   "length": 347,
+   "name": "duplicate-state",
+   "sha256": "afffb11b3f226533b016a85c71f6f6d0fb6dfd0887dcea49b0ed517f556a692f"
+  },
+  {"file": "inputs/meta.b64", "length": 1198, "name": "meta", "sha256": "8456a5f589ac1ab23d5ca4b00ab167ea687fc199f8a7912e65ee041337a87725"},
+  {"file": "inputs/meta-nopace.b64", "length": 1198, "name": "meta-nopace", "sha256": "130a9824348be26f006afb3c68205c025fc30459409fa07248e78722f785c991"},
+  {"file": "inputs/runtime.b64", "length": 5118, "name": "runtime", "sha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908"},
+  {
+   "file": "inputs/runtime-gesture.b64",
+   "length": 5102,
+   "name": "runtime-gesture",
+   "sha256": "e9e93ba6eadf2accfa3140b868a009493b5421feecbed5d5d5865d75a4a15c3d"
+  },
+  {
+   "file": "inputs/runtime-nostates.b64",
+   "length": 4338,
+   "name": "runtime-nostates",
+   "sha256": "6b3a3d0bea65aaa45e7fba76c7d86e92539d18ed175be6e0f429d471bdd68f2e"
+  },
+  {"file": "inputs/show-empty.b64", "length": 474, "name": "show-empty", "sha256": "b60522a372b45b1014b2987e089a837b1d19a85bd8fd97e8bc73366cb6761a3d"},
+  {"file": "inputs/show-missing.b64", "length": 482, "name": "show-missing", "sha256": "91d176b0187cb296fdec7a96463ec3bc9b436c19d0401ee72652315e465c887b"},
+  {"file": "inputs/state-case.b64", "length": 400, "name": "state-case", "sha256": "bcb636f5a95feffd00ad580a76722b3f120156592e60eff303ec37d681b4d43b"}
+ ],
+ "suiteSha256": "a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510"
+}

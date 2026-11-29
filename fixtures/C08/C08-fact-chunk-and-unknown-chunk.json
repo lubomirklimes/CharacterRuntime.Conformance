@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 1, "frames": 6, "pcm16": "a35e7088b5cdc94a954ffeed15c31d6ed782a7e96a7606875383d1ff41dc47a8", "sampleRate": 8000},
+ "expectedSha256": "a2c63042acdf5fe946d6674117985657b7233664d44496ce05d98d2655900717",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-fact-chunk-and-unknown-chunk",
+ "input": {"wave": "UklGRjgAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgATElTVAUAAAABAgMEBQBkYXRhBgAAAAECAwT6+w=="},
+ "kind": "audio",
+ "label": "binary-fact",
+ "rules": ["ACS §9"],
+ "title": "Unknown chunks are skipped"
+}

@@ -1,0 +1,43 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1000000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 18, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 18, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 18, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 18, "frame": 0, "request": 1, "sound": 0, "t": 0, "type": "sound-cue"},
+   {"agent": "a", "animation": 18, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 250000, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": 18, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": 18, "blank": false, "frame": 1, "image": "18/1", "mouth": null, "t": 1000000, "visible": true, "x": 0, "y": 0}],
+  "images": {"a": {"18/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}},
+  "requests": [{"agent": "a", "code": null, "ended": 250000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "06370c5e9f8933c653c0a8cab98c09958e692a5b215d22080b4c5ef69202879e",
+ "format": "characterruntime-conformance/1",
+ "group": "C13",
+ "id": "C13-late-sound-cue-skipped",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [{"animation": "Chime", "op": "play"}, {"ms": 1000, "op": "advance"}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §2"],
+ "title": "A sound cue seen more than 250 ms late is skipped; logical events are unchanged"
+}

@@ -1,0 +1,159 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1300000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 17, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 17, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 17, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "speak", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 100000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "speak", "request": 2, "t": 100000, "type": "request-started"},
+   {"agent": "a", "duration": 1200000, "lipSync": "approximate", "request": 2, "t": 100000, "text": "Žluťoučký kůň úpěl", "type": "speech-started", "voice": null},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 0,
+    "t": 100000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Žluťoučký kůň úpěl"]
+   },
+   {"agent": "a", "source": "speech-audio", "t": 100000, "type": "runtime-error"},
+   {"agent": "a", "length": 9, "request": 2, "start": 0, "t": 100000, "type": "speech-word", "word": 0},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 9,
+    "t": 100000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Žluťoučký kůň úpěl"]
+   },
+   {"agent": "a", "request": 2, "shape": 1, "t": 100000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 6, "t": 199167, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 248750, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 6, "t": 298333, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 397500, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 5, "t": 496667, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 546250, "type": "mouth"},
+   {"agent": "a", "length": 3, "request": 2, "start": 10, "t": 625000, "type": "speech-word", "word": 1},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 13,
+    "t": 625000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Žluťoučký kůň úpěl"]
+   },
+   {"agent": "a", "request": 2, "shape": 1, "t": 625000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 6, "t": 697250, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 769500, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 841750, "type": "mouth"},
+   {"agent": "a", "length": 4, "request": 2, "start": 14, "t": 880000, "type": "speech-word", "word": 2},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 18,
+    "t": 880000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Žluťoučký kůň úpěl"]
+   },
+   {"agent": "a", "request": 2, "shape": 6, "t": 880000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 0, "t": 969250, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 3, "t": 1058500, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 1147750, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 1237000, "type": "mouth"},
+   {"agent": "a", "completed": true, "request": 2, "t": 1300000, "type": "speech-ended"},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": true,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 18,
+    "t": 1300000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Žluťoučký kůň úpěl"]
+   },
+   {"agent": "a", "kind": "speak", "request": 2, "t": 1300000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 17, "balloon": true, "blank": false, "frame": 0, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/6", "mouth": 6, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 250000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/6", "mouth": 6, "t": 300000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 400000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/5", "mouth": 5, "t": 500000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 550000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 650000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/6", "mouth": 6, "t": 700000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 800000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 850000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/6", "mouth": 6, "t": 900000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/0", "mouth": 0, "t": 1000000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/3", "mouth": 3, "t": 1100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 1150000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 1250000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "17/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "17/0/0": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a",
+    "17/0/1": "9caf7a8bae705102fe4f156c96af8b3a92521ef7d53995b8534f1539e7a0ae92",
+    "17/0/3": "9caf7a8bae705102fe4f156c96af8b3a92521ef7d53995b8534f1539e7a0ae92",
+    "17/0/5": "9caf7a8bae705102fe4f156c96af8b3a92521ef7d53995b8534f1539e7a0ae92",
+    "17/0/6": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 100000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 1300000, "id": 2, "kind": "speak", "reason": "completed", "started": 100000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "d31ae3da190080da7017fbe30e87d74a1691d2303db3cdd37211d65dbdb3f89e",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-speak-approximate-diacritics",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [{"animation": "RestPose", "op": "play"}, {"op": "speak", "text": "Žluťoučký kůň úpěl"}, {"maxMs": 30000, "op": "runUntilIdle", "step": 50}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §15.2", "RT §14.1"],
+ "title": "Approximate lip-sync and pacing count text elements; Czech letters map to their base vowels"
+}

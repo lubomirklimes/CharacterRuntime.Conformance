@@ -1,0 +1,123 @@
+{
+ "expected": {
+  "animations": [
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[1, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 120, "sound": 0}
+    ],
+    "name": "Show",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "Show",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {
+      "branches": [],
+      "exit": -1,
+      "layers": [[2, 0, 0]],
+      "mouths": [[0, 0, 3, 8, 11, 0, 0], [1, 0, 4, 8, 11, 0, 0], [2, 0, 5, 8, 11, 0, 0], [3, 0, 6, 8, 11, 0, 0], [4, 0, 7, 8, 11, 0, 0], [5, 0, 8, 8, 11, 0, 0], [6, 0, 9, 8, 11, 0, 0]],
+      "ms": 100,
+      "sound": -1
+     },
+     {
+      "branches": [],
+      "exit": -1,
+      "layers": [[2, 0, 0]],
+      "mouths": [[0, 0, 10, 8, 11, 0, 0], [1, 0, 11, 8, 11, 0, 0], [2, 0, 12, 8, 11, 0, 0], [3, 0, 13, 8, 11, 0, 0], [4, 0, 14, 8, 11, 0, 0], [5, 0, 15, 8, 11, 0, 0]],
+      "ms": 100,
+      "sound": -1
+     }
+    ],
+    "name": "Speak",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "Speak",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [[2, 40], [0, 30]], "exit": -1, "layers": [[16, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[17, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[18, 0, 0]], "mouths": [], "ms": 150, "sound": 2},
+     {"branches": [], "exit": -1, "layers": [[16, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Idle",
+    "returnName": "IdleReturn",
+    "returnType": 0,
+    "storedName": "Idle",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[19, 0, 0]], "mouths": [], "ms": 80, "sound": -1}],
+    "name": "IdleReturn",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "IdleReturn",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[20, 0, 0]], "mouths": [], "ms": 100, "sound": -1}, {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "Wave",
+    "returnName": "Missing",
+    "returnType": 0,
+    "storedName": "Wave",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[21, 0, 0]], "mouths": [], "ms": 100, "sound": -1}, {"branches": [], "exit": -1, "layers": [], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "Hide",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "Hide",
+    "trailingBytes": 0
+   },
+   {"frames": [], "name": "Empty", "returnName": "", "returnType": 2, "storedName": "Empty", "trailingBytes": 0}
+  ],
+  "balloon": {
+   "backColor": 14811135,
+   "borderColor": 0,
+   "charsPerLine": 28,
+   "fontHeight": -13,
+   "fontName": "MS Sans Serif",
+   "fontWeight": 400,
+   "foreColor": 0,
+   "lines": 2,
+   "unknownWord1": 0,
+   "unknownWord2": 1
+  },
+  "balloonMalformed": false,
+  "format": "acs15",
+  "guid": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+  "headerWord": 0,
+  "height": 18,
+  "imageCount": 22,
+  "names": [{"description": "Synthetic ACS 1.5 fixture (TTS + balloon)", "extra": "", "language": 1033, "name": "Fixture131"}],
+  "palette": {"count": 256, "sha256": "daa0a1ae73c12157f642b0111eefa80e10d74d0b74f8b1df1a043c4e78449590"},
+  "retained": [
+   {"kind": "tts", "length": 39, "sha256": "a7338c84e21562b36fde815fdd54e5cc0f2c3d7e1e0438c25a3bad7039e2cb5c"},
+   {"kind": "balloon", "length": 56, "sha256": "cbb7621f2cac36b59465aba0fe7d284c6b1a50ab4a619a352057b1e08e0d63dd"}
+  ],
+  "soundCount": 3,
+  "states": [{"animations": ["Idle", "Wave", "Missing"], "name": "Idling"}, {"animations": ["Show"], "name": "Showing"}, {"animations": ["Speak"], "name": "Speaking"}],
+  "style": 66080,
+  "transparentIndex": 7,
+  "tts": {"engine": "1b6bf831-9299-101b-8a19-265d428c60ff", "mode": "1b6bf831-9299-101b-8a19-265d428c6003", "pitch": 120, "speed": -1, "voice": null},
+  "ttsMalformed": false,
+  "unavailable": [],
+  "version": [1, 31],
+  "width": 22
+ },
+ "expectedSha256": "5512fec7572204d9658ceb32ea0938f0a452abdae12e9a289b6fc6eb69b828f9",
+ "format": "characterruntime-conformance/1",
+ "group": "C1",
+ "id": "C01-parse-acs15-131",
+ "input": {"character": "acs15-fixture131", "characterSha256": "5145ac691e619526db84498842cd5e26b0e2ae5ce09950d1f62c334eed8e60e8"},
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS15 §2–§6"],
+ "title": "ACS 1.5 (1.31): compound file, TTS and balloon, inline mouths, shared images, a zero-frame animation"
+}

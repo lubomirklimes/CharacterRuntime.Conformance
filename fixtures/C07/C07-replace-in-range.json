@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 12, "image": 5, "replace": true, "rgba": "2778cc84a63c147df2f19563bba678f6917fc17a8a7b7fd906f99548cb8f7d5f", "width": 16, "x": 6, "y": 6},
+ "expectedSha256": "931c1e59e8586da6384ee2b5f6180933f534d0042b7db7353492a14f1f099887",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-replace-in-range",
+ "input": {"animation": "Mouthy", "character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "frame": 1, "shape": 2},
+ "kind": "mouth",
+ "label": "verified-native",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "Replace Body on a single-layer frame leaves only the overlay"
+}

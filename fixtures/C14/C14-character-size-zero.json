@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "image-limit"},
+ "expectedSha256": "c8d8f9485a268682160c90b458eb3168d52b7f35a21cec6aab59711f8aecd235",
+ "format": "characterruntime-conformance/1",
+ "group": "C14",
+ "id": "C14-character-size-zero",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"offset": 64, "op": "u16", "value": 0}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "A character frame of width 0 is refused"
+}

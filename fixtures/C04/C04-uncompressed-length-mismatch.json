@@ -1,0 +1,17 @@
+{
+ "expected": {"error": "image-length"},
+ "expectedSha256": "0c83e47b26cf559973610f92ec28c06e9ca55a308623004ae1699bce779d0dbd",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-uncompressed-length-mismatch",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "image": 0,
+  "mutations": [{"offset": 1541, "op": "u16", "value": 7}]
+ },
+ "kind": "image",
+ "label": "characterruntime",
+ "rules": ["ACS §7", "ACS §10"],
+ "title": "Uncompressed scanlines shorter than the padded size"
+}

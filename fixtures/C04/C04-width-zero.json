@@ -1,0 +1,17 @@
+{
+ "expected": {"error": "image-limit"},
+ "expectedSha256": "c8d8f9485a268682160c90b458eb3168d52b7f35a21cec6aab59711f8aecd235",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-width-zero",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "image": 0,
+  "mutations": [{"offset": 1539, "op": "u16", "value": 0}]
+ },
+ "kind": "image",
+ "label": "characterruntime",
+ "rules": ["ACS §7", "ACS §10"],
+ "title": "Width 0"
+}

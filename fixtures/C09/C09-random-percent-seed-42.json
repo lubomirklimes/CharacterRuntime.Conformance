@@ -1,0 +1,12 @@
+{
+ "expected": {"state": [803958421, 3184996902, 2993090819, 686809907], "values": [14, 88, 35, 70, 33, 22, 71, 31]},
+ "expectedSha256": "3f17a588050064092c018826adbe2912895081639212f545fa6fc3b0d09d8225",
+ "format": "characterruntime-conformance/1",
+ "group": "C9",
+ "id": "C09-random-percent-seed-42",
+ "input": {"draws": [100, 100, 100, 100, 100, 100, 100, 100], "seed": 42},
+ "kind": "random",
+ "label": "characterruntime",
+ "rules": ["RT §3"],
+ "title": "Random generator seed 42: eight percent samples"
+}

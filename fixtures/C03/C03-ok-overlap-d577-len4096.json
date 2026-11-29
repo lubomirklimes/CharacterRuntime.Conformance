@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 4686, "sha256": "440cb376a564a9ceacb7210eb17b982b503c58b1da86f335a43525c28e5931a7"},
+ "expectedSha256": "1d642da95fef1e2c4f75f81b5f95bce4cdd103804f11e734650f38960be13a85",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-overlap-d577-len4096",
+ "input": {
+  "modelSha256": "440cb376a564a9ceacb7210eb17b982b503c58b1da86f335a43525c28e5931a7",
+  "size": 4686,
+  "stream": "AHrQW0IgVSRa3xCViqGjAB1AifQMmaVqHC1mx26Qq2Ej3QV1tDDRWvaJDKga32pdQFODCqAnJiJEifUrGpNSg5StSECKVyhLWPDEQFKihDJYXBoFQaECXjVkCxigWmUpghtfYmDIOVPIkRQXFnSQQzGsSTYEAxrMY1KqWTBG4ZaAOxZJ1rNDqAK9wgCkhS9N8rhByHZBUzVunMzVw1FJ2iMKp/hIW8HhBi91aAZVk3VCQrt7JvZ0CvCi0C0VjNYp4DAhSAI7aIpJ4hPoHLk64kqFKgaLygVr1VQJgSPBh5h0LRh9c/PmmLIsk+qIS/InTZwXyZRE+lHikw4URMiZmEDgELpJXNCAYnYhhLgYnYq8cCTnxC5VqFykObBOGYtQGSoYQ4Vs0htg9HRtKjMMARxhCjZZk5CLCRofLxS9WReqhgUthrxAikDBGQ8+74jcuCPtFiNxm0K9MOQHU4JY1+JYAwLvDIFp6tR8C+HMDIcxtchMuKYE1adGECDMKJGOUoEEhZykMDalHhBp6UjEoQcE2whMH+BB8hEvHJobVpTZm5OAlRgBoGL4UsSq0o4BfhhkGGJil6FGuljNy5PGAR1QsIaRMKJm07EUO+Q8sncOCDN7hUhZuMJpQhd3BvA4Y4UBHDN1qlRMEcGmwRMGYBrNaWDAzIMxdNzBU2Mv3C5fnmIcKJIDGik30QB5aQYG1ot1DtDQCQLpAC1Cm8RRMbVDjQEKFehlgYDjyyQOZeo8Y3fLTZM08Qb9qOPnE5cysvL4SMJi2DtNaTzI0QANVJpAC7hVCGAPS4EQOqJR6AYFApQXtWgtm1Js1CQ2NxDhkjDAGjZQAV6ssODlhhtWWly0MmQkFgxLqsRoCuZ0APB//yfCG58tMJKM4nZp4f//////////"
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "An overlapping copy: distance 577, length 4096 (copied byte by byte)"
+}

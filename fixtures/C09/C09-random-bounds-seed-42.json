@@ -1,0 +1,12 @@
+{
+ "expected": {"state": [803958421, 3184996902, 2993090819, 686809907], "values": [0, 0, 2, 3, 3, 22, 271, 97082584]},
+ "expectedSha256": "106ac1dc62fd09ce5d0bcd0577f67f4567cbbf68eff59d92cbc264c3b87ee4a0",
+ "format": "characterruntime-conformance/1",
+ "group": "C9",
+ "id": "C09-random-bounds-seed-42",
+ "input": {"draws": [1, 2, 3, 7, 10, 100, 1000, 2147483647], "seed": 42},
+ "kind": "random",
+ "label": "characterruntime",
+ "rules": ["RT §3"],
+ "title": "Random generator seed 42: bounded integers 1, 2, 3, 7, 10, 100, 1000, 2^31-1 in sequence"
+}

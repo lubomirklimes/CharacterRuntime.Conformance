@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "compression"},
+ "expectedSha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-garbage-after-end-marker",
+ "input": {
+  "complete": true,
+  "size": 128,
+  "stream": "APRIyzMnXT0ihsyFoxKMW60mB8iUUzAEyKFMNgZFK1AB2QQTZ87wMTHryg97ni5Q6DPMVqo7g6S1caXD0B1tzTrtWWHU9B2suiUx8O0SJAaKwkEgF+RIlizRIAkzdaqIOGJTLqkJ+f//r///////"
+ },
+ "kind": "lz",
+ "label": "characterruntime",
+ "rules": ["ACS §8"],
+ "title": "Bits other than 1 after the end marker when a complete stream is required: refused"
+}

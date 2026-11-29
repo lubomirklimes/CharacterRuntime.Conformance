@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 18, "rgba": "640d2c2769c0d81fa06c17a44200666a4deaff267a78bcd95611b0f28a0ea8f3", "width": 22},
+ "expectedSha256": "e55c1c853b5a203a9e818b591ff694ab5e7686ab995f10d40eea50f2291382e0",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-acs15-frame",
+ "input": {"animation": "Show", "character": "acs15-fixture131", "characterSha256": "5145ac691e619526db84498842cd5e26b0e2ae5ce09950d1f62c334eed8e60e8", "frame": 1},
+ "kind": "frame",
+ "label": "characterruntime",
+ "rules": ["RT §8"],
+ "title": "ACS 1.5: one image per frame"
+}

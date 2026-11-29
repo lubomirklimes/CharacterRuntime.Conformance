@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "string-terminator"},
+ "expectedSha256": "d9dbd271f7d4ef80f0007b86e90a3b2d7f374665ceca81668ab692733b08bb73",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-string-terminator",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"hex": "4100", "offset": 7381, "op": "set"}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "A string without its NUL terminator"
+}

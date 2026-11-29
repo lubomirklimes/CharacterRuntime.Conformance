@@ -1,0 +1,69 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 500000,
+  "events": [
+   {"agent": "a", "kind": "wait", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "wait", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "b", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "b", "animation": 0, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "b", "animation": 0, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "b", "animation": 0, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "b", "animation": 0, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "b", "animation": 0, "frame": 2, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "b", "kind": "play", "request": 1, "t": 300000, "type": "request-completed"},
+   {"agent": "a", "kind": "wait", "request": 1, "t": 300000, "type": "request-completed"},
+   {"agent": "a", "animation": 1, "kind": "play", "request": 2, "t": 300000, "type": "request-started"},
+   {"agent": "a", "animation": 1, "cause": "animation", "frame": 0, "request": 2, "t": 300000, "type": "animation-started"},
+   {"agent": "a", "animation": 1, "frame": 0, "request": 2, "resting": false, "return": false, "t": 300000, "type": "frame"},
+   {"agent": "a", "animation": 1, "frame": 1, "request": 2, "resting": false, "return": false, "t": 400000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 500000, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": 1, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0},
+   "b": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 2, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 100000, "y": 0}
+  },
+  "frames": [
+   {"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "b", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 0, "visible": true, "x": 100000, "y": 0},
+   {"agent": "b", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 100000, "visible": true, "x": 100000, "y": 0},
+   {"agent": "b", "animation": 0, "blank": false, "frame": 2, "image": "0/2", "mouth": null, "t": 200000, "visible": true, "x": 100000, "y": 0},
+   {"agent": "a", "animation": 1, "blank": false, "frame": 1, "image": "1/1", "mouth": null, "t": 400000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {"1/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"},
+   "b": {
+    "0/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/2": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 300000, "id": 1, "kind": "wait", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 500000, "id": 2, "kind": "play", "reason": "completed", "started": 300000, "status": "completed"},
+   {"agent": "b", "code": null, "ended": 300000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "d845c6380a048db7b8ec907d8f704ff4f419dc0e4e3f9e94aa657ec4e48a6491",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-wait-cross-agent-reverse-order",
+ "input": {
+  "agents": [
+   {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a", "seed": 0, "visible": true},
+   {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "b", "seed": 0, "visible": true, "x": 100}
+  ],
+  "steps": [
+   {"agent": "b", "animation": "Greet", "op": "play"},
+   {"agent": "a", "op": "wait", "target": {"agent": "b", "request": 1}},
+   {"agent": "a", "animation": "Wave", "op": "play"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 100}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §4.4", "RT §17.2"],
+ "title": "Agent a waits for a request of agent b, which is advanced after it: the end is seen one tick later, at its logical time"
+}

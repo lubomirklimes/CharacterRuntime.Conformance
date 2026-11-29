@@ -1,0 +1,12 @@
+{
+ "expected": {"refusal": "mouth-image-out-of-range"},
+ "expectedSha256": "5df6cc82c874aeda3eb5cf475fb04fc0cd359d22a75f561cbada4bb9d1a26fb2",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-image-index-high-byte",
+ "input": {"animation": "Rest", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 2, "shape": 3},
+ "kind": "mouth",
+ "label": "verified-native",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "Byte +5 set: the image index is out of range"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 18, "rgba": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24", "width": 22},
+ "expectedSha256": "5c4d3d741b78143fcc77a8766198f85ac9f7612777ef8a2833508ddd77815cbb",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-acs15-blank-frame",
+ "input": {"animation": "Wave", "character": "acs15-fixture131", "characterSha256": "5145ac691e619526db84498842cd5e26b0e2ae5ce09950d1f62c334eed8e60e8", "frame": 1},
+ "kind": "frame",
+ "label": "characterruntime",
+ "rules": ["RT §8"],
+ "title": "ACS 1.5: a frame without an image"
+}

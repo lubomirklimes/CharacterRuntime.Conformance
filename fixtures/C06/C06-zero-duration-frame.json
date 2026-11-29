@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 20, "rgba": "37668b0d10cacb475538d27d386f7f6b7c4191d7a694c6d42b8754ba3be14ba8", "width": 24},
+ "expectedSha256": "d3ee2d4977f90ebe147ea40df47a72fb5bc51b347126ffa4d910f08e728e730e",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-zero-duration-frame",
+ "input": {"animation": "Layers", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 4},
+ "kind": "frame",
+ "label": "binary-fact",
+ "rules": ["RT §8"],
+ "title": "A zero-duration frame composes like any frame"
+}

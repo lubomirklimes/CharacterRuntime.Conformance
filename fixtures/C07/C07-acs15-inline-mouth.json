@@ -1,0 +1,18 @@
+{
+ "expected": {"height": 18, "image": 6, "replace": false, "rgba": "320a0ad587db3f452e3c4bc17c0639faa7caa6e99672a15d6887f020d7264191", "width": 22, "x": 8, "y": 11},
+ "expectedSha256": "e068662a80412f3e84a792d10f2ca71c5d1e5a29a0f3846f0d439bc1f36a63f8",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-acs15-inline-mouth",
+ "input": {
+  "animation": "Speak",
+  "character": "acs15-fixture131",
+  "characterSha256": "5145ac691e619526db84498842cd5e26b0e2ae5ce09950d1f62c334eed8e60e8",
+  "frame": 0,
+  "shape": 3
+ },
+ "kind": "mouth",
+ "label": "characterruntime",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "ACS 1.5: an inline mouth bitmap as overlay"
+}

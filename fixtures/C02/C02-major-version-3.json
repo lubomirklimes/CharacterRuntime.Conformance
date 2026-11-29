@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "unsupported-version"},
+ "expectedSha256": "684e2f8a5d7d01585d8a583f72fa4a46ea917aaed328d3cf1f0be08d5b0b74d6",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-major-version-3",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"offset": 38, "op": "u16", "value": 3}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "Header major version 3"
+}

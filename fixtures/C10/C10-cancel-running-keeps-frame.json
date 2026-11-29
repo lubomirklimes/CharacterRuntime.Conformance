@@ -1,0 +1,65 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "cancel", "result": true, "step": 2}],
+  "end": 950000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 19, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 19, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "kind": "play", "reason": "cancelled-by-caller", "request": 1, "t": 250000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 550000, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 2, "t": 550000, "type": "request-started"},
+   {"agent": "a", "animation": 19, "cause": "interrupt-exit", "frame": 1, "request": 2, "t": 550000, "type": "animation-started"},
+   {"agent": "a", "animation": 19, "frame": 1, "request": 2, "resting": false, "return": true, "t": 550000, "type": "frame"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 2, "t": 650000, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 2, "resting": false, "return": false, "t": 650000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 2, "resting": false, "return": false, "t": 750000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 2, "request": 2, "resting": false, "return": false, "t": 850000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 950000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 2, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 19, "blank": false, "frame": 0, "image": "19/0", "mouth": null, "t": 250000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 19, "blank": false, "frame": 1, "image": "19/1", "mouth": null, "t": 550000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 650000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 750000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 2, "image": "0/2", "mouth": null, "t": 850000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/2": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "19/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "19/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 250000, "id": 1, "kind": "play", "reason": "cancelled-by-caller", "started": 0, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 950000, "id": 2, "kind": "play", "reason": "completed", "started": 550000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "038dece10006ccbcc8b3ce7bda385575b0e9f3b6ee5a63e07c1064c4ebaad232",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-cancel-running-keeps-frame",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a", "seed": 0, "visible": true}],
+  "steps": [
+   {"animation": "Forever", "op": "play"},
+   {"ms": 250, "op": "advance"},
+   {"op": "cancel", "request": 1},
+   {"ms": 300, "op": "run", "step": 100},
+   {"animation": "Greet", "op": "play"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "verified-native",
+ "rules": ["RT §4.2", "RT §6"],
+ "title": "A stopped request completes at once, its frame stays, and its exit path plays inside the next animation request"
+}

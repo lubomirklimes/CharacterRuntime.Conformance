@@ -1,0 +1,62 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "cancel", "result": true, "step": 2}],
+  "end": 750000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 22, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 22, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 22, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "play", "reason": "cancelled-by-caller", "request": 1, "t": 250000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "hide", "request": 2, "t": 250000, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "hide", "request": 2, "t": 250000, "type": "request-started"},
+   {"agent": "a", "t": 250000, "type": "visibility", "value": "hidden"},
+   {"agent": "a", "kind": "hide", "request": 2, "t": 250000, "type": "request-completed"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 350000, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 3, "t": 350000, "type": "request-started"},
+   {"agent": "a", "animation": 22, "cause": "interrupt-exit", "frame": 2, "request": 3, "t": 350000, "type": "animation-started"},
+   {"agent": "a", "animation": 22, "frame": 2, "request": 3, "resting": false, "return": true, "t": 350000, "type": "frame"},
+   {"agent": "a", "animation": 22, "frame": 3, "request": 3, "resting": false, "return": true, "t": 450000, "type": "frame"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 3, "t": 550000, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 3, "resting": false, "return": false, "t": 550000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 3, "resting": false, "return": false, "t": 650000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 750000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 1, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "hidden", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 22, "blank": false, "frame": 0, "image": "22/0", "mouth": null, "t": 250000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 22, "blank": false, "frame": 0, "image": null, "mouth": null, "t": 350000, "visible": false, "x": 0, "y": 0},
+   {"agent": "a", "animation": 22, "blank": false, "frame": 2, "image": null, "mouth": null, "t": 350000, "visible": false, "x": 0, "y": 0},
+   {"agent": "a", "animation": 22, "blank": false, "frame": 3, "image": null, "mouth": null, "t": 450000, "visible": false, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": null, "mouth": null, "t": 550000, "visible": false, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": null, "mouth": null, "t": 650000, "visible": false, "x": 0, "y": 0}
+  ],
+  "images": {"a": {"22/0": "3fb4f488e05782098d9481e0d6d9325aa152afcd5eeb2037d68ad38b55b38170"}},
+  "requests": [
+   {"agent": "a", "code": null, "ended": 250000, "id": 1, "kind": "play", "reason": "cancelled-by-caller", "started": 0, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 250000, "id": 2, "kind": "hide", "reason": "completed", "started": 250000, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 750000, "id": 3, "kind": "play", "reason": "completed", "started": 350000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "e337a94d576586f2ebe296f377a38a12bdd2bdc4dcad575ab3b06695c44cde14",
+ "format": "characterruntime-conformance/1",
+ "group": "C11",
+ "id": "C11-exit-kept-by-fast-hide",
+ "input": {
+  "agents": [{"character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "id": "a", "seed": 0, "visible": true}],
+  "steps": [
+   {"animation": "ExitJump", "op": "play"},
+   {"ms": 250, "op": "advance"},
+   {"op": "cancel", "request": 1},
+   {"fast": true, "op": "hide"},
+   {"ms": 100, "op": "advance"},
+   {"animation": "RG", "op": "play"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "verified-native",
+ "rules": ["RT §6"],
+ "title": "A fast Hide has no animation: the exit path stays pending and plays inside the next Play (while hidden)"
+}

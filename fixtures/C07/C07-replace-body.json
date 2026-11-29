@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 20, "image": 4, "replace": true, "rgba": "50aeca7e19b4949c15b2e4828cf682be02b10b8fc2a788ab0389d351d535cd86", "width": 24, "x": 5, "y": 5},
+ "expectedSha256": "6ee08a248ae2d01915ff309ef8c4e9904cb808a399c9ea676de83a7060a13064",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-replace-body",
+ "input": {"animation": "Rest", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 1, "shape": 0},
+ "kind": "mouth",
+ "label": "verified-native",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "Replace Body: layer 0 is omitted, the overlay is drawn last"
+}

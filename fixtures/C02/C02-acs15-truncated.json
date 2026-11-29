@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "container"},
+ "expectedSha256": "7c30c21ebfd5651af68fea14bc78c06924db1958c01618545a3c71edcbb9feeb",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-acs15-truncated",
+ "input": {
+  "character": "acs15-plain131",
+  "characterSha256": "a9c8d69d8680405157477c80fb93ee4a431dc11b52953e271229087e810e0d19",
+  "mutations": [{"length": 700, "op": "truncate"}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS15 §7"],
+ "title": "An ACS 1.5 compound file cut to 700 bytes"
+}

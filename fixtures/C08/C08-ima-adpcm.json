@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 17, "frames": 1080, "pcm16": "3d3a836b25e1e601045e5197159dd4e05e203688f0b94536d9d50283d786a7f3", "sampleRate": 8000},
+ "expectedSha256": "0825d35efdab8bf66ea77519135d36bd6fe1a03abe4a3066314d7bd563e8d557",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-ima-adpcm",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "sound": 2},
+ "kind": "audio",
+ "label": "verified-native",
+ "rules": ["ACS §9"],
+ "title": "IMA ADPCM (format tag 0x11), mono"
+}

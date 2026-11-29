@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "palette"},
+ "expectedSha256": "ffd10d39503fbb86ca8e78212aae24512a87727f15178c06b94e04880a100fd3",
+ "format": "characterruntime-conformance/1",
+ "group": "C5",
+ "id": "C05-index-outside-palette",
+ "input": {"character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "image": 6},
+ "kind": "image",
+ "label": "characterruntime",
+ "rules": ["ACS §6", "ACS §10"],
+ "title": "A pixel index outside the palette: the image is undecodable"
+}

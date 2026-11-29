@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "compression"},
+ "expectedSha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-distance-before-start",
+ "input": {"size": 64, "stream": "AKoFsoCCiBA9YdjsMZWFxZhtYqLI6GGDjLUKoLK8U/XOUbxM7Zi8qpFiAJ9jiqwwqMZjTYZjEOq5tB8IW9Rjjeb//////////w=="},
+ "kind": "lz",
+ "label": "verified-native+characterruntime",
+ "rules": ["ACS §8"],
+ "title": "A back-reference before the start of the output: refused"
+}

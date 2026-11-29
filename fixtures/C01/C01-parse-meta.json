@@ -1,0 +1,105 @@
+{
+ "expected": {
+  "animations": [
+   {
+    "frames": [
+     {
+      "branches": [],
+      "exit": -1,
+      "layers": [[0, 1, 1]],
+      "mouths": [[0, 0, 1, 3, 4, 2, 1], [1, 0, 2, 3, 4, 2, 1], [2, 0, 1, 3, 4, 2, 1], [3, 0, 2, 3, 4, 2, 1], [4, 0, 1, 3, 4, 2, 1], [5, 0, 2, 3, 4, 2, 1], [6, 0, 1, 3, 4, 2, 1]],
+      "ms": 100,
+      "sound": -1
+     }
+    ],
+    "name": "RestPose",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "RESTPOSE",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {
+      "branches": [[0, 100]],
+      "exit": 1,
+      "layers": [[0, 1, 1]],
+      "mouths": [[0, 0, 1, 3, 4, 2, 1], [1, 0, 2, 3, 4, 2, 1], [2, 0, 1, 3, 4, 2, 1], [3, 0, 2, 3, 4, 2, 1], [4, 0, 1, 3, 4, 2, 1], [5, 0, 2, 3, 4, 2, 1], [6, 0, 1, 3, 4, 2, 1]],
+      "ms": 100,
+      "sound": -1
+     },
+     {"branches": [], "exit": -1, "layers": [[0, 1, 1]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Talk",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "TALK",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[0, 1, 1]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[0, 1, 1]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Greet",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "GREET",
+    "trailingBytes": 0
+   }
+  ],
+  "balloon": {
+   "backColor": 14811135,
+   "borderColor": 8388608,
+   "charsPerLine": 12,
+   "fontHeight": -13,
+   "fontName": "Tahoma",
+   "fontWeight": 700,
+   "foreColor": 0,
+   "lines": 2,
+   "unknownWord1": 0,
+   "unknownWord2": 1
+  },
+  "balloonMalformed": false,
+  "format": "acs2",
+  "guid": "a5b2c3d4-0000-4000-8000-00000000e7a0",
+  "headerWord": 2,
+  "height": 10,
+  "imageCount": 3,
+  "names": [
+   {"description": "Conformance metadata character", "extra": "extra", "language": 1033, "name": "Meta"},
+   {"description": "Příliš žluťoučký kůň", "extra": "", "language": 1029, "name": "Zkušební postava"}
+  ],
+  "palette": {"count": 5, "sha256": "5372d41e5941de2d756a18a8d38662113a060bf6437fdbab14f87fd69faaad6b"},
+  "retained": [
+   {"kind": "tts", "length": 79, "sha256": "df90618ce26a3859daaa760ebf77289b5fceb39ffb2c178b2aee573d9008373c"},
+   {"kind": "balloon", "length": 42, "sha256": "4c317fd54d7bb9f469dcfe1c2e024ea6879f6a0af59d190dda3e89119c5b7bad"},
+   {"kind": "icon", "length": 19, "sha256": "af587301b2d5731a16fe98eac642dd435f684b3471f7d78b4be82958a5b901e3"},
+   {"kind": "file-trailer", "length": 7, "sha256": "9875562a03b934332e71bf721fe80381a6cde230eefdecd4bd7c9c6f22383b43"}
+  ],
+  "soundCount": 0,
+  "states": [{"animations": ["Greet"], "name": "SHOWING"}, {"animations": ["Talk"], "name": "SPEAKING"}],
+  "style": 66080,
+  "transparentIndex": 3,
+  "tts": {
+   "engine": "ca141fd0-ac7f-11d1-97a3-0060082730ff",
+   "mode": "11111111-2222-3333-4444-555555555555",
+   "pitch": -1,
+   "speed": 150,
+   "voice": {"age": 30, "gender": 2, "language": 1029, "languageText": "Czech", "style": "Casual"}
+  },
+  "ttsMalformed": false,
+  "unavailable": [],
+  "version": [2, 1],
+  "width": 12
+ },
+ "expectedSha256": "7f06974700ff1ff9fa9017fea7c007d393edf4f3727a025d2784acb401c8dfe2",
+ "format": "characterruntime-conformance/1",
+ "group": "C1",
+ "id": "C01-parse-meta",
+ "input": {"character": "meta", "characterSha256": "8456a5f589ac1ab23d5ca4b00ab167ea687fc199f8a7912e65ee041337a87725"},
+ "kind": "parse",
+ "label": "binary-fact",
+ "rules": ["ACS §2–§7", "ACS §11"],
+ "title": "ACS 2.1: TTS block, balloon block, icon, two localized names, non-zero key index, file trailer"
+}

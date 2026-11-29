@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "bounds"},
+ "expectedSha256": "79bea3b48b5d77b10b4da047d0e00c922db8c4eccf0a5709eeb487ea250220d5",
+ "format": "characterruntime-conformance/1",
+ "group": "C14",
+ "id": "C14-frame-count-over-block",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"offset": 443, "op": "u16", "value": 60000}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "A frame count larger than the animation block"
+}

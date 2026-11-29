@@ -1,0 +1,122 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 850000,
+  "events": [
+   {"agent": "a", "kind": "move", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 6, "kind": "move", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 6, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "duration": 100000, "from": [100000, 100000], "request": 1, "t": 0, "to": [0, 100000], "type": "move-started"},
+   {"agent": "a", "animation": 6, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "move", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "move", "request": 3, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "move", "request": 4, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 6, "cause": "release-exit", "frame": 1, "request": 1, "t": 100000, "type": "animation-started"},
+   {"agent": "a", "animation": 6, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "completed": true, "position": [0, 100000], "request": 1, "t": 200000, "type": "move-ended"},
+   {"agent": "a", "kind": "move", "request": 1, "t": 200000, "type": "request-completed"},
+   {"agent": "a", "animation": 8, "kind": "move", "request": 2, "t": 200000, "type": "request-started"},
+   {"agent": "a", "animation": 8, "cause": "animation", "frame": 0, "request": 2, "t": 200000, "type": "animation-started"},
+   {"agent": "a", "duration": 100000, "from": [0, 100000], "request": 2, "t": 200000, "to": [0, 200000], "type": "move-started"},
+   {"agent": "a", "animation": 8, "frame": 0, "request": 2, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "animation": 8, "cause": "release-exit", "frame": 1, "request": 2, "t": 300000, "type": "animation-started"},
+   {"agent": "a", "animation": 8, "frame": 1, "request": 2, "resting": false, "return": false, "t": 300000, "type": "frame"},
+   {"agent": "a", "completed": true, "position": [0, 200000], "request": 2, "t": 400000, "type": "move-ended"},
+   {"agent": "a", "kind": "move", "request": 2, "t": 400000, "type": "request-completed"},
+   {"agent": "a", "animation": 7, "kind": "move", "request": 3, "t": 400000, "type": "request-started"},
+   {"agent": "a", "animation": 7, "cause": "animation", "frame": 0, "request": 3, "t": 400000, "type": "animation-started"},
+   {"agent": "a", "duration": 100000, "from": [0, 200000], "request": 3, "t": 400000, "to": [0, 100000], "type": "move-started"},
+   {"agent": "a", "animation": 7, "frame": 0, "request": 3, "resting": false, "return": false, "t": 400000, "type": "frame"},
+   {"agent": "a", "animation": 7, "cause": "release-exit", "frame": 1, "request": 3, "t": 500000, "type": "animation-started"},
+   {"agent": "a", "animation": 7, "frame": 1, "request": 3, "resting": false, "return": false, "t": 500000, "type": "frame"},
+   {"agent": "a", "completed": true, "position": [0, 100000], "request": 3, "t": 600000, "type": "move-ended"},
+   {"agent": "a", "kind": "move", "request": 3, "t": 600000, "type": "request-completed"},
+   {"agent": "a", "animation": 5, "kind": "move", "request": 4, "t": 600000, "type": "request-started"},
+   {"agent": "a", "animation": 5, "cause": "animation", "frame": 0, "request": 4, "t": 600000, "type": "animation-started"},
+   {"agent": "a", "duration": 141421, "from": [0, 100000], "request": 4, "t": 600000, "to": [100000, 200000], "type": "move-started"},
+   {"agent": "a", "animation": 5, "frame": 0, "request": 4, "resting": false, "return": false, "t": 600000, "type": "frame"},
+   {"agent": "a", "animation": 5, "frame": 0, "request": 4, "resting": false, "return": false, "t": 700000, "type": "frame"},
+   {"agent": "a", "animation": 5, "cause": "release-exit", "frame": 1, "request": 4, "t": 741421, "type": "animation-started"},
+   {"agent": "a", "animation": 5, "frame": 1, "request": 4, "resting": false, "return": false, "t": 741421, "type": "frame"},
+   {"agent": "a", "completed": true, "position": [100000, 200000], "request": 4, "t": 841421, "type": "move-ended"},
+   {"agent": "a", "kind": "move", "request": 4, "t": 841421, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {
+    "active": null,
+    "animation": 5,
+    "balloon": false,
+    "blank": false,
+    "frame": 1,
+    "idleLevel": 1,
+    "paused": false,
+    "queued": 0,
+    "visibility": "visible",
+    "x": 100000,
+    "y": 200000
+   }
+  },
+  "frames": [
+   {"agent": "a", "animation": 6, "blank": false, "frame": 0, "image": "6/0", "mouth": null, "t": 0, "visible": true, "x": 100000, "y": 100000},
+   {"agent": "a", "animation": 6, "blank": false, "frame": 0, "image": "6/0", "mouth": null, "t": 50000, "visible": true, "x": 50000, "y": 100000},
+   {"agent": "a", "animation": 6, "blank": false, "frame": 1, "image": "6/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 100000},
+   {"agent": "a", "animation": 8, "blank": false, "frame": 0, "image": "8/0", "mouth": null, "t": 200000, "visible": true, "x": 0, "y": 100000},
+   {"agent": "a", "animation": 8, "blank": false, "frame": 0, "image": "8/0", "mouth": null, "t": 250000, "visible": true, "x": 0, "y": 150000},
+   {"agent": "a", "animation": 8, "blank": false, "frame": 1, "image": "8/1", "mouth": null, "t": 300000, "visible": true, "x": 0, "y": 200000},
+   {"agent": "a", "animation": 7, "blank": false, "frame": 0, "image": "7/0", "mouth": null, "t": 400000, "visible": true, "x": 0, "y": 200000},
+   {"agent": "a", "animation": 7, "blank": false, "frame": 0, "image": "7/0", "mouth": null, "t": 450000, "visible": true, "x": 0, "y": 150000},
+   {"agent": "a", "animation": 7, "blank": false, "frame": 1, "image": "7/1", "mouth": null, "t": 500000, "visible": true, "x": 0, "y": 100000},
+   {"agent": "a", "animation": 5, "blank": false, "frame": 0, "image": "5/0", "mouth": null, "t": 600000, "visible": true, "x": 0, "y": 100000},
+   {"agent": "a", "animation": 5, "blank": false, "frame": 0, "image": "5/0", "mouth": null, "t": 650000, "visible": true, "x": 35355, "y": 135355},
+   {"agent": "a", "animation": 5, "blank": false, "frame": 0, "image": "5/0", "mouth": null, "t": 700000, "visible": true, "x": 70711, "y": 170711},
+   {"agent": "a", "animation": 5, "blank": false, "frame": 1, "image": "5/1", "mouth": null, "t": 750000, "visible": true, "x": 100000, "y": 200000}
+  ],
+  "images": {
+   "a": {
+    "5/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "5/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "6/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "6/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "7/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "7/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "8/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "8/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 200000, "id": 1, "kind": "move", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 400000, "id": 2, "kind": "move", "reason": "completed", "started": 200000, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 600000, "id": 3, "kind": "move", "reason": "completed", "started": 400000, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 841421, "id": 4, "kind": "move", "reason": "completed", "started": 600000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "614e59adb9cc4af4fa7d9d23f376bfcb5f9e69e2e06a3ab3676c01e656f876f2",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-move-directions",
+ "input": {
+  "agents": [
+   {
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true,
+    "x": 100,
+    "y": 100
+   }
+  ],
+  "steps": [
+   {"op": "moveTo", "speed": 1000, "x": 0, "y": 100},
+   {"op": "moveTo", "speed": 1000, "x": 0, "y": 200},
+   {"op": "moveTo", "speed": 1000, "x": 0, "y": 100},
+   {"op": "moveTo", "speed": 1000, "x": 100, "y": 200},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §13.2"],
+ "title": "Left, down and up moves choose MovingRight, MovingDown, MovingUp; a diagonal tie is horizontal"
+}

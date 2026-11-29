@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 20, "image": 4, "replace": false, "rgba": "1e157a13cbab15043396ee828750da92c7cf17f9a852ae7c5d62126a55527b3c", "width": 24, "x": 12, "y": 7},
+ "expectedSha256": "c4ef0415e027edf345349fd11171b949f78caa214bd606e5434429d47704ab0e",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-overlay-shape-6",
+ "input": {"animation": "Rest", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 0, "shape": 6},
+ "kind": "mouth",
+ "label": "verified-native",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "Mouth shape 6 drawn last, in front of every layer"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 17, "frames": 9, "pcm16": "8492cc940ef6ef81c01f2d02787d2f00bf2e7fb748c76e2aae36e67d55950e79", "sampleRate": 8000},
+ "expectedSha256": "03ae2df0c836faf85b2e5b841de5418f99fdf52b8e7c3d0c28eeba33d5587737",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-ima-adpcm-partial-block",
+ "input": {"wave": "UklGRjYAAABXQVZFZm10IBQAAAARAAEAQB8AAKAPAAAIAAQAAgAJAGRhdGENAAAAAAAAAAcQMlQFAAMAAQA="},
+ "kind": "audio",
+ "label": "verified-native",
+ "rules": ["ACS §9"],
+ "title": "IMA ADPCM: a trailing partial block is ignored"
+}

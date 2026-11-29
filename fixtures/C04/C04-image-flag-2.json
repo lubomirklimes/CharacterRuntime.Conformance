@@ -1,0 +1,17 @@
+{
+ "expected": {"error": "unsupported-image"},
+ "expectedSha256": "3fba101ce0049787739c9d7f0edc028d6c9b208bfd171175d2cc9d46a4016f91",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-image-flag-2",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "image": 0,
+  "mutations": [{"hex": "02", "offset": 1538, "op": "set"}]
+ },
+ "kind": "image",
+ "label": "verified-native",
+ "rules": ["ACS §7", "ACS §10"],
+ "title": "Image flag 2: undecodable (Microsoft Agent 6.1 draws nothing)"
+}

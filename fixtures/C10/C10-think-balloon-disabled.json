@@ -1,0 +1,43 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1200000,
+  "events": [
+   {"agent": "a", "kind": "think", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "think", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "duration": 1200000, "lipSync": "none", "request": 1, "t": 0, "text": "One two", "type": "speech-started", "voice": null},
+   {"agent": "a", "length": 3, "request": 1, "start": 0, "t": 0, "type": "speech-word", "word": 0},
+   {"agent": "a", "length": 3, "request": 1, "start": 4, "t": 255000, "type": "speech-word", "word": 1},
+   {"agent": "a", "completed": true, "request": 1, "t": 1200000, "type": "speech-ended"},
+   {"agent": "a", "kind": "think", "request": 1, "t": 1200000, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [{"agent": "a", "code": null, "ended": 1200000, "id": 1, "kind": "think", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "cc6b52a1a847ddc72d36c375c37562060cf32c775cc4b631e20d951b0502157e",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-think-balloon-disabled",
+ "input": {
+  "agents": [
+   {
+    "balloon": false,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [{"op": "think", "text": "One two"}, {"maxMs": 30000, "op": "runUntilIdle", "step": 100}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §14.1"],
+ "title": "With balloons off Think is paced and shows nothing"
+}

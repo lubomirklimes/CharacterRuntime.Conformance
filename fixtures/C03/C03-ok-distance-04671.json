@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 5018, "sha256": "afe91adbcb2eabe3da17ddd7f4588a34c219cdd571313df76960839bba03b263"},
+ "expectedSha256": "982e0c2d2c41e4e167425d9e665326a871f849c44d18ccbb73d9cb85e2956dbd",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-distance-04671",
+ "input": {
+  "modelSha256": "afe91adbcb2eabe3da17ddd7f4588a34c219cdd571313df76960839bba03b263",
+  "size": 5018,
+  "stream": "AIiU8MJMyItBgNa4EWDjw5Uk8/4cCMSIBRwqM5YQCJFDghdrbjQs63Luz6hP1UABMtOgl6kB1fJBOUdvm6pkvl4lwMQO1hl3VnAUAXPhCaIMoHqB6FDpgwA9eNg0eWKPQZptOIJhatZkmK0mHyhxcTfCkp4r7RgJwMVKmAZp6shcuRNJgQceT4j8WHEA2SgLN+YlaoAC3RVwTTaNGpXjQjICCkzsyBKlE687kVQYKMMO1SZd64CMoFQlw5dz5e6ZYvTuRy4BnpIcY9dIBp8VvEpwUSWASBEitfIZY5IECRBuuLBwSAKqwRZWIIJ9YMao3BQXp05NMVUCyoYaZsLp8CPjCzJD8HgJuVGqG7x1db61mXBjy50DnQSw2gTi3CMV7lRAQQKFW6QY8LRlgLVNRC9mAiCg+7QrH7Ebr8iwwOXhFwxxoYx8KlXF0ZcyNGaQuTItHwxKp4RgiuSkDTsjdxjZ4pQu3LkyEhDlMyasSitnV2xAOoNOyKcTjcqZ2VCj1zMwEEikilIgToc5JiJIoJREUjMutKxpeoMCCRQwkag1gRDJRbUB57ZA+xXoEgECqgL48QMm2A9R95SpSsPLQj5Ut0ZVcHMPSoUJfsZE2rBAhKxU98D1YtEhCKBUOeJpqzXFxSsfIx6BmPRtVzUetdCE8AGoVqZFkebF6jWHkqc8l7zlyZdhFQlKlU5VU0AMx6x0HpQkMWdGGaVFX5Y46qCHWghxJIYpwLSp1icpOVZUo5Gry7k9wG592LQokJQfm7RdO1cnA5E4NdgAK2YgkqdbmnDUCqCn15FEx+jtsECm0ChH+aj5UgQCgQJEzCxgmAQiSwo/vNqAK1fuzZcE6qapUFAIwzhyIqT4QlGBThs0wB7dMMfrmrpcpk79qdVlBYo/BEAUyhcCXwQdJqDVQPKJBzxdOyaREGFGxrMJ3pjc0yXPzY4lArzVIQYrkroECrQRIrYlQKwi6zBgOmfjzRxOsIx8QHaCQzVKQ5ixyFEPEhNGPHKIsqPhggxmwjJ8+IXPwq0hXyqgugdmCAEWfD5wgpJ9FvB//78i+HOd/z9AZYABeQ9SVTLwiVmvKGH+lJKj7hGDS6II2alRjoarcWm8/v//////////"
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "Match at distance 4671 (class 3)"
+}

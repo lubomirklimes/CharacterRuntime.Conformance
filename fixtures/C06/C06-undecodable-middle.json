@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 20, "rgba": "4d3a9c8fc7f0bbdf853f4b681871526460a4e4056e6b5711f427d9f39ece45bc", "width": 24},
+ "expectedSha256": "2dcf7ac5c28ab046fd79dcb0f306f5cfbcda23b093d4da679363705d1c9ded86",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-undecodable-middle",
+ "input": {"animation": "Layers", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 3},
+ "kind": "frame",
+ "label": "characterruntime",
+ "rules": ["RT §8"],
+ "title": "An undecodable image between two layers: it and the layers in front of it are not drawn"
+}

@@ -1,0 +1,45 @@
+{
+ "expected": {
+  "audio": [
+   {
+    "agent": "a",
+    "channel": "effects",
+    "duration": 250000,
+    "offset": 0,
+    "op": "play",
+    "pcm16": "fc19b1997119425765295aeab72d76faa6927d4f83985d328c26f20468d6cc76",
+    "t": 0
+   }
+  ],
+  "calls": [],
+  "end": 300000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 18, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 18, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 18, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 18, "frame": 0, "request": 1, "sound": 0, "t": 0, "type": "sound-cue"},
+   {"agent": "a", "animation": 18, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 250000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 18, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "hidden", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 18, "blank": false, "frame": 0, "image": null, "mouth": null, "t": 0, "visible": false, "x": 0, "y": 0},
+   {"agent": "a", "animation": 18, "blank": false, "frame": 1, "image": null, "mouth": null, "t": 100000, "visible": false, "x": 0, "y": 0}
+  ],
+  "images": {},
+  "requests": [{"agent": "a", "code": null, "ended": 250000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "99ce406632552fee3bfafd51f3a6fbb3e8b44da2fd952f4a163b7a4b949d55d8",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-play-while-hidden",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a", "seed": 0, "visible": false}],
+  "steps": [{"animation": "Chime", "op": "play"}, {"maxMs": 30000, "op": "runUntilIdle", "step": 100}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §10"],
+ "title": "A hidden agent processes requests normally; nothing is presented"
+}

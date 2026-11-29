@@ -1,0 +1,53 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "stopAll", "result": 2, "step": 4}],
+  "end": 200000,
+  "events": [
+   {"agent": "a", "kind": "show", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 2, "kind": "show", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 2, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "t": 0, "type": "visibility", "value": "showing"},
+   {"agent": "a", "animation": 2, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "think", "request": 3, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "play", "reason": "stopped", "request": 2, "t": 50000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "think", "reason": "stopped", "request": 3, "t": 50000, "type": "request-cancelled"},
+   {"agent": "a", "animation": 2, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "t": 200000, "type": "visibility", "value": "visible"},
+   {"agent": "a", "kind": "show", "request": 1, "t": 200000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 2, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 2, "blank": false, "frame": 0, "image": "2/0", "mouth": null, "t": 50000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 2, "blank": false, "frame": 1, "image": "2/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {"2/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1", "2/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 200000, "id": 1, "kind": "show", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 50000, "id": 2, "kind": "play", "reason": "stopped", "started": null, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 50000, "id": 3, "kind": "think", "reason": "stopped", "started": null, "status": "cancelled"}
+  ]
+ },
+ "expectedSha256": "63ff44663db4a2a00a80597187a71e849fa86fbaa421fc574c8958afbce10b9e",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-stopall-default-keeps-show",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a", "seed": 0, "visible": false}],
+  "steps": [
+   {"op": "show"},
+   {"animation": "Greet", "op": "play"},
+   {"op": "think", "text": "x"},
+   {"ms": 50, "op": "advance"},
+   {"op": "stopAll"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §4.2"],
+ "title": "StopAll() stops everything except Show and Hide"
+}

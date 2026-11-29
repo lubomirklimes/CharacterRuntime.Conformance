@@ -1,0 +1,31 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 100000,
+  "events": [
+   {"agent": "a", "kind": "state", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "request": 1, "state": "Greeting", "t": 0, "type": "state-requested"},
+   {"agent": "a", "animation": 1, "kind": "state", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 1, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 1, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "state", "request": 1, "t": 100000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 1, "balloon": false, "blank": false, "frame": 0, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [{"agent": "a", "animation": 1, "blank": false, "frame": 0, "image": "1/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}],
+  "images": {"a": {"1/0": "267bd4280f38ef64458af11b8a6099559fb6d7455d8dc7079e2be0da0a13dadd"}},
+  "requests": [{"agent": "a", "code": null, "ended": 100000, "id": 1, "kind": "state", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "3b520679b3d20881197b81bbffbfc33c4e2325430b8d871bf77067ed9961f89a",
+ "format": "characterruntime-conformance/1",
+ "group": "C12",
+ "id": "C12-state-name-lookup-first-match",
+ "input": {
+  "agents": [{"character": "state-case", "characterSha256": "bcb636f5a95feffd00ad580a76722b3f120156592e60eff303ec37d681b4d43b", "id": "a", "seed": 0, "visible": true}],
+  "steps": [{"op": "playState", "state": "greeting"}, {"maxMs": 30000, "op": "runUntilIdle", "step": 100}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §11", "ACS §3"],
+ "title": "A state name is looked up without regard to case: the first matching state in file order is used"
+}

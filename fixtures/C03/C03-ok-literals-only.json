@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 64, "sha256": "1c7475fe6dcb43f020dc7aee2fd62ab36153e07c63a61b04903bd2280cd75520"},
+ "expectedSha256": "302e693a0449a13a970d70a3c844512cbb01e2410ed99d6794ca934b6c1ae65c",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-literals-only",
+ "input": {
+  "modelSha256": "1c7475fe6dcb43f020dc7aee2fd62ab36153e07c63a61b04903bd2280cd75520",
+  "size": 64,
+  "stream": "AO5ECbIEgZdFNK7Y2DHghSxmSEr96LBJSRlwEZYgeKJm3QVg3O5dUmSITI5G3drNe7XDzIFH3/LMEUIsiawG0TKEyeVhSL11Wv//////////"
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "Literals only"
+}

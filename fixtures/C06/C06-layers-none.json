@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 20, "rgba": "155e437b946ac82ae591ff382b8d19efda9397b2282672dbabd91ec31ce8a651", "width": 24},
+ "expectedSha256": "296dbf814daf5c512261dd2e62cc1994494db03426d6882f6d570f36ae610375",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-layers-none",
+ "input": {"animation": "Layers", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 1},
+ "kind": "frame",
+ "label": "characterruntime",
+ "rules": ["RT §8"],
+ "title": "A frame without layers composes to a transparent canvas"
+}

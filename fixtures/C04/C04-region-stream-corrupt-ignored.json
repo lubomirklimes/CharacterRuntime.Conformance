@@ -1,0 +1,22 @@
+{
+ "expected": {
+  "height": 5,
+  "indices": "5ebd81823247dafa964b2110a6d1ee1fb23b9118b5ed40bc20938c81f624e994",
+  "rgba": "71c6ff653d8a74d5645041d6ab7c6ac63e05e4bb3a0b7cdf6c905c37060dbe59",
+  "width": 6
+ },
+ "expectedSha256": "05713a4d63369ab3faf5b55326cc65a750977ecb3b30efb3e24ad58ae0e15af3",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-region-stream-corrupt-ignored",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "image": 1,
+  "mutations": [{"hex": "01", "offset": 1641, "op": "set"}]
+ },
+ "kind": "image",
+ "label": "characterruntime",
+ "rules": ["ACS §7", "ACS §10"],
+ "title": "A corrupt region stream (first byte 1) is not an error: regions are not used"
+}

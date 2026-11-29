@@ -1,0 +1,17 @@
+{
+ "expected": {"error": "compression"},
+ "expectedSha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-lz-corrupt",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "image": 4,
+  "mutations": [{"hex": "01", "offset": 1765, "op": "set"}]
+ },
+ "kind": "image",
+ "label": "verified-native+characterruntime",
+ "rules": ["ACS §7", "ACS §10"],
+ "title": "A corrupt LZ payload (header byte 1)"
+}

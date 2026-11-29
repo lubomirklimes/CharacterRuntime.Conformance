@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "image-index"},
+ "expectedSha256": "e0bd87effff0dfcbb38ea489326e00e9edca67a5ae7f018853e496f245cd322b",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-image-index-out-of-range",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "image": 7},
+ "kind": "image",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "An image index beyond the image count"
+}

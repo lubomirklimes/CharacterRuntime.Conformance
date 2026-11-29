@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 20, "rgba": "6f31b4ed17574ed827d5603da8bc516d2e44ac14d634565ede10d81d265829fd", "width": 24},
+ "expectedSha256": "807dbd5f7fe7bd45c5cda88581d976247c2ebfa91a26062d65f5ddf001b9109d",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-layers-clipped",
+ "input": {"animation": "Layers", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 2},
+ "kind": "frame",
+ "label": "binary-fact",
+ "rules": ["RT §8"],
+ "title": "Layers partly outside the canvas are clipped (negative and overflowing offsets)"
+}

@@ -1,0 +1,18 @@
+{
+ "expected": {"error": "unsupported-region"},
+ "expectedSha256": "1566161e5c7d611549b6ea1376287ba520b905534ba5c342d6e4c77b8e166a03",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-layer-region-envelope-error",
+ "input": {
+  "animation": "Layers",
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "frame": 0,
+  "mutations": [{"offset": 7607, "op": "u32", "value": 112}]
+ },
+ "kind": "frame",
+ "label": "characterruntime",
+ "rules": ["RT §8", "ACS §7"],
+ "title": "A layer whose image has a bad region envelope: the frame is not composed (unsupported-region is not an undecodable-image code)"
+}

@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "unsupported-format"},
+ "expectedSha256": "aa2b695a3bef36fba17fd4375dd216bdefb38783769d2a6d82b53e95bd5a106e",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-acf-signature",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"hex": "c4abcdab", "offset": 0, "op": "set"}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "The ACF signature C4 AB CD AB"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"refusal": "mouth-image-out-of-range"},
+ "expectedSha256": "5df6cc82c874aeda3eb5cf475fb04fc0cd359d22a75f561cbada4bb9d1a26fb2",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-image-out-of-range",
+ "input": {"animation": "Mouthy", "character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "frame": 1, "shape": 0},
+ "kind": "mouth",
+ "label": "verified-native",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "A record whose image index is not below the image count is not drawn"
+}

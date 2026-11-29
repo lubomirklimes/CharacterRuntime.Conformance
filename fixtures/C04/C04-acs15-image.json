@@ -1,0 +1,17 @@
+{
+ "expected": {
+  "height": 18,
+  "indices": "7d18d68b97b9a97663d8f9c0d80feea99672335bedc3b6bd393e8531f5035ce4",
+  "rgba": "2dd1db25f5918351d87dc0194d8594b7824eafc7224266fcb57bfcd53b2bf247",
+  "width": 22
+ },
+ "expectedSha256": "f69eb6fc64176bc73f78cbe0c0e1a5267416e1e66a8042e6dca079e7cefd2626",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-acs15-image",
+ "input": {"character": "acs15-fixture131", "characterSha256": "5145ac691e619526db84498842cd5e26b0e2ae5ce09950d1f62c334eed8e60e8", "image": 0},
+ "kind": "image",
+ "label": "characterruntime",
+ "rules": ["ACS15 §6"],
+ "title": "ACS 1.5: a full-frame image (uncompressed inside its LZ stream)"
+}

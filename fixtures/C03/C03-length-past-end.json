@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "compression"},
+ "expectedSha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-length-past-end",
+ "input": {"size": 100, "stream": "AILMAWUrSL1T4dDd2oIui7wWmyq0YZIlWDBTpDZJYQasG6sm4XpMqgCEkDIbT3w1S7AFkypWZOoQlXzy//////////8="},
+ "kind": "lz",
+ "label": "verified-native+characterruntime",
+ "rules": ["ACS §8"],
+ "title": "A match longer than the room left: refused (no partial copy)"
+}

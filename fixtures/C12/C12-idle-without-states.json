@@ -1,0 +1,35 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 9000000,
+  "events": [],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 1000000, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": []
+ },
+ "expectedSha256": "f35d869bdcc147d44939e03c2e02aab6733dcc854a03ec9a2a5e1736b0b8731c",
+ "format": "characterruntime-conformance/1",
+ "group": "C12",
+ "id": "C12-idle-without-states",
+ "input": {
+  "agents": [
+   {
+    "character": "runtime-nostates",
+    "characterSha256": "6b3a3d0bea65aaa45e7fba76c7d86e92539d18ed175be6e0f429d471bdd68f2e",
+    "id": "a",
+    "idle": true,
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [{"ms": 9000, "op": "run", "step": 1000}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §12"],
+ "title": "A character without idle states never idles"
+}

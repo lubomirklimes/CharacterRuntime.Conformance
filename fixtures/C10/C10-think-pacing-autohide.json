@@ -1,0 +1,161 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 3400000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "think", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 2, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 300000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "think", "request": 2, "t": 300000, "type": "request-started"},
+   {"agent": "a", "duration": 1455000, "lipSync": "none", "request": 2, "t": 300000, "text": "One two three four five", "type": "speech-started", "voice": null},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 2,
+    "revealed": 0,
+    "t": 300000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two three four five"]
+   },
+   {"agent": "a", "length": 3, "request": 2, "start": 0, "t": 300000, "type": "speech-word", "word": 0},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 2,
+    "revealed": 3,
+    "t": 300000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two three four five"]
+   },
+   {"agent": "a", "length": 3, "request": 2, "start": 4, "t": 555000, "type": "speech-word", "word": 1},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 2,
+    "revealed": 7,
+    "t": 555000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two three four five"]
+   },
+   {"agent": "a", "length": 5, "request": 2, "start": 8, "t": 810000, "type": "speech-word", "word": 2},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 2,
+    "revealed": 13,
+    "t": 810000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two three four five"]
+   },
+   {"agent": "a", "length": 4, "request": 2, "start": 14, "t": 1155000, "type": "speech-word", "word": 3},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 2,
+    "revealed": 18,
+    "t": 1155000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two three four five"]
+   },
+   {"agent": "a", "length": 4, "request": 2, "start": 19, "t": 1455000, "type": "speech-word", "word": 4},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 2,
+    "revealed": 23,
+    "t": 1455000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two three four five"]
+   },
+   {"agent": "a", "completed": true, "request": 2, "t": 1755000, "type": "speech-ended"},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": true,
+    "kind": "thought",
+    "lines": 1,
+    "request": 2,
+    "revealed": 23,
+    "t": 1755000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two three four five"]
+   },
+   {"agent": "a", "kind": "think", "request": 2, "t": 1755000, "type": "request-completed"},
+   {"agent": "a", "t": 3255000, "type": "balloon", "visible": false}
+  ],
+  "final": {"a": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 2, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 2, "image": "0/2", "mouth": null, "t": 200000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/2": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 300000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 1755000, "id": 2, "kind": "think", "reason": "completed", "started": 300000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "7f36db9bc4d032d6814d66ab543215e04860b688a650c78f1973f5437e784e57",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-think-pacing-autohide",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [
+   {"animation": "Greet", "op": "play"},
+   {"op": "think", "text": "One two three four five"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50},
+   {"ms": 1600, "op": "run", "step": 100}
+  ]
+ },
+ "kind": "script",
+ "label": "verified-native+characterruntime",
+ "rules": ["RT §14.1", "RT §14.4"],
+ "title": "Think: thought balloon, words revealed by reading-time pacing, at least 1,200 ms, hidden 1,500 ms after completion"
+}

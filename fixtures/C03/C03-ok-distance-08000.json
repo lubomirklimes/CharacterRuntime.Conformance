@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 8347, "sha256": "0659c08020bfbae874996b4216d6404be5cb7d1fe30a9793261b1f57a30d15e5"},
+ "expectedSha256": "44edfd94189063a76db84a2f7347d37e75e933da7f88687e5401d048ad3301a7",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-distance-08000",
+ "input": {
+  "modelSha256": "0659c08020bfbae874996b4216d6404be5cb7d1fe30a9793261b1f57a30d15e5",
+  "size": 8347,
+  "stream": "AISYCtRhk7YOi0ItixQhVbx5WiztUTZgnqdrZIaVOpWIWggfi2CVW4QHFTAldgKIGRXPRhIZzwSBcSUoUh8dvcy10fTgl7gbEzysgmfDSp9apOjQeBQqGhwnJUYkU2ILTAk+yzTIitCsXZodAizhMoNnSbFUUbCN4nVrHhIQobyc2DVDxhUvdH6J0uGsCrg7xCQVOsIuRjcLrFpZouIn0pkGWD7RKCKNU6teqYD9IuDkijYJu0hgccFOihcT29Qx2sOrHgc4bEYgGReiTbQyzxzEm5VNExJ1jcL4yMMp2KZjx/bAijPEmx8bs15YkofH2ClpsGIIi1chwyVABeb04FEBDKAJDgiIWgKjG6QvhBh0iLAgn68LoLgMyxJI1h9Dhp7QA0UiEQ4mMqwJ8vbKlRIPT3rNegMH1Sw7ht6NmuIuAbNFmCoE0xOL241yw8I5ageLUpdUgiysmIYMyoA+q1C8y0PnwY1LRLSJQQCHi5NUhWb8shBGHrAXpKBogJLl3aYhM3IlSWPhlQpYYt4Ri6PkSxRv95xlKVEskzMG7HLcGDYGAxZHMlqhMeXgSopGM1KdgcFniB8utITV4AbDFKs59QqRYJTBXbc3TSBhwhBt2iwSLQ5JeNUkCpN0F66EKzHGmAgWW9wMMVEICItZ7x5deOItmINo8XQNcfeByJVj2eYM6tAmAgpy6vh4QTRCVSQUpG5QUAJIQ5gmkxBxqQfOV4MjwKTFM6WNxKww9F7cQSSIRT5S+GjNAFMslDNFlrZgY4DrCC0r3RjYATcDUB9ExwjVsOKKS4dYZir14TML3SoPRLBdmnYpWZ5kVuYhCnKMQ4cbkqJMcPWNhTIvflQcAlYJ0KQDiOCBijeOQbE/pAyc62FExCEkkiZJMBCFzpEYE4xh4zTK1ItAOBhJo8BtDyktpTod80FunqgNG/yY0YXnRTFMGrYxSaUtDiwuPriVMCQKEZl3HCipUyUJVS0ShGgISTQJUiN0JUixiEFpDJMbLvSUmMDiEJVs+K4NEKPGmDwrMlTIQpNOQThz705VQRBzBPB//78U+L/X/j8D3HGDZUEBhwotjkiCEqRHnEoFcDkh5AxfmXjLmtzBdWGeJJj//////////w=="
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "Match at distance 8000 (class 4)"
+}

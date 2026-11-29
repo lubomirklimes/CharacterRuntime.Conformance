@@ -1,0 +1,12 @@
+{
+ "expected": {"channels": 1, "codec": 3, "frames": 12, "pcm16": "f4d93eed4b6942a1888b20b3d6b8c3cd1e508f7fa804d3fb2799e35258f7c751", "sampleRate": 11025},
+ "expectedSha256": "acd84e60fbd38786d0f85349ec0301b80f7776339b5563aff12579d1a38522a8",
+ "format": "characterruntime-conformance/1",
+ "group": "C8",
+ "id": "C08-float32",
+ "input": {"wave": "UklGRlYAAABXQVZFZm10IBIAAAADAAEAESsAAESsAAAEACAAAABkYXRhMAAAAAAAAAAAAAA/AAAAvwAAgD8AAIC/AADAPwAAwL8AAIA+rMUnN3QAALgE/38/WP9/Pw=="},
+ "kind": "audio",
+ "label": "characterruntime",
+ "rules": ["ACS §9"],
+ "title": "IEEE float 32-bit (format tag 3): scaling, rounding and clipping to 16 bits"
+}

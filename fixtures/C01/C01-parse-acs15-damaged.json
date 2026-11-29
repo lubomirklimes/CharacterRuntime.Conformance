@@ -1,0 +1,61 @@
+{
+ "expected": {
+  "animations": [
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [[0, 0, 1, 1, 1, 0, 0]], "ms": 100, "sound": -1}],
+    "name": "Move",
+    "returnName": "MoveReturn",
+    "returnType": 0,
+    "storedName": "Move",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[2, 0, 0]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "Checked",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "Checked",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [
+     {"branches": [], "exit": -1, "layers": [[3, 0, 0]], "mouths": [], "ms": 100, "sound": -1},
+     {"branches": [], "exit": -1, "layers": [[3, 0, 0]], "mouths": [], "ms": 100, "sound": -1}
+    ],
+    "name": "Fine",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "Fine",
+    "trailingBytes": 0
+   }
+  ],
+  "balloon": null,
+  "balloonMalformed": false,
+  "format": "acs15",
+  "guid": "abababab-cdcd-efef-0101-232323232323",
+  "headerWord": 0,
+  "height": 8,
+  "imageCount": 4,
+  "names": [{"description": "Synthetic damaged-stream fixture", "extra": "", "language": 1033, "name": "Damaged"}],
+  "palette": {"count": 16, "sha256": "bd136c5d3a214c650598b2bea8c989629bb6b8184ac273ba1bf96003f6d3f38e"},
+  "retained": [],
+  "soundCount": 0,
+  "states": [{"animations": ["Move", "Broken"], "name": "Moving"}, {"animations": ["Show"], "name": "Showing"}],
+  "style": 272,
+  "transparentIndex": 0,
+  "tts": null,
+  "ttsMalformed": false,
+  "unavailable": ["Broken", "Flagged", "MoveReturn", "Show"],
+  "version": [1, 31],
+  "width": 8
+ },
+ "expectedSha256": "f968d6ac644dddf1eb7a0062b10cf06fad0fb339d005582e8d4dcdf3381e9f2d",
+ "format": "characterruntime-conformance/1",
+ "group": "C1",
+ "id": "C01-parse-acs15-damaged",
+ "input": {"character": "acs15-damaged131", "characterSha256": "1a270d42b3ffb82263b8fca762e157fd85e32ca0fb88a73fb81040d99bdedbb5"},
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS15 §2–§6"],
+ "title": "ACS 1.5: damaged animation streams are listed as unavailable, the character still loads"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 20, "rgba": "727c1bad7641b61318ccc65f95533560573cd417156b81798faabb01933585fc", "width": 24},
+ "expectedSha256": "bc444c41705a89c5b02b00ae41d065716670e611e08a512d36449bcacfae4e4b",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-layers-three",
+ "input": {"animation": "Layers", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 0},
+ "kind": "frame",
+ "label": "verified-native",
+ "rules": ["RT §8"],
+ "title": "Three overlapping layers: layer 0 is in front"
+}

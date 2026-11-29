@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-image"},
+ "expectedSha256": "3fba101ce0049787739c9d7f0edc028d6c9b208bfd171175d2cc9d46a4016f91",
+ "format": "characterruntime-conformance/1",
+ "group": "C4",
+ "id": "C04-baseline-image-2",
+ "input": {"character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "image": 2},
+ "kind": "image",
+ "label": "verified-native",
+ "rules": ["ACS §7"],
+ "title": "Image flag 0: undecodable"
+}

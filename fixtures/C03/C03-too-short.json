@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "compression"},
+ "expectedSha256": "9b77cf9b78a35973cb0ec86a6e1b1a9d22af107fb816505f41cd5b6030513824",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-too-short",
+ "input": {"size": 1, "stream": "AP///////w=="},
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "A stream of seven bytes: refused"
+}

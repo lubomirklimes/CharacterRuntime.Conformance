@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 70, "sha256": "6ff2604bb19b5170820e62f5fe92a3ca47712264c507dad7e89e3caa2ed315a5"},
+ "expectedSha256": "ba47b5460fa9fde24a6f9dcdf1f68891311c8c26690545609227c3afbff972e2",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-distance-00002",
+ "input": {
+  "modelSha256": "6ff2604bb19b5170820e62f5fe92a3ca47712264c507dad7e89e3caa2ed315a5",
+  "size": 70,
+  "stream": "AEYBE+SH3iYj4CY0MGbipuABWK461Msg49UkHVeqCYiDpo4jee0+XBOV68wZUQ+INWFzy5wacrYouaOWBpTl//////////8="
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "Match at distance 2 (class 1)"
+}

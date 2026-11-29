@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 5223, "sha256": "3f445a0a079f1ac3fa4c3dfcfa381abd44d51537822a23644bdef5682f251dbc"},
+ "expectedSha256": "d957d00c9a26a45c303e4db1c9380a438e42e11cb45349edbeae7ebb25327b7f",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-min-length-far",
+ "input": {
+  "modelSha256": "3f445a0a079f1ac3fa4c3dfcfa381abd44d51537822a23644bdef5682f251dbc",
+  "size": 5223,
+  "stream": "ADQU6nGB2a0ZQTohIzZm2SZI0nRxABcJGy1JpiZ1kVPuxbB1+aaMOLLOV6JJnT6c4MBgA5U6ztrsqsFnWwdnOlBMiQPMDaFfdbCgs5PiFKJ3JdJ10pTDRrVHzrQ4YXHtShU9yAKBKKDinLpwrjYU0DMIliV27eBFUmbixoh0UCCR8aVLHTsWcIBFaPNIEQVfSaTdo8MNwxYWfgzAAgHiyQRPlvhYuOVAjYol+BKAI8ZHlTRfUZKYcIOPnrYWn45ggkLmkZYpegJ4osCLiLk9xlih0UVuzx1U0pYpaEFszpQKLtDlE8Tr1YZAuriIiTYsTb0gbj7Mk1ZnHpMyxLQYEwTE2jZUHhoZwBauB6BNaQQJe6Ojyh0pW44QQvGjFSYEW+LFGnDqXpMc4IpYOpAtRx0aFkL0MSbAVrt5mAYssDDqxqlaCFolG1MrRwIrGdS922QNV5IepjagAUftFgxRewwxocDnEw1hFvD0UVONh6tTKnzdazYmGgoEP0h90oNFELVrFSjo6HEFGzJwB+ioWUCJ3J5cluRdQHBGmR94emyJ++LuwRYQthxcgxUN2isdmpj9ksSMhjY88vjYcQJBAR4zcUxh0CEsgaUWTYCp26JuS7xstHYMmxBiBx8y1FLdS6bLwwFb2mTQMnOtnJFktLbp0OAH17Y3d4oICpXIkbcBXdpJAyJEAptJZpq9GyUkVItqUHr4+bKnFzFFE1hwkpNMAS5fvbww60WvCq0hF34NuAFETa96Xxy0UUcmRggN4BaZmQVvGRluSaTVGcQEg7NcC+ThABVnVrF4hqCVq/GslzhaVaK964ELETFP4xYZ2YEvSSJu3uSUwfXIUCQVqtRIGmaIyxpsrDy8w4UsigxXQvysGhMugCscix54C/BGAoMcL+xAItNNm4gMvCxsWjYAWJYqaHhgCNDBWCdgzwR0g5YqBANh5rC92+HgBAxMsN5BGwGMBLU6A7TpcEQnAylADoIdolIKnBIs0oTla9aJjas8wy41mxfJ0gY6AayUG8ZOCwsZHgRZCzOJTqZIdJqBuOZ9IvB//78i+Df5RwFAiENHUtnb0iOJhwHHRNVZYKmCuyNIYv7//////////w=="
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "The shortest match of the far distance class (length 3)"
+}

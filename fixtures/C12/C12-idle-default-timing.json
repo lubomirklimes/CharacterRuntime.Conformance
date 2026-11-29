@@ -1,0 +1,71 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 13000000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 2, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 300000, "type": "request-completed"},
+   {"agent": "a", "kind": "idle", "request": 2, "t": 4300000, "type": "request-queued"},
+   {"agent": "a", "request": 2, "state": "IDLINGLEVEL1", "t": 4300000, "type": "state-requested"},
+   {"agent": "a", "animation": 13, "kind": "idle", "request": 2, "t": 4300000, "type": "request-started"},
+   {"agent": "a", "animation": 13, "cause": "animation", "frame": 0, "request": 2, "t": 4300000, "type": "animation-started"},
+   {"agent": "a", "animation": 13, "frame": 0, "request": 2, "resting": false, "return": false, "t": 4300000, "type": "frame"},
+   {"agent": "a", "kind": "idle", "request": 2, "t": 4400000, "type": "request-completed"},
+   {"agent": "a", "kind": "idle", "request": 3, "t": 8400000, "type": "request-queued"},
+   {"agent": "a", "request": 3, "state": "IDLINGLEVEL1", "t": 8400000, "type": "state-requested"},
+   {"agent": "a", "animation": 14, "kind": "idle", "request": 3, "t": 8400000, "type": "request-started"},
+   {"agent": "a", "animation": 14, "cause": "animation", "frame": 0, "request": 3, "t": 8400000, "type": "animation-started"},
+   {"agent": "a", "animation": 14, "frame": 0, "request": 3, "resting": false, "return": false, "t": 8400000, "type": "frame"},
+   {"agent": "a", "kind": "idle", "request": 3, "t": 8500000, "type": "request-completed"},
+   {"agent": "a", "kind": "idle", "request": 4, "t": 12500000, "type": "request-queued"},
+   {"agent": "a", "request": 4, "state": "IDLINGLEVEL1", "t": 12500000, "type": "state-requested"},
+   {"agent": "a", "animation": 14, "kind": "idle", "request": 4, "t": 12500000, "type": "request-started"},
+   {"agent": "a", "animation": 14, "cause": "animation", "frame": 0, "request": 4, "t": 12500000, "type": "animation-started"},
+   {"agent": "a", "animation": 14, "frame": 0, "request": 4, "resting": false, "return": false, "t": 12500000, "type": "frame"},
+   {"agent": "a", "kind": "idle", "request": 4, "t": 12600000, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": 14, "balloon": false, "blank": false, "frame": 0, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [
+   {"agent": "a", "animation": 0, "blank": false, "frame": 2, "image": "0/2", "mouth": null, "t": 500000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 13, "blank": false, "frame": 0, "image": "13/0", "mouth": null, "t": 4500000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 14, "blank": false, "frame": 0, "image": "14/0", "mouth": null, "t": 8500000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/2": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "13/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "14/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"
+   }
+  },
+  "requests": [{"agent": "a", "code": null, "ended": 300000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "f9f8141eff0fe3ac5b3e5216aa6b57528cefc37eabe8cc72e7c8a1ade9bb26e3",
+ "format": "characterruntime-conformance/1",
+ "group": "C12",
+ "id": "C12-idle-default-timing",
+ "input": {
+  "agents": [
+   {
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "idle": true,
+    "seed": 1,
+    "visible": true
+   }
+  ],
+  "steps": [{"animation": "Greet", "op": "play"}, {"ms": 13000, "op": "run", "step": 500}]
+ },
+ "kind": "script",
+ "label": "verified-native",
+ "rules": ["RT §12"],
+ "title": "First idle 4,000 ms after the last request, the next 4,000 ms after the previous idle animation ends"
+}

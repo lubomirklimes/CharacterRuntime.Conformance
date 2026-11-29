@@ -1,0 +1,37 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 200000,
+  "events": [
+   {"agent": "a", "kind": "state", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "request": 1, "state": "HIDING", "t": 0, "type": "state-requested"},
+   {"agent": "a", "animation": 3, "kind": "state", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 3, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 3, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 3, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "kind": "state", "request": 1, "t": 200000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 3, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 3, "blank": false, "frame": 0, "image": "3/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 3, "blank": false, "frame": 1, "image": "3/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {"3/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1", "3/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}
+  },
+  "requests": [{"agent": "a", "code": null, "ended": 200000, "id": 1, "kind": "state", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "557b4d2e132dd7247d340592fdbf1554cc1315e9203ed8a1143eb0f32a66fd5a",
+ "format": "characterruntime-conformance/1",
+ "group": "C12",
+ "id": "C12-state-single",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a", "seed": 0, "visible": true}],
+  "steps": [{"op": "playState", "state": "hiding"}, {"maxMs": 30000, "op": "runUntilIdle", "step": 100}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §11"],
+ "title": "PlayState plays the state's only animation; state names match without regard to case"
+}

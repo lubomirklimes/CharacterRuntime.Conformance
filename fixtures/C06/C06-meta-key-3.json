@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 10, "rgba": "bdcdf4316a6485151c524234e181e32efcdcb21c25d8c4ffbb10d82710900235", "width": 12},
+ "expectedSha256": "62d37b6710ebdf6fe5258bb81c4a060b928776a013cc620be43f45152ee1863d",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-meta-key-3",
+ "input": {"animation": "RestPose", "character": "meta", "characterSha256": "8456a5f589ac1ab23d5ca4b00ab167ea687fc199f8a7912e65ee041337a87725", "frame": 0},
+ "kind": "frame",
+ "label": "verified-native",
+ "rules": ["RT §8"],
+ "title": "Key index 3 with a compressed image and a region suffix (regions are not used for drawing)"
+}

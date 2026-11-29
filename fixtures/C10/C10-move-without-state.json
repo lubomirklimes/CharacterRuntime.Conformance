@@ -1,0 +1,56 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 500000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "move", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 2, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 300000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "move", "request": 2, "t": 300000, "type": "request-started"},
+   {"agent": "a", "duration": 200000, "from": [0, 0], "request": 2, "t": 300000, "to": [100000, 0], "type": "move-started"},
+   {"agent": "a", "completed": true, "position": [100000, 0], "request": 2, "t": 500000, "type": "move-ended"},
+   {"agent": "a", "kind": "move", "request": 2, "t": 500000, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 2, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 100000, "y": 0}
+  },
+  "frames": [
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 2, "image": "0/2", "mouth": null, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 2, "image": "0/2", "mouth": null, "t": 400000, "visible": true, "x": 50000, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 2, "image": "0/2", "mouth": null, "t": 500000, "visible": true, "x": 100000, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/2": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 300000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 500000, "id": 2, "kind": "move", "reason": "completed", "started": 300000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "ba7859ef08de4be04831d866d781185108395b9e380c1e1c216956177c421f41",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-move-without-state",
+ "input": {
+  "agents": [
+   {"character": "runtime-nostates", "characterSha256": "6b3a3d0bea65aaa45e7fba76c7d86e92539d18ed175be6e0f429d471bdd68f2e", "id": "a", "seed": 0, "visible": true}
+  ],
+  "steps": [{"animation": "Greet", "op": "play"}, {"op": "moveTo", "speed": 500, "x": 100, "y": 0}, {"maxMs": 30000, "op": "runUntilIdle", "step": 100}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §13.2"],
+ "title": "Without a Moving state the move happens without an animation"
+}

@@ -1,0 +1,50 @@
+{
+ "expected": {
+  "animations": [
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "Wave",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "WAVE",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 2, 2]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "WAVE",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "WAVE",
+    "trailingBytes": 0
+   }
+  ],
+  "balloon": null,
+  "balloonMalformed": false,
+  "format": "acs2",
+  "guid": "a5b2c3d4-0000-4000-8000-0000000d0b1e",
+  "headerWord": 2,
+  "height": 8,
+  "imageCount": 1,
+  "names": [{"description": "Synthetic regression character", "extra": "", "language": 1033, "name": "Baseline"}],
+  "palette": {"count": 2, "sha256": "47731d2909fceae505b072340c12f40d276b018874667100a1b859b82a2e929e"},
+  "retained": [{"kind": "icon", "length": 1, "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"}],
+  "soundCount": 0,
+  "states": [],
+  "style": 272,
+  "transparentIndex": 0,
+  "tts": null,
+  "ttsMalformed": false,
+  "unavailable": [],
+  "version": [2, 1],
+  "width": 8
+ },
+ "expectedSha256": "edaf500b43427253aad24973c6fa9e0c96327149cebe2cf5d407e825024298cd",
+ "format": "characterruntime-conformance/1",
+ "group": "C1",
+ "id": "C01-parse-duplicate-animation-names",
+ "input": {"character": "duplicate-animation", "characterSha256": "eb987a6990b577e96da61c5f86500de7a77c5e29e7670d4a83b8c2248f147c25"},
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §2–§7", "ACS §11"],
+ "title": "Two animations whose names differ only in case: the file parses"
+}

@@ -1,0 +1,82 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 2800000,
+  "events": [
+   {"agent": "a", "kind": "think", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "think", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "duration": 1200000, "lipSync": "none", "request": 1, "t": 0, "text": "Hm", "type": "speech-started", "voice": null},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 1,
+    "revealed": 0,
+    "t": 0,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hm"]
+   },
+   {"agent": "a", "length": 2, "request": 1, "start": 0, "t": 0, "type": "speech-word", "word": 0},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 1,
+    "revealed": 2,
+    "t": 0,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hm"]
+   },
+   {"agent": "a", "completed": true, "request": 1, "t": 1200000, "type": "speech-ended"},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": true,
+    "kind": "thought",
+    "lines": 1,
+    "request": 1,
+    "revealed": 2,
+    "t": 1200000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hm"]
+   },
+   {"agent": "a", "kind": "think", "request": 1, "t": 1200000, "type": "request-completed"},
+   {"agent": "a", "t": 2700000, "type": "balloon", "visible": false}
+  ],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [{"agent": "a", "code": null, "ended": 1200000, "id": 1, "kind": "think", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "06990387ed60ddffdb0a0b51cfc76ac095fdae892e02e72c66839ba5fd985f5d",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-think-short-minimum",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [{"op": "think", "text": "Hm"}, {"maxMs": 30000, "op": "runUntilIdle", "step": 100}, {"ms": 1600, "op": "run", "step": 400}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §14.1"],
+ "title": "A short Think lasts the minimum 1,200 ms"
+}

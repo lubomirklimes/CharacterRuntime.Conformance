@@ -1,0 +1,40 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 200000,
+  "events": [
+   {"agent": "a", "kind": "gesture", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 10, "kind": "gesture", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 10, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 10, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 10, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "kind": "gesture", "request": 1, "t": 200000, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": 10, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [
+   {"agent": "a", "animation": 10, "blank": false, "frame": 0, "image": "10/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 10, "blank": false, "frame": 1, "image": "10/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {"10/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1", "10/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}
+  },
+  "requests": [{"agent": "a", "code": null, "ended": 200000, "id": 1, "kind": "gesture", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "cde6e633c301650c44b45a282b419d7eeffa9f5c14a1c7580b6eae72cbfe1a71",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-gesture-spelling-fallback",
+ "input": {
+  "agents": [
+   {"character": "runtime-gesture", "characterSha256": "e9e93ba6eadf2accfa3140b868a009493b5421feecbed5d5d5865d75a4a15c3d", "id": "a", "seed": 0, "visible": true}
+  ],
+  "steps": [{"op": "gestureAt", "x": -100, "y": 10}, {"maxMs": 30000, "op": "runUntilIdle", "step": 100}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §13.3"],
+ "title": "A character that spells its states Gesture<Direction> is found through the fallback"
+}

@@ -1,0 +1,69 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 500000,
+  "events": [
+   {"agent": "a", "code": "unavailable-animation", "kind": "play", "request": 1, "t": 0, "type": "request-failed"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 2, "kind": "play", "request": 2, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 2, "cause": "animation", "frame": 0, "request": 2, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 2, "frame": 0, "request": 2, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "play", "request": 4, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 2, "frame": 1, "request": 2, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 200000, "type": "request-completed"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 3, "t": 200000, "type": "request-started"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 3, "t": 200000, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 3, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 300000, "type": "request-completed"},
+   {"agent": "a", "animation": 2, "kind": "play", "request": 4, "t": 300000, "type": "request-started"},
+   {"agent": "a", "source": "return-skipped", "t": 300000, "type": "runtime-error"},
+   {"agent": "a", "animation": 2, "cause": "animation", "frame": 0, "request": 4, "t": 300000, "type": "animation-started"},
+   {"agent": "a", "animation": 2, "frame": 0, "request": 4, "resting": false, "return": false, "t": 300000, "type": "frame"},
+   {"agent": "a", "animation": 2, "frame": 1, "request": 4, "resting": false, "return": false, "t": 400000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 4, "t": 500000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 2, "balloon": false, "blank": false, "frame": 1, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 2, "blank": false, "frame": 0, "image": "2/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 2, "blank": false, "frame": 1, "image": "2/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 2, "blank": false, "frame": 0, "image": "2/0", "mouth": null, "t": 300000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 2, "blank": false, "frame": 1, "image": "2/1", "mouth": null, "t": 400000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/0": "3cb59175cc76cb5b1b1c3be6c461b4d2c51ef7bb400038bdc1887fea2871680c",
+    "2/0": "99540f952523a931ba8c64a898603a693ec79aab18a79f8b089c3e1b6ce8b6d1",
+    "2/1": "99540f952523a931ba8c64a898603a693ec79aab18a79f8b089c3e1b6ce8b6d1"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": "unavailable-animation", "ended": 0, "id": 1, "kind": "play", "reason": "failed", "started": null, "status": "failed"},
+   {"agent": "a", "code": null, "ended": 200000, "id": 2, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 300000, "id": 3, "kind": "play", "reason": "completed", "started": 200000, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 500000, "id": 4, "kind": "play", "reason": "completed", "started": 300000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "00bf66c99cfe97de63b0fe83fb425be987120470d1e55a5b50d4970bbe202874",
+ "format": "characterruntime-conformance/1",
+ "group": "C10",
+ "id": "C10-acs15-unavailable-animation",
+ "input": {
+  "agents": [
+   {"character": "acs15-damaged131", "characterSha256": "1a270d42b3ffb82263b8fca762e157fd85e32ca0fb88a73fb81040d99bdedbb5", "id": "a", "seed": 0, "visible": true}
+  ],
+  "steps": [
+   {"animation": "Show", "op": "play"},
+   {"animation": "Fine", "op": "play"},
+   {"animation": "Move", "op": "play"},
+   {"animation": "Fine", "op": "play"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["ACS15 §7", "RT §4.2"],
+ "title": "A damaged ACS 1.5 animation fails its request with unavailable-animation; intact ones play"
+}

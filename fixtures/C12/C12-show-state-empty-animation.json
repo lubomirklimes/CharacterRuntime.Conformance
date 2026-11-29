@@ -1,0 +1,57 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 300000,
+  "events": [
+   {"agent": "a", "kind": "show", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "show", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "t": 0, "type": "visibility", "value": "visible"},
+   {"agent": "a", "kind": "show", "request": 1, "t": 0, "type": "request-completed"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 100000, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 2, "t": 100000, "type": "request-started"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 2, "t": 100000, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 2, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 2, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 300000, "type": "request-completed"},
+   {"agent": "a", "kind": "hide", "request": 3, "t": 300000, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "hide", "request": 3, "t": 300000, "type": "request-started"},
+   {"agent": "a", "t": 300000, "type": "visibility", "value": "hidden"},
+   {"agent": "a", "kind": "hide", "request": 3, "t": 300000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 1, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "hidden", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": null, "mouth": null, "t": 300000, "visible": false, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {"0/0": "a7a07714ef3bb8d131afd8e11630b10d4bd7569114c663149eb10b61a912e29e", "0/1": "e7989b45457123438c2156d807a020f8cc34ae86353963bac52a7c4bf206b3f4"}
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 0, "id": 1, "kind": "show", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 300000, "id": 2, "kind": "play", "reason": "completed", "started": 100000, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 300000, "id": 3, "kind": "hide", "reason": "completed", "started": 300000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "37fb15bd85017ee8b8a1fd47563c8cd9e230c27e499a93508e4d72d0e4ac3fc3",
+ "format": "characterruntime-conformance/1",
+ "group": "C12",
+ "id": "C12-show-state-empty-animation",
+ "input": {
+  "agents": [{"character": "show-empty", "characterSha256": "b60522a372b45b1014b2987e089a837b1d19a85bd8fd97e8bc73366cb6761a3d", "id": "a", "seed": 0, "visible": false}],
+  "steps": [
+   {"op": "show"},
+   {"ms": 100, "op": "advance"},
+   {"animation": "Greet", "op": "play"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50},
+   {"op": "hide"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "verified-native",
+ "rules": ["RT §10"],
+ "title": "A Showing animation with zero frames never blocks Show"
+}

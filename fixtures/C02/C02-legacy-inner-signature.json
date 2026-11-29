@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "unsupported-version"},
+ "expectedSha256": "684e2f8a5d7d01585d8a583f72fa4a46ea917aaed328d3cf1f0be08d5b0b74d6",
+ "format": "characterruntime-conformance/1",
+ "group": "C2",
+ "id": "C02-legacy-inner-signature",
+ "input": {
+  "character": "baseline",
+  "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4",
+  "mutations": [{"hex": "c1abcdab", "offset": 0, "op": "set"}]
+ },
+ "kind": "parse",
+ "label": "characterruntime",
+ "rules": ["ACS §10"],
+ "title": "The ACS 1.5 inner signature C1 AB CD AB at offset 0"
+}

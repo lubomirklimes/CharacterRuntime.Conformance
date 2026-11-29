@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 12, "rgba": "0844b4992f051717db56c28e8342ebdca943e5f4e0d2df721e0bf3dff789bde5", "width": 16},
+ "expectedSha256": "b48e6f7879fe6368fe2139dffd498a66bfc68a5b83851ac397e2bf02f50a3691",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-behavior-clipped",
+ "input": {"animation": "Compose", "character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "frame": 2},
+ "kind": "frame",
+ "label": "binary-fact",
+ "rules": ["RT §8"],
+ "title": "Negative offsets and offsets past the canvas edge"
+}

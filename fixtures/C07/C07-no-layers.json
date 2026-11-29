@@ -1,0 +1,12 @@
+{
+ "expected": {"refusal": "mouth-no-layers"},
+ "expectedSha256": "f5f1a1a9afc097e36646563429348b887ec7a6e37dba6604eda259bbdaeed66a",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-no-layers",
+ "input": {"animation": "Rest", "character": "baseline", "characterSha256": "dbf99c9366234e29050b0462160b15bdf8ad0df9ad4215272442dffb8e5973b4", "frame": 3, "shape": 0},
+ "kind": "mouth",
+ "label": "characterruntime",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "A frame without image layers has no mouth"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"refusal": "mouth-too-many-records"},
+ "expectedSha256": "b60eb68741137abbe57d8ad32997a5228ea1e9820c9e1cb6250e379717c09094",
+ "format": "characterruntime-conformance/1",
+ "group": "C7",
+ "id": "C07-too-many-records",
+ "input": {"animation": "Mouthy", "character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "frame": 2, "shape": 0},
+ "kind": "mouth",
+ "label": "characterruntime",
+ "rules": ["ACS §5", "RT §8"],
+ "title": "Eight records on one frame: no mouth is drawn"
+}

@@ -1,0 +1,16 @@
+{
+ "expected": {"length": 9300, "sha256": "3fb7c2ba34c714096fbffade67a6b63630b9ddb449a6518a25c93fbbb0c4fdd4"},
+ "expectedSha256": "867896e70dd7ea3ef9f8d31d0f69d59cb4f11a28dce2aba7be7d539035d98af8",
+ "format": "characterruntime-conformance/1",
+ "group": "C3",
+ "id": "C03-ok-alignment-2",
+ "input": {
+  "modelSha256": "3fb7c2ba34c714096fbffade67a6b63630b9ddb449a6518a25c93fbbb0c4fdd4",
+  "size": 9300,
+  "stream": "APChShOrF4hANhrUaVDEyIsUZ7pZaGLlgw5Yqr7JY1TtVTEjkJJxkxRCGppTNvrMcuOtHhM3J5D1QFVPEQ5fZiBdELZKwrAmY9CUQJeCRgFTKiil+hbhxjFLef5YGFaPTSpGAig5EJDu14MqrdxgaLXLFzFUXrrMCFLlGgQ3sN68yZYCRyUDCNCBchfoSwIZIdQJkkHCVJAesWjwqeOgVQ5MOkKwYlLEFCghxhiRc0CtzA1C2TJEikbLQIFnPC71YeWHD4JD8wxhCgaM1JwisMb1uoTlBScl2rJhulMH1ZBBSX6s+lXqUrlP8NhlkrFsFrgOJRKV4YBkA6pTklAgezfqHAFVCDa1InLGmzNe1GY0MdGLBIoRTBLhY3ZHkRV5F7IA07ChSZdQIiotCJCGWoIlhIY1E2cKxY1SPfKkYFdN0bROezT4GpTuUKlTIORJceaqFgNtXdy9EJdAV4dyGsLkiATNlqN3wKRkSZYI3a5ptlwV6qYKECYDCZCFQKXD1yA8uHaUcHXDDagX9N65QEMtGydGjBxASOMkkiINKmwYyzULSaJzGHLwSgTPFL1WVIIJU7NESqZHsWxAYqQuASMKIOyN6dBMFo9qDHihmZbpwDEF7YyJSoFFj4laZ1hI2dNHWgNVYKTpaYPpnrgWI9bt4KIsljYdybrEYkFEnLw5koqBiOckkrwOjCwZKiDsU698tboZUKGBAqQ7WZAoWvFF0ChaDH7BKGKDErocMTJIinZsCBECOxrlE4NnWSxa5tLpuWTulJVO9po9alPHj6ZndtTZQgQGU4py4YZtsxOmR4tL3kihC6Gm2ycixHydO5QjBJhqtnjQgVBOGjVk0UZEwVYFRIEOs6JsM/figrg9a8hZY4Vo1Clhqv5EM/NOEjElQAoksgdsgTdjjHiIizbnxLRF8z4M+yNO2yhl2lq80JBg1QEnM6CJY0esAINjagCBmSCrSak36GjFKvIMXCBh1MC9mCUOD54kvm5Z2ePsVz5cAhrxUmJOgRUz7ky8c1AN2rsrIqBAkuJAxqt4OkYlOWd6TvB//z8C+DdpAcOPA8D//d/A//////////8="
+ },
+ "kind": "lz",
+ "label": "verified-native",
+ "rules": ["ACS §8"],
+ "title": "The longest token (47 bits) starting 2 literals later (bit alignment)"
+}

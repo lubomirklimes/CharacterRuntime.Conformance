@@ -1,0 +1,12 @@
+{
+ "expected": {"height": 12, "rgba": "8ac4c1158913b8b09108249f39906e1a9aa876111e578d81b0ccef3bca3d9502", "width": 16},
+ "expectedSha256": "80843f73fd002abfcb02e65be3b08cabe5456f45de71ac8bdf85c03cfeef92a8",
+ "format": "characterruntime-conformance/1",
+ "group": "C6",
+ "id": "C06-behavior-reserved-palette",
+ "input": {"animation": "Compose", "character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "frame": 1},
+ "kind": "frame",
+ "label": "binary-fact",
+ "rules": ["RT §8"],
+ "title": "A color with a reserved palette byte is opaque"
+}

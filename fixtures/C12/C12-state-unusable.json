@@ -1,0 +1,47 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 200000,
+  "events": [
+   {"agent": "a", "code": "state-unusable", "kind": "state", "request": 1, "t": 0, "type": "request-failed"},
+   {"agent": "a", "code": "state-unusable", "kind": "state", "request": 2, "t": 0, "type": "request-failed"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 3, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 3, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 3, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 3, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 200000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 1, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {"0/0": "3fb4f488e05782098d9481e0d6d9325aa152afcd5eeb2037d68ad38b55b38170", "0/1": "a0ff2a68314b475b7432503fac4b59444a9c45abd8d5f32ad2c3c3eeb4a7435b"}
+  },
+  "requests": [
+   {"agent": "a", "code": "state-unusable", "ended": 0, "id": 1, "kind": "state", "reason": "failed", "started": null, "status": "failed"},
+   {"agent": "a", "code": "state-unusable", "ended": 0, "id": 2, "kind": "state", "reason": "failed", "started": null, "status": "failed"},
+   {"agent": "a", "code": null, "ended": 200000, "id": 3, "kind": "play", "reason": "completed", "started": 0, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "d571f24e910dc458e0e4bbab91cdd06e859f7f1dc74d0d9af52e08d323020792",
+ "format": "characterruntime-conformance/1",
+ "group": "C12",
+ "id": "C12-state-unusable",
+ "input": {
+  "agents": [{"character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "id": "a", "seed": 0, "visible": true}],
+  "steps": [
+   {"op": "playState", "state": "BadState"},
+   {"op": "playState", "state": "EmptyState"},
+   {"animation": "RG", "op": "play"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 100}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §11", "RT §4.2"],
+ "title": "A state without a usable animation fails at submission (state-unusable)"
+}

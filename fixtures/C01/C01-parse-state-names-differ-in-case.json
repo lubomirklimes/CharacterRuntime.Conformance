@@ -1,0 +1,50 @@
+{
+ "expected": {
+  "animations": [
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 0, 0]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "A",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "A",
+    "trailingBytes": 0
+   },
+   {
+    "frames": [{"branches": [], "exit": -1, "layers": [[0, 2, 2]], "mouths": [], "ms": 100, "sound": -1}],
+    "name": "B",
+    "returnName": "",
+    "returnType": 2,
+    "storedName": "B",
+    "trailingBytes": 0
+   }
+  ],
+  "balloon": null,
+  "balloonMalformed": false,
+  "format": "acs2",
+  "guid": "a5b2c3d4-0000-4000-8000-00000000ca5e",
+  "headerWord": 2,
+  "height": 8,
+  "imageCount": 1,
+  "names": [{"description": "Synthetic regression character", "extra": "", "language": 1033, "name": "Baseline"}],
+  "palette": {"count": 2, "sha256": "47731d2909fceae505b072340c12f40d276b018874667100a1b859b82a2e929e"},
+  "retained": [{"kind": "icon", "length": 1, "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"}],
+  "soundCount": 0,
+  "states": [{"animations": ["A"], "name": "GREETING"}, {"animations": ["B"], "name": "Greeting"}],
+  "style": 272,
+  "transparentIndex": 0,
+  "tts": null,
+  "ttsMalformed": false,
+  "unavailable": [],
+  "version": [2, 1],
+  "width": 8
+ },
+ "expectedSha256": "dae0ed08bfef16086a178f8006139ebc5b9cd5c881e5ac47e915f51bd54c7772",
+ "format": "characterruntime-conformance/1",
+ "group": "C1",
+ "id": "C01-parse-state-names-differ-in-case",
+ "input": {"character": "state-case", "characterSha256": "bcb636f5a95feffd00ad580a76722b3f120156592e60eff303ec37d681b4d43b"},
+ "kind": "parse",
+ "label": "binary-fact",
+ "rules": ["ACS §2–§7", "ACS §11"],
+ "title": "States whose names differ only in case are distinct entries (only identical names are duplicates)"
+}
