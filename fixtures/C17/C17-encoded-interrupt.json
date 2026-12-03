@@ -38,8 +38,12 @@
     "visibleLines": ["Mama papa world"]
    },
    {"agent": "a", "request": 2, "shape": 0, "t": 100000, "type": "mouth"},
-   {"agent": "a", "request": 2, "shape": 4, "t": 284167, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 192083, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 0, "t": 284167, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 376250, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": null, "t": 468333, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 0, "t": 533333, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 600000, "type": "mouth"},
    {"agent": "a", "completed": false, "request": 2, "t": 600000, "type": "speech-ended"},
    {"agent": "a", "t": 600000, "type": "balloon", "visible": false},
    {"agent": "a", "kind": "speak", "reason": "interrupted", "request": 2, "t": 600000, "type": "request-cancelled"},
@@ -77,7 +81,7 @@
    {"agent": "a", "code": null, "ended": 800000, "id": 3, "kind": "play", "reason": "completed", "started": 600000, "status": "completed"}
   ]
  },
- "expectedSha256": "f2781adc218b43a93661e2e44cd5d2f95c44be2022508e4797764317e5204543",
+ "expectedSha256": "f1ff0536e960225489ffb14164f1d4d14a198fb86ec647b4b8445e3eb0ec660e",
  "format": "characterruntime-conformance/1",
  "group": "C17",
  "id": "C17-encoded-interrupt",

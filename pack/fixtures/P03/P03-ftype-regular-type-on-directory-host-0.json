@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "invalid-entry"},
+ "expectedSha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-ftype-regular-type-on-directory-host-0",
+ "input": {
+  "archive": "pack-ftype-hosts",
+  "archiveSha256": "062f162b6a96fb2c24738d848fb199aa89dda36ebc3879bbff9827f6034fb2c2",
+  "mutations": [{"offset": 1429, "op": "u32", "value": 2175008768}]
+ },
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A regular-file type (mode 0100644) on a directory entry under host 0"
+}

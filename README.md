@@ -17,14 +17,15 @@ against these suites.
 
 ## Fixtures
 
-`manifest.json` lists every runtime fixture and input with its SHA-256 and the suite digest `suiteSha256` (currently 421 fixtures
-in groups C1–C17, digest `5636ecf778c25369984c8a761078edd9b51a25c94b88fef5182d8a28133ef217`). The fixtures are in
+`manifest.json` lists every runtime fixture and input with its SHA-256 and the suite digest `suiteSha256` (currently 426 fixtures
+in groups C1–C17, digest `0dbd5e9aa999ef0f626b6f357da2cfe3cbdd37534855ffb3ab6457d24a156991`). The fixtures are in
 `fixtures/C01` … `fixtures/C17` and their synthetic character inputs in `inputs/`. The baseline `runtime-1.0` (groups C1–C14,
-371 fixtures, the suite before the extensions R1–R3) keeps its original digest
-`a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510` ([Conformance.md §2.1](specifications/Conformance.md#21-baselines)).
+371 fixtures, the suite before the extensions R1–R3) has the digest
+`05487d93fbadd80dbce423ee9569382a6daead572cd44b1813e1acf072231ccf` since the mouth-cue timing correction of Stage 14F.1 (before it:
+`a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510`; [Conformance.md §2.1](specifications/Conformance.md#21-baselines)).
 
-The CharacterScript suite is in `script/` (`script/manifest.json`, groups S01–S16; currently 327 fixtures, digest `74ced4d1f8f08d5435493f983c8117cbff3798ae40f5fe8674ac4efdf02d40ea`) and the CharacterPack suite in `pack/`
-(`pack/manifest.json`, groups P01–P06, synthetic archives in `pack/inputs/`). Each has its own digest, so an implementation can conform
+The CharacterScript suite is in `script/` (`script/manifest.json`, groups S01–S16; currently 341 fixtures, digest `361376a2ad4a4ae4456039568ae34ff101b192b91e26e2e2839b053c9f733517`) and the CharacterPack suite in `pack/`
+(`pack/manifest.json`, groups P01–P06; currently 250 fixtures, digest `e2b4394b1ff6fc562a06c77d3954fd4d6514c9c92091b500b773da04bb08849a`; synthetic archives in `pack/inputs/`). Each has its own digest, so an implementation can conform
 to the runtime without the optional modules ([Conformance.md §12](specifications/Conformance.md#12-the-characterscript-and-characterpack-suites)).
 `vectors/MathVectors.json` (format `characterscript-math-vectors/1`) holds the bit-exact fdlibm 5.3 vectors of the CharacterScript
 mathematical functions, with their reference generator in `tools/math-vectors/`

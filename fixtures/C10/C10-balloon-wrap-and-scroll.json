@@ -69,6 +69,8 @@
     "visibleLines": ["Wrap these", "words"]
    },
    {"agent": "a", "request": 2, "shape": 1, "t": 400000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 3, "t": 517300, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 575950, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": 3, "t": 634600, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": null, "t": 693250, "type": "mouth"},
    {"agent": "a", "length": 5, "request": 2, "start": 11, "t": 745000, "type": "speech-word", "word": 2},
@@ -228,7 +230,7 @@
    {"agent": "a", "code": null, "ended": 2740000, "id": 2, "kind": "speak", "reason": "completed", "started": 100000, "status": "completed"}
   ]
  },
- "expectedSha256": "ef05d703a8b6d197cc470391f7db984f7e9ca625abc03bfd477a4289932c0b32",
+ "expectedSha256": "df2d0bc8d17bc2e2c42e94c0ea862d61f317f3974dc77da55ef4965b67b70d5c",
  "format": "characterruntime-conformance/1",
  "group": "C10",
  "id": "C10-balloon-wrap-and-scroll",

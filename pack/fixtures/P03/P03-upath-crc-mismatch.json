@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-crc-mismatch",
+ "input": {"archive": "pack-upath-crc-mismatch", "archiveSha256": "0163518924fe76dbf2f4336c1b863dd19a7437158aaa999ad4a1da6cff735104"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A field whose CRC-32 does not match the entry name (unsupported-archive-feature)"
+}

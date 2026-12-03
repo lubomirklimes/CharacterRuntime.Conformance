@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-alias-of-other-entry",
+ "input": {"archive": "pack-upath-alias-of-other-entry", "archiveSha256": "16bafb54da9badf6fd652f2330841406f31a8ee0bfbe23bbe546a9c1e9906c66"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "An alias naming another entry (characters/guide.acs) (unsupported-archive-feature)"
+}

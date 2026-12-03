@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-same-name",
+ "input": {"archive": "pack-upath-same-name", "archiveSha256": "ac9c8b314e5d71b8cb92305c5b7e9829409b8fa9f54f453154179ee7e390b3c4"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "An alias equal to the entry name byte for byte (unsupported-archive-feature)"
+}

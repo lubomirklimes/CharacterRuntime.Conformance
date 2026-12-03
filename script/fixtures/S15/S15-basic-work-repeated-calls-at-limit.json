@@ -1,0 +1,15 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Lng", [["Long", 3]]]], "status": "completed"},
+ "expectedSha256": "df2fb5493ad978c96895186f5167643cc6b19c0b08019a573b46d4001bce4eff",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-basic-work-repeated-calls-at-limit",
+ "input": {
+  "limits": {"statementsPerTime": 15},
+  "source": "Version 1.0\u000aDim s As String\u000aDim i As Long\u000aDim n As Long\u000aPublic Sub Main()\u000a    s = Space$(512)\u000a    Do While i < 3\u000a        i = i + 1\u000a        n = n + InStr(s, s & \"\")\u000a    Loop\u000a    RaiseEvent Lng(n)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §9.3", "CF §13.1"],
+ "title": "A string built-in called in a loop costs its units on every call (512 + 512 values: 1 unit each) (statementsPerTime 15: exactly the total, completes)"
+}

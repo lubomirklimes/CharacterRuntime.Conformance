@@ -1,0 +1,15 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Lng", [["Long", 3070]]]], "status": "completed"},
+ "expectedSha256": "a6b01ad8be69794972a897f9e7cef3abf1a3cf87d11d094a461ca1b1a27edd7a",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-basic-work-per-call-floor-at-limit",
+ "input": {
+  "limits": {"statementsPerTime": 6},
+  "source": "Version 1.0\u000aDim s As String\u000aDim n As Long\u000aPublic Sub Main()\u000a    s = Space$(1023)\u000a    n = Len(s) + Len(s) + Len(s)\u000a    n = n + Len(\"\") + InStr(s, \"\")\u000a    s = s & \" \"\u000a    RaiseEvent Lng(n)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §9.3", "CF §13.1"],
+ "title": "Each call is its own bulk operation, floored separately (three 1,023-value calls cost 0); empty strings cost 0; a 1,024-value result costs 1 (statementsPerTime 6: exactly the total, completes)"
+}

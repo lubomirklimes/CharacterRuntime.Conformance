@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "archive-structure"},
+ "expectedSha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-eocd-overlapping-record-ends-archive",
+ "input": {"archive": "pack-eocd-overlapping-record-ends-archive", "archiveSha256": "0077a328bb88164adc3efd869522ad672e9004266333c0dbdcff17be717d014c"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "An end record overlapping the real one whose comment also ends the archive is the end record: entries unaccounted"
+}

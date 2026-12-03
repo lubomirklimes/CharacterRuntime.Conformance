@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-before-invalid-path",
+ "input": {"archive": "pack-upath-before-invalid-path", "archiveSha256": "e3ba510cc64e10e4dd089d0307bf0697fe8236f2a47835610f3de0be51a5a815"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A central Unicode Path field on the last record and an invalid name on an earlier one: row 4 before row 5"
+}

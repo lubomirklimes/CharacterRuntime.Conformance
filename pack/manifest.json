@@ -403,6 +403,51 @@
    "sha256": "8cbfbed5c1057c1da48d6520f31d35f06deb5e0b1d16b217b9527c107384d5ce"
   },
   {
+   "file": "pack/fixtures/P02/P02-eocd-comment-length-0x4b50.json",
+   "id": "P02-eocd-comment-length-0x4b50",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P02/P02-eocd-comment-maximum-length.json",
+   "id": "P02-eocd-comment-maximum-length",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P02/P02-eocd-comment-partial-signatures.json",
+   "id": "P02-eocd-comment-partial-signatures",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P02/P02-eocd-complete-record-as-comment.json",
+   "id": "P02-eocd-complete-record-as-comment",
+   "sha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa"
+  },
+  {
+   "file": "pack/fixtures/P02/P02-eocd-overlapping-record-ends-archive.json",
+   "id": "P02-eocd-overlapping-record-ends-archive",
+   "sha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa"
+  },
+  {
+   "file": "pack/fixtures/P02/P02-eocd-record-in-extra-field.json",
+   "id": "P02-eocd-record-in-extra-field",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P02/P02-eocd-record-in-extra-field-ends-archive.json",
+   "id": "P02-eocd-record-in-extra-field-ends-archive",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P02/P02-eocd-signature-at-comment-length.json",
+   "id": "P02-eocd-signature-at-comment-length",
+   "sha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa"
+  },
+  {
+   "file": "pack/fixtures/P02/P02-eocd-signature-at-comment-length-high-byte.json",
+   "id": "P02-eocd-signature-at-comment-length-high-byte",
+   "sha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa"
+  },
+  {
    "file": "pack/fixtures/P02/P02-gap-between-entries.json",
    "id": "P02-gap-between-entries",
    "sha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa"
@@ -571,12 +616,122 @@
   {
    "file": "pack/fixtures/P03/P03-dos-host-attributes-not-interpreted.json",
    "id": "P03-dos-host-attributes-not-interpreted",
-   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+   "sha256": "df68f75459ed22f5a72a7b9725dcc0bfd6aa7a09f62767ffddb12a8e67e9b514"
   },
   {
    "file": "pack/fixtures/P03/P03-duplicate-entry.json",
    "id": "P03-duplicate-entry",
    "sha256": "e4965a48e8ea373f63e3d9ba5826d42d006d9c93c21a908332e168ce8258f267"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-block-device-host-10.json",
+   "id": "P03-ftype-block-device-host-10",
+   "sha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-directories-several-hosts.json",
+   "id": "P03-ftype-directories-several-hosts",
+   "sha256": "d3a38c1423ef11f7e2cb81a2bd4eb56daed18c4fae058425c2ff628b7e0590a1"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-directory-type-on-file-host-0.json",
+   "id": "P03-ftype-directory-type-on-file-host-0",
+   "sha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-ditto-file.json",
+   "id": "P03-ftype-ditto-file",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-dos-directory-attribute-on-file-host-0.json",
+   "id": "P03-ftype-dos-directory-attribute-on-file-host-0",
+   "sha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-dos-directory-attribute-on-file-host-3.json",
+   "id": "P03-ftype-dos-directory-attribute-on-file-host-3",
+   "sha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-fifo-host-0.json",
+   "id": "P03-ftype-fifo-host-0",
+   "sha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-ntfs-host-archive-attribute.json",
+   "id": "P03-ftype-ntfs-host-archive-attribute",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-os-x-host-regular-file.json",
+   "id": "P03-ftype-os-x-host-regular-file",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-python-on-windows-file.json",
+   "id": "P03-ftype-python-on-windows-file",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-regular-type-on-directory-host-0.json",
+   "id": "P03-ftype-regular-type-on-directory-host-0",
+   "sha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-seven-zip-unix-extension.json",
+   "id": "P03-ftype-seven-zip-unix-extension",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-socket-host-19.json",
+   "id": "P03-ftype-socket-host-19",
+   "sha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-symlink-host-10.json",
+   "id": "P03-ftype-symlink-host-10",
+   "sha256": "df68f75459ed22f5a72a7b9725dcc0bfd6aa7a09f62767ffddb12a8e67e9b514"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-symlink-host-16.json",
+   "id": "P03-ftype-symlink-host-16",
+   "sha256": "df68f75459ed22f5a72a7b9725dcc0bfd6aa7a09f62767ffddb12a8e67e9b514"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-symlink-host-19.json",
+   "id": "P03-ftype-symlink-host-19",
+   "sha256": "df68f75459ed22f5a72a7b9725dcc0bfd6aa7a09f62767ffddb12a8e67e9b514"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-symlink-host-2.json",
+   "id": "P03-ftype-symlink-host-2",
+   "sha256": "df68f75459ed22f5a72a7b9725dcc0bfd6aa7a09f62767ffddb12a8e67e9b514"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-symlink-host-30.json",
+   "id": "P03-ftype-symlink-host-30",
+   "sha256": "df68f75459ed22f5a72a7b9725dcc0bfd6aa7a09f62767ffddb12a8e67e9b514"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-symlink-host-5.json",
+   "id": "P03-ftype-symlink-host-5",
+   "sha256": "df68f75459ed22f5a72a7b9725dcc0bfd6aa7a09f62767ffddb12a8e67e9b514"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-symlink-with-dos-directory-attribute.json",
+   "id": "P03-ftype-symlink-with-dos-directory-attribute",
+   "sha256": "df68f75459ed22f5a72a7b9725dcc0bfd6aa7a09f62767ffddb12a8e67e9b514"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-undefined-type-host-0.json",
+   "id": "P03-ftype-undefined-type-host-0",
+   "sha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-ftype-windows-attributes.json",
+   "id": "P03-ftype-windows-attributes",
+   "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
   },
   {
    "file": "pack/fixtures/P03/P03-invalid-path-absolute.json",
@@ -774,6 +929,76 @@
    "file": "pack/fixtures/P03/P03-unix-type-unset.json",
    "id": "P03-unix-type-unset",
    "sha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-alias-of-other-entry.json",
+   "id": "P03-upath-alias-of-other-entry",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-before-invalid-path.json",
+   "id": "P03-upath-before-invalid-path",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-central-and-local.json",
+   "id": "P03-upath-central-and-local",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-central-only.json",
+   "id": "P03-upath-central-only",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-conflicting-aliases.json",
+   "id": "P03-upath-conflicting-aliases",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-crc-mismatch.json",
+   "id": "P03-upath-crc-mismatch",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-id-inside-other-field.json",
+   "id": "P03-upath-id-inside-other-field",
+   "sha256": "d3a38c1423ef11f7e2cb81a2bd4eb56daed18c4fae058425c2ff628b7e0590a1"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-invalid-utf8.json",
+   "id": "P03-upath-invalid-utf8",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-local-only.json",
+   "id": "P03-upath-local-only",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-same-name.json",
+   "id": "P03-upath-same-name",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-traversal.json",
+   "id": "P03-upath-traversal",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-truncated.json",
+   "id": "P03-upath-truncated",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-unicode-comment-field-ignored.json",
+   "id": "P03-upath-unicode-comment-field-ignored",
+   "sha256": "d3a38c1423ef11f7e2cb81a2bd4eb56daed18c4fae058425c2ff628b7e0590a1"
+  },
+  {
+   "file": "pack/fixtures/P03/P03-upath-version-2.json",
+   "id": "P03-upath-version-2",
+   "sha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8"
   },
   {"file": "pack/fixtures/P03/P03-valid-paths.json", "id": "P03-valid-paths", "sha256": "30c8ea0716fac71d2f95b721c762efb04488820ae7e10acb88081f95cb492da8"},
   {
@@ -1120,10 +1345,70 @@
    "sha256": "e319c003c4d0d2ace271272947dc689f236496ffd06026522cd98b7910b63741"
   },
   {
+   "file": "pack/inputs/pack-eocd-comment-length-0x4b50.b64",
+   "length": 20639,
+   "name": "pack-eocd-comment-length-0x4b50",
+   "sha256": "f18b1cdd722e9fbd671d0249c4b2a24d482c63d6f078373335fdf20f3be5b6b4"
+  },
+  {
+   "file": "pack/inputs/pack-eocd-comment-maximum-length.b64",
+   "length": 66894,
+   "name": "pack-eocd-comment-maximum-length",
+   "sha256": "3294d7f8024ea787bece0cc87dd75ea17f9b032a1be920ed996a4fd13af467d0"
+  },
+  {
+   "file": "pack/inputs/pack-eocd-comment-partial-signatures.b64",
+   "length": 1372,
+   "name": "pack-eocd-comment-partial-signatures",
+   "sha256": "7332b8120b6b6b40a73ece1470856e93f7377afbbfff5ff4d1fd1ba36a86de1a"
+  },
+  {
+   "file": "pack/inputs/pack-eocd-complete-record-as-comment.b64",
+   "length": 1381,
+   "name": "pack-eocd-complete-record-as-comment",
+   "sha256": "f6dc582e75bf2241a0b8a0e001a9aff2e5ad275c43aeef3ce94ccb70896d1ef0"
+  },
+  {
+   "file": "pack/inputs/pack-eocd-overlapping-record-ends-archive.b64",
+   "length": 20639,
+   "name": "pack-eocd-overlapping-record-ends-archive",
+   "sha256": "0077a328bb88164adc3efd869522ad672e9004266333c0dbdcff17be717d014c"
+  },
+  {
+   "file": "pack/inputs/pack-eocd-record-in-extra-field.b64",
+   "length": 1390,
+   "name": "pack-eocd-record-in-extra-field",
+   "sha256": "be68cec7bd5d4b71bd11c5a1aea39964644d43f3c2f2bf650c4930bdbf63a713"
+  },
+  {
+   "file": "pack/inputs/pack-eocd-record-in-extra-field-ends-archive.b64",
+   "length": 1390,
+   "name": "pack-eocd-record-in-extra-field-ends-archive",
+   "sha256": "dd32003aa68d7ca2c36d0a8251e020b3a4b68d5ad587b2722c356783ce6609ce"
+  },
+  {
+   "file": "pack/inputs/pack-eocd-signature-at-comment-length.b64",
+   "length": 20639,
+   "name": "pack-eocd-signature-at-comment-length",
+   "sha256": "8847303fa734f5c918bfba629023759e58268412c05676d5cbe6acdea45cebf8"
+  },
+  {
+   "file": "pack/inputs/pack-eocd-signature-at-comment-length-high-byte.b64",
+   "length": 21839,
+   "name": "pack-eocd-signature-at-comment-length-high-byte",
+   "sha256": "4e7ad796a385440b5a1e697ac1a0424130bf1ad7d3c5e7da90bc7264d59e75a0"
+  },
+  {
    "file": "pack/inputs/pack-extra-fields.b64",
    "length": 914,
    "name": "pack-extra-fields",
    "sha256": "4ca382dc88490d1391bad33c5057f3803d89961523f93e5776a95e7382c770f5"
+  },
+  {
+   "file": "pack/inputs/pack-ftype-hosts.b64",
+   "length": 1784,
+   "name": "pack-ftype-hosts",
+   "sha256": "062f162b6a96fb2c24738d848fb199aa89dda36ebc3879bbff9827f6034fb2c2"
   },
   {"file": "pack/inputs/pack-gap.b64", "length": 894, "name": "pack-gap", "sha256": "8871284e327d064875e9f7a183cefd184dae1064886deadbedd005afae58dd12"},
   {"file": "pack/inputs/pack-host.b64", "length": 2581, "name": "pack-host", "sha256": "7f1ec493d71fea1f5071855a72a141201f424f29e9bc6fc28f444926cc69f51e"},
@@ -1592,6 +1877,90 @@
    "sha256": "773a749e9e214be986857b08470a9503d774e273d7a694e076d78de681228edc"
   },
   {
+   "file": "pack/inputs/pack-upath-alias-of-other-entry.b64",
+   "length": 1316,
+   "name": "pack-upath-alias-of-other-entry",
+   "sha256": "16bafb54da9badf6fd652f2330841406f31a8ee0bfbe23bbe546a9c1e9906c66"
+  },
+  {
+   "file": "pack/inputs/pack-upath-before-invalid-path.b64",
+   "length": 1452,
+   "name": "pack-upath-before-invalid-path",
+   "sha256": "e3ba510cc64e10e4dd089d0307bf0697fe8236f2a47835610f3de0be51a5a815"
+  },
+  {
+   "file": "pack/inputs/pack-upath-central-and-local.b64",
+   "length": 1304,
+   "name": "pack-upath-central-and-local",
+   "sha256": "0137cee9a6d6facd001106b209d899e9e69914f896d25e9501b6b81f6c73107d"
+  },
+  {
+   "file": "pack/inputs/pack-upath-central-only.b64",
+   "length": 1281,
+   "name": "pack-upath-central-only",
+   "sha256": "6fa7608aafcc6f22f1627bb2f5d1e06f53f969725c8ba5034ce8e022c463f427"
+  },
+  {
+   "file": "pack/inputs/pack-upath-conflicting-aliases.b64",
+   "length": 1296,
+   "name": "pack-upath-conflicting-aliases",
+   "sha256": "aad5d4dbfd45cbdda12ecefe10c38c80a9880745735430f2e80ef4c2accca6d3"
+  },
+  {
+   "file": "pack/inputs/pack-upath-crc-mismatch.b64",
+   "length": 1304,
+   "name": "pack-upath-crc-mismatch",
+   "sha256": "0163518924fe76dbf2f4336c1b863dd19a7437158aaa999ad4a1da6cff735104"
+  },
+  {
+   "file": "pack/inputs/pack-upath-id-inside-other-field.b64",
+   "length": 1271,
+   "name": "pack-upath-id-inside-other-field",
+   "sha256": "572222b31e97962e38bf66bb43048560e45267d027ca104912a033b5aed59d71"
+  },
+  {
+   "file": "pack/inputs/pack-upath-invalid-utf8.b64",
+   "length": 1280,
+   "name": "pack-upath-invalid-utf8",
+   "sha256": "5f96a71ed9d0e27815f4c0358f59415d0024d1d54d2afe216a47398e3189abf7"
+  },
+  {
+   "file": "pack/inputs/pack-upath-local-only.b64",
+   "length": 1281,
+   "name": "pack-upath-local-only",
+   "sha256": "5e3f9a8bc07bcb5c7fd3b237edd1528d8c77821d84c43e26ce09f280142890dd"
+  },
+  {
+   "file": "pack/inputs/pack-upath-same-name.b64",
+   "length": 1304,
+   "name": "pack-upath-same-name",
+   "sha256": "ac9c8b314e5d71b8cb92305c5b7e9829409b8fa9f54f453154179ee7e390b3c4"
+  },
+  {
+   "file": "pack/inputs/pack-upath-traversal.b64",
+   "length": 1306,
+   "name": "pack-upath-traversal",
+   "sha256": "96759718ccc48d2dbbd84a7cb26c4d81ea87102207ebd17d51408b29e2e1a48b"
+  },
+  {
+   "file": "pack/inputs/pack-upath-truncated.b64",
+   "length": 1263,
+   "name": "pack-upath-truncated",
+   "sha256": "ffc6571f7009758c7970e474dadcf6404f1ec09ff6b1dbb7a5c505925fd6200c"
+  },
+  {
+   "file": "pack/inputs/pack-upath-unicode-comment.b64",
+   "length": 1278,
+   "name": "pack-upath-unicode-comment",
+   "sha256": "5fe6b4f3af49777ab5b2dc891837c6526374b6adb7cfe632e3625e4cc660d37a"
+  },
+  {
+   "file": "pack/inputs/pack-upath-version-2.b64",
+   "length": 1304,
+   "name": "pack-upath-version-2",
+   "sha256": "e2cbbdc617946f9210f5219cf7b79dbaf604ca78387f16ff2655fa4cd9b54930"
+  },
+  {
    "file": "pack/inputs/pack-variant-entries-case.b64",
    "length": 1726,
    "name": "pack-variant-entries-case",
@@ -1646,5 +2015,5 @@
    "sha256": "163189e5a21b81b35c20819ae27ee15f8883d9ed2f64af460e54c49e9ee29b6e"
   }
  ],
- "suiteSha256": "1ea3d8862a10678e8cf2a8284a2287e54290dacf5c558eba71a81b64c4917d7e"
+ "suiteSha256": "e2b4394b1ff6fc562a06c77d3954fd4d6514c9c92091b500b773da04bb08849a"
 }

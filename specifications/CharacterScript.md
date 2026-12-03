@@ -731,7 +731,7 @@ events, host call completions), each stamped with T when the host delivers it.
 
 ```
 advance(target):                                   target ≥ T, else misuse (throws), as the runtime refuses an earlier time
-    if an instance is suspended by the debugger: return no events       (T does not move; see Paused)
+    if an instance is suspended by the debugger: return no events, T unchanged and reachedTarget false   (see Paused)
     settle()                                        each settle below may stop the advance when the per-advance budget runs out (Partial advance)
     while T < target and no instance is suspended by the debugger:      (a settle may suspend one; see Paused)
         candidates = { target }
@@ -743,7 +743,7 @@ advance(target):                                   target ≥ T, else misuse (th
         collect the requests that became terminal, ordered by end time, then by submission sequence, and mark the awaited ones,
         and every Sleep with deadline ≤ t, as satisfied
         settle()
-    return events and script events, in the order they were produced, T and reachedTarget (true when T = target)
+    return events and script events, in the order they were produced, T and reachedTarget (true when T = target and no instance is suspended by the debugger)
 
 settle():                                          at the fixed time T
     repeat
@@ -769,10 +769,11 @@ T moves only inside `advance`; every `advance` settles at T first, even when tar
 | Host call completion | the same as host input: the waiting statement resumes in the next `settle` round at T. A host that completes inside the call resumes the statement immediately |
 | Idle | idle requests are runtime work like any other; the script host does not treat them specially. When no execution waits for a request, the script host jumps directly to the next Sleep deadline or the target and lets the runtime process everything in between with its own exact pump |
 | Cancellation | the host's `cancel()` takes effect at once at time T: the execution's requests are cancelled through the runtime at T (§9.6); nothing waits for the next `advance` |
-| Paused execution (debugger) | when a breakpoint or a completed step suspends an instance during `settle`, that `settle` finishes (the other instances run as usual; the suspended one runs nothing more) and `advance` returns at once with T unchanged and `reachedTarget` false. While an instance is suspended, `advance` returns no events and T does not move, so no agent of the script host advances (the preview freezes). Resuming continues from T; the time spent suspended does not exist logically. Agent `Pause` (RT §2) is different: a paused agent's requests do not progress, `NextDueTime` ignores it, and a script waiting for its request waits until it resumes |
+| Paused execution (debugger) | when a breakpoint or a completed step suspends an instance during `settle`, that `settle` finishes (the other instances run as usual; the suspended one runs nothing more) and `advance` returns at once with T unchanged and `reachedTarget` false, also when T equals the target. While an instance is suspended, `advance` returns no events and T does not move, so no agent of the script host advances (the preview freezes). Resuming continues from T; the time spent suspended does not exist logically. Agent `Pause` (RT §2) is different: a paused agent's requests do not progress, `NextDueTime` ignores it, and a script waiting for its request waits until it resumes |
 | Repeated updates at the same time | `advance(T)` with target = T runs `settle` (taking host input) and returns; calling it any number of times is harmless |
 | Event delivery during settle | after every `settle` round the script host calls `agentHost.Advance()` at T (above), so the runtime events recorded by the round's statements are delivered at once: the runtime's bounded event buffer cannot overflow from script activity, and the trace is in execution order |
 | Infinite same-time processing | an execution may run at most **100,000 work units at one logical time** (§17, *Work units*); exceeding it fails that execution with error 1050 (*Limit exceeded*). The count is kept per execution (a handler run is an execution of its own) and resets when T advances; other executions are unaffected. A loop of zero-duration requests or of `Sleep 0` therefore fails instead of freezing the host. An error 1050 from this limit fails the execution: `On Error` does not catch it (other errors 1050, §17, can be handled) |
+| Disposal during advance | a host callback (a listener, a host method, the character resolver) may dispose an instance or the script host while `advance` runs. The disposal takes effect at once at T (§9.6, §9.7): the disposed instances' executions unwind as cancelled at their next statement or blocking point; a request one of them submits afterwards is cancelled at T as the owner's cancellation, a host call it would wait for receives the cancellation signal, and `LoadCharacter` loads nothing. Disposing an instance lets the advance continue for the others. Disposing the script host ends the advance: no further `settle` round runs, the clock and the agent host are not advanced further, and `advance` returns the events produced so far with `reachedTarget` false. Later calls are misuse (`disposed`); host input delivered after the disposal is ignored |
 | Partial advance | one `advance` call runs at most **1,000,000 work units** over all executions of the script host (a host setting of the script host, default 1,000,000; an instance's lowered limits do not change it). Running out fails nothing: the advance stops at a statement boundary and returns with T ≤ target and `reachedTarget` false. The next `advance` continues exactly where it stopped, at the same logical time and in the same order, so outcomes never depend on how the host splits time into `advance` calls |
 
 **Trace order.** The events returned by one `advance` are, for each step t: the runtime events of `agentHost.Advance()` at t, then the
@@ -947,7 +948,7 @@ Language-neutral operations; each SDK uses its own naming conventions and idioms
 | `instance.run(entry = "Main", arguments) → execution` | starts an entry; `instance-busy`, `unknown-entry`, `argument-missing`, `argument-unknown`, `argument-type` |
 | `instance.reportClick(agent)`, `instance.reportDoubleClick(agent)` | character input events from the player (§8.3), delivered as host input (§9.3) |
 | `instance.dispose()` | as `End` (§9.7) |
-| `scriptHost.advance(target)` | §9.3; returns the events, the processed time T ≤ target and `reachedTarget`, false when the per-advance budget stopped the advance before the target (*Partial advance*) |
+| `scriptHost.advance(target)` | §9.3; returns the events, the processed time T ≤ target and `reachedTarget`, false when the per-advance budget stopped the advance before the target (*Partial advance*), when an instance is suspended by the debugger (*Paused execution*) or when the script host was disposed during the advance |
 | debugger hooks | `setBreakpoints(statementIds)`, `suspend`, `resume`, `stepInto`, `stepOver`, `stepOut`, `frames(execution)`, `variables(frame)` (§16.2) |
 
 | Execution member | Meaning |
@@ -1831,9 +1832,9 @@ script waiting for an event costs nothing, and the host can cancel it.
 | record assignment; a record passed `ByVal` (its copy) | the record type's cells |
 | procedure frame (locals, temporaries, the function result) | the frame's cells, once at allocation and once at release |
 | concatenation (`&`, `+` on strings) | the result's length in scalar values |
-| a call of a string built-in | one operation: the result's length plus the length of every string argument, in scalar values |
+| a call of a built-in function of §11.1–§11.4 (string built-ins; `CByte` … `CStr` are conversions and are not counted) | one operation per call: n is the result's length (when it is a String) plus the length of every String argument, in scalar values, added before ⌊n / 1,024⌋ is taken (`InStr(s, s)` with `Len(s)` = 600 costs 1 unit) |
 
-Cells are storage cells (§17.1). `Unload`, strings from the host and conversions are not counted. Bulk units are charged with the
+Cells are storage cells (§17.1). An operation that raises an error costs no bulk units. `Unload`, strings from the host and conversions are not counted. Bulk units are charged with the
 next statement the execution or branch runs, and the per-time limit is checked there.
 
 ### 17.1 Storage accounting

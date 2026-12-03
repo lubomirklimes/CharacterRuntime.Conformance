@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-local-only",
+ "input": {"archive": "pack-upath-local-only", "archiveSha256": "5e3f9a8bc07bcb5c7fd3b237edd1528d8c77821d84c43e26ce09f280142890dd"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "An alias in the local extra field only (bsdtar uses it) (unsupported-archive-feature)"
+}

@@ -1,0 +1,15 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Lng", [["Long", 65536]]]], "status": "completed"},
+ "expectedSha256": "47cc47c5083b9f8832453b90e143eef5d73ccf28c44f6fc0accacd18d598f166",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-basic-work-long-strings-at-limit",
+ "input": {
+  "limits": {"statementsPerTime": 387},
+  "source": "Version 1.0\u000aDim s As String\u000aDim t As String\u000aPublic Sub Main()\u000a    s = Space$(65536)\u000a    t = Left$(s, 65536)\u000a    t = Mid$(t, 2) & \"x\"\u000a    RaiseEvent Lng(Len(t))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §9.3", "CF §13.1"],
+ "title": "Strings at the 65,536-value length limit: ⌊n / 1,024⌋ of each operation (131,071 values cost 127 units) (statementsPerTime 387: exactly the total, completes)"
+}

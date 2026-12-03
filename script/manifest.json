@@ -294,6 +294,11 @@
    "sha256": "755a7f38f32e3e2bd4cfd31eed5ce85893cbe88d4174e872087c695fffbba1c0"
   },
   {
+   "file": "script/fixtures/S04/S04-basic-cbool-ascii-case.json",
+   "id": "S04-basic-cbool-ascii-case",
+   "sha256": "4500c9692edfb18dec16a773426fac3922431a0acb668cf0c060308680708189"
+  },
+  {
    "file": "script/fixtures/S04/S04-bitwise-types.json",
    "id": "S04-bitwise-types",
    "sha256": "15ae9c50b4f0fbada8230eba51921caf464bd67c015cf82c30cd576072c8a4bd"
@@ -1186,6 +1191,71 @@
    "id": "S15-array-elements-host-limit",
    "sha256": "03b057d20772eab876296dcdee24e3c0a7d91d14f29e84bdf7eb6089e5c7bf0c"
   },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-builtin-argument-sum-at-limit.json",
+   "id": "S15-basic-work-builtin-argument-sum-at-limit",
+   "sha256": "cec8e6351f5121bc7209a1dd4d437159a6cf8ae33fb9fe55bc0a8e89cd7c82c1"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-builtin-argument-sum-over-limit.json",
+   "id": "S15-basic-work-builtin-argument-sum-over-limit",
+   "sha256": "c5c3f6d32c3fb5df2fc0fdd0550dfff6c653c55a0a3cf0f272666209a69c3d9d"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-long-strings-at-limit.json",
+   "id": "S15-basic-work-long-strings-at-limit",
+   "sha256": "47cc47c5083b9f8832453b90e143eef5d73ccf28c44f6fc0accacd18d598f166"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-long-strings-over-limit.json",
+   "id": "S15-basic-work-long-strings-over-limit",
+   "sha256": "aedccf7e9a40167cee752559564d3f0ee3c38dffe70fa9990a7bcee58a4aeadb"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-nested-builtins-at-limit.json",
+   "id": "S15-basic-work-nested-builtins-at-limit",
+   "sha256": "0b32e1ef2d473c0699834ba4f5f6f434d9ec93596a5b110d717dbd8c7abb47c8"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-nested-builtins-over-limit.json",
+   "id": "S15-basic-work-nested-builtins-over-limit",
+   "sha256": "c5c3f6d32c3fb5df2fc0fdd0550dfff6c653c55a0a3cf0f272666209a69c3d9d"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-per-call-floor-at-limit.json",
+   "id": "S15-basic-work-per-call-floor-at-limit",
+   "sha256": "a6b01ad8be69794972a897f9e7cef3abf1a3cf87d11d094a461ca1b1a27edd7a"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-per-call-floor-over-limit.json",
+   "id": "S15-basic-work-per-call-floor-over-limit",
+   "sha256": "ca697b091b78c6120460697980f996f77084633f9d336e5a66b3f2bc26e8bb53"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-repeated-calls-at-limit.json",
+   "id": "S15-basic-work-repeated-calls-at-limit",
+   "sha256": "df2fb5493ad978c96895186f5167643cc6b19c0b08019a573b46d4001bce4eff"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-repeated-calls-loop-header.json",
+   "id": "S15-basic-work-repeated-calls-loop-header",
+   "sha256": "156bb5fede9a5f56104bd4a7f3504c6d74b6570ba195bac80933a3f53f7444a3"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-repeated-calls-over-limit.json",
+   "id": "S15-basic-work-repeated-calls-over-limit",
+   "sha256": "ca697b091b78c6120460697980f996f77084633f9d336e5a66b3f2bc26e8bb53"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-scalar-lengths-at-limit.json",
+   "id": "S15-basic-work-scalar-lengths-at-limit",
+   "sha256": "62e884b391da748fb9bdae04518db472280c5767d0f1cf761d1c1f3e1f96f333"
+  },
+  {
+   "file": "script/fixtures/S15/S15-basic-work-scalar-lengths-over-limit.json",
+   "id": "S15-basic-work-scalar-lengths-over-limit",
+   "sha256": "aedccf7e9a40167cee752559564d3f0ee3c38dffe70fa9990a7bcee58a4aeadb"
+  },
   {"file": "script/fixtures/S15/S15-call-depth.json", "id": "S15-call-depth", "sha256": "fa14b9fee859c8c9c9e30c0168921b94a9a7aae59e44cad64b1e97c6b7ba2679"},
   {
    "file": "script/fixtures/S15/S15-call-depth-arguments.json",
@@ -1281,5 +1351,5 @@
   {"file": "script/inputs/behavior.b64", "length": 5710, "name": "behavior", "sha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72"},
   {"file": "script/inputs/runtime.b64", "length": 5118, "name": "runtime", "sha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908"}
  ],
- "suiteSha256": "74ced4d1f8f08d5435493f983c8117cbff3798ae40f5fe8674ac4efdf02d40ea"
+ "suiteSha256": "361376a2ad4a4ae4456039568ae34ff101b192b91e26e2e2839b053c9f733517"
 }

@@ -57,6 +57,7 @@
    {"agent": "a", "request": 2, "shape": 0, "t": 955556, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": 4, "t": 1050000, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": 0, "t": 1144444, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 1238889, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": null, "t": 1333333, "type": "mouth"},
    {"agent": "a", "completed": true, "request": 2, "t": 1400000, "type": "speech-ended"},
    {
@@ -102,7 +103,7 @@
    {"agent": "a", "code": null, "ended": 1400000, "id": 2, "kind": "speak", "reason": "completed", "started": 100000, "status": "completed"}
   ]
  },
- "expectedSha256": "67c794b63cb9bb930f872eb8f1cd33cc3d307515de47dfba16fe345e3f35862f",
+ "expectedSha256": "3e0a986fca518e1ff480f55a410345f0e9fb5e7ed293cb62a00f86de8fe2af8f",
  "format": "characterruntime-conformance/1",
  "group": "C17",
  "id": "C17-encoded-decoder-error-once",

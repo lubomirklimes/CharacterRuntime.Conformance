@@ -362,7 +362,7 @@ every character, a few characters spell the gesture states without "-ing", and s
 | Item | Rule (defaults of the idle options) |
 |---|---|
 | Eligibility | idle enabled, agent `Visible`, nothing running or queued, not paused |
-| First delay | 4,000 ms after the later of the last request's end and the last non-idle submission (**N**: 4.0 s) |
+| First delay | 4,000 ms after the later of the last request's end and the last non-idle submission; for an agent that has neither, after its creation (the clock's time when it was created) (**N**: 4.0 s) |
 | Interval | 4,000 ms from the end of one idle animation to the next (**N**) |
 | Levels | IdlingLevel1 → level 2 after 10 completed idle animations (from the 11th pick), → level 3 after 10 more (from the 21st); level 3 persists (**N**, counted in picks). Missing or empty levels are skipped; a character with none never idles (**CR**: Microsoft Agent stalls without level 1, not reproduced) |
 | Selection | one usable animation of the level's state per idle request (a random draw when there are several) |
@@ -506,9 +506,12 @@ Class 0 (silence) means *no overlay* (the frame's own mouth), not the Closed ove
 * A shape is drawn only where the mouth rule allows it on that frame (§8); otherwise the plain frame is shown.
 * Composition goes through bounded caches: one frame per shape on demand, never a precomposed speech animation or all shape
   combinations.
-* Timing follows the runtime clock: shape(t) = the cue at (t − speech start); a mouth event at each change; after the speech, on
-  cancellation, interruption or pause the mouth returns to the frame's own (null). At most 4,096 cues per speech; later cues are merged
-  away (§19).
+* Timing follows the runtime clock: a cue at offset c takes effect at the logical time start + c, and shape(t) = the shape of the last
+  cue with start + c ≤ t; a mouth event at each change, at that time. Implementations compare these logical times (start + c ≤ t) for
+  events, the presented mouth and `NextDueTime` (§4.7) alike and never compute t − start, which can round below c and lose or delay a
+  change; stepping only to the reported due times and stepping every millisecond therefore give the same mouth events. After the
+  speech, on cancellation, interruption or pause the mouth returns to the frame's own (null). At most 4,096 cues per speech; later
+  cues are merged away (§19).
 
 ## 16. Speech providers and voices (CR)
 

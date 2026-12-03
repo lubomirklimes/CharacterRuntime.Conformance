@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-invalid-utf8",
+ "input": {"archive": "pack-upath-invalid-utf8", "archiveSha256": "5f96a71ed9d0e27815f4c0358f59415d0024d1d54d2afe216a47398e3189abf7"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "An alias that is not UTF-8 (FF FE) (unsupported-archive-feature)"
+}

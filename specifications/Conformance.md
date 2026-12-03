@@ -65,16 +65,19 @@ and hashes as long as the baseline is listed. `manifest.baselines` lists them:
 
 ```json
 "baselines": [{"name": "runtime-1.0", "groups": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "C14"],
-               "fixtures": 371, "suiteSha256": "a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510"}]
+               "fixtures": 371, "suiteSha256": "05487d93fbadd80dbce423ee9569382a6daead572cd44b1813e1acf072231ccf"}]
 ```
 
 A baseline's digest is computed exactly like `suiteSha256` (one line `<id> <expectedSha256>` + LF per fixture, ordinal id order), over
 the fixtures whose `group` is one of the baseline's groups only; `fixtures` is their count. A manifest whose baseline count or digest
 does not match its fixtures is invalid. `runtime-1.0` is the runtime suite as published before the extensions R1–R3 (Runtime.md §4.6,
-§4.7, §16.5): adding groups C15–C17 (50 fixtures) changed `suiteSha256` but not this baseline. Runners report every baseline (§8).
+§4.7, §16.5): adding groups C15–C17 (now 55 fixtures) changed `suiteSha256` but not this baseline. Runners report every baseline (§8).
+Until the correction of mouth-cue timing (Runtime.md §15.3; Stage 14F.1, which corrected the expectation of
+`C10-balloon-wrap-and-scroll`) the `runtime-1.0` digest was `a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510`; the
+corrected digest above is authoritative.
 
-The current runtime suite has 421 fixtures (C1–C17) and `suiteSha256`
-`5636ecf778c25369984c8a761078edd9b51a25c94b88fef5182d8a28133ef217`; the manifest is authoritative.
+The current runtime suite has 426 fixtures (C1–C17) and `suiteSha256`
+`0dbd5e9aa999ef0f626b6f357da2cfe3cbdd37534855ffb3ab6457d24a156991`; the manifest is authoritative.
 
 ## 3. Canonical values
 
@@ -119,8 +122,8 @@ the value is parsed and re-serialized canonically before hashing. A JSON number 
 Rounding is "half up" (⌊v + 0.5⌋). A value whose fractional part (after scaling) is within 10⁻³ of one half is **a fixture error**
 (`rounding-tie`): its rounding would depend on the last bits of a floating-point computation, so the generator refuses to write such
 a fixture and a runner reports it instead of rounding. Animation and request times are exact integers of milliseconds by
-construction (anchor + integer offsets, Runtime.md §2); only speech-derived times (approximate lip-sync) are fractional, and they are
-exact multiples of a microsecond in every committed fixture.
+construction (anchor + integer offsets, Runtime.md §2); only speech-derived times (approximate lip-sync) and movement durations (distance ÷ speed) are fractional; they are rounded
+as above, and no committed fixture has a rounding tie.
 
 Culture: nothing is formatted with regional settings; integers use ASCII digits; there are no dates.
 
@@ -217,7 +220,7 @@ Input: `seed`, `draws`: a list of bounds (0 = one raw 32-bit word, n > 0 = `Next
  "steps":  [{"op": "play", "animation": "Greet"}, {"op": "run", "ms": 300, "step": 100}]}
 ```
 
-Agents are created in list order on one host with one manual clock starting at 0, and are advanced in that order.
+Agents are created in list order on one host with one manual clock starting at 0, and are advanced in that order; an agent with a creation time `at` > 0 is created later (below).
 
 | Agent member | Default | Meaning |
 |---|---|---|
@@ -234,6 +237,7 @@ Agents are created in list order on one host with one manual clock starting at 0
 | `speechEnabled` | unset | `true`/`false`; unset follows the character's Style TTS bit |
 | `voice` | — | explicit voice id |
 | `balloon` | Style | word balloons on or off |
+| `at` | 0 | creation time in whole milliseconds. Agents with `at` = 0 are created before the first step. Any other agent is created when a step first moves the clock to or past `at`: the runner sets the clock to exactly `at`, creates the agent and adds it to the host after the agents created before it, without a host advance, then moves the clock on to the step's time. This applies to `advance`, `run`, `runUntilIdle` and `runDue`; in `runDue` a creation time is not a due time and is not listed. The values must not decrease along `agents` and the first agent's must be 0. An agent whose creation time the script never reaches, or a step that names an agent not yet created, is a fixture error |
 
 Every agent has a recording sound-effect output and a recording speech output (§6.2 `audio`).
 
@@ -438,8 +442,8 @@ Nothing else is excluded: an unexpected member or event is a difference.
 | C13 | Pause/resume and catch-up | `script` | 16 | the same script at 10/70/250/1,000 ms ticks, pause of animation, move, speech, balloon and idle, late and skipped sound cues, large gaps |
 | C14 | Limits | `script`, `parse` | 10 | queue limit, per-update limit, exit-path limit, branch count, return type, move cap, character size |
 | C15 | Timed wait (R1) | `script` | 17 | Runtime.md §4.6: a timed wait alone, after a request, hidden, `Wait(0)` inside the call and behind a running request, the range 0…600,000 ms (misuse outside), the queue limit, cancellation, interrupting and interrupted waits, `StopAll` (default mask and a mask without Wait), `Reset`, pause and submission while paused, idle suppression, host ticks of 10 and 333 ms |
-| C16 | Scheduling query (R2) | `script` | 17 | Runtime.md §4.7: `nextDue` for frame ends and a sound clip a request waits for, movement, idle, a hidden agent, think and the balloon hide time, a timed wait, a paused agent, each agent and the host, work due at the processed time (undelivered events, a cancellation that starts the next request, a finished asynchronous synthesis, a cross-agent wait); `runDue` reproducing the events of 1 ms stepping (the scripts of C13-tick-0010 and C13-large-gap-idle, exit paths and returns, speech with pause, two agents) |
-| C17 | Encoded recorded speech (R3) | `script` | 16 | Runtime.md §16.5: timing by the declared duration with approximate lip-sync and no word marks, decoded audio longer or shorter than the declaration, a zero duration, a hidden agent, the Speaking state, cancellation, interruption, pause and resume, late starts (from an offset, skipped), an output that cannot play the type, a decoder or playback error (one `speech-audio` error per speech), misuse (another media type, a duration outside 0…600,000 ms, text over the limit), `runDue` |
+| C16 | Scheduling query (R2) | `script` | 20 | Runtime.md §4.7 and §12: idle timed from an agent's creation (agent member `at`); recorded mouth cues after a fractional start (Runtime.md §15.3) at due times and in 1 ms steps; `nextDue` for frame ends and a sound clip a request waits for, movement, idle, a hidden agent, think and the balloon hide time, a timed wait, a paused agent, each agent and the host, work due at the processed time (undelivered events, a cancellation that starts the next request, a finished asynchronous synthesis, a cross-agent wait); `runDue` reproducing the events of 1 ms stepping (the scripts of C13-tick-0010 and C13-large-gap-idle, exit paths and returns, speech with pause, two agents) |
+| C17 | Encoded recorded speech (R3) | `script` | 18 | Runtime.md §16.5: timing by the declared duration with approximate lip-sync and no word marks, estimated mouth cues at fractional offsets (Runtime.md §15.3) at due times and in 1 ms steps, decoded audio longer or shorter than the declaration, a zero duration, a hidden agent, the Speaking state, cancellation, interruption, pause and resume, late starts (from an offset, skipped), an output that cannot play the type, a decoder or playback error (one `speech-audio` error per speech), misuse (another media type, a duration outside 0…600,000 ms, text over the limit), `runDue` |
 
 C1–C14 form the baseline `runtime-1.0` (§2.1); C15–C17 test the extensions R1–R3.
 
@@ -500,7 +504,7 @@ pack/inputs/<name>.b64                small synthetic package archives, encoded 
 | `format` | `"characterscript-conformance/1"` (script suite), `"characterpack-conformance/1"` (pack suite) |
 | `file` members | paths relative to the repository root (for example `script/fixtures/S04/S04-rounding.json`, `inputs/runtime.b64`, `pack/inputs/pack-minimal.b64`), as in the runtime manifest |
 | `inputs` | every input the suite's fixtures name, with its `name` (unique in the manifest), `file`, `sha256` and `length` of the decoded bytes. Characters are copies of runtime-suite characters in `script/inputs/` (`runtime`, `behavior`), with the same names and bytes; archives are in `pack/inputs/` |
-| `suiteSha256` | computed by the rule of §2 and §8 over the suite's own fixtures. The script suite currently has 327 fixtures, digest `74ced4d1f8f08d5435493f983c8117cbff3798ae40f5fe8674ac4efdf02d40ea`; the manifest is authoritative |
+| `suiteSha256` | computed by the rule of §2 and §8 over the suite's own fixtures. The script suite currently has 341 fixtures, digest `361376a2ad4a4ae4456039568ae34ff101b192b91e26e2e2839b053c9f733517`; the manifest is authoritative |
 | Independence | the suites do not change the runtime manifest or its digest; each suite has its own result file and digest |
 
 ### 12.2 Fixtures
@@ -756,7 +760,7 @@ Script suite (`script-parse`, `script-validate`, `script-eval`, `script-run`):
 | S01 | Lexical | encoding (BOM, invalid UTF-8, line ends), line continuation, `'` and `Rem`, string doubling, literal types (`32767` Integer, `32768` Long, `2147483648` Double, `&HFFFF` = 65,535 Long), refused type suffixes, the `$`-form names, case-insensitive keywords, the version line and `unsupported-version`, source positions in UTF-16 code units |
 | S02 | Syntax and canonical tree | every statement; single-line `If`; `Call` and the parentheses rule (`Owl.Play ("Wave")` and `Call Owl.Play("Wave")`, CS §15.5); a parenthesized `ByRef` argument; labels; `Case Is` operators; named arguments give the same tree as positional ones; `Type … End Type` |
 | S03 | Static validation | declarations and `As` clauses (`missing-type`), `Set` required or not allowed, `Const` expressions and `constant-error`, `byref-type-mismatch`, `array-byval`, `record-byval`, `array-fixed`, `redim-fixed`, `index-count`, constant `LoadCharacter`/`HostObject`/`LoadResource` names, handler signatures, named arguments to built-ins (`unknown-argument`), `character-conflict`, `branch-assignment`, `invalid-in-branch`, `state-preempted`, static limits including the storage limits of CS §17.1 |
-| S04 | Numeric types and conversions | Byte, Integer and Long boundaries and error 6 one step beyond (including `-(-32768)` and `Abs(-2147483648)`); unary minus on Byte; result types and promotion of every operator; Single rounding (`CSng(0.1) = 0.1` is False, `CSng(16777217)` = 16777216, double rounding of `CSng("…")`); implicit narrowing with banker's rounding; `\` and `Mod` operand rounding and signs; division by zero (11) and `0 / 0` (6); comparisons across types; bitwise operators; Boolean mixed with numbers; formatting of Single (7 digits) and Double (15 digits), thresholds and `E±XX`; `Val`, `Str$` |
+| S04 | Numeric types and conversions | Byte, Integer and Long boundaries and error 6 one step beyond (including `-(-32768)` and `Abs(-2147483648)`); unary minus on Byte; result types and promotion of every operator; Single rounding (`CSng(0.1) = 0.1` is False, `CSng(16777217)` = 16777216, double rounding of `CSng("…")`); implicit narrowing with banker's rounding; `\` and `Mod` operand rounding and signs; division by zero (11) and `0 / 0` (6); comparisons across types; bitwise operators; Boolean mixed with numbers; formatting of Single (7 digits) and Double (15 digits), thresholds and `E±XX`; `Val`, `Str$`; `CBool` text matched with ASCII case folding only (Unicode lookalikes such as U+017F are error 13) |
 | S05 | Mathematical functions | bit-exact vectors for `Sin`, `Cos`, `Tan`, `Atn`, `Log`, `Exp` and `^` from fdlibm 5.3 (CS §11.4): exact zeros and signs, values next to multiples of π/2 up to the ±500,000 limit and error 5 beyond, `Log` of subnormals and of x ≤ 0, `Exp` overflow (6) and underflow, `^` with negative bases, `0 ^ -1`, overflow; `Sqr`, `Abs`, `Sgn`, `Int`, `Fix`, `Round` on negatives and halves; `Pi`; `Rnd` and `Randomize` against the RT §3 vectors; control flow that branches on results at a boundary; verification items V-2, V-6, V-7, V-8 (CS §20.2) |
 | S06 | Strings and other built-ins | `+` and `&`; `Replace` with a start position; `Mid$`, `InStr`, `InStrRev` on non-BMP scalars; `UCase$` simple mapping; string limits (14) |
 | S07 | Procedures and references | `ByVal` and `ByRef`; parenthesized arguments as temporaries; aliasing; elements, fields and module variables passed `ByRef`; array locking (error 10); object references `ByVal` and `ByRef`; `Optional` and named arguments; recursion with `ByRef` parameters; references surviving `Sleep` and requests |
@@ -767,7 +771,7 @@ Script suite (`script-parse`, `script-validate`, `script-eval`, `script-run`):
 | S12 | Events | a `Click` handler as a new execution at idle; `DoubleClick` with an unobserved `Click` ignored; `DoEvents` running queued handlers as executions of their own; a failing handler run by `DoEvents`; an event during a pending host call; `Unload` keeping queued events; queue capacity 64 and `script-event-dropped`, FIFO handlers; `RaiseEvent` with converted arguments; re-`Set` discarding stale events in a timeout race; one host object bound to two instances; `Wait For` taking an event at its delivery time |
 | S13 | Host objects | synchronous and deferred calls, completion order and a second completion ignored, properties (synchronous, no script event), an optional member absent (438, `On Error Resume Next`), host errors 20000–29999 and 1060, cancellation of a pending call |
 | S14 | Errors and cancellation | `On Error GoTo`, `Resume Next` (the resumption statement, block headers as a whole), `Resume label`, `On Error GoTo 0`, `Err` and `Err.Raise`; propagation through calls and recursion; errors after `ByRef` writes; no partial assignment; errors from host calls, requests (1001–1012, 1020) and blocking points; handled errors still reported; fail-fast; `Unload`, `End`; cancellation not being an error |
-| S15 | Limits | work units at one logical time (1050; the same-time loop is in S10), call depth (28), storage cells and string data (7, CS §17.1), string length (14), requests per execution, characters per instance, queued events |
+| S15 | Limits | work units at one logical time (1050; the same-time loop is in S10), bulk units of string built-ins (argument lengths summed before flooring, scalar lengths, per-call floors, the 65,536 limit, nested and repeated calls), call depth (28), storage cells and string data (7, CS §17.1), string length (14), requests per execution, characters per instance, queued events |
 | S16 | Resources and recorded speech | `LoadResString` and errors 1040, 1041 and 1042; `Speak … Audio:=` with WAV (the length of its audio) and MP3 (R3: exactly `durationMs`, the next request starts then); cancellation of MP3 speech |
 
 The script-run fixtures are 70 in S10–S13 and S16 (S10 31, S11 12, S12 11, S13 9, S16 7), plus one each in S14 and S15 (72 in all).
@@ -782,8 +786,8 @@ Pack suite (`pack-open`, `pack-read`, `pack-validate`):
 | Group | Subject | Covers |
 |---|---|---|
 | P01 | Manifest, references and languages | required members, types, version rules, unknown members by minor version, `requires` with scripts, ids, defaults, variant rules (same entries, host requirements and type; listed languages; no `und`), language selection, prose rules beyond the schema |
-| P02 | Archive structure and inflation | stored and deflate; data descriptors of 12 and 16 bytes, including the ambiguous form; local fields under flag bit 3; comments, a comment containing the end signature, trailing data after the end record; ZIP64 and encryption refused; exact tiling; truncated DEFLATE, trailing bytes after the final block, bombs stopped at the declared size (V-5) |
-| P03 | Security | traversal-like names, uppercase, device names, symlinks, duplicates, `path-collision`, overlaps, undeclared entries in 1.0 and in a newer minor version, `signatures/` |
+| P02 | Archive structure and inflation | stored and deflate; data descriptors of 12 and 16 bytes, including the ambiguous form; local fields under flag bit 3; comments, a comment containing the end signature, trailing data after the end record; the end record is the last end signature (signatures overlapping the comment length, an end record as the comment, end signatures in extra fields, a comment of the maximum length); ZIP64 and encryption refused; exact tiling; truncated DEFLATE, trailing bytes after the final block, bombs stopped at the declared size (V-5) |
+| P03 | Security | traversal-like names, uppercase, device names, symlinks, duplicates, `path-collision`, overlaps, undeclared entries in 1.0 and in a newer minor version, `signatures/`; file types under every made-by host (symlinks, devices, FIFOs, sockets, the MS-DOS directory attribute, ordinary writers' attributes) and the Unicode Path extra field (central, local, aliases, traversal, invalid UTF-8) |
 | P04 | Integrity and invalid entries | size, CRC-32 and SHA-256 mismatches; content checks on every read; one invalid entry leaving the rest usable |
 | P05 | Validation levels and the script checker | `structure`, `content`, `deep`; `valid`, `invalid`, `valid-unchecked`; without a checker and with an older checker (`script-unchecked`); `script-version`, `script-entries`, `script-requirements`, `script-reference`, `script-variant-mismatch`; host interfaces supplied or not |
 | P06 | Content and MP3 | content checks for every media type; the MP3 frame walk with ID3 tags; `audio-duration-mismatch` at the thresholds; `durationMs` on other types refused; an invalid ACS file inside a valid package; `script-unsupported` |

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "archive-structure"},
+ "expectedSha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-eocd-signature-at-comment-length-high-byte",
+ "input": {"archive": "pack-eocd-signature-at-comment-length-high-byte", "archiveSha256": "4e7ad796a385440b5a1e697ac1a0424130bf1ad7d3c5e7da90bc7264d59e75a0"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "The end signature starts at the comment length's high byte (0x5000, comment 4B 05 06 …)"
+}

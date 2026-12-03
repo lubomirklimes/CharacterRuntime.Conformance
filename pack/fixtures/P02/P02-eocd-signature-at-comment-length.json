@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "archive-structure"},
+ "expectedSha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-eocd-signature-at-comment-length",
+ "input": {"archive": "pack-eocd-signature-at-comment-length", "archiveSha256": "8847303fa734f5c918bfba629023759e58268412c05676d5cbe6acdea45cebf8"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "The end signature starts at the comment length (0x4B50, comment 05 06 …): a second end record after the first"
+}

@@ -1,12 +1,6 @@
 {
- "expected": {
-  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
-  "digest": "a5b95af46033c6f0a34f6eb5f777a1d93979d8768a5f708e595f837414ee48fe",
-  "resources": [{"durationMs": null, "id": "readme", "language": null, "size": 65, "type": "text/plain"}],
-  "scripts": [],
-  "warnings": []
- },
- "expectedSha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91",
+ "expected": {"error": "symlink"},
+ "expectedSha256": "df68f75459ed22f5a72a7b9725dcc0bfd6aa7a09f62767ffddb12a8e67e9b514",
  "format": "characterpack-conformance/1",
  "group": "P03",
  "id": "P03-dos-host-attributes-not-interpreted",
@@ -18,5 +12,5 @@
  "kind": "pack-open",
  "label": "characterpack",
  "rules": ["CP §10.1"],
- "title": "Symbolic-link bits under host 0 (MS-DOS) are not a Unix file type"
+ "title": "Symbolic-link bits under host 0 (MS-DOS) are a symbolic link too (the file type is read under every host)"
 }

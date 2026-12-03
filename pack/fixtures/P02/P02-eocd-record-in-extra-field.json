@@ -1,0 +1,18 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "a5b95af46033c6f0a34f6eb5f777a1d93979d8768a5f708e595f837414ee48fe",
+  "resources": [{"durationMs": null, "id": "readme", "language": null, "size": 65, "type": "text/plain"}],
+  "scripts": [],
+  "warnings": []
+ },
+ "expectedSha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-eocd-record-in-extra-field",
+ "input": {"archive": "pack-eocd-record-in-extra-field", "archiveSha256": "be68cec7bd5d4b71bd11c5a1aea39964644d43f3c2f2bf650c4930bdbf63a713"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "An end signature in a central extra field whose comment length does not end the archive is ignored"
+}

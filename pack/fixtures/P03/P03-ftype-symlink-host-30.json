@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "symlink"},
+ "expectedSha256": "df68f75459ed22f5a72a7b9725dcc0bfd6aa7a09f62767ffddb12a8e67e9b514",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-ftype-symlink-host-30",
+ "input": {
+  "archive": "pack-small",
+  "archiveSha256": "0f6dc727752ff086fdf157dbbd1ab803f137ab4f7c322d017840200150eb2f25",
+  "mutations": [{"offset": 1280, "op": "u16", "value": 7700}, {"offset": 1314, "op": "u32", "value": 2717843456}]
+ },
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A symbolic link (mode 0120777) under made-by host 30 (unassigned)"
+}

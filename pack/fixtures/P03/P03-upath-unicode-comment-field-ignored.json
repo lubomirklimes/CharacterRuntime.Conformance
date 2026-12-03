@@ -1,0 +1,18 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "f65ae25f508aa806bf6b288f8f73dde3d8be09226b4b99b7ad7fa174502b80af",
+  "resources": [{"durationMs": null, "id": "notes", "language": null, "size": 71, "type": "text/plain"}],
+  "scripts": [],
+  "warnings": []
+ },
+ "expectedSha256": "d3a38c1423ef11f7e2cb81a2bd4eb56daed18c4fae058425c2ff628b7e0590a1",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-unicode-comment-field-ignored",
+ "input": {"archive": "pack-upath-unicode-comment", "archiveSha256": "5fe6b4f3af49777ab5b2dc891837c6526374b6adb7cfe632e3625e4cc660d37a"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "The Unicode Comment extra field (0x6375) is ignored like other extra fields"
+}

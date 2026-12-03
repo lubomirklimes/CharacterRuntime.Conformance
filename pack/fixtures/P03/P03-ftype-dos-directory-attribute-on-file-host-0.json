@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "invalid-entry"},
+ "expectedSha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-ftype-dos-directory-attribute-on-file-host-0",
+ "input": {
+  "archive": "pack-small",
+  "archiveSha256": "0f6dc727752ff086fdf157dbbd1ab803f137ab4f7c322d017840200150eb2f25",
+  "mutations": [{"offset": 1280, "op": "u16", "value": 20}, {"offset": 1314, "op": "u32", "value": 16}]
+ },
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "The MS-DOS directory attribute (0x10) on a file entry under host 0 (bsdtar makes a directory)"
+}

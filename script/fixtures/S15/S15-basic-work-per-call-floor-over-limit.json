@@ -1,0 +1,15 @@
+{
+ "expected": {"error": {"number": 1050, "statement": 4}, "errors": [{"handled": false, "number": 1050, "statement": 4}], "raised": [], "status": "failed"},
+ "expectedSha256": "ca697b091b78c6120460697980f996f77084633f9d336e5a66b3f2bc26e8bb53",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-basic-work-per-call-floor-over-limit",
+ "input": {
+  "limits": {"statementsPerTime": 5},
+  "source": "Version 1.0\u000aDim s As String\u000aDim n As Long\u000aPublic Sub Main()\u000a    s = Space$(1023)\u000a    n = Len(s) + Len(s) + Len(s)\u000a    n = n + Len(\"\") + InStr(s, \"\")\u000a    s = s & \" \"\u000a    RaiseEvent Lng(n)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §9.3", "CF §13.1"],
+ "title": "Each call is its own bulk operation, floored separately (three 1,023-value calls cost 0); empty strings cost 0; a 1,024-value result costs 1 (statementsPerTime 5: one unit short, 1050 at the last unit's statement)"
+}

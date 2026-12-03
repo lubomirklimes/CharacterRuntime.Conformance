@@ -1,0 +1,18 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "a5b95af46033c6f0a34f6eb5f777a1d93979d8768a5f708e595f837414ee48fe",
+  "resources": [{"durationMs": null, "id": "readme", "language": null, "size": 65, "type": "text/plain"}],
+  "scripts": [],
+  "warnings": []
+ },
+ "expectedSha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-eocd-comment-partial-signatures",
+ "input": {"archive": "pack-eocd-comment-partial-signatures", "archiveSha256": "7332b8120b6b6b40a73ece1470856e93f7377afbbfff5ff4d1fd1ba36a86de1a"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A comment with 50 4B 05 07, 50 4B 06 05, 05 06 and a final 50 4B 05 cut by the end of the archive is accepted"
+}

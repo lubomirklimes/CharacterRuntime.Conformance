@@ -38,8 +38,11 @@
     "visibleLines": ["Mama papa world"]
    },
    {"agent": "a", "request": 2, "shape": 0, "t": 100000, "type": "mouth"},
-   {"agent": "a", "request": 2, "shape": 4, "t": 284167, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 192083, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 0, "t": 284167, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 376250, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": null, "t": 468333, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 0, "t": 533333, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": 4, "t": 625417, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": 0, "t": 717500, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": 4, "t": 809583, "type": "mouth"},
@@ -100,7 +103,7 @@
    {"agent": "a", "code": null, "ended": 1600000, "id": 3, "kind": "wait", "reason": "completed", "started": 1400000, "status": "completed"}
   ]
  },
- "expectedSha256": "a991b1a3ff33095dd7344bf62fe395dd47fc5c1df22009253aa442ba206c7b13",
+ "expectedSha256": "77cbfbcf8363c2b27cbb57b7d7276175959f930a8dbb1b02e9832f075cf73d2a",
  "format": "characterruntime-conformance/1",
  "group": "C17",
  "id": "C17-encoded-speech",

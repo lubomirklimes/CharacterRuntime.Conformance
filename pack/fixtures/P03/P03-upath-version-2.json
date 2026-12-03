@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-version-2",
+ "input": {"archive": "pack-upath-version-2", "archiveSha256": "e2cbbdc617946f9210f5219cf7b79dbaf604ca78387f16ff2655fa4cd9b54930"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A field of version 2 with a matching CRC-32 (bsdtar still uses it) (unsupported-archive-feature)"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-truncated",
+ "input": {"archive": "pack-upath-truncated", "archiveSha256": "ffc6571f7009758c7970e474dadcf6404f1ec09ff6b1dbb7a5c505925fd6200c"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A central Unicode Path block header whose data runs past the extra field (unsupported-archive-feature)"
+}

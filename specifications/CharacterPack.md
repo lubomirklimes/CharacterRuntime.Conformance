@@ -365,21 +365,21 @@ A reader must verify, in this order, and fail with the first violated code:
 
 | Check | Code |
 |---|---|
-| Size at most the limit (§13). The end-of-central-directory record is the one at the highest offset *p* in the last 65,557 bytes whose signature `50 4B 05 06` is followed by a comment length *c* with *p* + 22 + *c* = archive size: the comment ends the archive exactly, so there is **no trailing data** after it. The comment must not contain the bytes `50 4B 05 06`, so that no other reader can find a different end record | `archive-structure` |
+| Size at most the limit (§13). The end-of-central-directory record is at the offset *p* of the **last** occurrence of the signature `50 4B 05 06` in the archive (searched in its last 65,557 bytes, from the end), and its comment length *c* gives *p* + 22 + *c* = archive size: the comment ends the archive exactly, so there is **no trailing data**. No signature begins after *p*, neither in the comment nor overlapping the record's own fields (for example comment length 0x4B50 and a comment starting `05 06`), so readers that take the last signature (Python zipfile, Info-ZIP) find the same record. An earlier signature, in entry data or an extra field, is never an end record, whatever its comment length | `archive-structure` |
 | No ZIP64 locator or record (the 4 bytes at end record − 20 are checked for the ZIP64 locator signature `50 4B 06 07` unconditionally); disk numbers 0 (also each central record's disk-start number; otherwise `unsupported-archive-feature`); entry counts equal; central directory size and offset end exactly at the end record (no prepended data, no gaps) | `archive-structure` / `unsupported-archive-feature` (ZIP64, multi-disk) |
 | Entry count at most the limit | `entry-limit` |
-| Per central record: version needed ≤ 20; no encryption (flag bits 0, 6, 13); method 0 (stored) or 8 (deflate); stored entries have equal sizes; no ZIP64 extra field | `unsupported-archive-feature` |
+| Per central record: version needed ≤ 20; no encryption (flag bits 0, 6, 13); method 0 (stored) or 8 (deflate); stored entries have equal sizes; no ZIP64 extra field (0x0001) and no Unicode Path extra field (0x7075) | `unsupported-archive-feature` |
 | Name is a valid path (§6.1) or a directory entry: a valid path followed by `/`, with both sizes 0; anything else is invalid | `invalid-path` |
-| Unix file type (bits 12–15 of the high 16 bits of the external attributes), checked only when the made-by host (version made by >> 8) is 3: `0xA000` (symbolic link) is `symlink`; a type other than 0 (unset), `0x8000` (regular file) and `0x4000` (directory) is `invalid-entry`; a directory type on a file entry or a regular-file type on a directory entry is `invalid-entry` | `symlink` / `invalid-entry` |
+| File type, under every made-by host (extracting tools read the high 16 bits as a Unix mode for several hosts, `ditto` for every host): bits 12–15 of the high 16 bits of the external attributes. `0xA000` (symbolic link) is `symlink`; a type other than 0 (unset), `0x8000` (regular file) and `0x4000` (directory) is `invalid-entry`; a directory type on a file entry, a regular-file type on a directory entry, or the MS-DOS directory attribute (0x10) on a file entry is `invalid-entry` | `symlink` / `invalid-entry` |
 | No two records with the same name | `duplicate-entry` |
 | Declared uncompressed size at most the per-entry limit; sum at most the total limit | `size-limit` |
 | No path is both a file and a directory: no entry name equals a proper prefix (up to a `/`) of another entry's name, and a directory entry `a/` coexists with no file `a` | `path-collision` |
-| Local header at the offset the central record gives: signature; the name bytes, method and general-purpose flags equal to the central record; CRC-32 and both sizes equal to the central record; no ZIP64 extra field (0x0001), else `unsupported-archive-feature`. When flag bit 3 is set, each of these three local fields is either 0 or equal to the central record (writers differ) | `archive-structure` |
+| Local header at the offset the central record gives: signature; the name bytes, method and general-purpose flags equal to the central record; CRC-32 and both sizes equal to the central record; no ZIP64 (0x0001) or Unicode Path (0x7075) extra field, else `unsupported-archive-feature`. When flag bit 3 is set, each of these three local fields is either 0 or equal to the central record (writers differ) | `archive-structure` |
 | Data descriptor (flag bit 3): allowed for stored and deflated entries; it follows the compressed data, whose length is the central record's compressed size. It is 16 bytes (signature `50 4B 07 08`, CRC-32, two 4-byte sizes) or 12 bytes (no signature), and its CRC-32 and sizes equal the central record. The form is the one whose fields match **and** whose end is where the next range begins (the next local header or the central directory); if neither or both qualify, the archive is rejected. A 24-byte ZIP64 descriptor is not allowed. Without bit 3 there is no descriptor | `archive-structure` |
 | Entry ranges: an entry's range runs from its local header to the end of its data and descriptor. Ranges must not overlap each other or the central directory, and, sorted by offset, they must tile the bytes before the central directory exactly: the first starts at offset 0 and each next one starts where the previous ends (no gaps, no hidden data) | `overlapping-entries` / `archive-structure` |
 
 Entry names are reported in diagnostics as text: ASCII as is, other bytes decoded as UTF-8 with U+FFFD for invalid sequences (such a
-name is never a valid path). Extra fields other than ZIP64 and the archive comment are ignored. The central directory is authoritative for sizes; the local header
+name is never a valid path). An extra field is read as blocks of a 2-byte id and a 2-byte data size from its first byte; a block header that starts at least 4 bytes before the end of the field counts even when its data runs past it. The Unicode Path field is refused, not compared: names are ASCII, so no compliant writer needs it, and readers that honour it (libarchive from the local header, others from the central record) would see another path. Other blocks (including Unicode Comment 0x6375) and the archive comment are ignored. The central directory is authoritative for sizes; the local header
 and descriptor must agree with it. Together the checks leave no unaccounted byte in the archive: before the central directory the
 entry ranges tile the bytes exactly, the central directory is followed directly by the end record, and the comment ends the file.
 
@@ -699,8 +699,16 @@ extension R3 (§8.1, former O-8); `application/json` as the generic data type (f
 | C-5 | `signatures/` | not allowed in 1.0 (`reserved-path`); a newer minor version's entries there are warnings that still pass §10.1 (§6.1, §14) |
 | C-6 | schema and prose | the prose wins; `durationMs` exactly on `audio/mpeg` (§5.5, §16) |
 | C-7 | data descriptors | the form that matches and tiles; local fields under flag bit 3 are 0 or equal to the central record (§10.1) |
-| C-8 | end record and trailing data | end record by position and comment length, no end signature inside the comment, nothing after the comment; trailing bytes inside an entry are `decompression` (§10.1, §10.2) |
+| C-8 | end record and trailing data | the end record is the last end signature and its comment ends the archive (no signature after it, in the comment or overlapping its fields; refined on 2026-12-03); nothing after the comment; trailing bytes inside an entry are `decompression` (§10.1, §10.2) |
 | C-9 | invalid entries | the entry alone is unavailable; content checks on every read; script error 1042 (§10.2) |
+
+**Security resolutions** under the owner's policies of 2026-12-03 (no ambiguous end record or central directory; no conflicting entry paths
+between compliant readers; no symlinks or special files from any writer):
+
+| Id | Subject | Rule |
+|---|---|---|
+| C-10 | path-altering extra fields | the Unicode Path extra field (0x7075) is refused in central and local headers (`unsupported-archive-feature`); no alternative name is ever resolved (§10.1) |
+| C-11 | file types | the Unix file type in the external attributes is checked under every made-by host, together with the MS-DOS directory attribute on files (§10.1) |
 
 The CharacterScript decisions D-13 … D-17 (CS §20.1) do not change the package format. Verification item V-5 is resolved by the method of §10.2 step 1 (§2.3).
 

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-traversal",
+ "input": {"archive": "pack-upath-traversal", "archiveSha256": "96759718ccc48d2dbbd84a7cb26c4d81ea87102207ebd17d51408b29e2e1a48b"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "An alias ../../notes.txt (unsupported-archive-feature)"
+}

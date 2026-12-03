@@ -38,8 +38,11 @@
     "visibleLines": ["Mama papa world"]
    },
    {"agent": "a", "request": 2, "shape": 0, "t": 100000, "type": "mouth"},
-   {"agent": "a", "request": 2, "shape": 4, "t": 284167, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 192083, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 0, "t": 284167, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 376250, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": null, "t": 468333, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 0, "t": 533333, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": 4, "t": 625417, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": 0, "t": 717500, "type": "mouth"},
    {"agent": "a", "request": 2, "shape": null, "t": 800000, "type": "mouth"},
@@ -74,7 +77,7 @@
    {"agent": "a", "code": null, "ended": 800000, "id": 2, "kind": "speak", "reason": "cancelled-by-caller", "started": 100000, "status": "cancelled"}
   ]
  },
- "expectedSha256": "66ae12fc2cc6407b84a71b25d5233243791576b1ff4729e2903f31926aa24e0e",
+ "expectedSha256": "7b0d7deda78519413cc41207bb46f73877063156cb80f0461579683ad954e773",
  "format": "characterruntime-conformance/1",
  "group": "C17",
  "id": "C17-encoded-cancel",

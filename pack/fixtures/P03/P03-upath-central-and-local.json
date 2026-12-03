@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-upath-central-and-local",
+ "input": {"archive": "pack-upath-central-and-local", "archiveSha256": "0137cee9a6d6facd001106b209d899e9e69914f896d25e9501b6b81f6c73107d"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "An alias docs/other.txt in the central and the local extra field (bsdtar lists docs/other.txt) (unsupported-archive-feature)"
+}

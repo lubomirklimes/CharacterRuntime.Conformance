@@ -1,0 +1,51 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 13, "statement": 6},
+   {"handled": true, "number": 13, "statement": 9},
+   {"handled": true, "number": 13, "statement": 12},
+   {"handled": true, "number": 13, "statement": 15},
+   {"handled": true, "number": 13, "statement": 18},
+   {"handled": true, "number": 13, "statement": 21},
+   {"handled": true, "number": 13, "statement": 24},
+   {"handled": true, "number": 13, "statement": 27},
+   {"handled": true, "number": 13, "statement": 30},
+   {"handled": true, "number": 13, "statement": 33},
+   {"handled": true, "number": 13, "statement": 36},
+   {"handled": true, "number": 13, "statement": 39}
+  ],
+  "raised": [
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Bool", [["Boolean", false]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "4500c9692edfb18dec16a773426fac3922431a0acb668cf0c060308680708189",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-basic-cbool-ascii-case",
+ "input": {
+  "source": "Version 1.0\u000aDim t As Boolean\u000aPublic Sub Main()\u000a    RaiseEvent Bool(CBool(\"TRUE\"))\u000a    RaiseEvent Bool(CBool(\"tRuE\"))\u000a    RaiseEvent Bool(CBool(\"False\"))\u000a    RaiseEvent Bool(CBool(\"fALSE\"))\u000a    RaiseEvent Bool(CBool(Chr$(9) & \" true\" & Chr$(9) & \"  \"))\u000a    On Error Resume Next\u000a    t = CBool(\"fal\" & Chr$(&H17F) & \"e\"): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    t = CBool(\"FAL\" & Chr$(&H17F) & \"E\"): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    t = CBool(Chr$(&HFF34) & \"RUE\"): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    t = CBool(Chr$(&HFF46) & Chr$(&HFF41) & Chr$(&HFF4C) & Chr$(&HFF53) & Chr$(&HFF45)): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    t = CBool(\"f\" & Chr$(&H430) & \"lse\"): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    t = CBool(\"TRU\" & Chr$(&H415)): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    t = CBool(Chr$(&H1D42D) & \"rue\"): RaiseEvent Lng(Err.Number): Err.Clear '@e7\u000a    t = CBool(\"tr\" & Chr$(&H1D1C) & \"e\"): RaiseEvent Lng(Err.Number): Err.Clear '@e8\u000a    t = CBool(Chr$(&HA0) & \"True\"): RaiseEvent Lng(Err.Number): Err.Clear '@e9\u000a    t = CBool(\"True\" & Chr$(10)): RaiseEvent Lng(Err.Number): Err.Clear '@e10\u000a    t = CBool(\"Tr ue\"): RaiseEvent Lng(Err.Number): Err.Clear '@e11\u000a    t = CBool(\"True\" & Chr$(0)): RaiseEvent Lng(Err.Number): Err.Clear '@e12\u000a    RaiseEvent Bool(t)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.2"],
+ "title": "CBool of a String: \"True\"/\"False\" in any ASCII case; non-ASCII lookalikes (long s, fullwidth, Cyrillic, mathematical letters) and other blanks are error 13"
+}

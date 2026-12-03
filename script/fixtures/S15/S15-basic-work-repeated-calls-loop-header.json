@@ -1,0 +1,15 @@
+{
+ "expected": {"error": {"number": 1050, "statement": 1}, "errors": [{"handled": false, "number": 1050, "statement": 1}], "raised": [], "status": "failed"},
+ "expectedSha256": "156bb5fede9a5f56104bd4a7f3504c6d74b6570ba195bac80933a3f53f7444a3",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-basic-work-repeated-calls-loop-header",
+ "input": {
+  "limits": {"statementsPerTime": 13},
+  "source": "Version 1.0\u000aDim s As String\u000aDim i As Long\u000aDim n As Long\u000aPublic Sub Main()\u000a    s = Space$(512)\u000a    Do While i < 3\u000a        i = i + 1\u000a        n = n + InStr(s, s & \"\")\u000a    Loop\u000a    RaiseEvent Lng(n)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §9.3", "CF §13.1"],
+ "title": "The bulk unit pending from the last statement of a loop body is charged with the loop header re-evaluation, where 1050 is raised (statementsPerTime 13)"
+}

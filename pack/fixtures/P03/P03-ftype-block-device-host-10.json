@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "invalid-entry"},
+ "expectedSha256": "d605d70c40419b5eb9065203f78ab0ed4389501aa9df09036b1ed30c2cbd9df9",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-ftype-block-device-host-10",
+ "input": {
+  "archive": "pack-small",
+  "archiveSha256": "0f6dc727752ff086fdf157dbbd1ab803f137ab4f7c322d017840200150eb2f25",
+  "mutations": [{"offset": 1280, "op": "u16", "value": 2580}, {"offset": 1314, "op": "u32", "value": 1638137856}]
+ },
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A block device (mode 060644) under host 10"
+}
