@@ -1,0 +1,58 @@
+{
+  "characterpack": "1.0",
+  "id": "org.example.ada-and-bit",
+  "version": "1.0.0",
+  "name": "Ada and Bit",
+  "description": "Two characters discussing programming exercises.",
+  "authors": [
+    {
+      "name": "Example Studio",
+      "url": "https://example.org"
+    }
+  ],
+  "copyright": "Copyright 2026 Example Studio",
+  "license": "MIT",
+  "languages": [
+    "en"
+  ],
+  "defaultScript": "sorting-dialogue",
+  "requires": {
+    "characterScript": "1.0"
+  },
+  "characters": [
+    {
+      "id": "ada",
+      "path": "characters/ada.acs",
+      "size": 1520044,
+      "sha256": "906fe7286b7082cb43a97809c36769faafcd711d8061161e7e0abce48060353f",
+      "name": "Ada"
+    },
+    {
+      "id": "bit",
+      "path": "characters/bit.acs",
+      "size": 1105932,
+      "sha256": "922d1f9e2f47092bddb3cfbf940c76718508b28d5660a1ee2643ccc70c43223c",
+      "name": "Bit"
+    }
+  ],
+  "scripts": [
+    {
+      "id": "sorting-dialogue",
+      "path": "scripts/sorting-dialogue.charscript",
+      "size": 827,
+      "sha256": "112167f58d87fb415436bda2e9424cb38f39fdc91694b45491dd7ddcb494bdb9",
+      "entries": [
+        "Main"
+      ]
+    },
+    {
+      "id": "introductions",
+      "path": "scripts/introductions.charscript",
+      "size": 864,
+      "sha256": "26387d0cc27784b2c249402040d3b848f2142bf3148b41e9f1650ccc401d34ca",
+      "entries": [
+        "Main"
+      ]
+    }
+  ]
+}

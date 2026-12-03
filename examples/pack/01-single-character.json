@@ -1,0 +1,38 @@
+{
+  "characterpack": "1.0",
+  "id": "org.example.owl",
+  "version": "1.0.0",
+  "name": "Owl",
+  "description": "A friendly owl assistant.",
+  "license": "CC-BY-4.0",
+  "languages": [
+    "en"
+  ],
+  "defaultCharacter": "owl",
+  "preview": "preview",
+  "characters": [
+    {
+      "id": "owl",
+      "path": "characters/owl.acs",
+      "size": 912344,
+      "sha256": "a2dad0b96b8343c7e585831b6d27fd4b0f03268b3cb6729e724f494a7a51826d",
+      "icon": "owl-icon"
+    }
+  ],
+  "resources": [
+    {
+      "id": "preview",
+      "type": "image/png",
+      "path": "images/preview.png",
+      "size": 31877,
+      "sha256": "b0e4cc6cf6b30f8351f616d22ff9c15e40353880a6ff1de17b8ac2638810ccbc"
+    },
+    {
+      "id": "owl-icon",
+      "type": "image/png",
+      "path": "images/owl-icon.png",
+      "size": 1804,
+      "sha256": "2b91bccfb2859bc73ff69499caa56ff5502e6919c8fd13a82506690995ee7d7c"
+    }
+  ]
+}

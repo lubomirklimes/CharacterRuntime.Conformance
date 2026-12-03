@@ -201,7 +201,7 @@ validated in one language cannot meet a type mismatch in another. Paths are uniq
 
 ### 5.6 Example
 
-*Example* (a complete manifest; the other examples are in `examples/`):
+*Example* (a complete manifest; the other examples are in [`examples/pack/`](../examples/pack)):
 
 ```json
 {

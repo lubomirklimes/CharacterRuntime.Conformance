@@ -1,0 +1,89 @@
+{
+  "characterpack": "1.0",
+  "id": "org.example.loops-tutor",
+  "version": "1.3.0",
+  "name": "Loops Tutor",
+  "description": "A tutor that explains loops with recorded speech.",
+  "license": "CC-BY-SA-4.0",
+  "licenseText": "license",
+  "languages": [
+    "en"
+  ],
+  "defaultCharacter": "tutor",
+  "defaultScript": "lesson",
+  "requires": {
+    "characterScript": "1.0"
+  },
+  "characters": [
+    {
+      "id": "tutor",
+      "path": "characters/tutor.acs",
+      "size": 2210567,
+      "sha256": "46a7bf87ad629371c76ff78b9e4488bab5cdbe17f590d6a9e475e1f68e21e194",
+      "guid": "6f1c2a40-93d1-4e7b-8b2e-0c5a9d3e71f4"
+    }
+  ],
+  "scripts": [
+    {
+      "id": "lesson",
+      "path": "scripts/lesson.charscript",
+      "size": 2051,
+      "sha256": "4caba6eca83f390ad9047689d4ffeef6dd044ddda4b851f97aa61f91e99cd95e",
+      "entries": [
+        "Lesson",
+        "Repeat"
+      ],
+      "hostObjects": [
+        {
+          "name": "editor",
+          "interface": "CodeEditor"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "intro-audio",
+      "type": "audio/wav",
+      "path": "audio/intro.wav",
+      "size": 188244,
+      "sha256": "459033dee7cd2bafaeb47e2e30172b701442a4b98e7fa65c0762b3fbf8ab5803"
+    },
+    {
+      "id": "step1-audio",
+      "type": "audio/wav",
+      "path": "audio/step1.wav",
+      "size": 142112,
+      "sha256": "712aa3a2ad16e9009af351c190e7e32d88e39ef1d341106230503a40c0baa221"
+    },
+    {
+      "id": "step2-audio",
+      "type": "audio/wav",
+      "path": "audio/step2.wav",
+      "size": 161380,
+      "sha256": "c16b1ec92c5f3ea3a25fbbe5958491d569402bbf25b58d6367a4a65f48388147"
+    },
+    {
+      "id": "step3-audio",
+      "type": "audio/wav",
+      "path": "audio/step3.wav",
+      "size": 150956,
+      "sha256": "ceb4c2f66237b68400893226199fa7df74d5c8fb25b4e706445679f1f4b0e1b3"
+    },
+    {
+      "id": "exercises",
+      "type": "application/json",
+      "path": "data/exercises.json",
+      "size": 3120,
+      "sha256": "0dd184461058613e101b4ddaba68ec8783acaf1b25a5895f5a2339bcb5ae8601",
+      "description": "Exercise texts the host shows in its editor."
+    },
+    {
+      "id": "license",
+      "type": "text/markdown",
+      "path": "docs/license.md",
+      "size": 1890,
+      "sha256": "870520dcb5b7b98d48c586dea67a7f39f6033313bb1120523dae5ef302045fb8"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "characterpack": "1.0",
+  "id": "org.example.classroom",
+  "version": "3.0.0",
+  "name": {
+    "en": "Classroom Helpers",
+    "cs": "Pomocníci do třídy",
+    "de": "Klassenzimmer-Helfer"
+  },
+  "description": {
+    "en": "Three characters for classroom software.",
+    "cs": "Tři postavy pro výukový software.",
+    "de": "Drei Figuren für Unterrichtssoftware."
+  },
+  "license": "CC-BY-4.0",
+  "languages": [
+    "en",
+    "cs",
+    "de"
+  ],
+  "preview": "preview",
+  "defaultCharacter": "owl",
+  "defaultScript": "welcome",
+  "requires": {
+    "characterScript": "1.0"
+  },
+  "characters": [
+    {
+      "id": "owl",
+      "path": "characters/owl.acs",
+      "size": 912344,
+      "sha256": "a2dad0b96b8343c7e585831b6d27fd4b0f03268b3cb6729e724f494a7a51826d",
+      "name": {
+        "en": "Owl",
+        "cs": "Sova",
+        "de": "Eule"
+      },
+      "languages": [
+        "en",
+        "cs",
+        "de"
+      ]
+    },
+    {
+      "id": "fox",
+      "path": "characters/fox.acs",
+      "size": 1032870,
+      "sha256": "cff2961e2122f3723e2948c373c28ecd42b0fed9691113bdc32e37ab45a238b9",
+      "name": {
+        "en": "Fox",
+        "cs": "Liška",
+        "de": "Fuchs"
+      },
+      "languages": [
+        "en",
+        "cs",
+        "de"
+      ]
+    },
+    {
+      "id": "bear",
+      "path": "characters/bear.acs",
+      "size": 1288421,
+      "sha256": "b50f5711a51264a5698945ed35c4e313d9145a4ab9afd7f8e668bbe3e057ee62",
+      "name": {
+        "en": "Bear",
+        "cs": "Medvěd",
+        "de": "Bär"
+      },
+      "languages": [
+        "en",
+        "cs",
+        "de"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "id": "welcome",
+      "language": "en",
+      "path": "scripts/en/welcome.charscript",
+      "size": 1013,
+      "sha256": "a05f97c9edecb8b70913d6db401ceb001533e888f67fe54eb246bce3629879dd",
+      "entries": [
+        "Main"
+      ]
+    },
+    {
+      "id": "welcome",
+      "language": "cs",
+      "path": "scripts/cs/welcome.charscript",
+      "size": 1013,
+      "sha256": "792ee322cf1fead9303403999ff4d7df8fbe32329171bece919682511f2508c5",
+      "entries": [
+        "Main"
+      ]
+    },
+    {
+      "id": "welcome",
+      "language": "de",
+      "path": "scripts/de/welcome.charscript",
+      "size": 1013,
+      "sha256": "fe360993c768c3a4e18f1c43038e83f38bafc892e99de85a5d884ab9b6b1cd40",
+      "entries": [
+        "Main"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "preview",
+      "type": "image/png",
+      "path": "images/preview.png",
+      "size": 52310,
+      "sha256": "6744f51abe1772d114b57786fa2d930a283d4f30a34b468660cf00b4812575f6"
+    },
+    {
+      "id": "welcome-audio",
+      "language": "en",
+      "type": "audio/mpeg",
+      "path": "audio/en/welcome.mp3",
+      "size": 36480,
+      "durationMs": 9120,
+      "sha256": "6efa11ccd5647bc8647b61d1fb81fd1449d2b27952172db0e3acb2afb21f5409"
+    },
+    {
+      "id": "welcome-audio",
+      "language": "cs",
+      "type": "audio/mpeg",
+      "path": "audio/cs/welcome.mp3",
+      "size": 38960,
+      "durationMs": 9740,
+      "sha256": "f218b478730230d30b87f024360da23e1bdb0a82931e95c136eb052508277f58"
+    },
+    {
+      "id": "welcome-audio",
+      "language": "de",
+      "type": "audio/mpeg",
+      "path": "audio/de/welcome.mp3",
+      "size": 41720,
+      "durationMs": 10430,
+      "sha256": "4cd92b65bf9d061a4772aa440473dffa7b2c04cfdcfbd9a931b572ffe7e51bbb"
+    },
+    {
+      "id": "welcome-text",
+      "language": "en",
+      "type": "text/plain",
+      "path": "data/en/welcome.txt",
+      "size": 61,
+      "sha256": "121bb9c0d39e9dfe3cbc65c1e072e91bfdf225e11545d6d526cae03dad6743e3"
+    },
+    {
+      "id": "welcome-text",
+      "language": "cs",
+      "type": "text/plain",
+      "path": "data/cs/welcome.txt",
+      "size": 58,
+      "sha256": "c3d075a2f0711b01b9155f84cabcdec7102076a828311e42baf8e82c91fce86f"
+    },
+    {
+      "id": "welcome-text",
+      "language": "de",
+      "type": "text/plain",
+      "path": "data/de/welcome.txt",
+      "size": 66,
+      "sha256": "7cc96aa0589842a89c1c8405e9b2aa9758b51707468fa286adddbcd2cc2f2795"
+    },
+    {
+      "id": "teacher-guide",
+      "language": "en",
+      "type": "text/markdown",
+      "path": "docs/en/teachers.md",
+      "size": 4410,
+      "sha256": "d40a360edd1a328995ecee7bdfbcb7e5f336838c1e7bddf64061c077334cdedf"
+    },
+    {
+      "id": "teacher-guide",
+      "language": "cs",
+      "type": "text/markdown",
+      "path": "docs/cs/teachers.md",
+      "size": 4675,
+      "sha256": "c0f9462127f79bf0de47065743da5f39ac8d93dccb0dcdc6ebe2ee5b0eb37e52"
+    }
+  ]
+}

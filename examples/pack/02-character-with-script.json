@@ -1,0 +1,34 @@
+{
+  "characterpack": "1.0",
+  "id": "org.example.robot",
+  "version": "2.1.0",
+  "name": "Robot",
+  "languages": [
+    "en"
+  ],
+  "defaultCharacter": "robot",
+  "defaultScript": "intro",
+  "requires": {
+    "characterScript": "1.0"
+  },
+  "characters": [
+    {
+      "id": "robot",
+      "path": "characters/robot.acs",
+      "size": 1843210,
+      "sha256": "537b436010a9078fa8c4cd6dceeace5bdc29d3fc4624dfbaa75685799be3b8ab"
+    }
+  ],
+  "scripts": [
+    {
+      "id": "intro",
+      "path": "scripts/intro.charscript",
+      "size": 392,
+      "sha256": "93139f2babf6bf48c01d2d0d2a38e286a361b66e70a78b3e5c628f030a29d552",
+      "entries": [
+        "Main"
+      ],
+      "title": "Robot says hello"
+    }
+  ]
+}

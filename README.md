@@ -31,6 +31,12 @@ to the runtime without the optional modules ([Conformance.md §12](specification
 mathematical functions, with their reference generator in `tools/math-vectors/`
 ([Conformance.md §12.5](specifications/Conformance.md#125-mathematical-function-vectors)).
 
+## Examples
+
+[examples/](examples) holds human-readable examples, separate from the fixtures: eighteen CharacterScript programs in
+[examples/script/](examples/script) and five CharacterPack manifests with their package layouts in [examples/pack/](examples/pack).
+[examples/README.md](examples/README.md) says what each one shows and what it needs from a host.
+
 ## Usage
 
 An implementation includes this repository (for example as a Git submodule), executes every fixture listed in a suite's manifest with
