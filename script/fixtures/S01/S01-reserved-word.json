@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "reserved-word", "column": 9, "line": 3}, {"code": "reserved-word", "column": 9, "line": 4}]},
+ "expectedSha256": "99065311c5cbba63ffc94d01ac0df5067620143795c72c60a06eca8fca6a0bb9",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-reserved-word",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim Loop As Long\u000a    Dim wend As Long\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §4.3"],
+ "title": "Keywords cannot be identifiers (any case)"
+}

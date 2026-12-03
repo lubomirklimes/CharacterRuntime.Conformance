@@ -1,0 +1,24 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Dbl", [["Double", "4000000000000000"]]],
+   ["Dbl", [["Double", "4008000000000000"]]],
+   ["Dbl", [["Double", "4008000000000000"]]],
+   ["Dbl", [["Double", "401c000000000000"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "0c91ecfbb0d641206f50cac8f3925a08f0a9d733ec40fd4389962d1de33091c4",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-alias-record-field",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000a    Y As Double\u000aEnd Type\u000aPublic Sub Main()\u000a    Dim p As Point\u000a    p.X = 1\u000a    Nudge p.X, p\u000a    RaiseEvent Dbl(p.X)\u000a    RaiseEvent Dbl(p.Y)\u000aEnd Sub\u000a\u000aPrivate Sub Nudge(V As Double, Pt As Point)\u000a    Pt.X = 2\u000a    RaiseEvent Dbl(V)\u000a    V = V + 1\u000a    RaiseEvent Dbl(Pt.X)\u000a    Pt.Y = 7\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4", "CS §5.3"],
+ "title": "A field passed ByRef together with its record: writes through either name are seen at once"
+}

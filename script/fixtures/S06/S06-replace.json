@@ -1,0 +1,34 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 5, "statement": 14}, {"handled": true, "number": 5, "statement": 17}],
+  "raised": [
+   ["Txt", [["String", "aXcaXc"]]],
+   ["Txt", [["String", "caXc"]]],
+   ["Txt", [["String", "aXcabc"]]],
+   ["Txt", [["String", "ba"]]],
+   ["Txt", [["String", "abc"]]],
+   ["Txt", [["String", "bc"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "abc"]]],
+   ["Txt", [["String", "a-b"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "ABx"]]],
+   ["Txt", [["String", "bab"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "e05e36e5d141ce0312b98882f84e2418b5641cc7bf5c36834b60cd9d1876a576",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-replace",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(Replace(\"abcabc\", \"b\", \"X\"))\u000a    RaiseEvent Txt(Replace(\"abcabc\", \"b\", \"X\", 3))\u000a    RaiseEvent Txt(Replace(\"abcabc\", \"b\", \"X\", 1, 1))\u000a    RaiseEvent Txt(Replace(\"aaa\", \"aa\", \"b\"))\u000a    RaiseEvent Txt(Replace(\"abc\", \"\", \"X\"))\u000a    RaiseEvent Txt(Replace(\"abc\", \"\", \"X\", 2))\u000a    RaiseEvent Txt(Replace(\"abc\", \"b\", \"X\", 4))\u000a    RaiseEvent Txt(Replace(\"abc\", \"b\", \"X\", 1, 0))\u000a    RaiseEvent Txt(Replace(\"a😀b\", \"😀\", \"-\"))\u000a    RaiseEvent Txt(Replace(\"abab\", \"ab\", \"\"))\u000a    RaiseEvent Txt(Replace(\"ABab\", \"ab\", \"x\"))\u000a    RaiseEvent Txt(Replace(\"abcabc\", \"c\", \"\", 2, -1))\u000a    Dim s As String\u000a    On Error Resume Next\u000a    s = Replace(\"abc\", \"b\", \"X\", 0): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    s = Replace(\"abc\", \"b\", \"X\", 1, -2): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "Replace with start and count (VB6 semantics)"
+}

@@ -1,0 +1,20 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 7, "statement": 2}, {"handled": true, "number": 7, "statement": 5}],
+  "raised": [["Lng", [["Long", 7]]], ["Lng", [["Long", 7]]], ["Txt", [["String", "j"]]], ["Lng", [["Long", 0]]], ["Txt", [["String", "j"]]], ["Lng", [["Long", 0]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "ef598549e0575f84233dc8e78b9dfe2bc0e3546de68266d1cdcde0ae986c6dfa",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-storage-temporaries",
+ "input": {
+  "limits": {"storageCells": 6},
+  "source": "Version 1.0\u000aPrivate Type Pair\u000a    A As Long\u000a    B As Long\u000aEnd Type\u000aDim M As Pair\u000a\u000aPublic Sub Main()\u000a    Dim n As Long\u000a    On Error Resume Next\u000a    n = K((M), (M), Mark(1)): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    n = K2((M), Mark(2), (M)): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    J (M): RaiseEvent Lng(Err.Number): Err.Clear\u000a    J (M): RaiseEvent Lng(Err.Number)\u000aEnd Sub\u000a\u000aPrivate Function K(P As Pair, Q As Pair, R As Long) As Long\u000a    K = 1\u000aEnd Function\u000a\u000aPrivate Function K2(P As Pair, R As Long, Q As Pair) As Long\u000a    K2 = 1\u000aEnd Function\u000a\u000aPrivate Function Mark(ByVal V As Long) As Long\u000a    RaiseEvent Lng(100 + V)\u000a    Mark = V\u000aEnd Function\u000a\u000aPrivate Sub J(P As Pair)\u000a    RaiseEvent Txt(\"j\")\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17.1", "CS §7.4", "CF §13.1"],
+ "title": "With storageCells 6: an argument temporary is allocated when its argument is evaluated, before later arguments; a refused or failed call releases its temporaries"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "overlapping-entries"},
+ "expectedSha256": "8cbfbed5c1057c1da48d6520f31d35f06deb5e0b1d16b217b9527c107384d5ce",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-overlapping-entries",
+ "input": {"archive": "pack-overlap", "archiveSha256": "beaaf1a61b0c3a2e0fcba0a19f50fae330c99eafd6c79a934028c0ecb72b313b"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "An entry whose range lies inside another entry's data"
+}

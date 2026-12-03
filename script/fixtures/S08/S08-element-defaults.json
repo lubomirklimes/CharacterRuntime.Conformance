@@ -1,0 +1,27 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Byt", [["Byte", 0]]],
+   ["Intg", [["Integer", 0]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "00000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Bool", [["Boolean", false]]],
+   ["Lng", [["Long", 0]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "68b1c57ae6bca35b06b601bd0fae16694f0675c9ce802394c8b2a84e9b2f5ed3",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-element-defaults",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b(1) As Byte\u000a    Dim i(1) As Integer\u000a    Dim l() As Long\u000a    Dim g(1) As Single\u000a    Dim d(1) As Double\u000a    Dim t(1) As Boolean\u000a    Dim s() As String\u000a    ReDim l(1)\u000a    ReDim s(1)\u000a    RaiseEvent Byt(b(1))\u000a    RaiseEvent Intg(i(1))\u000a    RaiseEvent Lng(l(1))\u000a    RaiseEvent Sngl(g(1))\u000a    RaiseEvent Dbl(d(1))\u000a    RaiseEvent Bool(t(1))\u000a    RaiseEvent Lng(Len(s(1)))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2", "CS §5.1"],
+ "title": "Elements of every scalar type default to 0, \"\" or False, also after ReDim"
+}

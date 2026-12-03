@@ -1,0 +1,16 @@
+{
+ "expected": {
+  "diagnostics": [{"code": "event-observed-twice", "column": 5, "line": 6, "severity": "error"}, {"code": "handler-signature", "column": 13, "line": 13, "severity": "error"}]
+ },
+ "expectedSha256": "0dbbf4985943c37315b21be9c08e86f2b81d5d34a9481183eabcbabb39086080",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-handlers",
+ "input": {
+  "source": "Version 1.0\u000aDim WithEvents Owl As Character\u000a\u000aPublic Sub Main()\u000a    Set Owl = LoadCharacter(\"owl\")\u000a    Wait For Owl.Click\u000aEnd Sub\u000a\u000aPrivate Sub Owl_Click()\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aPrivate Sub Owl_DoubleClick(ByVal Times As Long)\u000a    RaiseEvent Out(Times)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §9.5"],
+ "title": "A handler's parameters must match its event and be ByVal; an event kind observed by a handler and Wait For"
+}

@@ -1,0 +1,41 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "0.1"]]],
+   ["Txt", [["String", "0.3333333"]]],
+   ["Txt", [["String", "0.6666667"]]],
+   ["Txt", [["String", "9999999"]]],
+   ["Txt", [["String", "1E+07"]]],
+   ["Txt", [["String", "1E+07"]]],
+   ["Txt", [["String", "1.677722E+07"]]],
+   ["Txt", [["String", "1234568"]]],
+   ["Txt", [["String", "123456.8"]]],
+   ["Txt", [["String", "0.0001"]]],
+   ["Txt", [["String", "0.00001"]]],
+   ["Txt", [["String", "1E-06"]]],
+   ["Txt", [["String", "0.00001234567"]]],
+   ["Txt", [["String", "3.402823E+38"]]],
+   ["Txt", [["String", "1.401298E-45"]]],
+   ["Txt", [["String", "1.175494E-38"]]],
+   ["Txt", [["String", "-2.5"]]],
+   ["Txt", [["String", "0.3"]]],
+   ["Txt", [["String", "100"]]],
+   ["Txt", [["String", "0.00001"]]],
+   ["Txt", [["String", "999999.9"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "ea25af404df2cc9061de1e2fcba9a347807ea15b5f11612c1d6c033246ff7830",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-cstr-single",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(CStr(CSng(0.1)))\u000a    RaiseEvent Txt(CStr(CSng(1/ CSng(3))))\u000a    RaiseEvent Txt(CStr(CSng(2/ CSng(3))))\u000a    RaiseEvent Txt(CStr(CSng(9999999)))\u000a    RaiseEvent Txt(CStr(CSng(9999999.5)))\u000a    RaiseEvent Txt(CStr(CSng(1E+07)))\u000a    RaiseEvent Txt(CStr(CSng(16777216)))\u000a    RaiseEvent Txt(CStr(CSng(1234567.5)))\u000a    RaiseEvent Txt(CStr(CSng(123456.75)))\u000a    RaiseEvent Txt(CStr(CSng(0.0001)))\u000a    RaiseEvent Txt(CStr(CSng(0.00001)))\u000a    RaiseEvent Txt(CStr(CSng(0.000001)))\u000a    RaiseEvent Txt(CStr(CSng(0.00001234567)))\u000a    RaiseEvent Txt(CStr(CSng(3.4028234663852886E+38)))\u000a    RaiseEvent Txt(CStr(CSng(1.401298464324817E-45)))\u000a    RaiseEvent Txt(CStr(CSng(1.1754943508222875E-38)))\u000a    RaiseEvent Txt(CStr(CSng(-2.5)))\u000a    RaiseEvent Txt(CStr(CSng(0.3)))\u000a    RaiseEvent Txt(CStr(CSng(100)))\u000a    RaiseEvent Txt(CStr(CSng(1E-05)))\u000a    RaiseEvent Txt(CStr(CSng(999999.94)))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.3"],
+ "title": "CStr of Singles: 7 significant digits, plain from 1E-05 to below 1E+07, scientific otherwise, rounding half to even on the exact value"
+}

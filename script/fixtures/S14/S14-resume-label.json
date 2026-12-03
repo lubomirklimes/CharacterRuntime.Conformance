@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 11, "statement": 2}],
+  "raised": [["Lng", [["Long", 11]]], ["Txt", [["String", "continued"]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "414fe0b016b4338a42fd2b53a919b09e080a093dbf00694c1d39bfea05d74b8b",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-resume-label",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    On Error GoTo Handler\u000a    d = 1 / d '@x\u000a    RaiseEvent Txt(\"skipped\")\u000a    Continue:\u000a    RaiseEvent Txt(\"continued\")\u000a    Exit Sub\u000a    Handler:\u000a    RaiseEvent Lng(Err.Number)\u000a    Resume Continue\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "Resume label continues at the label"
+}

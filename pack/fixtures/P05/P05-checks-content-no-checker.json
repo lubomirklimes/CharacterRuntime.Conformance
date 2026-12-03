@@ -1,0 +1,26 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "script-unchecked", "path": "scripts/cs/variant.charscript", "severity": "warning"},
+   {"code": "script-unchecked", "path": "scripts/en/variant.charscript", "severity": "warning"},
+   {"code": "script-unchecked", "path": "scripts/entries.charscript", "severity": "warning"},
+   {"code": "script-unchecked", "path": "scripts/lower.charscript", "severity": "warning"},
+   {"code": "script-unchecked", "path": "scripts/parse.charscript", "severity": "warning"},
+   {"code": "script-unchecked", "path": "scripts/reference.charscript", "severity": "warning"},
+   {"code": "script-unchecked", "path": "scripts/requirements.charscript", "severity": "warning"},
+   {"code": "script-unchecked", "path": "scripts/resource.charscript", "severity": "warning"},
+   {"code": "script-unchecked", "path": "scripts/static.charscript", "severity": "warning"},
+   {"code": "script-unchecked", "path": "scripts/version.charscript", "severity": "warning"}
+  ],
+  "result": "valid-unchecked"
+ },
+ "expectedSha256": "02909b8fb1c09bd52d1c6fe8c1e896b31d27a632daceaf543817261da2f4123e",
+ "format": "characterpack-conformance/1",
+ "group": "P05",
+ "id": "P05-checks-content-no-checker",
+ "input": {"archive": "pack-checks", "archiveSha256": "f669e64b305c76dc48b88fb84a9adafc53cdf4e1d479c2e38b66ff36b710a3c1", "level": "content", "scriptChecker": "none"},
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §12.1", "CP §12.2"],
+ "title": "content level without a checker: nothing about scripts can be decided"
+}

@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "unexpected-token", "column": 13, "line": 4}]},
+ "expectedSha256": "139219cbffde7cae5528a567f18334df1d92f71fcbd6aa6f4c9736b67250b336",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-case-is-operators",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Select Case 1\u000a    Case Is Is 2\u000a        RaiseEvent Out(1)\u000a    End Select\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §15.3", "decision B.3"],
+ "title": "Case Is takes = <> < > <= >= only"
+}

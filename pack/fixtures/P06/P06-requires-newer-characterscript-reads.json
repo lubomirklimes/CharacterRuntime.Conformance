@@ -1,0 +1,21 @@
+{
+ "expected": {
+  "reads": [
+   {"id": "main", "language": null, "sha256": "ef259cf52127e2c09a03977552e7f9c904050be285d85321dffc300a9d9e069a", "type": "text/x-charscript"},
+   {"id": "guide", "language": null, "sha256": "bcb636f5a95feffd00ad580a76722b3f120156592e60eff303ec37d681b4d43b", "type": "acs2"}
+  ]
+ },
+ "expectedSha256": "1d93bdf898efb77a027e5bcff6fcea2a284ef7daba34a188391b4dd5be8e7c94",
+ "format": "characterpack-conformance/1",
+ "group": "P06",
+ "id": "P06-requires-newer-characterscript-reads",
+ "input": {
+  "archive": "pack-newer-script",
+  "archiveSha256": "c19e05d63f951b999d9fc3000130f80a30075b74065492337f25597aea627bb5",
+  "reads": [{"id": "main", "kind": "script"}, {"id": "guide", "kind": "character"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §14"],
+ "title": "The script text is still returned"
+}

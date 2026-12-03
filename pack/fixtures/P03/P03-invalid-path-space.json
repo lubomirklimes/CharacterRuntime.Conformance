@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "invalid-path"},
+ "expectedSha256": "1692120023c37d7b5f2143ecd1b3f6c301090caedb2d2ee28c8d736c24abfd60",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-invalid-path-space",
+ "input": {"archive": "pack-name-space", "archiveSha256": "192ffeedbe3fb8ee4cf37ffa3d5766f60ffee6f85cc254ca9a1a96724a74437c"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1", "CP §10.1"],
+ "title": "A space (invalid-path)"
+}

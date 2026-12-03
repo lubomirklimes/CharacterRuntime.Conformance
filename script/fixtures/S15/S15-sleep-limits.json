@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 5, "statement": 4}, {"handled": true, "number": 5, "statement": 7}, {"handled": true, "number": 6, "statement": 16}],
+  "raised": [["Lng", [["Long", 0]]], ["Lng", [["Long", 5]]], ["Lng", [["Long", 5]]], ["Lng", [["Long", 0]]], ["Lng", [["Long", 0]]], ["Lng", [["Long", 6]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "8003850849a5746e85520872fbafbaa19002c4dc187ab95fe58e9ad36966b8d1",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-sleep-limits",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    On Error Resume Next\u000a    Sleep 600000: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    Sleep 600001: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    Sleep -1: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    Sleep 2.5: RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    Sleep -0.5: RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    Sleep 3E+09: RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §9.3", "CS §17"],
+ "title": "Sleep accepts 0 … 600,000 ms (converted to Long); outside is error 5, beyond Long error 6"
+}

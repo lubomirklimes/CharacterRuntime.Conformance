@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-limit-characters",
+ "input": {"archive": "pack-257-characters", "archiveSha256": "1fff498b5e42b8b93a18328e81fc41154ef42bdfab3d10b7ce14ef512f1ebf98"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §13"],
+ "title": "257 characters, one above the manifest limit of 256"
+}

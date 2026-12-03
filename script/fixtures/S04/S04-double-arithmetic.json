@@ -1,0 +1,53 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 37}, {"handled": true, "number": 6, "statement": 40}],
+  "raised": [
+   ["Dbl", [["Double", "3fd3333333333334"]]],
+   ["Dbl", [["Double", "bfb999999999999a"]]],
+   ["Dbl", [["Double", "3f947ae147ae147c"]]],
+   ["Dbl", [["Double", "3fe0000000000000"]]],
+   ["Dbl", [["Double", "4341c37937e08000"]]],
+   ["Dbl", [["Double", "4341c37937e08000"]]],
+   ["Dbl", [["Double", "4341c37937e08000"]]],
+   ["Dbl", [["Double", "4341c37937e08000"]]],
+   ["Dbl", [["Double", "4010000000000000"]]],
+   ["Dbl", [["Double", "c000000000000000"]]],
+   ["Dbl", [["Double", "4008000000000000"]]],
+   ["Dbl", [["Double", "3fd5555555555555"]]],
+   ["Dbl", [["Double", "4340000000000000"]]],
+   ["Dbl", [["Double", "433fffffffffffff"]]],
+   ["Dbl", [["Double", "4340000000000000"]]],
+   ["Dbl", [["Double", "4340000000000000"]]],
+   ["Dbl", [["Double", "4008cccccccccccd"]]],
+   ["Dbl", [["Double", "c007333333333333"]]],
+   ["Dbl", [["Double", "3fd3333333333334"]]],
+   ["Dbl", [["Double", "3fa1111111111111"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Dbl", [["Double", "bff0000000000000"]]],
+   ["Dbl", [["Double", "3fe0000000000000"]]],
+   ["Dbl", [["Double", "bfe0000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000002"]]],
+   ["Dbl", [["Double", "4000000000000000"]]],
+   ["Dbl", [["Double", "3cb8000000000000"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "3ff0000000000002"]]],
+   ["Dbl", [["Double", "0000000000000000"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "f124a9fff6e2eceb7f15e72b4221507e2ed9b358fba6378faa169c1003116b35",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-double-arithmetic",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a As Double\u000a    Dim b As Double\u000a    Dim c As Double\u000a    On Error Resume Next\u000a    a = 0.1: b = 0.2\u000a    RaiseEvent Dbl(a + b)\u000a    RaiseEvent Dbl(a - b)\u000a    RaiseEvent Dbl(a * b)\u000a    RaiseEvent Dbl(a / b)\u000a    a = 1E+16: b = 1.0\u000a    RaiseEvent Dbl(a + b)\u000a    RaiseEvent Dbl(a - b)\u000a    RaiseEvent Dbl(a * b)\u000a    RaiseEvent Dbl(a / b)\u000a    a = 1.0: b = 3.0\u000a    RaiseEvent Dbl(a + b)\u000a    RaiseEvent Dbl(a - b)\u000a    RaiseEvent Dbl(a * b)\u000a    RaiseEvent Dbl(a / b)\u000a    a = 9007199254740992.0: b = 1.0\u000a    RaiseEvent Dbl(a + b)\u000a    RaiseEvent Dbl(a - b)\u000a    RaiseEvent Dbl(a * b)\u000a    RaiseEvent Dbl(a / b)\u000a    a = 0.1: b = 3.0\u000a    RaiseEvent Dbl(a + b)\u000a    RaiseEvent Dbl(a - b)\u000a    RaiseEvent Dbl(a * b)\u000a    RaiseEvent Dbl(a / b)\u000a    a = 1E+308: b = -1E+308\u000a    RaiseEvent Dbl(a + b)\u000a    c = a - b: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    c = a * b: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    RaiseEvent Dbl(a / b)\u000a    a = 5E-324: b = 0.5\u000a    RaiseEvent Dbl(a + b)\u000a    RaiseEvent Dbl(a - b)\u000a    RaiseEvent Dbl(a * b)\u000a    RaiseEvent Dbl(a / b)\u000a    a = 1.0000000000000002: b = 0.9999999999999999\u000a    RaiseEvent Dbl(a + b)\u000a    RaiseEvent Dbl(a - b)\u000a    RaiseEvent Dbl(a * b)\u000a    RaiseEvent Dbl(a / b)\u000a    a = 0.1: b = 10: c = -1\u000a    RaiseEvent Dbl(a * b + c)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.3", "CS §6.9"],
+ "title": "Double + - * / are IEEE binary64 round to nearest, ties to even, without fused operations"
+}

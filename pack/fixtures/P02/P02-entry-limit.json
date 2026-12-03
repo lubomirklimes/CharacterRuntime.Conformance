@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "entry-limit"},
+ "expectedSha256": "fac8b1633215d49971307c5896c9eee9925ba29a754f53ae0e06891cc6127072",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-entry-limit",
+ "input": {"archive": "pack-small", "archiveSha256": "0f6dc727752ff086fdf157dbbd1ab803f137ab4f7c322d017840200150eb2f25", "limits": {"entries": 2}},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1", "CP §13"],
+ "title": "Three entries with a lowered entry limit of 2"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-syntax"},
+ "expectedSha256": "f971d18007b12ebbb2dbc7795e89e78d0abed8a28e09a7eee884b8e9b6c8d40c",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-manifest-invalid-utf8",
+ "input": {"archive": "pack-manifest-bad-utf8", "archiveSha256": "ed9197822b4427f3f73bae2cae419431c5c7ba7c35f2ffe1ecd80f3e4d40a85a"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.1"],
+ "title": "A manifest string with an invalid UTF-8 sequence (C3 28)"
+}

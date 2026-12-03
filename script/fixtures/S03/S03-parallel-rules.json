@@ -1,0 +1,21 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "branch-assignment", "column": 5, "line": 7, "severity": "error"},
+   {"code": "character-conflict", "column": 5, "line": 7, "severity": "error"},
+   {"code": "invalid-in-branch", "column": 9, "line": 17, "severity": "error"},
+   {"code": "invalid-in-branch", "column": 9, "line": 19, "severity": "error"}
+  ]
+ },
+ "expectedSha256": "b31bee62f531a7d2f7e0300988972b4bf975e82281937956b217b7681992cde3",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-parallel-rules",
+ "input": {
+  "source": "Version 1.0\u000aDim Owl As Character\u000a\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    Set Owl = LoadCharacter(\"owl\")\u000a    Parallel\u000a    Branch\u000a        x = 1\u000a        Owl.Play \"Wave\"\u000a    Branch\u000a        x = 2\u000a        Owl.Play \"Greet\"\u000a    End Parallel\u000a    Parallel\u000a    Branch\u000a        End\u000a    Branch\u000a        Finish\u000a    End Parallel\u000a    RaiseEvent Out(x)\u000aEnd Sub\u000a\u000aPrivate Sub Finish()\u000a    End\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §9.4", "decision G.4"],
+ "title": "Two branches writing one variable or leasing one character (reported at Parallel); End in a branch or in a procedure a branch calls"
+}

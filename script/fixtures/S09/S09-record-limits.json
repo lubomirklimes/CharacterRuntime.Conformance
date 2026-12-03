@@ -1,0 +1,20 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "limit-exceeded", "column": 14, "line": 2, "severity": "error"},
+   {"code": "limit-exceeded", "column": 14, "line": 7, "severity": "error"},
+   {"code": "limit-exceeded", "column": 5, "line": 8, "severity": "error"}
+  ]
+ },
+ "expectedSha256": "e564f048b19252c1a0f9fd9d5835647b1fdcc3fb7add16f8a5e6578bdf544a7a",
+ "format": "characterscript-conformance/1",
+ "group": "S09",
+ "id": "S09-record-limits",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Big\u000a    A(1 To 600000) As Byte\u000a    B(1 To 600000) As Byte\u000aEnd Type\u000a\u000aPrivate Type Wide\u000a    C(1000000) As Byte\u000aEnd Type\u000a\u000aPublic Sub Main()\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.3", "CS §17.1"],
+ "title": "Static limits on records: a record type over 1,000,000 cells, a fixed-size array field over 1,000,000 elements"
+}

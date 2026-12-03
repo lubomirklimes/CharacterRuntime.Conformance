@@ -1,0 +1,36 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 5, "statement": 17}, {"handled": true, "number": 5, "statement": 20}, {"handled": true, "number": 6, "statement": 23}],
+  "raised": [
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 6]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "b7f06f3da7d8970785145b450dd2f53532267b3b4b32a67ec376ef7d7b6a8a5a",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-instrrev",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim n As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Lng(InStrRev(\"abcabc\", \"a\"))\u000a    RaiseEvent Lng(InStrRev(\"abcabc\", \"a\", 3))\u000a    RaiseEvent Lng(InStrRev(\"abcabc\", \"abc\", 5))\u000a    RaiseEvent Lng(InStrRev(\"abcabc\", \"abc\", 6))\u000a    RaiseEvent Lng(InStrRev(\"abc\", \"\", -1))\u000a    RaiseEvent Lng(InStrRev(\"abc\", \"\", 1))\u000a    RaiseEvent Lng(InStrRev(\"abc\", \"\", 4))\u000a    RaiseEvent Lng(InStrRev(\"\", \"\"))\u000a    RaiseEvent Lng(InStrRev(\"abc\", \"x\"))\u000a    RaiseEvent Lng(InStrRev(\"a😀a𐍈\", \"a\"))\u000a    RaiseEvent Lng(InStrRev(\"aaaa\", \"aa\"))\u000a    RaiseEvent Lng(InStrRev(\"abc\", \"c\", 2))\u000a    RaiseEvent Lng(InStrRev(\"abc\", \"a\", 1.5))\u000a    n = InStrRev(\"abc\", \"a\", 0): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    n = InStrRev(\"abc\", \"a\", -2): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    n = InStrRev(\"abc\", \"a\", 3E+09): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "InStrRev: default start -1, explicit starts, empty strings, non-BMP positions and errors"
+}

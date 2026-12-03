@@ -1,0 +1,20 @@
+{
+ "expected": {
+  "error": {"number": 28, "statement": 2},
+  "errors": [{"handled": false, "number": 28, "statement": 2}],
+  "raised": [["Lng", [["Long", 1]]], ["Lng", [["Long", 102]]], ["Lng", [["Long", 2]]]],
+  "status": "failed"
+ },
+ "expectedSha256": "2eb71a5cc7c1e24d5addb7dd3ec6a389aa960919f4c400f866f80037e23757f9",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-call-depth-arguments",
+ "input": {
+  "limits": {"callDepth": 3},
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    P 1\u000aEnd Sub\u000a\u000aPrivate Sub P(ByVal N As Long)\u000a    RaiseEvent Lng(N)\u000a    P Side(N + 1) '@call\u000aEnd Sub\u000a\u000aPrivate Function Side(ByVal N As Long) As Long\u000a    RaiseEvent Lng(100 + N)\u000a    Side = N\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17.1", "CS §7.3"],
+ "title": "A function called in the arguments of a call is a frame of its own: at the depth limit it fails with 28 at the statement of the deepest frame"
+}

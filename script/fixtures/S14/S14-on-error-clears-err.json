@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 1000, "statement": 1}, {"handled": true, "number": 1001, "statement": 5}, {"handled": true, "number": 1002, "statement": 9}],
+  "raised": [["Lng", [["Long", 1000]]], ["Lng", [["Long", 0]]], ["Lng", [["Long", 0]]], ["Lng", [["Long", 0]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "699eac8de953d351990259c1ea09ce4c02a2ab30be6eed595e3194c575084a95",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-on-error-clears-err",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    On Error Resume Next\u000a    Err.Raise 1000 '@a\u000a    RaiseEvent Lng(Err.Number)\u000a    On Error Resume Next\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Raise 1001 '@b\u000a    On Error GoTo 0\u000a    RaiseEvent Lng(Err.Number)\u000a    On Error Resume Next\u000a    Err.Raise 1002 '@c\u000a    On Error GoTo H\u000a    RaiseEvent Lng(Err.Number)\u000a    Exit Sub\u000a    H:\u000a    RaiseEvent Lng(-1)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2", "decision F.2"],
+ "title": "Every On Error statement (Resume Next, GoTo 0, GoTo label) clears Err"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "invalid-path"},
+ "expectedSha256": "1692120023c37d7b5f2143ecd1b3f6c301090caedb2d2ee28c8d736c24abfd60",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-invalid-path-ds-store",
+ "input": {"archive": "pack-name-ds-store", "archiveSha256": "739796c0f42efc168d30f1da01a836a00d762dce3cec37d7f20806e72da09103"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1", "CP §10.1"],
+ "title": "Archive-tool debris .DS_Store (invalid-path)"
+}

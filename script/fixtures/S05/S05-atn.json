@@ -1,0 +1,37 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "8000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000001"]]],
+   ["Dbl", [["Double", "3ddb7cdfd9d7bdbb"]]],
+   ["Dbl", [["Double", "3fda64eec3cc23fd"]]],
+   ["Dbl", [["Double", "3fddac670561bb4f"]]],
+   ["Dbl", [["Double", "3fe345f01cce37bb"]]],
+   ["Dbl", [["Double", "3fe921fb54442d18"]]],
+   ["Dbl", [["Double", "bfe921fb54442d18"]]],
+   ["Dbl", [["Double", "3febde70ed439fe7"]]],
+   ["Dbl", [["Double", "3ff2e75728833a54"]]],
+   ["Dbl", [["Double", "3ff3fc176b7a8560"]]],
+   ["Dbl", [["Double", "3ff789bd2c160054"]]],
+   ["Dbl", [["Double", "3ff921fb54442d18"]]],
+   ["Dbl", [["Double", "3ff921fb54442d18"]]],
+   ["Dbl", [["Double", "bff921fb54442d18"]]],
+   ["Dbl", [["Double", "3ff921fb54442d18"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "9125ec9b90c734f7e4015b9d4dc067916ef95e2386ae09eb27ae0090b422808f",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-atn",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Double\u000a    On Error Resume Next\u000a    x = 0\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = -0.0\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 5e-324\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 1e-10\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 0.4375\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 0.5\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 0.6875\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 1.0\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = -1.0\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 1.1875\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 2.4375\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 3.0\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 10.0\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 1e+16\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 1e+300\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = -1e+300\u000a    RaiseEvent Dbl(Atn(x))\u000a    x = 1.7976931348623157e+308\u000a    RaiseEvent Dbl(Atn(x))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4", "CS §6.9"],
+ "title": "Atn bit-exact (fdlibm 5.3)"
+}

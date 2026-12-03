@@ -1,0 +1,16 @@
+{
+ "expected": {
+  "diagnostics": [{"code": "loop-variable-assigned", "column": 9, "line": 5, "severity": "error"}, {"code": "loop-variable-assigned", "column": 13, "line": 8, "severity": "error"}]
+ },
+ "expectedSha256": "03cf935353e6623de5a720c1ee4ccbf18d793914c7161b57fb722d4d66841688",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-loop-variable-assigned",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim i As Long\u000a    For i = 1 To 3\u000a        i = 5\u000a    Next\u000a    For i = 1 To 3\u000a        Inc i\u000a        Show i\u000a    Next\u000aEnd Sub\u000a\u000aPrivate Sub Inc(N As Long)\u000a    N = N + 1\u000aEnd Sub\u000a\u000aPrivate Sub Show(N As Long)\u000a    RaiseEvent Out(N)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §7.2", "CS §7.4"],
+ "title": "The For variable cannot be assigned in the body, directly or through a ByRef parameter the callee writes"
+}

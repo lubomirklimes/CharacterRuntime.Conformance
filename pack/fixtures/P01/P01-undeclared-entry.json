@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "undeclared-entry"},
+ "expectedSha256": "37029e27d6d60dbe5fda0fa86d8c238b4acf078d26219a8bd314f28f6e8a2d10",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-undeclared-entry",
+ "input": {"archive": "pack-undeclared-entry", "archiveSha256": "90efc0e765b3be4eef5f7ebf7d97921d8732b8ff1058e690277b11d84d2e5633"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §3", "CP §10.3"],
+ "title": "An archive entry that the 1.0 manifest does not declare"
+}

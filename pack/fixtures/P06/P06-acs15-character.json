@@ -1,0 +1,16 @@
+{
+ "expected": {"reads": [{"id": "plain", "language": null, "sha256": "a9c8d69d8680405157477c80fb93ee4a431dc11b52953e271229087e810e0d19", "type": "acs15"}]},
+ "expectedSha256": "424a01cef84a969212031db3efd65815660fe39e210dd04d08512026c2c85bde",
+ "format": "characterpack-conformance/1",
+ "group": "P06",
+ "id": "P06-acs15-character",
+ "input": {
+  "archive": "pack-acs15",
+  "archiveSha256": "283b661a51ceed1e239c02045faca955331bd05459fdf8c3e1df7eb74805cefc",
+  "reads": [{"id": "plain", "kind": "character"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §7"],
+ "title": "An ACS 1.5 character is detected by its signature"
+}

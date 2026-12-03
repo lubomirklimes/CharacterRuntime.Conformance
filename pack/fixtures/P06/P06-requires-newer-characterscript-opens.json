@@ -1,0 +1,18 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "b8bd687a9485ed75233c92616928e72c46e74c250beea65de3e5b05f84db9df8",
+  "resources": [],
+  "scripts": [{"entries": ["Main"], "id": "main", "language": null}],
+  "warnings": []
+ },
+ "expectedSha256": "4eac5258247a369c20dab607f6ff2ca2b43aef2271488dfc1e193b88104ba867",
+ "format": "characterpack-conformance/1",
+ "group": "P06",
+ "id": "P06-requires-newer-characterscript-opens",
+ "input": {"archive": "pack-newer-script", "archiveSha256": "c19e05d63f951b999d9fc3000130f80a30075b74065492337f25597aea627bb5"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §14"],
+ "title": "requires.characterScript 1.1: the package opens"
+}

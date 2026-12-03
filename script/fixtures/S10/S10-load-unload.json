@@ -1,0 +1,61 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1000000,
+  "events": [
+   {"agent": "owl", "kind": "show", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "owl", "animation": 2, "kind": "show", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "owl", "animation": 2, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "owl", "t": 0, "type": "visibility", "value": "showing"},
+   {"agent": "owl", "animation": 2, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "owl", "animation": 2, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "owl", "t": 200000, "type": "visibility", "value": "visible"},
+   {"agent": "owl", "kind": "show", "request": 1, "t": 200000, "type": "request-completed"},
+   {"agent": "owl#2", "kind": "wait", "request": 1, "t": 200000, "type": "request-queued"},
+   {"agent": "owl#2", "animation": -1, "kind": "wait", "request": 1, "t": 200000, "type": "request-started"},
+   {"agent": "owl#2", "kind": "wait", "request": 1, "t": 300000, "type": "request-completed"}
+  ],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {
+   "owl": {"unloaded": true},
+   "owl#2": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "hidden", "x": 0, "y": 0}
+  },
+  "frames": [
+   {"agent": "owl", "animation": 2, "blank": false, "frame": 0, "image": "2/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "owl", "animation": 2, "blank": false, "frame": 1, "image": "2/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "owl#2", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 200000, "visible": false, "x": 0, "y": 0}
+  ],
+  "images": {
+   "owl": {"2/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1", "2/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}
+  },
+  "requests": [
+   {"agent": "owl", "code": null, "ended": 200000, "id": 1, "kind": "show", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "owl#2", "code": null, "ended": 300000, "id": 1, "kind": "wait", "reason": "completed", "started": 200000, "status": "completed"}
+  ],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Boolean", false]], "event": "R", "execution": 1, "t": 0, "type": "script-raised"},
+   {"agent": "owl", "execution": 1, "request": 1, "statement": 2, "t": 0, "type": "script-submitted"},
+   {"agent": "owl", "code": null, "execution": 1, "request": 1, "status": "completed", "t": 200000, "type": "script-request-ended"},
+   {"arguments": [["Boolean", true]], "event": "R", "execution": 1, "t": 200000, "type": "script-raised"},
+   {"agent": "owl#2", "execution": 1, "request": 1, "statement": 6, "t": 200000, "type": "script-submitted"},
+   {"agent": "owl#2", "code": null, "execution": 1, "request": 1, "status": "completed", "t": 300000, "type": "script-request-ended"},
+   {"error": null, "execution": 1, "status": "completed", "t": 300000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "2f590a0b3c33a422e5c0aff08699a102ec6dc6b12ad7948084934c540d9711f4",
+ "format": "characterscript-conformance/1",
+ "group": "S10",
+ "id": "S10-load-unload",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}, "loadable": {"owl": {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908"}}},
+  "source": "Version 1.0\u000aDim O As Character\u000aEvent R(ByVal V As Boolean)\u000aPublic Sub Main()\u000a    Set O = LoadCharacter(\"owl\")\u000a    RaiseEvent R(O.Visible)\u000a    O.Show\u000a    RaiseEvent R(O.Visible)\u000a    Unload O\u000a    Set O = LoadCharacter(\"owl\")\u000a    O.Wait 100\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 1000}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §8.1", "CS §8.2", "CF §13.5"],
+ "title": "LoadCharacter starts hidden; Show takes the Showing animation; Unload then a new load is a new agent (owl#2)"
+}

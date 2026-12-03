@@ -1,0 +1,31 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 1000, "statement": 2},
+   {"handled": true, "number": 5, "statement": 6},
+   {"handled": true, "number": 5, "statement": 9},
+   {"handled": true, "number": 65535, "statement": 12}
+  ],
+  "raised": [
+   ["Lng", [["Long", 0]]],
+   ["Txt", [["String", "1000|src|desc"]]],
+   ["Txt", [["String", "0||"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 65535]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "8dc35658d8bcfd09186a4032b4de592d13f5cdea70395e6dfb014ad0ae068563",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-err-object",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    On Error Resume Next\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Raise 1000, \"src\", \"desc\" '@r1\u000a    RaiseEvent Txt(Err.Number & \"|\" & Err.Source & \"|\" & Err.Description)\u000a    Err.Clear\u000a    RaiseEvent Txt(Err.Number & \"|\" & Err.Source & \"|\" & Err.Description)\u000a    Err.Raise 0 '@r2\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Clear\u000a    Err.Raise 65536 '@r3\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Clear\u000a    Err.Raise 65535 '@r4\u000a    RaiseEvent Lng(Err.Number)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2", "CS §12.3"],
+ "title": "Err.Number, Err.Source, Err.Description after Err.Raise with explicit values; Err.Clear; the range of Err.Raise"
+}

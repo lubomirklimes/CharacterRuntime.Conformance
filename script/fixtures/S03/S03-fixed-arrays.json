@@ -1,0 +1,20 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "array-fixed", "column": 5, "line": 6, "severity": "error"},
+   {"code": "redim-fixed", "column": 11, "line": 7, "severity": "error"},
+   {"code": "index-count", "column": 20, "line": 8, "severity": "error"}
+  ]
+ },
+ "expectedSha256": "8ed2da2175070d97041126b1db4d253ff829af11a77a06b5549eeeefd624d1b8",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-fixed-arrays",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a(2) As Long\u000a    Dim b(2) As Long\u000a    b(1) = 1\u000a    a = b\u000a    ReDim a(5)\u000a    RaiseEvent Out(a(1, 2))\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "Assigning to or ReDim of a fixed-size array; wrong number of indexes on a fixed array"
+}

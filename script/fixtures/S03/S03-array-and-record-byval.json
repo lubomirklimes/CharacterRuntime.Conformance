@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "array-byval", "column": 19, "line": 13, "severity": "error"}, {"code": "record-byval", "column": 20, "line": 17, "severity": "error"}]},
+ "expectedSha256": "05a5431f877e162cb78fa754fda37f44fae093c5ab2d5aa75544050a6be37e2a",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-array-and-record-byval",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000aEnd Type\u000a\u000aPublic Sub Main()\u000a    Dim a(1) As Long\u000a    Dim p As Point\u000a    First a\u000a    Second p\u000aEnd Sub\u000a\u000aPrivate Sub First(ByVal V() As Long)\u000a    RaiseEvent Out(V(0))\u000aEnd Sub\u000a\u000aPrivate Sub Second(ByVal P As Point)\u000a    RaiseEvent Out(CLng(P.X))\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.2", "CS §5.3"],
+ "title": "Array and record parameters cannot be ByVal"
+}

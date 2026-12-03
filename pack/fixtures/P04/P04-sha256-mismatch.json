@@ -1,0 +1,18 @@
+{
+ "expected": {
+  "reads": [{"error": "integrity"}, {"id": "fine", "language": null, "sha256": "adaa2dd798387d885877c688fd166b4050f60210ec9c9efc785156ef98190272", "type": "text/plain"}]
+ },
+ "expectedSha256": "abc7fbab3a839f063834fe52201c2ba15c3bd849eafbae5163b29a1d7d50e29a",
+ "format": "characterpack-conformance/1",
+ "group": "P04",
+ "id": "P04-sha256-mismatch",
+ "input": {
+  "archive": "pack-damaged",
+  "archiveSha256": "19468248c0fcba47e931c6748c914f2735c60c0cbc57e3f5b3cd23b18fadcf62",
+  "reads": [{"id": "hash", "kind": "resource"}, {"id": "fine", "kind": "resource"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §10.2", "CP §11.1", "CP §17 C-9"],
+ "title": "An entry whose SHA-256 differs from the manifest (integrity); the next entry still reads"
+}

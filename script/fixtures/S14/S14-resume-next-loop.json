@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 9, "statement": 5}, {"handled": true, "number": 9, "statement": 5}],
+  "raised": [["Lng", [["Long", 4]]], ["Lng", [["Long", 5]]], ["Txt", [["String", "4|2|3"]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "779af267f0de1928e6d7d93ea7502345b08c2d4cdcac3dccba5818ab97ed72f0",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-resume-next-loop",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim i As Long\u000a    Dim n As Long\u000a    Dim a(3) As Long\u000a    On Error GoTo H\u000a    For i = 2 To 5\u000a        a(i) = i '@x\u000a        n = n + 1\u000a    Next\u000a    RaiseEvent Txt(n & \"|\" & a(2) & \"|\" & a(3))\u000a    Exit Sub\u000a    H:\u000a    RaiseEvent Lng(i)\u000a    Resume Next\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "A handler with Resume Next inside a loop handles one error per iteration; each is reported; the loop continues"
+}

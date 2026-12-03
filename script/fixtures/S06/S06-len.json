@@ -1,0 +1,30 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 65536]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 1]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "006040fb02d97885daffba8e3a0b7e9bb893a0b9ff11bff177848a4e362269db",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-len",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim n As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Lng(Len(\"\"))\u000a    RaiseEvent Lng(Len(\"abc\"))\u000a    RaiseEvent Lng(Len(\"😀\"))\u000a    RaiseEvent Lng(Len(\"😀𐍈😀\"))\u000a    RaiseEvent Lng(Len(\"é\"))\u000a    RaiseEvent Lng(Len(Chr$(0)))\u000a    RaiseEvent Lng(Len(String$(65536, \"😀\")))\u000a    RaiseEvent Lng(Len(vbCrLf & vbTab))\u000a    RaiseEvent Lng(Len(CStr(-1.5)))\u000a    RaiseEvent Lng(Len(\"ﬃ\"))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "Len counts Unicode scalar values: non-BMP scalars, combining marks and U+0000 count one each"
+}

@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 100000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Boolean", true]], "event": "R", "execution": 1, "t": 10000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 10000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "8cbda9d069e2c506ee2a67b8f4226b9a35c95f9a19d0505fec7db97951e4840f",
+ "format": "characterscript-conformance/1",
+ "group": "S11",
+ "id": "S11-shared-rnd",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aEvent R(ByVal Same As Boolean)\u000aPublic Sub Main()\u000a    Dim P1 As Single\u000a    Dim P2 As Single\u000a    Dim Q1 As Single\u000a    Dim Q2 As Single\u000a    Randomize 7\u000a    Parallel\u000a    Branch\u000a        P1 = Rnd\u000a        Sleep 10\u000a        P2 = Rnd\u000a    Branch\u000a        Q1 = Rnd\u000a        Sleep 5\u000a        Q2 = Rnd\u000a    End Parallel\u000a    Randomize 7\u000a    RaiseEvent R(P1 = Rnd And Q1 = Rnd And Q2 = Rnd And P2 = Rnd)\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 100}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.4", "CS §11"],
+ "title": "Branches share the instance's generator; draws follow the deterministic interleaving"
+}

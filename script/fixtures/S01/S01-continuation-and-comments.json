@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Lng", [["Long", 6]]], ["Lng", [["Long", 10]]], ["Txt", [["String", "it's"]]]], "status": "completed"},
+ "expectedSha256": "4b28e4e1b70bdd92684d76cd220951570700d2d1d5ef23a3e763e16097c8ded2",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-continuation-and-comments",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    x = 1 + _\u000a        2 + _\u000a      3\u000a    RaiseEvent Lng(x) ' comment _\u000a    x = 10: Rem a comment statement\u000a    Rem another\u000a    RaiseEvent Lng(x)\u000a    RaiseEvent Txt(\"it's\" & \"\")   ' quote inside a string\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §4.1"],
+ "title": "Line continuation, ' comments, Rem, and a comment that cannot be continued"
+}

@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "duplicate-declaration", "column": 13, "line": 10, "severity": "error"}]},
+ "expectedSha256": "d7a7843f92accadd27d3dc40dd8c0835f9ccdcdd560efa28638c9e5bc739720d",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-duplicate-procedure",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Helper\u000aEnd Sub\u000a\u000aPrivate Sub Helper()\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aPrivate Sub HELPER()\u000a    RaiseEvent Out(2)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.1", "CS §4.2"],
+ "title": "Two procedures with the same name (names compare case-insensitively)"
+}

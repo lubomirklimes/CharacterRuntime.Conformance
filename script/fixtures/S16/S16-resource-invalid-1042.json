@@ -1,0 +1,43 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [],
+  "executions": [{"entry": "Main", "error": {"number": 1042, "statement": 0}, "execution": 1, "status": "failed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Main", "statement": 0}],
+    "execution": 1,
+    "handled": false,
+    "number": 1042,
+    "source": "hello",
+    "statement": 0,
+    "t": 0,
+    "type": "script-error"
+   },
+   {"error": {"number": 1042, "statement": 0}, "execution": 1, "status": "failed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "2beca8bce953e9786edf511f1cec3ecaf5a7a9515a6b0d96085003438e722e89",
+ "format": "characterscript-conformance/1",
+ "group": "S16",
+ "id": "S16-resource-invalid-1042",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "resources": [{"base64": "SMMo", "id": "hello", "inputSha256": "d52e8ab3abc8aff78e903fb38604b1b514c041a12c5c0de96ab586c72d5fb3eb", "type": "text/plain"}],
+  "source": "Version 1.0\u000aEvent R(ByVal Text As String)\u000aPublic Sub Main()\u000a    RaiseEvent R(LoadResString(\"hello\"))\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 0}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §10.3", "CP §8", "CP §10.2"],
+ "title": "A text resource that is not UTF-8 fails its content check at first use: error 1042"
+}

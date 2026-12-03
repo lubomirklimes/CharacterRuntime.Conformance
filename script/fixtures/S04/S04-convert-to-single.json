@@ -1,0 +1,48 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 31}],
+  "raised": [
+   ["Sngl", [["Single", "c7000000"]]],
+   ["Sngl", [["Single", "437f0000"]]],
+   ["Sngl", [["Single", "4b800000"]]],
+   ["Sngl", [["Single", "4b800002"]]],
+   ["Sngl", [["Single", "4c000001"]]],
+   ["Sngl", [["Single", "4f000000"]]],
+   ["Sngl", [["Single", "cf000000"]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "7f7fffff"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "ff7fffff"]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "00000001"]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "00000000"]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "00000000"]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "00000001"]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "80000000"]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "007fffff"]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "3dcccccd"]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "3eaaaaab"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "8edacbdbcdd7e30b1054acb413968353a7298dc0361532d8e01ff8e51a093bd7",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-convert-to-single",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b1 As Byte\u000a    Dim b2 As Byte\u000a    Dim i1 As Integer\u000a    Dim i2 As Integer\u000a    Dim l1 As Long\u000a    Dim l2 As Long\u000a    Dim s1 As Single\u000a    Dim s2 As Single\u000a    Dim d1 As Double\u000a    Dim d2 As Double\u000a    On Error Resume Next\u000a    i1 = -32768\u000a    RaiseEvent Sngl(CSng(i1))\u000a    b1 = 255\u000a    RaiseEvent Sngl(CSng(b1))\u000a    l1 = 16777217\u000a    RaiseEvent Sngl(CSng(l1))\u000a    l1 = 16777219\u000a    RaiseEvent Sngl(CSng(l1))\u000a    l1 = 33554435\u000a    RaiseEvent Sngl(CSng(l1))\u000a    l1 = 2147483647\u000a    RaiseEvent Sngl(CSng(l1))\u000a    l1 = -2147483647\u000a    RaiseEvent Sngl(CSng(l1))\u000a    d1 = 3.4028235677973362E+38\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    RaiseEvent Sngl(s2)\u000a    d1 = 3.4028235677973366E+38\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    d1 = -3.4028235677973362E+38\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    RaiseEvent Sngl(s2)\u000a    d1 = 1E-45\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    RaiseEvent Sngl(s2)\u000a    d1 = 7E-46\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    RaiseEvent Sngl(s2)\u000a    d1 = 7.006492321624085E-46\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    RaiseEvent Sngl(s2)\u000a    d1 = 7.006492321624087E-46\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e7\u000a    RaiseEvent Sngl(s2)\u000a    d1 = -1E-46\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e8\u000a    RaiseEvent Sngl(s2)\u000a    d1 = 1.1754942E-38\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e9\u000a    RaiseEvent Sngl(s2)\u000a    d1 = 0.1\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e10\u000a    RaiseEvent Sngl(s2)\u000a    d1 = 0.3333333333333333\u000a    s2 = d1: RaiseEvent Lng(Err.Number): Err.Clear '@e11\u000a    RaiseEvent Sngl(s2)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.2"],
+ "title": "Conversion to Single: exact for Byte and Integer, rounding for Long and Double (ties to even), overflow error 6, underflow to (signed) zero"
+}

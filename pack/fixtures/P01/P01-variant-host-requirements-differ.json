@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-variant-host-requirements-differ",
+ "input": {"archive": "pack-variant-host-requirements-differ", "archiveSha256": "6fa48ff52b21e4ae7e3fdf8dcf436dad16d91c4d42de00a42d3e2a02a099f866"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.4"],
+ "title": "Two variants of a script declare different hostCharacters"
+}

@@ -1,0 +1,65 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "stopAll", "result": 2, "step": 4}],
+  "end": 300000,
+  "events": [
+   {"agent": "a", "kind": "wait", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "wait", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "kind": "wait", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "hide", "request": 3, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "wait", "reason": "stopped", "request": 2, "t": 100000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "wait", "reason": "stopped", "request": 1, "t": 100000, "type": "request-cancelled"},
+   {"agent": "a", "animation": 3, "kind": "hide", "request": 3, "t": 100000, "type": "request-started"},
+   {"agent": "a", "animation": 3, "cause": "animation", "frame": 0, "request": 3, "t": 100000, "type": "animation-started"},
+   {"agent": "a", "t": 100000, "type": "visibility", "value": "hiding"},
+   {"agent": "a", "animation": 3, "frame": 0, "request": 3, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 3, "frame": 1, "request": 3, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "t": 300000, "type": "visibility", "value": "hidden"},
+   {"agent": "a", "kind": "hide", "request": 3, "t": 300000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 3, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "hidden", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 3, "blank": false, "frame": 0, "image": "3/0", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 3, "blank": false, "frame": 1, "image": "3/1", "mouth": null, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 3, "blank": false, "frame": 1, "image": null, "mouth": null, "t": 300000, "visible": false, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {"3/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1", "3/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 100000, "id": 1, "kind": "wait", "reason": "stopped", "started": 0, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 100000, "id": 2, "kind": "wait", "reason": "stopped", "started": null, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 300000, "id": 3, "kind": "hide", "reason": "completed", "started": 100000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "d03b209ac6f986b455270909ee7bf4fc812cc186f1bd4bae29719ac76ae372b4",
+ "format": "characterruntime-conformance/1",
+ "group": "C15",
+ "id": "C15-timed-wait-stop-all-default",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [
+   {"ms": 1000, "op": "timedWait"},
+   {"ms": 1000, "op": "timedWait"},
+   {"op": "hide"},
+   {"ms": 100, "op": "advance"},
+   {"op": "stopAll"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §4.6", "RT §4.2"],
+ "title": "StopAll with the default mask stops running and queued timed waits (stopped); Hide is kept"
+}

@@ -1,0 +1,69 @@
+{
+ "expected": {
+  "audio": [
+   {
+    "agent": "a",
+    "channel": "speech",
+    "duration": 800000,
+    "encoded": "4ed8c63bcd89d4d0ad394413ef0255f48fc9264d215e6481f301e02cdd1401c9",
+    "offset": 0,
+    "op": "play",
+    "t": 0,
+    "type": "audio/mpeg"
+   }
+  ],
+  "calls": [],
+  "end": 800000,
+  "events": [
+   {"agent": "a", "kind": "speak", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "speak", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "duration": 800000, "lipSync": "approximate", "request": 1, "t": 0, "text": "Mama papa", "type": "speech-started", "voice": null},
+   {"agent": "a", "request": 1, "shape": 0, "t": 0, "type": "mouth"},
+   {"agent": "a", "request": 1, "shape": 4, "t": 94444, "type": "mouth"},
+   {"agent": "a", "request": 1, "shape": 0, "t": 188889, "type": "mouth"},
+   {"agent": "a", "request": 1, "shape": 4, "t": 283333, "type": "mouth"},
+   {"agent": "a", "request": 1, "shape": null, "t": 377778, "type": "mouth"},
+   {"agent": "a", "request": 1, "shape": 0, "t": 444444, "type": "mouth"},
+   {"agent": "a", "request": 1, "shape": 4, "t": 520000, "type": "mouth"},
+   {"agent": "a", "request": 1, "shape": 0, "t": 595556, "type": "mouth"},
+   {"agent": "a", "request": 1, "shape": 4, "t": 671111, "type": "mouth"},
+   {"agent": "a", "request": 1, "shape": null, "t": 746667, "type": "mouth"},
+   {"agent": "a", "completed": true, "request": 1, "t": 800000, "type": "speech-ended"},
+   {"agent": "a", "kind": "speak", "request": 1, "t": 800000, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "hidden", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 0, "visible": false, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [{"agent": "a", "code": null, "ended": 800000, "id": 1, "kind": "speak", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "65e979538e71bff0cdf59d22afd484ef02f106009d6005c06a56a2454f7e008f",
+ "format": "characterruntime-conformance/1",
+ "group": "C17",
+ "id": "C17-encoded-hidden",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": false
+   }
+  ],
+  "steps": [
+   {
+    "encoded": {"data": "//MYxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MYxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "durationMs": 800, "type": "audio/mpeg"},
+    "op": "speak",
+    "text": "Mama papa"
+   },
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §16.5", "RT §14.1"],
+ "title": "A hidden agent speaks encoded audio: audio and events, no balloon, no animation"
+}

@@ -1,0 +1,53 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 100000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": {"number": 11, "statement": 9}, "execution": 1, "status": "failed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {
+    "branch": [3],
+    "callStack": [{"procedure": "Main", "statement": 5}],
+    "execution": 1,
+    "handled": true,
+    "number": 11,
+    "source": "",
+    "statement": 5,
+    "t": 0,
+    "type": "script-error"
+   },
+   {
+    "branch": [7],
+    "callStack": [{"procedure": "Main", "statement": 9}],
+    "execution": 1,
+    "handled": false,
+    "number": 11,
+    "source": "",
+    "statement": 9,
+    "t": 10000,
+    "type": "script-error"
+   },
+   {"error": {"number": 11, "statement": 9}, "execution": 1, "status": "failed", "t": 10000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "2f27db84f38954e771083b6e556d9091b8bf13dbbee113b9241331bdd4fc549f",
+ "format": "characterscript-conformance/1",
+ "group": "S11",
+ "id": "S11-branch-errors",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim P As Long\u000a    Dim Q As Long\u000a    Parallel\u000a    Branch\u000a        On Error Resume Next\u000a        P = 1 \\ 0\u000a        P = Err.Number\u000a    Branch\u000a        Sleep 10\u000a        Q = 1 \\ 0\u000a    End Parallel\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 100}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.4", "CS §12"],
+ "title": "Each branch has its own Err: a handled error in one branch, an unhandled one in another fails the execution"
+}

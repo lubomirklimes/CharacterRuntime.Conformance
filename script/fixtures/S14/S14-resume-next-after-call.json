@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 11, "statement": 8}],
+  "raised": [["Lng", [["Long", 11]]], ["Dbl", [["Double", "401c000000000000"]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "cabdb9a33c822479a24f856bb7b85499d88abbc474518dd13753ac63cc28dfc3",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-resume-next-after-call",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim Ratio As Double\u000a    Ratio = 7\u000a    On Error GoTo Failed\u000a    Ratio = Average(0)\u000a    RaiseEvent Dbl(Ratio)\u000a    Exit Sub\u000a    Failed:\u000a    RaiseEvent Lng(Err.Number)\u000a    Resume Next\u000aEnd Sub\u000a\u000aPrivate Function Average(ByVal N As Long) As Double\u000a    Average = 10 / N '@div\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "Resume Next after an error inside a called function continues after the call statement; the target is not written"
+}

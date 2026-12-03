@@ -1,0 +1,45 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 5, "statement": 16},
+   {"handled": true, "number": 5, "statement": 19},
+   {"handled": true, "number": 5, "statement": 22},
+   {"handled": true, "number": 5, "statement": 25},
+   {"handled": true, "number": 14, "statement": 28},
+   {"handled": true, "number": 6, "statement": 31}
+  ],
+  "raised": [
+   ["Txt", [["String", "aa"]]],
+   ["Txt", [["String", "aaaaaa"]]],
+   ["Txt", [["String", "abc"]]],
+   ["Txt", [["String", "XYcabc"]]],
+   ["Txt", [["String", "x"]]],
+   ["Txt", [["String", "abc"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "x"]]],
+   ["Txt", [["String", "bab"]]],
+   ["Txt", [["String", "abab"]]],
+   ["Txt", [["String", "cab"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 14]]],
+   ["Lng", [["Long", 6]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "ac1cab5000f1361c132beb63063cebccd1fb150ae7fb020891466a168cec9c8b",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-replace-edges",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim n As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Txt(Replace(\"aaaa\", \"aa\", \"a\"))\u000a    RaiseEvent Txt(Replace(\"aaa\", \"a\", \"aa\"))\u000a    RaiseEvent Txt(Replace(\"abcabc\", \"abc\", \"\", 1, 1))\u000a    RaiseEvent Txt(Replace(\"abcabc\", \"b\", \"XY\", 2, 1))\u000a    RaiseEvent Txt(Replace(\"abc\", \"abc\", \"x\"))\u000a    RaiseEvent Txt(Replace(\"abc\", \"abcd\", \"x\"))\u000a    RaiseEvent Txt(Replace(\"\", \"a\", \"b\"))\u000a    RaiseEvent Txt(Replace(\"abc\", \"\", \"x\", 4))\u000a    RaiseEvent Txt(Replace(\"abc\", \"c\", \"x\", 3))\u000a    RaiseEvent Txt(Replace(\"😀a😀\", \"😀\", \"b\"))\u000a    RaiseEvent Txt(Replace(\"abab\", \"b\", \"c\", 1, 0))\u000a    RaiseEvent Txt(Replace(\"abab\", \"b\", \"c\", 1.5, 1))\u000a    s = Replace(\"abc\", \"\", \"x\", 0): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    s = Replace(\"\", \"a\", \"b\", 0): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    s = Replace(\"abc\", \"b\", \"c\", 5, -2): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s = Replace(String$(40000, \"a\"), \"a\", \"bb\", 0): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    s = Replace(String$(40000, \"a\"), \"a\", \"bb\"): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    s = Replace(\"abc\", \"b\", \"c\", 3E+09): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "Replace: overlapping occurrences, count, start, empty find and replacement, argument checks before the length check"
+}

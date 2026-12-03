@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [["Txt", [["String", "say \"hi\""]]], ["Txt", [["String", "\""]]], ["Lng", [["Long", 3]]], ["Txt", [["String", "a\u0009b"]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "95f099c25699bf4fa452160d6b76f180963de3c45509b0110eb47973358677bf",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-strings",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(\"say \"\"hi\"\"\")\u000a    RaiseEvent Txt(\"\"\"\")\u000a    RaiseEvent Lng(Len(\"😀é\u0009\"))\u000a    RaiseEvent Txt(\"a\u0009b\")\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §4.2"],
+ "title": "A doubled quote stands for one quote; any scalar value except line ends may appear in a string"
+}

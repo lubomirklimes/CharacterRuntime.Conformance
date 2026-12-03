@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-zip64-locator",
+ "input": {"archive": "pack-zip64-locator", "archiveSha256": "163189e5a21b81b35c20819ae27ee15f8883d9ed2f64af460e54c49e9ee29b6e"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1", "CP §2.3"],
+ "title": "A ZIP64 end-of-central-directory locator before the end record"
+}

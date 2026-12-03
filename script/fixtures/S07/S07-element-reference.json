@@ -1,0 +1,30 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 10, "statement": 15}, {"handled": true, "number": 10, "statement": 18}, {"handled": true, "number": 10, "statement": 22}],
+  "raised": [
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 5]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "d6d68061b453a5802e1c44cbfdc323531e7e5a55cfb5d071b4600f58e096b1e0",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-element-reference",
+ "input": {
+  "source": "Version 1.0\u000aDim A() As Long\u000aDim K As Long\u000aPublic Sub Main()\u000a    ReDim A(3)\u000a    K = 1\u000a    Shift A(K)\u000a    RaiseEvent Lng(A(1))\u000a    RaiseEvent Lng(A(2))\u000a    RaiseEvent Lng(K)\u000a    Locked A(0)\u000a    RaiseEvent Lng(UBound(A))\u000a    RaiseEvent Lng(A(0))\u000a    ReDim A(5)\u000a    RaiseEvent Lng(UBound(A))\u000aEnd Sub\u000a\u000aPrivate Sub Shift(N As Long)\u000a    K = K + 1\u000a    N = N + 1\u000aEnd Sub\u000a\u000aPrivate Sub Locked(N As Long)\u000a    Dim B() As Long\u000a    On Error Resume Next\u000a    ReDim A(9) '@r1\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    Erase A '@r2\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    ReDim B(1)\u000a    A = B '@r3\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    N = 7\u000a    RaiseEvent Lng(UBound(A))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4", "CS §5.2"],
+ "title": "An array element passed ByRef: the index is evaluated once at the call, and the array is locked during the call"
+}

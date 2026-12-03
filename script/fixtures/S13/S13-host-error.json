@@ -1,0 +1,62 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [],
+  "executions": [{"entry": "Main", "error": {"number": 20001, "statement": 1}, "execution": 1, "status": "failed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 2], ["Long", 3]], "call": 1, "execution": 1, "member": "Add", "object": "calc", "statement": 1, "t": 0, "type": "script-host-call"},
+   {"call": 1, "error": {"number": 20001}, "t": 0, "type": "script-host-result"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Main", "statement": 1}],
+    "execution": 1,
+    "handled": false,
+    "number": 20001,
+    "source": "calc",
+    "statement": 1,
+    "t": 0,
+    "type": "script-error"
+   },
+   {"error": {"number": 20001, "statement": 1}, "execution": 1, "status": "failed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "92ed8230827df8525bdcd7c6eb2b1632daafff6debaa99bfc144e6eb6e9ae6f8",
+ "format": "characterscript-conformance/1",
+ "group": "S13",
+ "id": "S13-host-error",
+ "input": {
+  "agents": [],
+  "bindings": {
+   "characters": {},
+   "hostObjects": [
+    {
+     "behavior": {"Add": {"error": {"number": 20001}}},
+     "interface": {
+      "events": [],
+      "interface": "Calc",
+      "members": [
+       {"kind": "function", "name": "Add", "parameters": [{"name": "A", "type": "Long"}, {"name": "B", "type": "Long"}], "returns": "Long"},
+       {"kind": "sub", "name": "Hint", "optional": true, "parameters": []},
+       {"access": "readwrite", "kind": "property", "name": "Count", "type": "Long"}
+      ]
+     },
+     "name": "calc",
+     "properties": {"Count": ["Long", 0]}
+    }
+   ]
+  },
+  "source": "Version 1.0\u000aDim C As Calc\u000aEvent R(ByVal N As Long)\u000aPublic Sub Main()\u000a    Set C = HostObject(\"calc\")\u000a    RaiseEvent R(C.Add(2, 3))\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 0}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §10.2", "CS §12"],
+ "title": "A host error 20,000–29,999 is a run-time error with Err.Source = the binding name"
+}

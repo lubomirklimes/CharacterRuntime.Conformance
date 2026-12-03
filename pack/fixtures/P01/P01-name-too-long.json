@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-name-too-long",
+ "input": {"archive": "pack-name-too-long", "archiveSha256": "6e1944474c43380945de1fa3831266be5d51d1ce2c1f17053f3a9d497242e0fa"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.2", "CP §16"],
+ "title": "A display name of 201 characters"
+}

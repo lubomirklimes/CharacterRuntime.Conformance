@@ -1,0 +1,43 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 5, "statement": 16},
+   {"handled": true, "number": 5, "statement": 19},
+   {"handled": true, "number": 5, "statement": 22},
+   {"handled": true, "number": 5, "statement": 25},
+   {"handled": true, "number": 6, "statement": 28}
+  ],
+  "raised": [
+   ["Txt", [["String", "abc"]]],
+   ["Txt", [["String", "c"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "bc"]]],
+   ["Txt", [["String", "b"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "x𐍈"]]],
+   ["Txt", [["String", "bc"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "abc"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 6]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "ad9be30d43479e6d0faf4357ecde5d8f0b446a34c840ea80e939b2dbdaf10358",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-mid",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim n As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Txt(Mid$(\"abc\", 1))\u000a    RaiseEvent Txt(Mid$(\"abc\", 3))\u000a    RaiseEvent Txt(Mid$(\"abc\", 4))\u000a    RaiseEvent Txt(Mid$(\"abc\", 100, 2))\u000a    RaiseEvent Txt(Mid$(\"abc\", 2, 0))\u000a    RaiseEvent Txt(Mid$(\"abc\", 2, 100))\u000a    RaiseEvent Txt(Mid$(\"abc\", 2, 1))\u000a    RaiseEvent Txt(Mid$(\"\", 1))\u000a    RaiseEvent Txt(Mid$(\"😀x𐍈\", 2, 2))\u000a    RaiseEvent Txt(Mid$(\"abcdef\", 2.5, 1.5))\u000a    RaiseEvent Txt(Mid(\"abc\", 2147483647))\u000a    RaiseEvent Txt(Mid$(\"abc\", 1, 2147483647))\u000a    s = Mid$(\"abc\", 0): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    s = Mid$(\"abc\", -1, 1): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    s = Mid$(\"abc\", 1, -1): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s = Mid$(\"\", 0): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    s = Mid$(\"abc\", 3E+09): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "Mid$: start past the end, length 0, omitted or beyond the end, non-BMP scalars, conversion and errors"
+}

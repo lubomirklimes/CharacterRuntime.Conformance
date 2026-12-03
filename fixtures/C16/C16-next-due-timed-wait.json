@@ -1,0 +1,47 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "nextDue", "result": 400000, "step": 2}, {"op": "nextDue", "result": 400000, "step": 4}, {"op": "nextDue", "result": null, "step": 6}],
+  "end": 400000,
+  "events": [
+   {"agent": "a", "kind": "wait", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "wait", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "kind": "wait", "request": 1, "t": 400000, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [{"agent": "a", "code": null, "ended": 400000, "id": 1, "kind": "wait", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "91c3c40bc697b66f95f59307d42408ee76b9fd49951236d8c099ec2c4bb0b55e",
+ "format": "characterruntime-conformance/1",
+ "group": "C16",
+ "id": "C16-next-due-timed-wait",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [
+   {"ms": 400, "op": "timedWait"},
+   {"ms": 0, "op": "advance"},
+   {"op": "nextDue"},
+   {"ms": 150, "op": "advance"},
+   {"op": "nextDue"},
+   {"ms": 250, "op": "advance"},
+   {"op": "nextDue"}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §4.7", "RT §4.6"],
+ "title": "A timed wait is due at its end"
+}

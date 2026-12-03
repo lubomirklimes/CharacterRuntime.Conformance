@@ -1,0 +1,50 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [],
+  "executions": [{"entry": "Main", "error": {"number": 1050, "statement": 1}, "execution": 1, "status": "failed"}],
+  "final": {
+   "owl": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "hidden", "x": 0, "y": 0}
+  },
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Main", "statement": 1}],
+    "execution": 1,
+    "handled": false,
+    "number": 1050,
+    "source": "fox",
+    "statement": 1,
+    "t": 0,
+    "type": "script-error"
+   },
+   {"error": {"number": 1050, "statement": 1}, "execution": 1, "status": "failed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "2258853241bd8e96bb4df46abe50bd3d5e1404c38b77214b9804560ca26496cd",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-characters-limit",
+ "input": {
+  "agents": [],
+  "bindings": {
+   "characters": {},
+   "loadable": {
+    "fox": {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908"},
+    "owl": {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908"}
+   }
+  },
+  "source": "Version 1.0\u000aDim O As Character\u000aDim F As Character\u000aPublic Sub Main()\u000a    Set O = LoadCharacter(\"owl\")\u000a    Set F = LoadCharacter(\"fox\")\u000aEnd Sub\u000a",
+  "steps": [{"limits": {"characters": 1}, "op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 0}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §8.1", "CS §17"],
+ "title": "Loading more script-owned characters than the limit is error 1050"
+}

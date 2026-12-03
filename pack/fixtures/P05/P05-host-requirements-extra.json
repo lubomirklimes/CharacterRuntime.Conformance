@@ -1,0 +1,27 @@
+{
+ "expected": {"diagnostics": [{"code": "script-requirements", "path": "scripts/main.charscript", "severity": "error"}], "result": "invalid"},
+ "expectedSha256": "a901ec4d05e85be79af129351bc5d77f990363952604ce25d66e2ac40ebfc3a6",
+ "format": "characterpack-conformance/1",
+ "group": "P05",
+ "id": "P05-host-requirements-extra",
+ "input": {
+  "archive": "pack-host-extra-character",
+  "archiveSha256": "f3c3574114ed9a050cf69a6c051320bd7d6dfe23114022f65c01d9ff96614046",
+  "interfaces": [
+   {
+    "events": [{"name": "RunFinished", "parameters": [{"name": "Success", "type": "Boolean"}]}],
+    "interface": "CodeEditor",
+    "members": [
+     {"kind": "sub", "name": "HighlightLine", "parameters": [{"name": "Line", "type": "Long"}]},
+     {"kind": "function", "name": "LineCount", "parameters": [], "returns": "Long"}
+    ]
+   }
+  ],
+  "level": "deep",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §5.4", "CP §12.1"],
+ "title": "A declared HostCharacter the script does not use (the declaration must be complete and exact)"
+}

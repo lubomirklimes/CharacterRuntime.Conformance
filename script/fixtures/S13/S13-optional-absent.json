@@ -1,0 +1,61 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Main", "statement": 2}],
+    "execution": 1,
+    "handled": true,
+    "number": 438,
+    "source": "calc",
+    "statement": 2,
+    "t": 0,
+    "type": "script-error"
+   },
+   {"arguments": [["Long", 438]], "event": "R", "execution": 1, "t": 0, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "8b67f65b68b10e836dd6cee9b836e5a0f1ee89927033000853a738c7a7ab1129",
+ "format": "characterscript-conformance/1",
+ "group": "S13",
+ "id": "S13-optional-absent",
+ "input": {
+  "agents": [],
+  "bindings": {
+   "characters": {},
+   "hostObjects": [
+    {
+     "behavior": {"Add": {"result": ["Long", 0]}},
+     "interface": {
+      "events": [],
+      "interface": "Calc",
+      "members": [
+       {"kind": "function", "name": "Add", "parameters": [{"name": "A", "type": "Long"}, {"name": "B", "type": "Long"}], "returns": "Long"},
+       {"kind": "sub", "name": "Hint", "optional": true, "parameters": []},
+       {"access": "readwrite", "kind": "property", "name": "Count", "type": "Long"}
+      ]
+     },
+     "name": "calc",
+     "properties": {"Count": ["Long", 0]}
+    }
+   ]
+  },
+  "source": "Version 1.0\u000aDim C As Calc\u000aEvent R(ByVal N As Long)\u000aPublic Sub Main()\u000a    Set C = HostObject(\"calc\")\u000a    On Error Resume Next\u000a    C.Hint\u000a    RaiseEvent R(Err.Number)\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 0}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §10.2"],
+ "title": "An optional member absent from the host is error 438, handled by On Error Resume Next"
+}

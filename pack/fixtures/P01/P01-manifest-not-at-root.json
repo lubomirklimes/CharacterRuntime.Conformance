@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "missing-manifest"},
+ "expectedSha256": "bc053dafd3bfadf32195172c4f343c6dca25318833d28df4a4f79709b2a95388",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-manifest-not-at-root",
+ "input": {"archive": "pack-manifest-in-folder", "archiveSha256": "43fcc28cc0fd98b3bf1ceec75b7e14d69649056ae91a77d85477727962caab53"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §2.2", "CP §10.3"],
+ "title": "The manifest in a subdirectory is not the manifest (and is undeclared)"
+}

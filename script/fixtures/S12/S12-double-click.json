@@ -1,0 +1,45 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 10000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}, {"entry": "A_DoubleClick", "error": null, "execution": 2, "status": "completed"}],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 10000, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"error": null, "execution": 1, "status": "completed", "t": 0, "type": "script-ended"},
+   {"arguments": [], "event": "DoubleClick", "source": "a", "t": 0, "type": "script-event-queued"},
+   {"arguments": [], "by": "handler", "event": "DoubleClick", "execution": 2, "source": "a", "t": 0, "type": "script-event-taken"},
+   {"arguments": [], "entry": "A_DoubleClick", "execution": 2, "t": 0, "type": "script-started"},
+   {"arguments": [], "event": "Got", "execution": 2, "t": 0, "type": "script-raised"},
+   {"error": null, "execution": 2, "status": "completed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "eb4e0faa86d2b9c54215b120c388a9a02d8518164ee1eb3ecab989b3fc8796a8",
+ "format": "characterscript-conformance/1",
+ "group": "S12",
+ "id": "S12-double-click",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim WithEvents A As Character\u000aEvent Got()\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000aEnd Sub\u000aPrivate Sub A_DoubleClick()\u000a    RaiseEvent Got()\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 0},
+   {"agent": "a", "op": "reportClick"},
+   {"agent": "a", "op": "reportDoubleClick"},
+   {"op": "advance", "target": 10}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §8.3", "CS §9.5"],
+ "title": "DoubleClick reaches its handler; an unobserved Click is ignored"
+}

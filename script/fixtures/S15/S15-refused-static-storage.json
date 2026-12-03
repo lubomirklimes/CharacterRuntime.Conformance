@@ -1,0 +1,15 @@
+{
+ "expected": {"refused": ["limit-exceeded"]},
+ "expectedSha256": "0b54945cd3c06700c3a77b80c56323f8422447c5e6189713a4a500c4733c365e",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-refused-static-storage",
+ "input": {
+  "limits": {"storageCells": 100},
+  "source": "Version 1.0\u000aDim A(49) As Long\u000a\u000aPublic Sub Main()\u000aEnd Sub\u000a\u000aPrivate Sub NeverCalled()\u000a    Static B(50) As Long\u000a    B(0) = 1\u000aEnd Sub\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §17.1", "CF §13.1"],
+ "title": "Static locals of every procedure, called or not, are allocated by createInstance"
+}

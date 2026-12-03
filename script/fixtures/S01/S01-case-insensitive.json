@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Lng", [["Long", 6]]], ["Txt", [["String", "six"]]], ["Lng", [["Long", 7]]]], "status": "completed"},
+ "expectedSha256": "fcf45e6fc86ae918b821f0e2fee724800148cd7dff3a73a957713151baf3cbf4",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-case-insensitive",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    DIM Total AS LONG\u000a    total = 5\u000a    TOTAL = Total + 1\u000a    raiseevent Lng(total)\u000a    If total = 6 THEN raiseEvent Txt(\"six\") ELSE RaiseEvent Txt(\"other\")\u000a    CALL Helper(TOTAL)\u000aEnd Sub\u000a\u000aPRIVATE SUB helper(BYVAL n AS LONG)\u000a    RaiseEvent Lng(N + 1)\u000aEND SUB\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §4.2", "CS §15.1"],
+ "title": "Keywords and names are matched ignoring ASCII case"
+}

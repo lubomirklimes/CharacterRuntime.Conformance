@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "decompression"},
+ "expectedSha256": "245c1c187852c70aca07398a25747c916c72d995d3cde1619d5d35d067aa0307",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-manifest-inflation-fails",
+ "input": {"archive": "pack-manifest-truncated", "archiveSha256": "6eeff72d5c82d3cccc92c084448b8047bbaa7ea53d4f30fdce0bf41cf907fd58"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.2", "CP §10.3"],
+ "title": "A manifest whose DEFLATE stream is truncated cannot be read"
+}

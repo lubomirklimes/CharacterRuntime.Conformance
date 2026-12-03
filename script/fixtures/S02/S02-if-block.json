@@ -1,0 +1,139 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "access": "Public",
+     "body": [
+      {
+       "body": [
+        {
+         "column": 9,
+         "id": 1,
+         "kind": "AssignmentStatement",
+         "let": false,
+         "line": 5,
+         "target": {"column": 9, "kind": "NameExpression", "line": 5, "name": "b"},
+         "value": {"column": 13, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 1}
+        }
+       ],
+       "column": 5,
+       "condition": {
+        "column": 8,
+        "kind": "BinaryExpression",
+        "left": {"column": 8, "kind": "NameExpression", "line": 4, "name": "a"},
+        "line": 4,
+        "operator": "=",
+        "right": {"column": 12, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 1}
+       },
+       "else": {
+        "body": [
+         {
+          "column": 9,
+          "id": 7,
+          "kind": "AssignmentStatement",
+          "let": false,
+          "line": 12,
+          "target": {"column": 9, "kind": "NameExpression", "line": 12, "name": "b"},
+          "value": {"column": 13, "kind": "LiteralExpression", "line": 12, "type": "Integer", "value": 3}
+         },
+         {"column": 1, "kind": "Label", "line": 13, "name": "L1"}
+        ],
+        "column": 5,
+        "id": 6,
+        "kind": "ElseClause",
+        "line": 11
+       },
+       "elseIfs": [
+        {
+         "body": [
+          {
+           "body": [
+            {
+             "column": 13,
+             "id": 4,
+             "kind": "AssignmentStatement",
+             "let": false,
+             "line": 8,
+             "target": {"column": 13, "kind": "NameExpression", "line": 8, "name": "b"},
+             "value": {"column": 17, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 2}
+            }
+           ],
+           "column": 9,
+           "condition": {"column": 12, "kind": "NameExpression", "line": 7, "name": "c"},
+           "else": null,
+           "elseIfs": [],
+           "id": 3,
+           "kind": "IfBlock",
+           "line": 7
+          }
+         ],
+         "column": 5,
+         "condition": {
+          "column": 12,
+          "kind": "BinaryExpression",
+          "left": {"column": 12, "kind": "NameExpression", "line": 6, "name": "a"},
+          "line": 6,
+          "operator": "=",
+          "right": {"column": 16, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 2}
+         },
+         "id": 2,
+         "kind": "ElseIfClause",
+         "line": 6
+        },
+        {
+         "body": [],
+         "column": 5,
+         "condition": {
+          "column": 12,
+          "kind": "BinaryExpression",
+          "left": {"column": 12, "kind": "NameExpression", "line": 10, "name": "a"},
+          "line": 10,
+          "operator": "=",
+          "right": {"column": 16, "kind": "LiteralExpression", "line": 10, "type": "Integer", "value": 3}
+         },
+         "id": 5,
+         "kind": "ElseIfClause",
+         "line": 10
+        }
+       ],
+       "id": 0,
+       "kind": "IfBlock",
+       "line": 4
+      },
+      {
+       "body": [],
+       "column": 5,
+       "condition": {"column": 8, "kind": "NameExpression", "line": 15, "name": "a"},
+       "else": null,
+       "elseIfs": [],
+       "id": 8,
+       "kind": "IfBlock",
+       "line": 15
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 3,
+     "name": "Main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "b4579c84338bea4c727b996742e08459b1d84be47f10cbbdd67bbfca0e92a568",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-if-block",
+ "input": {
+  "source": "Version 1.0\u000a\u000aPublic Sub Main()\u000a    If a = 1 Then\u000a        b = 1\u000a    ElseIf a = 2 Then\u000a        If c Then\u000a            b = 2\u000a        End If\u000a    ElseIf a = 3 Then\u000a    Else\u000a        b = 3\u000aL1:\u000a    End If\u000a    If a Then\u000a    End If\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.3", "decision G.1"],
+ "title": "Block If with ElseIf and Else clauses (each with its own id), a nested If, an empty clause and a label in a body"
+}

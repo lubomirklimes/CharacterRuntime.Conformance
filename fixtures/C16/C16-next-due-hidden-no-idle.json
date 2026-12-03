@@ -1,0 +1,36 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "nextDue", "result": null, "step": 0}, {"op": "nextDue", "result": null, "step": 2}],
+  "end": 10000000,
+  "events": [],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "hidden", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 10000000, "visible": false, "x": 0, "y": 0}],
+  "images": {},
+  "requests": []
+ },
+ "expectedSha256": "d8e0d28000be2c4761949d792cb55e96d3e0e3230d7969d299d2e7ca38ac9ecc",
+ "format": "characterruntime-conformance/1",
+ "group": "C16",
+ "id": "C16-next-due-hidden-no-idle",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "idle": true,
+    "seed": 0,
+    "visible": false
+   }
+  ],
+  "steps": [{"op": "nextDue"}, {"ms": 10000, "op": "advance"}, {"op": "nextDue"}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §4.7", "RT §12"],
+ "title": "A hidden agent has no idle due"
+}

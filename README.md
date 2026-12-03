@@ -1,30 +1,54 @@
 # CharacterRuntime.Conformance
 
 Language-independent specifications and conformance fixtures for CharacterRuntime, a runtime for animated characters in the
-Microsoft Agent ACS format. Every CharacterRuntime implementation is tested against this suite.
+Microsoft Agent ACS format, and for its two optional formats: CharacterScript, a VB6-based language for scripting characters, and
+CharacterPack, a container for distributing characters, scripts and resources. Every CharacterRuntime implementation is tested
+against these suites.
 
 ## Specifications
 
 - [specifications/ACS.md](specifications/ACS.md) — ACS 2.x binary format
 - [specifications/ACS15.md](specifications/ACS15.md) — ACS 1.5 container and binary format
-- [specifications/Runtime.md](specifications/Runtime.md) — normative runtime behavior
-- [specifications/Conformance.md](specifications/Conformance.md) — test suite, fixture structure and canonical trace format
+- [specifications/Runtime.md](specifications/Runtime.md) — normative runtime behavior, including the extensions R1–R3 (timed wait,
+  `NextDueTime`, recorded speech from encoded audio)
+- [specifications/CharacterScript.md](specifications/CharacterScript.md) — CharacterScript 1.0 language
+- [specifications/CharacterPack.md](specifications/CharacterPack.md) — CharacterPack 1.0 package format
+- [specifications/Conformance.md](specifications/Conformance.md) — test suites, fixture structure and canonical trace format
 
 ## Fixtures
 
-`manifest.json` lists every fixture and input with its SHA-256 and the suite digest `suiteSha256`. The fixtures are in
-`fixtures/C01` … `fixtures/C14`, their synthetic character inputs in `inputs/`, and the random-generator vectors in `vectors/`.
+`manifest.json` lists every runtime fixture and input with its SHA-256 and the suite digest `suiteSha256` (currently 421 fixtures
+in groups C1–C17, digest `5636ecf778c25369984c8a761078edd9b51a25c94b88fef5182d8a28133ef217`). The fixtures are in
+`fixtures/C01` … `fixtures/C17` and their synthetic character inputs in `inputs/`. The baseline `runtime-1.0` (groups C1–C14,
+371 fixtures, the suite before the extensions R1–R3) keeps its original digest
+`a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510` ([Conformance.md §2.1](specifications/Conformance.md#21-baselines)).
+
+The CharacterScript suite is in `script/` (`script/manifest.json`, groups S01–S16; currently 327 fixtures, digest `74ced4d1f8f08d5435493f983c8117cbff3798ae40f5fe8674ac4efdf02d40ea`) and the CharacterPack suite in `pack/`
+(`pack/manifest.json`, groups P01–P06, synthetic archives in `pack/inputs/`). Each has its own digest, so an implementation can conform
+to the runtime without the optional modules ([Conformance.md §12](specifications/Conformance.md#12-the-characterscript-and-characterpack-suites)).
+`vectors/MathVectors.json` (format `characterscript-math-vectors/1`) holds the bit-exact fdlibm 5.3 vectors of the CharacterScript
+mathematical functions, with their reference generator in `tools/math-vectors/`
+([Conformance.md §12.5](specifications/Conformance.md#125-mathematical-function-vectors)).
 
 ## Usage
 
-An implementation includes this repository (for example as a Git submodule), executes every fixture listed in `manifest.json` with
-its own runner and compares the canonical results. It conforms when every fixture passes and its suite digest equals `suiteSha256`
+An implementation includes this repository (for example as a Git submodule), executes every fixture listed in a suite's manifest with
+its own runner and compares the canonical results. It conforms to a suite when every fixture passes and its suite digest equals
+`suiteSha256`
 ([Conformance.md §11](specifications/Conformance.md#11-implementing-and-running-a-runner)). The reference runner is part of
 [CharacterRuntime.NET](https://github.com/lubomirklimes/CharacterRuntime.NET).
 
-Verify the random-generator vectors with the independent implementations:
+Verify the random-generator vectors (`vectors/RandomVectors.json`) with the independent implementations:
 
 ```
 python -I tools/random-vectors/vectors.py --check vectors/RandomVectors.json
 node tools/random-vectors/vectors.mjs vectors/RandomVectors.json
+```
+
+Verify the math vectors against the original fdlibm 5.3 sources (downloaded into a cache directory, never committed; needs a C
+compiler) and check their accuracy independently:
+
+```
+python -I tools/math-vectors/generate.py --cache /tmp/fdlibm --check vectors/MathVectors.json
+python -I tools/math-vectors/accuracy.py vectors/MathVectors.json
 ```

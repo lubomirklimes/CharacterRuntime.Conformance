@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "reserved-path"},
+ "expectedSha256": "4e4cfc4a6ec1e58f5ac51d5b3b33dc6600a25b760a7847078126a5056767c2a2",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-signatures-declared-path",
+ "input": {"archive": "pack-signatures-declared", "archiveSha256": "ede99ab1369d5693810c47cfdfc8b7a17da9e28dd2a71dc75308646b51381d17"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1", "CP §10.3"],
+ "title": "A resource declared under signatures/"
+}

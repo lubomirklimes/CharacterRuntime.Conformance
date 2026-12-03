@@ -1,0 +1,26 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "audio-duration-mismatch", "path": "audio/d-44100-over.mp3", "severity": "warning"},
+   {"code": "audio-duration-mismatch", "path": "audio/d-floor-over.mp3", "severity": "warning"},
+   {"code": "audio-duration-mismatch", "path": "audio/d-floor-under-over.mp3", "severity": "warning"},
+   {"code": "audio-duration-mismatch", "path": "audio/d-ratio-over.mp3", "severity": "warning"},
+   {"code": "audio-duration-mismatch", "path": "audio/d-ratio-under-over.mp3", "severity": "warning"}
+  ],
+  "result": "valid"
+ },
+ "expectedSha256": "d8dec50508e29a9b7bfaf4bb444efc60dbb8eafcee1b9f4e4b7ac4a995e0af2d",
+ "format": "characterpack-conformance/1",
+ "group": "P06",
+ "id": "P06-duration-estimate-deep",
+ "input": {
+  "archive": "pack-durations",
+  "archiveSha256": "411a86d822699948dd67222115998135b81e5c101e3b0d36035a5afd64573080",
+  "level": "deep",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §8", "CP §8.1"],
+ "title": "audio-duration-mismatch exactly above max(500, durationMs ÷ 20); warnings leave the result valid"
+}

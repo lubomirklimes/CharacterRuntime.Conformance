@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "unknown-label", "column": 19, "line": 3, "severity": "error"}]},
+ "expectedSha256": "c3b5ee92e3e25d9f981e9d8927945598f76ec4418f54efadeef2e527d770b621",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-unknown-label",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    On Error GoTo Elsewhere\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aPrivate Sub Other()\u000aElsewhere:\u000a    RaiseEvent Out(2)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "On Error GoTo names a label of the same procedure"
+}

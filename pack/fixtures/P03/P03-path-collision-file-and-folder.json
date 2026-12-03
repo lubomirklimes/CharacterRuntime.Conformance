@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "path-collision"},
+ "expectedSha256": "c87324c523d3973166a5bc388cd902fdbe80ca25daaa8e3a2198fcc0088a6699",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-path-collision-file-and-folder",
+ "input": {"archive": "pack-collision-file", "archiveSha256": "3e610e92a8886df4e1f4b0e757137352d3e398b589ce81b420da3349e475afac"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A file docs and a file docs/notes.txt"
+}

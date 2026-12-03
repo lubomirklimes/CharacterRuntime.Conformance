@@ -1,0 +1,27 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "06714979a289b6b801e5ad7dd44a6c69e62818357d4b0d78fbf656913f713d81",
+  "resources": [
+   {"durationMs": null, "id": "preview", "language": null, "size": 73, "type": "image/png"},
+   {"durationMs": null, "id": "photo", "language": null, "size": 22, "type": "image/jpeg"},
+   {"durationMs": null, "id": "license", "language": null, "size": 74, "type": "text/markdown"},
+   {"durationMs": null, "id": "hello", "language": "en", "size": 844, "type": "audio/wav"},
+   {"durationMs": null, "id": "hello", "language": "cs", "size": 684, "type": "audio/wav"},
+   {"durationMs": 900, "id": "welcome", "language": null, "size": 3628, "type": "audio/mpeg"},
+   {"durationMs": null, "id": "notes", "language": "en", "size": 71, "type": "text/plain"},
+   {"durationMs": null, "id": "quiz", "language": null, "size": 62, "type": "application/json"}
+  ],
+  "scripts": [{"entries": ["Main"], "id": "intro", "language": "en"}, {"entries": ["Main"], "id": "intro", "language": "cs"}],
+  "warnings": []
+ },
+ "expectedSha256": "25f6e89f5ed031abe30c816834e19a7560ca107689885b51dc0f5b01d484c5fd",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-open-basic",
+ "input": {"archive": "pack-basic", "archiveSha256": "8133466483e1761699c1a7160fc293e570dcb58a4f208598e9c3214c5408ab01"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5", "CP §11.2", "CP §12"],
+ "title": "Opening a complete package: digest of the canonical manifest (written with \\u escapes and members out of order), entries in manifest order"
+}

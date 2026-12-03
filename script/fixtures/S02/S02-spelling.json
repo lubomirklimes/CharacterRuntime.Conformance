@@ -1,0 +1,163 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {"column": 1, "kind": "OptionExplicitStatement", "line": 2},
+    {
+     "column": 1,
+     "id": null,
+     "kind": "DimStatement",
+     "line": 3,
+     "variables": [{"bounds": null, "column": 5, "kind": "Variable", "line": 3, "name": "count", "type": "Long"}],
+     "withEvents": false
+    },
+    {
+     "column": 1,
+     "fields": [{"bounds": null, "column": 5, "kind": "Field", "line": 5, "name": "x", "type": "Double"}],
+     "kind": "TypeDeclaration",
+     "line": 4,
+     "name": "point",
+     "private": true
+    },
+    {
+     "access": "Public",
+     "body": [
+      {
+       "column": 5,
+       "id": 0,
+       "kind": "DimStatement",
+       "line": 9,
+       "variables": [{"bounds": null, "column": 9, "kind": "Variable", "line": 9, "name": "s", "type": "String"}],
+       "withEvents": false
+      },
+      {
+       "column": 5,
+       "id": 1,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 10,
+       "target": {"column": 5, "kind": "NameExpression", "line": 10, "name": "s"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {
+         "column": 9,
+         "kind": "BinaryExpression",
+         "left": {
+          "column": 9,
+          "kind": "BinaryExpression",
+          "left": {
+           "arguments": [
+            {"column": 15, "kind": "Argument", "line": 10, "name": null, "value": {"column": 15, "kind": "NameExpression", "line": 10, "name": "s"}},
+            {"column": 18, "kind": "Argument", "line": 10, "name": null, "value": {"column": 18, "kind": "LiteralExpression", "line": 10, "type": "Integer", "value": 1}}
+           ],
+           "column": 9,
+           "kind": "InvocationExpression",
+           "line": 10,
+           "target": {"column": 9, "kind": "NameExpression", "line": 10, "name": "left$"}
+          },
+          "line": 10,
+          "operator": "&",
+          "right": {
+           "arguments": [
+            {"column": 28, "kind": "Argument", "line": 10, "name": null, "value": {"column": 28, "kind": "NameExpression", "line": 10, "name": "s"}},
+            {"column": 31, "kind": "Argument", "line": 10, "name": null, "value": {"column": 31, "kind": "LiteralExpression", "line": 10, "type": "Integer", "value": 2}}
+           ],
+           "column": 23,
+           "kind": "InvocationExpression",
+           "line": 10,
+           "target": {"column": 23, "kind": "NameExpression", "line": 10, "name": "Left"}
+          }
+         },
+         "line": 10,
+         "operator": "&",
+         "right": {
+          "arguments": [
+           {"column": 44, "kind": "Argument", "line": 10, "name": null, "value": {"column": 44, "kind": "LiteralExpression", "line": 10, "type": "Integer", "value": 3}},
+           {"column": 47, "kind": "Argument", "line": 10, "name": null, "value": {"column": 47, "kind": "LiteralExpression", "line": 10, "type": "String", "value": "a"}}
+          ],
+          "column": 36,
+          "kind": "InvocationExpression",
+          "line": 10,
+          "target": {"column": 36, "kind": "NameExpression", "line": 10, "name": "String$"}
+         }
+        },
+        "line": 10,
+        "operator": "&",
+        "right": {
+         "arguments": [{"column": 60, "kind": "Argument", "line": 10, "name": null, "value": {"column": 60, "kind": "NameExpression", "line": 10, "name": "s"}}],
+         "column": 54,
+         "kind": "InvocationExpression",
+         "line": 10,
+         "target": {"column": 54, "kind": "NameExpression", "line": 10, "name": "ucase"}
+        }
+       }
+      },
+      {
+       "arguments": [],
+       "call": false,
+       "callee": {"column": 5, "kind": "MemberAccess", "line": 11, "member": "stop", "target": {"column": 5, "kind": "NameExpression", "line": 11, "name": "owl"}},
+       "column": 5,
+       "id": 2,
+       "kind": "CallStatement",
+       "line": 11
+      },
+      {
+       "column": 5,
+       "condition": {
+        "column": 8,
+        "kind": "BinaryExpression",
+        "left": {
+         "column": 8,
+         "kind": "BinaryExpression",
+         "left": {
+          "column": 8,
+          "kind": "BinaryExpression",
+          "left": {"column": 8, "kind": "NameExpression", "line": 12, "name": "count"},
+          "line": 12,
+          "operator": "Mod",
+          "right": {"column": 18, "kind": "LiteralExpression", "line": 12, "type": "Integer", "value": 2}
+         },
+         "line": 12,
+         "operator": "=",
+         "right": {"column": 22, "kind": "LiteralExpression", "line": 12, "type": "Integer", "value": 0}
+        },
+        "line": 12,
+        "operator": "And",
+        "right": {"column": 28, "kind": "UnaryExpression", "line": 12, "operand": {"column": 32, "kind": "NameExpression", "line": 12, "name": "done"}, "operator": "Not"}
+       },
+       "else": null,
+       "id": 3,
+       "kind": "SingleLineIf",
+       "line": 12,
+       "then": [{"column": 42, "id": 4, "kind": "ExitStatement", "line": 12, "target": "Sub"}]
+      },
+      {"column": 5, "id": 5, "kind": "OnErrorStatement", "label": "handler", "line": 13, "mode": "GoTo"},
+      {"arguments": [], "call": true, "callee": {"column": 10, "kind": "NameExpression", "line": 14, "name": "MAIN"}, "column": 5, "id": 6, "kind": "CallStatement", "line": 14},
+      {"column": 1, "kind": "Label", "line": 15, "name": "handler"}
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 8,
+     "name": "main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "74116df67041d7e0fe735813a9a1b36843d0684e85abaf0f96bfd608014b1813",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-spelling",
+ "input": {
+  "source": "version 1.0\u000aoption explicit\u000adim count as long\u000aprivate type point\u000a    x as double\u000aend type\u000a\u000apublic sub main()\u000a    dim s as string\u000a    s = left$(s, 1) & Left(s, 2) & String$(3, \"a\") & ucase(s)\u000a    owl.stop\u000a    if count mod 2 = 0 and not done then exit sub\u000a    on error goto handler\u000a    call MAIN\u000ahandler:\u000aend sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §4.3", "CS §16.1"],
+ "title": "Keywords in any case are recorded in canonical spelling (access, types, operators, Exit targets); names, labels, $-function names and member names (also a keyword member) as written"
+}

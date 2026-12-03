@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 7, "statement": 3}],
+  "raised": [["Lng", [["Long", 7]]], ["Lng", [["Long", 0]]], ["Lng", [["Long", 499999]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "2a0854a90945381b6ae17b3b528e27fb72b1bdbb35d87fb2b06f57aa2f42b45f",
+ "format": "characterscript-conformance/1",
+ "group": "S09",
+ "id": "S09-storage-cells",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000a    Y As Double\u000aEnd Type\u000a\u000aPrivate Type Waypoint\u000a    Place As Point\u000a    Pause As Long\u000a    Note As String\u000a    Done As Boolean\u000aEnd Type\u000a\u000aType Shape\u000a    Corners(1 To 4) As Point\u000a    Name As String\u000aEnd Type\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    Dim pts() As Point\u000a    On Error Resume Next\u000a    ReDim pts(1 To 500000): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    ReDim pts(1 To 499999): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    RaiseEvent Lng(UBound(pts))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.3", "CS §17.1"],
+ "title": "A record occupies the cells of its fields: 499,999 Points plus one Long fit in 1,000,000 cells, 500,000 do not"
+}

@@ -91,6 +91,10 @@ mapping; index names and stored names differ only in case in the corpus, **F**);
 used. Animation names that occur twice in the animation index (ignoring case) are not a format error — the file parses — but no agent
 can be created for the character: creating one is refused as misuse, so no request and no request code exists (**CR**).
 
+*Deferred compatibility question (owner decision of 2026-12-03).* For names outside ASCII, the case mapping is not pinned to a
+particular algorithm or Unicode version; the .NET reference compares with `StringComparison.OrdinalIgnoreCase`. The existing behaviour
+is kept unchanged, and the question is revisited only if the TypeScript or Swift ports find a concrete discrepancy.
+
 **The names block** is wherever its locator points: inside the header block (every corpus file) or anywhere else in the file. It is
 read through its own locator, never as "the rest of the header". The TTS block as the reader delimits it is 38 bytes, the `hasVoice`
 byte and, **when that byte is not 0**, `u16; STR; u16; u16; STR`; the balloon block is 14 bytes, one STR and 10 bytes. These extents

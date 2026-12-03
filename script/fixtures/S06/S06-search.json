@@ -1,0 +1,44 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 5, "statement": 25}, {"handled": true, "number": 5, "statement": 28}, {"handled": true, "number": 5, "statement": 31}],
+  "raised": [
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "a00b0ff840623e580486126f7a3ecb65dcd03bb736976d352516b4427bd59386",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-search",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    s = \"a😀b😀\"\u000a    RaiseEvent Lng(InStr(s, \"b\"))\u000a    RaiseEvent Lng(InStr(3, s, \"😀\"))\u000a    RaiseEvent Lng(InStr(s, \"😀\"))\u000a    RaiseEvent Lng(InStr(\"\", \"\"))\u000a    RaiseEvent Lng(InStr(\"abc\", \"\"))\u000a    RaiseEvent Lng(InStr(5, \"abc\", \"\"))\u000a    RaiseEvent Lng(InStr(3, \"abc\", \"\"))\u000a    RaiseEvent Lng(InStr(\"abc\", \"d\"))\u000a    RaiseEvent Lng(InStr(4, \"abc\", \"c\"))\u000a    RaiseEvent Lng(InStr(\"aaa\", \"aa\"))\u000a    RaiseEvent Lng(InStrRev(s, \"😀\"))\u000a    RaiseEvent Lng(InStrRev(\"abcabc\", \"bc\"))\u000a    RaiseEvent Lng(InStrRev(\"abcabc\", \"bc\", 4))\u000a    RaiseEvent Lng(InStrRev(\"abcabc\", \"bc\", 3))\u000a    RaiseEvent Lng(InStrRev(\"abcabc\", \"bc\", 2))\u000a    RaiseEvent Lng(InStrRev(\"abc\", \"\", 2))\u000a    RaiseEvent Lng(InStrRev(\"abc\", \"\", 5))\u000a    RaiseEvent Lng(InStrRev(\"abc\", \"\"))\u000a    RaiseEvent Lng(InStrRev(\"\", \"a\"))\u000a    RaiseEvent Lng(InStrRev(\"abc\", \"c\", -1))\u000a    RaiseEvent Lng(InStrRev(\"aaa\", \"aa\"))\u000a    Dim n As Long\u000a    On Error Resume Next\u000a    n = InStr(0, \"abc\", \"a\"): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    n = InStrRev(\"abc\", \"a\", 0): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    n = InStrRev(\"abc\", \"a\", -2): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "InStr and InStrRev with start positions, empty strings and non-BMP scalars"
+}

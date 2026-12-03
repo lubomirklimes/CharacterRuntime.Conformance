@@ -1,0 +1,222 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "access": "Public",
+     "body": [
+      {
+       "column": 5,
+       "id": 0,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 4,
+       "target": {"column": 5, "kind": "NameExpression", "line": 4, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 32767}
+      },
+      {
+       "column": 5,
+       "id": 1,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 5,
+       "target": {"column": 5, "kind": "NameExpression", "line": 5, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 5, "type": "Long", "value": 32768}
+      },
+      {
+       "column": 5,
+       "id": 2,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 6,
+       "target": {"column": 5, "kind": "NameExpression", "line": 6, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 6, "type": "Long", "value": 2147483647}
+      },
+      {
+       "column": 5,
+       "id": 3,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 7,
+       "target": {"column": 5, "kind": "NameExpression", "line": 7, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 7, "type": "Double", "value": "2147483648"}
+      },
+      {
+       "column": 5,
+       "id": 4,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 8,
+       "target": {"column": 5, "kind": "NameExpression", "line": 8, "name": "v"},
+       "value": {"column": 9, "kind": "UnaryExpression", "line": 8, "operand": {"column": 10, "kind": "LiteralExpression", "line": 8, "type": "Long", "value": 32768}, "operator": "-"}
+      },
+      {
+       "column": 5,
+       "id": 5,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 9,
+       "target": {"column": 5, "kind": "NameExpression", "line": 9, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 9, "type": "Long", "value": 65535}
+      },
+      {
+       "column": 5,
+       "id": 6,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 10,
+       "target": {"column": 5, "kind": "NameExpression", "line": 10, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 10, "type": "Long", "value": -1}
+      },
+      {
+       "column": 5,
+       "id": 7,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 11,
+       "target": {"column": 5, "kind": "NameExpression", "line": 11, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 11, "type": "Long", "value": 15}
+      },
+      {
+       "column": 5,
+       "id": 8,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 12,
+       "target": {"column": 5, "kind": "NameExpression", "line": 12, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 12, "type": "Long", "value": 2147483647}
+      },
+      {
+       "column": 5,
+       "id": 9,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 13,
+       "target": {"column": 5, "kind": "NameExpression", "line": 13, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 13, "type": "Double", "value": "1.5"}
+      },
+      {
+       "column": 5,
+       "id": 10,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 14,
+       "target": {"column": 5, "kind": "NameExpression", "line": 14, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 14, "type": "Double", "value": ".5"}
+      },
+      {
+       "column": 5,
+       "id": 11,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 15,
+       "target": {"column": 5, "kind": "NameExpression", "line": 15, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 15, "type": "Double", "value": "2."}
+      },
+      {
+       "column": 5,
+       "id": 12,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 16,
+       "target": {"column": 5, "kind": "NameExpression", "line": 16, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 16, "type": "Double", "value": "1E3"}
+      },
+      {
+       "column": 5,
+       "id": 13,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 17,
+       "target": {"column": 5, "kind": "NameExpression", "line": 17, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 17, "type": "Double", "value": "1.5e-3"}
+      },
+      {
+       "column": 5,
+       "id": 14,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 18,
+       "target": {"column": 5, "kind": "NameExpression", "line": 18, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 18, "type": "Double", "value": "0.10"}
+      },
+      {
+       "column": 5,
+       "id": 15,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 19,
+       "target": {"column": 5, "kind": "NameExpression", "line": 19, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 19, "type": "String", "value": "say \"hi\""}
+      },
+      {
+       "column": 5,
+       "id": 16,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 20,
+       "target": {"column": 5, "kind": "NameExpression", "line": 20, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 20, "type": "String", "value": ""}
+      },
+      {
+       "column": 5,
+       "id": 17,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 21,
+       "target": {"column": 5, "kind": "NameExpression", "line": 21, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 21, "type": "String", "value": "😀é"}
+      },
+      {
+       "column": 5,
+       "id": 18,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 22,
+       "target": {"column": 5, "kind": "NameExpression", "line": 22, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 22, "type": "Boolean", "value": true}
+      },
+      {
+       "column": 5,
+       "id": 19,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 23,
+       "target": {"column": 5, "kind": "NameExpression", "line": 23, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 23, "type": "Boolean", "value": false}
+      },
+      {
+       "column": 5,
+       "id": 20,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 24,
+       "target": {"column": 5, "kind": "NameExpression", "line": 24, "name": "v"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 24, "type": "Nothing", "value": null}
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 3,
+     "name": "Main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "f620a2d5ab977dccb25ed497b03f2f8747f04f0941b5152551d94b18cf49988d",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-literals",
+ "input": {
+  "source": "Version 1.0\u000a\u000aPublic Sub Main()\u000a    v = 32767\u000a    v = 32768\u000a    v = 2147483647\u000a    v = 2147483648\u000a    v = -32768\u000a    v = &HFFFF\u000a    v = &hffffffff\u000a    v = &O17\u000a    v = &H7FFFFFFF\u000a    v = 1.5\u000a    v = .5\u000a    v = 2.\u000a    v = 1E3\u000a    v = 1.5e-3\u000a    v = 0.10\u000a    v = \"say \"\"hi\"\"\"\u000a    v = \"\"\u000a    v = \"😀é\"\u000a    v = True\u000a    v = false\u000a    v = Nothing\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §4.2"],
+ "title": "Literal nodes: Integer/Long by value, a decimal above 2,147,483,647 is a Double, &H and &O are Long (two's complement), Double as source text, strings with \"\" reduced and non-BMP content, Boolean, Nothing, a sign is a unary minus"
+}

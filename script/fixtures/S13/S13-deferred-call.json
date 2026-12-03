@@ -1,0 +1,58 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 200000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 2], ["Long", 3]], "call": 1, "execution": 1, "member": "Add", "object": "calc", "statement": 1, "t": 0, "type": "script-host-call"},
+   {"call": 1, "result": ["Long", 9], "t": 100000, "type": "script-host-result"},
+   {"arguments": [["Long", 9]], "event": "R", "execution": 1, "t": 100000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 100000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "d7155189a4da2a83f1878852fc89c61bb12b6d289786e0f071b53aad02fdd1d6",
+ "format": "characterscript-conformance/1",
+ "group": "S13",
+ "id": "S13-deferred-call",
+ "input": {
+  "agents": [],
+  "bindings": {
+   "characters": {},
+   "hostObjects": [
+    {
+     "behavior": {"Add": {"defer": true}},
+     "interface": {
+      "events": [],
+      "interface": "Calc",
+      "members": [
+       {"kind": "function", "name": "Add", "parameters": [{"name": "A", "type": "Long"}, {"name": "B", "type": "Long"}], "returns": "Long"},
+       {"kind": "sub", "name": "Hint", "optional": true, "parameters": []},
+       {"access": "readwrite", "kind": "property", "name": "Count", "type": "Long"}
+      ]
+     },
+     "name": "calc",
+     "properties": {"Count": ["Long", 0]}
+    }
+   ]
+  },
+  "source": "Version 1.0\u000aDim C As Calc\u000aEvent R(ByVal N As Long)\u000aPublic Sub Main()\u000a    Set C = HostObject(\"calc\")\u000a    RaiseEvent R(C.Add(2, 3))\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 100},
+   {"call": 1, "op": "hostCallComplete", "result": ["Long", 9]},
+   {"op": "advance", "target": 200}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §10.2", "CF §13.5"],
+ "title": "A deferred host call blocks the execution until hostCallComplete"
+}

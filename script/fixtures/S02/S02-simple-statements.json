@@ -1,0 +1,200 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "column": 1,
+     "id": null,
+     "kind": "DimStatement",
+     "line": 2,
+     "variables": [{"bounds": [], "column": 5, "kind": "Variable", "line": 2, "name": "A", "type": "Long"}],
+     "withEvents": false
+    },
+    {
+     "access": "Public",
+     "body": [
+      {
+       "column": 5,
+       "id": 0,
+       "kind": "DimStatement",
+       "line": 5,
+       "variables": [
+        {"bounds": null, "column": 9, "kind": "Variable", "line": 5, "name": "x", "type": "Long"},
+        {"bounds": null, "column": 20, "kind": "Variable", "line": 5, "name": "s", "type": "String"}
+       ],
+       "withEvents": false
+      },
+      {
+       "column": 5,
+       "id": 1,
+       "kind": "StaticStatement",
+       "line": 6,
+       "variables": [
+        {"bounds": null, "column": 12, "kind": "Variable", "line": 6, "name": "n", "type": "Integer"},
+        {
+         "bounds": [{"column": 28, "kind": "ArrayBound", "line": 6, "lower": null, "upper": {"column": 28, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 2}}],
+         "column": 26,
+         "kind": "Variable",
+         "line": 6,
+         "name": "t",
+         "type": "Byte"
+        }
+       ]
+      },
+      {
+       "column": 5,
+       "constants": [{"column": 11, "kind": "Constant", "line": 7, "name": "K", "type": null, "value": {"column": 15, "kind": "LiteralExpression", "line": 7, "type": "Integer", "value": 3}}],
+       "id": 2,
+       "kind": "ConstStatement",
+       "line": 7
+      },
+      {
+       "column": 5,
+       "id": 3,
+       "items": [
+        {
+         "bounds": [
+          {
+           "column": 22,
+           "kind": "ArrayBound",
+           "line": 8,
+           "lower": {"column": 22, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 1},
+           "upper": {"column": 27, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 5}
+          }
+         ],
+         "column": 20,
+         "kind": "ReDimItem",
+         "line": 8,
+         "target": {"column": 20, "kind": "NameExpression", "line": 8, "name": "A"},
+         "type": "Long"
+        },
+        {
+         "bounds": [
+          {"column": 41, "kind": "ArrayBound", "line": 8, "lower": null, "upper": {"column": 41, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 2}},
+          {
+           "column": 44,
+           "kind": "ArrayBound",
+           "line": 8,
+           "lower": {"column": 44, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 0},
+           "upper": {"column": 49, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 1}
+          }
+         ],
+         "column": 39,
+         "kind": "ReDimItem",
+         "line": 8,
+         "target": {"column": 39, "kind": "NameExpression", "line": 8, "name": "B"},
+         "type": null
+        }
+       ],
+       "kind": "ReDimStatement",
+       "line": 8,
+       "preserve": true
+      },
+      {
+       "column": 5,
+       "id": 4,
+       "kind": "EraseStatement",
+       "line": 9,
+       "targets": [{"column": 11, "kind": "NameExpression", "line": 9, "name": "A"}, {"column": 14, "kind": "NameExpression", "line": 9, "name": "B"}]
+      },
+      {
+       "column": 5,
+       "id": 5,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 10,
+       "target": {"column": 5, "kind": "NameExpression", "line": 10, "name": "x"},
+       "value": {"column": 9, "kind": "NameExpression", "line": 10, "name": "K"}
+      },
+      {
+       "column": 5,
+       "id": 6,
+       "kind": "AssignmentStatement",
+       "let": true,
+       "line": 11,
+       "target": {"column": 9, "kind": "NameExpression", "line": 11, "name": "x"},
+       "value": {
+        "column": 13,
+        "kind": "BinaryExpression",
+        "left": {"column": 13, "kind": "NameExpression", "line": 11, "name": "x"},
+        "line": 11,
+        "operator": "+",
+        "right": {"column": 17, "kind": "LiteralExpression", "line": 11, "type": "Integer", "value": 1}
+       }
+      },
+      {
+       "column": 5,
+       "id": 7,
+       "kind": "SetStatement",
+       "line": 12,
+       "target": {"column": 9, "kind": "NameExpression", "line": 12, "name": "c"},
+       "value": {
+        "arguments": [{"column": 27, "kind": "Argument", "line": 12, "name": null, "value": {"column": 27, "kind": "LiteralExpression", "line": 12, "type": "String", "value": "owl"}}],
+        "column": 13,
+        "kind": "InvocationExpression",
+        "line": 12,
+        "target": {"column": 13, "kind": "NameExpression", "line": 12, "name": "LoadCharacter"}
+       }
+      },
+      {"column": 5, "id": 8, "kind": "OnErrorStatement", "label": "Handler", "line": 13, "mode": "GoTo"},
+      {"column": 5, "id": 9, "kind": "OnErrorStatement", "label": null, "line": 14, "mode": "Disable"},
+      {"column": 5, "id": 10, "kind": "OnErrorStatement", "label": null, "line": 15, "mode": "ResumeNext"},
+      {
+       "arguments": [
+        {"column": 22, "kind": "Argument", "line": 16, "name": null, "value": {"column": 22, "kind": "NameExpression", "line": 16, "name": "x"}},
+        {"column": 25, "kind": "Argument", "line": 16, "name": "Y", "value": {"column": 28, "kind": "LiteralExpression", "line": 16, "type": "Integer", "value": 2}}
+       ],
+       "column": 5,
+       "id": 11,
+       "kind": "RaiseEventStatement",
+       "line": 16,
+       "name": "Moved"
+      },
+      {"arguments": [], "column": 5, "id": 12, "kind": "RaiseEventStatement", "line": 17, "name": "Ping"},
+      {"column": 5, "duration": {"column": 11, "kind": "LiteralExpression", "line": 18, "type": "Integer", "value": 250}, "id": 13, "kind": "SleepStatement", "line": 18},
+      {"captures": ["px", "py"], "column": 5, "event": "Click", "id": 14, "kind": "WaitForStatement", "line": 19, "object": "Owl"},
+      {"captures": [], "column": 5, "event": "Done", "id": 15, "kind": "WaitForStatement", "line": 20, "object": "Owl"},
+      {"column": 5, "id": 16, "kind": "UnloadStatement", "line": 21, "target": {"column": 12, "kind": "NameExpression", "line": 21, "name": "c"}},
+      {"column": 5, "id": 17, "kind": "DoEventsStatement", "line": 22},
+      {"column": 5, "id": 18, "kind": "ExitStatement", "line": 23, "target": "Sub"},
+      {"column": 1, "kind": "Label", "line": 24, "name": "Handler"},
+      {"column": 5, "id": 19, "kind": "ResumeStatement", "label": null, "line": 25},
+      {"column": 1, "kind": "Label", "line": 26, "name": "Again"},
+      {"column": 5, "id": 20, "kind": "ResumeStatement", "label": "Again", "line": 27},
+      {"column": 5, "id": 21, "kind": "EndStatement", "line": 28}
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 4,
+     "name": "Main",
+     "parameters": []
+    },
+    {
+     "access": "Private",
+     "body": [{"column": 5, "id": 22, "kind": "ExitStatement", "line": 32, "target": "Function"}],
+     "column": 1,
+     "kind": "FunctionProcedure",
+     "line": 31,
+     "name": "Q",
+     "parameters": [],
+     "returnType": "Long"
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "37e10a0c7516a2f891aaddf2763619cc50399cc793c4e07563777776ca5d0691",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-simple-statements",
+ "input": {
+  "source": "Version 1.0\u000aDim A() As Long\u000a\u000aPublic Sub Main()\u000a    Dim x As Long, s As String\u000a    Static n As Integer, t(2) As Byte\u000a    Const K = 3\u000a    ReDim Preserve A(1 To 5) As Long, B(2, 0 To 1)\u000a    Erase A, B\u000a    x = K\u000a    Let x = x + 1\u000a    Set c = LoadCharacter(\"owl\")\u000a    On Error GoTo Handler\u000a    On Error GoTo 0\u000a    On Error Resume Next\u000a    RaiseEvent Moved(x, Y:=2)\u000a    RaiseEvent Ping\u000a    Sleep 250\u000a    Wait For Owl.Click(px, py)\u000a    Wait For Owl.Done\u000a    Unload c\u000a    DoEvents\u000a    Exit Sub\u000aHandler:\u000a    Resume Next\u000aAgain:\u000a    Resume Again\u000a    End\u000aEnd Sub\u000a\u000aPrivate Function Q() As Long\u000a    Exit Function\u000aEnd Function\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.3", "CS §12.2", "decision G.1"],
+ "title": "Every simple statement of CS §15.3, labels (no id) and the three On Error modes"
+}

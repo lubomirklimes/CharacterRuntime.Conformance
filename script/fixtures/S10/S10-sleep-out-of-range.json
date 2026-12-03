@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 10000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": {"number": 5, "statement": 0}, "execution": 1, "status": "failed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Main", "statement": 0}],
+    "execution": 1,
+    "handled": false,
+    "number": 5,
+    "source": "",
+    "statement": 0,
+    "t": 0,
+    "type": "script-error"
+   },
+   {"error": {"number": 5, "statement": 0}, "execution": 1, "status": "failed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "eb64735031b74e701520efc473dce6860ca2c6cf23b4a7ee6d07a71903549e83",
+ "format": "characterscript-conformance/1",
+ "group": "S10",
+ "id": "S10-sleep-out-of-range",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Sleep 600001\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 10}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.3"],
+ "title": "Sleep outside 0 … 600,000 is error 5"
+}

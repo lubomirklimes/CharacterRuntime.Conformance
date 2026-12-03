@@ -1,0 +1,16 @@
+{
+ "expected": {
+  "diagnostics": [{"code": "not-supported", "column": 14, "line": 3}, {"code": "not-supported", "column": 5, "line": 4}, {"code": "not-supported", "column": 5, "line": 5}]
+ },
+ "expectedSha256": "08ce78be3a0a411ddba38256b623a6b4c05ecc3fc90fe280fa7b0009afb91d6a",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-not-supported",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim v As Variant\u000a    GoSub Later\u000a    Stop\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §4.3", "CS §7.2", "decision I.3"],
+ "title": "Reserved words without a meaning in version 1 give not-supported at the unsupported keyword"
+}

@@ -1,0 +1,17 @@
+{
+ "expected": {"diagnostics": [], "result": "valid"},
+ "expectedSha256": "30e308b718a5605e646419a2513b9e9856479fe51d237b3e681e2ddc9a1e9ffd",
+ "format": "characterpack-conformance/1",
+ "group": "P05",
+ "id": "P05-basic-content",
+ "input": {
+  "archive": "pack-basic",
+  "archiveSha256": "8133466483e1761699c1a7160fc293e570dcb58a4f208598e9c3214c5408ab01",
+  "level": "content",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §12.1", "CP §12.2"],
+ "title": "content level with a CharacterScript 1.0 checker"
+}

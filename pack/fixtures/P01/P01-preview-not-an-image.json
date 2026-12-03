@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "invalid-reference"},
+ "expectedSha256": "23744b6af21c545052e3d3e0f5530759cdb53f66a64a991b7b78043ee367a054",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-preview-not-an-image",
+ "input": {"archive": "pack-preview-not-an-image", "archiveSha256": "40827701ca517436956988e96ce077e6f8ec630fadc0888c6b741e77b5b4a8d0"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.2", "CP §10.3"],
+ "title": "preview names a text resource"
+}

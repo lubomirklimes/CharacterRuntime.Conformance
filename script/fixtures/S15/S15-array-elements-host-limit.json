@@ -1,0 +1,20 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 7, "statement": 5}, {"handled": true, "number": 7, "statement": 8}],
+  "raised": [["Lng", [["Long", 0]]], ["Lng", [["Long", 7]]], ["Lng", [["Long", 7]]], ["Lng", [["Long", 0]]], ["Lng", [["Long", 5]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "03b057d20772eab876296dcdee24e3c0a7d91d14f29e84bdf7eb6089e5c7bf0c",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-array-elements-host-limit",
+ "input": {
+  "limits": {"arrayElements": 10},
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a() As Byte\u000a    On Error Resume Next\u000a    ReDim a(9): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    ReDim a(10): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    ReDim a(1 To 2, 1 To 6): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    ReDim a(1 To 2, 1 To 5): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    RaiseEvent Lng(UBound(a, 2))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §17.1", "CF §13.1"],
+ "title": "With arrayElements 10, ReDim of 10 elements fits and 11 is error 7 (array unchanged)"
+}

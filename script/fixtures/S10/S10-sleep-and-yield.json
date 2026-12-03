@@ -1,0 +1,33 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1000000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 1]], "event": "Tick", "execution": 1, "t": 250000, "type": "script-raised"},
+   {"arguments": [["Long", 2]], "event": "Tick", "execution": 1, "t": 250000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 250000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "accc1e6212199d2c3aa1627911f3040630ce037331536da4cb8a1ad2372fb66c",
+ "format": "characterscript-conformance/1",
+ "group": "S10",
+ "id": "S10-sleep-and-yield",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aEvent Tick(ByVal N As Long)\u000aPublic Sub Main()\u000a    Sleep 250\u000a    RaiseEvent Tick(1)\u000a    Sleep 0\u000a    RaiseEvent Tick(2)\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 1000}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.3"],
+ "title": "Sleep resumes at its deadline; Sleep 0 yields within the same advance"
+}

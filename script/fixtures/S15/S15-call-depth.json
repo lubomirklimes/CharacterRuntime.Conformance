@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [{"handled": true, "number": 28, "statement": 5}], "raised": [["Lng", [["Long", 28]]], ["Lng", [["Long", 63]]]], "status": "completed"},
+ "expectedSha256": "fa14b9fee859c8c9c9e30c0168921b94a9a7aae59e44cad64b1e97c6b7ba2679",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-call-depth",
+ "input": {
+  "source": "Version 1.0\u000aDim Depth As Long\u000aPublic Sub Main()\u000a    On Error Resume Next\u000a    Deep\u000a    RaiseEvent Lng(Err.Number)\u000a    RaiseEvent Lng(Depth)\u000aEnd Sub\u000a\u000aPrivate Sub Deep()\u000a    Depth = Depth + 1\u000a    Deep '@deep\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §7.3"],
+ "title": "The call depth (Main included) is limited to 64: the 65th frame is error 28"
+}

@@ -1,0 +1,24 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "unchecked-member", "path": "scripts/both.charscript", "severity": "warning"},
+   {"code": "unchecked-member", "path": "scripts/main.charscript", "severity": "warning"},
+   {"code": "unchecked-member", "path": "scripts/wrong.charscript", "severity": "warning"}
+  ],
+  "result": "valid-unchecked"
+ },
+ "expectedSha256": "c5ada45ae9c5f0f024975024a9556f3234018315b35301fe8c91aaa7b0cd3976",
+ "format": "characterpack-conformance/1",
+ "group": "P05",
+ "id": "P05-host-interfaces-not-supplied",
+ "input": {
+  "archive": "pack-host",
+  "archiveSha256": "7f1ec493d71fea1f5071855a72a141201f424f29e9bc6fc28f444926cc69f51e",
+  "level": "deep",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §5.4", "CP §12.1", "CS §10.2"],
+ "title": "Without interface descriptions host members are unchecked (unchecked-member): valid-unchecked; interface names compare ignoring case"
+}

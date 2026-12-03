@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "reads": [
+   {"id": "guide", "language": null, "sha256": "bcb636f5a95feffd00ad580a76722b3f120156592e60eff303ec37d681b4d43b", "type": "acs2"},
+   {"id": "intro", "language": "en", "sha256": "58fcc01c7f8c5b1a536f630ae76d16046e760628aaeb361ecafd66033fdd272a", "type": "text/x-charscript"},
+   {"id": "intro", "language": "cs", "sha256": "b3de925b5cff8d652cdea8818914f7a55077eaa8be0bceebe780ab14caca7b14", "type": "text/x-charscript"},
+   {"id": "preview", "language": null, "sha256": "989eae39ea1054de0999ece0a88c6992e399ca590a8b073a4b1d50f0379fefd4", "type": "image/png"},
+   {"id": "photo", "language": null, "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "type": "image/jpeg"},
+   {"id": "license", "language": null, "sha256": "6cd438e9a0653530e02c08c1f6d31dddfb0f242ee1f4634e84a9491f8b0b3465", "type": "text/markdown"},
+   {"id": "hello", "language": "en", "sha256": "ebd9cbfddb138e47d9a7d68d05809ab187070bdd96fdc32330dd819e60443b4c", "type": "audio/wav"},
+   {"id": "hello", "language": "cs", "sha256": "e3de8c0ec0ed3efd839df2a31161fcd26ed1e5dc2fc24ea99355445f346a9cf1", "type": "audio/wav"},
+   {"id": "welcome", "language": null, "sha256": "7bf047718763f69f933111f85f97cbba0307c78c6dbf2efeae733d55efdd5680", "type": "audio/mpeg"},
+   {"id": "notes", "language": "en", "sha256": "0764f00de0fc017b8a6a6d8017235816a51ccc82b84404b9744d9b8e9ef68c3a", "type": "text/plain"},
+   {"id": "quiz", "language": null, "sha256": "071f717219c2889bf10a3202c930568140b2d1eab467c6fc2b3b46662f8ec283", "type": "application/json"}
+  ]
+ },
+ "expectedSha256": "f20f5819fd2941ab48ba7f7badcfb2c5bdc1e74f1ee85e211210788b9c3d1f30",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-read-every-entry",
+ "input": {
+  "archive": "pack-basic",
+  "archiveSha256": "8133466483e1761699c1a7160fc293e570dcb58a4f208598e9c3214c5408ab01",
+  "reads": [
+   {"id": "guide", "kind": "character"},
+   {"id": "intro", "kind": "script", "languages": ["en"]},
+   {"id": "intro", "kind": "script", "languages": ["cs"]},
+   {"id": "preview", "kind": "resource"},
+   {"id": "photo", "kind": "resource"},
+   {"id": "license", "kind": "resource"},
+   {"id": "hello", "kind": "resource", "languages": ["en"]},
+   {"id": "hello", "kind": "resource", "languages": ["cs"]},
+   {"id": "welcome", "kind": "resource"},
+   {"id": "notes", "kind": "resource", "languages": ["cs"]},
+   {"id": "quiz", "kind": "resource"}
+  ]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §10.2", "CP §12"],
+ "title": "Stored, fixed-Huffman, two-block and stored-block DEFLATE entries, with and without descriptors, all read back"
+}

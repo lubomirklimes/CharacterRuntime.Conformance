@@ -1,0 +1,51 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 6, "statement": 31},
+   {"handled": true, "number": 6, "statement": 34},
+   {"handled": true, "number": 6, "statement": 38},
+   {"handled": true, "number": 6, "statement": 42},
+   {"handled": true, "number": 6, "statement": 53}
+  ],
+  "raised": [
+   ["Intg", [["Integer", 2]]],
+   ["Intg", [["Integer", 4]]],
+   ["Intg", [["Integer", -2]]],
+   ["Intg", [["Integer", -4]]],
+   ["Intg", [["Integer", 0]]],
+   ["Intg", [["Integer", 2]]],
+   ["Intg", [["Integer", 32767]]],
+   ["Byt", [["Byte", 0]]],
+   ["Byt", [["Byte", 254]]],
+   ["Intg", [["Integer", 2]]],
+   ["Intg", [["Integer", 4]]],
+   ["Byt", [["Byte", 0]]],
+   ["Lng", [["Long", -2]]],
+   ["Lng", [["Long", 2147483646]]],
+   ["Intg", [["Integer", 2]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Intg", [["Integer", -32768]]],
+   ["Intg", [["Integer", 2]]],
+   ["Intg", [["Integer", 4]]],
+   ["Lng", [["Long", 6]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "56f4394aecb0ef68d463046c3ea510774cec5ee68ffe1c7f497c80e9e3911d23",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-narrowing",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b As Byte\u000a    Dim i As Integer\u000a    Dim l As Long\u000a    Dim d As Double\u000a    i = 2.5\u000a    RaiseEvent Intg(i)\u000a    i = 3.5\u000a    RaiseEvent Intg(i)\u000a    i = -2.5\u000a    RaiseEvent Intg(i)\u000a    i = -3.5\u000a    RaiseEvent Intg(i)\u000a    i = 0.5\u000a    RaiseEvent Intg(i)\u000a    i = 1.5000001\u000a    RaiseEvent Intg(i)\u000a    i = 32767.4\u000a    RaiseEvent Intg(i)\u000a    b = -0.5\u000a    RaiseEvent Byt(b)\u000a    b = 254.5\u000a    RaiseEvent Byt(b)\u000a    RaiseEvent Intg(CInt(2.5))\u000a    RaiseEvent Intg(CInt(3.5))\u000a    RaiseEvent Byt(CByte(-0.5))\u000a    RaiseEvent Lng(CLng(-1.5))\u000a    RaiseEvent Lng(CLng(2147483646.5))\u000a    RaiseEvent Intg(CInt(CSng(2.5)))\u000a    RaiseEvent Lng(CLng(0.49999999999999994))\u000a    On Error Resume Next\u000a    d = 255.5\u000a    b = d: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    b = CByte(d): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    d = 2147483647.5\u000a    l = CLng(d): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    d = 32767.5\u000a    i = d: RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    d = -32768.5\u000a    i = d: RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    RaiseEvent Intg(i)\u000a    Show 2.5\u000a    Show 3.5\u000a    d = 40000\u000a    Show d: RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000aEnd Sub\u000a\u000aPrivate Sub Show(ByVal X As Integer)\u000a    RaiseEvent Intg(X)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.2", "CS §7.4"],
+ "title": "Assignment, ByVal arguments and the C functions round half to even before the range check"
+}

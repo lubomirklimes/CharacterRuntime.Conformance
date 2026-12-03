@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "undeclared-entry"},
+ "expectedSha256": "37029e27d6d60dbe5fda0fa86d8c238b4acf078d26219a8bd314f28f6e8a2d10",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-undeclared-entry-in-subfolder",
+ "input": {"archive": "pack-undeclared-deep", "archiveSha256": "b612649bf4bcc5687c7c2d57cd2d6d3ee7aaea7d65202dc6b9f70dee9b3a4230"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.3"],
+ "title": "An undeclared entry deep in a folder (1.0)"
+}

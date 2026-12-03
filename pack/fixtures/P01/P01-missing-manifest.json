@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "missing-manifest"},
+ "expectedSha256": "bc053dafd3bfadf32195172c4f343c6dca25318833d28df4a4f79709b2a95388",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-missing-manifest",
+ "input": {"archive": "pack-no-manifest", "archiveSha256": "f004d0038ef9089c988996aa22ec1741bdeaa2f1a82e468b677c8ea6472131db"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.3"],
+ "title": "An archive without characterpack.json"
+}

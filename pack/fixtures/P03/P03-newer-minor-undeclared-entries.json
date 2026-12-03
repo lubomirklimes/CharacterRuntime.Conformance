@@ -1,0 +1,18 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "0414b1c31e9e2902b91a30552e22a6238c238f8284d8f9b4b58ed4d5318fca63",
+  "resources": [],
+  "scripts": [],
+  "warnings": [{"code": "undeclared-entry", "path": "extras/thing.bin"}, {"code": "undeclared-entry", "path": "signatures/pack.sig"}]
+ },
+ "expectedSha256": "a5bc2a63d1760356f029811aacfa764e0aeb0097febf06d0852c64a640c600cf",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-newer-minor-undeclared-entries",
+ "input": {"archive": "pack-newer-undeclared", "archiveSha256": "b817ad9413cdef57e1b8b2238a984888914adcb2289d49437aeacfa25656e15b"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §14", "CP §17 C-5"],
+ "title": "Undeclared entries of a 1.1 package (also under signatures/) are warnings"
+}

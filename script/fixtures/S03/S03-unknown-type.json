@@ -1,0 +1,15 @@
+{
+ "expected": {"diagnostics": [{"code": "unknown-type", "column": 28, "line": 6, "severity": "error"}]},
+ "expectedSha256": "f8aa37ffb4eac6ffdfa232e47582568f167c45b40f85084771a04f2b5be5ccda",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-unknown-type",
+ "input": {
+  "environment": {"interfaces": []},
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aPrivate Function Make() As Pointt\u000aEnd Function\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.1", "CS §10.2", "decision J.1", "decision J.2"],
+ "title": "With interface descriptions supplied (none), a type name that is no scalar, record or built-in object type is unknown-type, also as a function result type"
+}

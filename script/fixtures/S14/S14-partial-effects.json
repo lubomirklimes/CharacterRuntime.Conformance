@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 1000, "statement": 13}, {"handled": true, "number": 11, "statement": 8}, {"handled": true, "number": 11, "statement": 10}],
+  "raised": [["Lng", [["Long", 5]]], ["Lng", [["Long", 3]]], ["Lng", [["Long", 1]]], ["Lng", [["Long", 5]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "f7dc7c30059dcf96482eb454d19d4172efad4d6f8e32bfe50e8621e61d20daa1",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-partial-effects",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    Dim a(2) As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    x = 1\u000a    W x\u000a    RaiseEvent Lng(x)\u000a    a(1) = 3\u000a    a(1) = 1 / d '@arr\u000a    RaiseEvent Lng(a(1))\u000a    x = Side(1) + 1 / d '@expr\u000a    RaiseEvent Lng(x)\u000aEnd Sub\u000a\u000aPrivate Sub W(A As Long)\u000a    A = 5\u000a    Err.Raise 1000 '@w\u000aEnd Sub\u000a\u000aPrivate Function Side(ByVal N As Long) As Long\u000a    RaiseEvent Lng(N)\u000a    Side = N\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2", "CS §6.8"],
+ "title": "Writes made through ByRef before an error remain; a failing assignment writes nothing; evaluated operands have happened"
+}

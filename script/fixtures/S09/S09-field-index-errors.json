@@ -1,0 +1,34 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 9, "statement": 4},
+   {"handled": true, "number": 9, "statement": 7},
+   {"handled": true, "number": 9, "statement": 10},
+   {"handled": true, "number": 9, "statement": 13},
+   {"handled": true, "number": 11, "statement": 17}
+  ],
+  "raised": [
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 11]]],
+   ["Dbl", [["Double", "4010000000000000"]]],
+   ["Lng", [["Long", 0]]],
+   ["Dbl", [["Double", "4000000000000000"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "598cee36377edba95e88c48ebea108542857bf7d130c1310a89b59abbe712319",
+ "format": "characterscript-conformance/1",
+ "group": "S09",
+ "id": "S09-field-index-errors",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000a    Y As Double\u000aEnd Type\u000a\u000aPrivate Type Waypoint\u000a    Place As Point\u000a    Pause As Long\u000a    Note As String\u000a    Done As Boolean\u000aEnd Type\u000a\u000aType Shape\u000a    Corners(1 To 4) As Point\u000a    Name As String\u000aEnd Type\u000aPublic Sub Main()\u000a    Dim s As Shape\u000a    Dim a(1 To 2) As Point\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    s.Corners(0).X = 1: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    s.Corners(5).Y = 1: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    a(3).X = 1: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    d = a(0).Y: RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    a(1).X = 4\u000a    a(1).X = 1 / d: RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    RaiseEvent Dbl(a(1).X)\u000a    s.Corners(1.5).X = 2: RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    RaiseEvent Dbl(s.Corners(2).X)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.3"],
+ "title": "Indexes of array fields and of arrays of records are checked (error 9); a failing field assignment writes nothing"
+}

@@ -1,0 +1,20 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "unused-variable", "column": 9, "line": 5, "severity": "warning"},
+   {"code": "state-preempted", "column": 5, "line": 7, "severity": "warning"},
+   {"code": "unreachable-code", "column": 5, "line": 10, "severity": "warning"}
+  ]
+ },
+ "expectedSha256": "405443c774bcac3448b1faded2ef5e0fca4d324f93b3e5ca00612693df21434a",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-warnings",
+ "input": {
+  "source": "Version 1.0\u000aDim Owl As Character\u000a\u000aPublic Sub Main()\u000a    Dim spare As Long\u000a    Set Owl = LoadCharacter(\"owl\")\u000a    Owl.PlayState \"Hearing\"\u000a    Owl.Play \"Wave\"\u000a    Exit Sub\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §16.3", "CS §9.1"],
+ "title": "Warnings do not block: an unused variable, unreachable code, a preempted state"
+}

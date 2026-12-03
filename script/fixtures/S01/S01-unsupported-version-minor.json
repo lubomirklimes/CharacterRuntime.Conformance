@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "unsupported-version", "column": 9, "line": 1}]},
+ "expectedSha256": "8429e9b7eae775ce65bd058c5a2060f98fea978c256d4fa42d0865a107e6cee8",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-unsupported-version-minor",
+ "input": {
+  "source": "Version 1.1\u000aPublic Sub Main()\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §3.1", "decision B.4"],
+ "title": "A higher minor version of the same major is unsupported-version"
+}

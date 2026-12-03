@@ -1,0 +1,51 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 3]], "event": "R", "execution": 1, "t": 0, "type": "script-raised"},
+   {"arguments": [["Long", 4]], "event": "R", "execution": 1, "t": 0, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "1fb55df6ebf0364f2829f05705adcb62560f483d3ab4f48110c3b1ac697654f7",
+ "format": "characterscript-conformance/1",
+ "group": "S13",
+ "id": "S13-properties",
+ "input": {
+  "agents": [],
+  "bindings": {
+   "characters": {},
+   "hostObjects": [
+    {
+     "behavior": {"Add": {"result": ["Long", 0]}},
+     "interface": {
+      "events": [],
+      "interface": "Calc",
+      "members": [
+       {"kind": "function", "name": "Add", "parameters": [{"name": "A", "type": "Long"}, {"name": "B", "type": "Long"}], "returns": "Long"},
+       {"kind": "sub", "name": "Hint", "optional": true, "parameters": []},
+       {"access": "readwrite", "kind": "property", "name": "Count", "type": "Long"}
+      ]
+     },
+     "name": "calc",
+     "properties": {"Count": ["Long", 3]}
+    }
+   ]
+  },
+  "source": "Version 1.0\u000aDim C As Calc\u000aEvent R(ByVal N As Long)\u000aPublic Sub Main()\u000a    Set C = HostObject(\"calc\")\u000a    RaiseEvent R(C.Count)\u000a    C.Count = 4\u000a    RaiseEvent R(C.Count)\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 0}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §10.2", "CF §13.5"],
+ "title": "Property reads and writes are synchronous and produce no script event"
+}

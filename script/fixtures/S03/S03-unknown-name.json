@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "unknown-name", "column": 9, "line": 4, "severity": "error"}]},
+ "expectedSha256": "4d2b1abe16d2dabaedb07673e8d2c9dfede10b6a02d7ffb888b3c37be26ea267",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-unknown-name",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    x = y + 1\u000a    RaiseEvent Out(x)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.1", "CS §15.5"],
+ "title": "An undeclared name"
+}

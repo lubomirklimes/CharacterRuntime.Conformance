@@ -1,0 +1,16 @@
+{
+ "expected": {
+  "diagnostics": [{"code": "unknown-argument", "column": 13, "line": 4, "severity": "error"}, {"code": "unknown-argument", "column": 15, "line": 5, "severity": "error"}]
+ },
+ "expectedSha256": "9808619b14e3b7c99cf55220674fab027248084dc20673dd24b682464144be4f",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-builtin-named-arguments",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim n As Long\u000a    n = Len(S:=\"abc\")\u000a    Randomize Seed:=1\u000a    RaiseEvent Out(n)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §11", "decision B.2"],
+ "title": "Built-in functions and Randomize take positional arguments only"
+}

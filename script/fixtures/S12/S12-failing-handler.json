@@ -1,0 +1,65 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 100000,
+  "events": [],
+  "executions": [
+   {"entry": "Main", "error": null, "execution": 1, "status": "completed"},
+   {"entry": "A_Click", "error": {"number": 11, "statement": 5}, "execution": 2, "status": "failed"},
+   {"entry": "A_DoubleClick", "error": null, "execution": 3, "status": "completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 10000, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [], "event": "Click", "source": "a", "t": 0, "type": "script-event-queued"},
+   {"arguments": [], "event": "DoubleClick", "source": "a", "t": 0, "type": "script-event-queued"},
+   {"arguments": [], "by": "handler", "event": "Click", "execution": 2, "source": "a", "t": 10000, "type": "script-event-taken"},
+   {"arguments": [], "entry": "A_Click", "execution": 2, "t": 10000, "type": "script-started"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "A_Click", "statement": 5}],
+    "execution": 2,
+    "handled": false,
+    "number": 11,
+    "source": "",
+    "statement": 5,
+    "t": 10000,
+    "type": "script-error"
+   },
+   {"error": {"number": 11, "statement": 5}, "execution": 2, "status": "failed", "t": 10000, "type": "script-ended"},
+   {"arguments": [], "by": "handler", "event": "DoubleClick", "execution": 3, "source": "a", "t": 10000, "type": "script-event-taken"},
+   {"arguments": [], "entry": "A_DoubleClick", "execution": 3, "t": 10000, "type": "script-started"},
+   {"arguments": [["Long", 2]], "event": "Got", "execution": 3, "t": 10000, "type": "script-raised"},
+   {"error": null, "execution": 3, "status": "completed", "t": 10000, "type": "script-ended"},
+   {"arguments": [["Long", 1]], "event": "Got", "execution": 1, "t": 10000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 10000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "0d3183345c5744d1a8872964ad8ca26cebc543944d4e615135ccb7f3ce3d056a",
+ "format": "characterscript-conformance/1",
+ "group": "S12",
+ "id": "S12-failing-handler",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim WithEvents A As Character\u000aEvent Got(ByVal N As Long)\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    Sleep 10\u000a    DoEvents\u000a    RaiseEvent Got(1)\u000aEnd Sub\u000aPrivate Sub A_Click()\u000a    Dim N As Long\u000a    N = 1 \\ 0\u000aEnd Sub\u000aPrivate Sub A_DoubleClick()\u000a    RaiseEvent Got(2)\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 0},
+   {"agent": "a", "op": "reportClick"},
+   {"agent": "a", "op": "reportDoubleClick"},
+   {"op": "advance", "target": 100}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.5"],
+ "title": "A failing handler run by DoEvents fails only itself; DoEvents continues and the caller completes"
+}

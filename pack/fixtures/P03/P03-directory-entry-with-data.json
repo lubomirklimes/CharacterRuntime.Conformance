@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "invalid-path"},
+ "expectedSha256": "1692120023c37d7b5f2143ecd1b3f6c301090caedb2d2ee28c8d736c24abfd60",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-directory-entry-with-data",
+ "input": {"archive": "pack-name-directory-with-data", "archiveSha256": "791395ea8a1f6ac74703208bf51c99ad25a2ea7f0a613408d935a9352366de49"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1", "CP §10.1"],
+ "title": "A directory entry (name ending in /) with data"
+}

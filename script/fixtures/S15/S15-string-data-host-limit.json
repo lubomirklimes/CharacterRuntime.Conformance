@@ -1,0 +1,28 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 7, "statement": 4}, {"handled": true, "number": 7, "statement": 13}],
+  "raised": [
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 30]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 7]]],
+   ["Txt", [["String", "x"]]],
+   ["Lng", [["Long", 0]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "a98ccdf7587a02fd785d3f81f035fe7d925d24de71916afe117940c7824c18fd",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-string-data-host-limit",
+ "input": {
+  "limits": {"stringData": 10},
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim t As String\u000a    On Error Resume Next\u000a    s = \"abcdefghij\"\u000a    t = \"k\": RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    RaiseEvent Lng(Len(t))\u000a    RaiseEvent Lng(Len(s & s & s))\u000a    s = \"abc\"\u000a    t = \"defghij\": RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    Show \"x\": RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    t = \"\"\u000a    Show \"x\": RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000aEnd Sub\u000a\u000aPrivate Sub Show(ByVal V As String)\u000a    RaiseEvent Txt(V)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §17.1", "CF §13.1"],
+ "title": "With stringData 10: strings held in cells (variables, ByVal parameters) count; expression temporaries do not"
+}

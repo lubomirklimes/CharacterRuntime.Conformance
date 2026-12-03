@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-mpeg-duration-zero",
+ "input": {"archive": "pack-mpeg-duration-zero", "archiveSha256": "9ae3f3e67e9f62bdb6738e04c778ad3d115624be54d247fafdd2b9516c70cc1f"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.5"],
+ "title": "durationMs 0 (range 1–600,000)"
+}

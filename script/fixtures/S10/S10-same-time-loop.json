@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 10000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": {"number": 1050, "statement": 0}, "execution": 1, "status": "failed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Main", "statement": 0}],
+    "execution": 1,
+    "handled": false,
+    "number": 1050,
+    "source": "",
+    "statement": 0,
+    "t": 0,
+    "type": "script-error"
+   },
+   {"error": {"number": 1050, "statement": 0}, "execution": 1, "status": "failed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "6b866fc02a026bd3bcbdbd363bb5076cec8b8015cb1c2da22297849f3540d13c",
+ "format": "characterscript-conformance/1",
+ "group": "S10",
+ "id": "S10-same-time-loop",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Do\u000a        Sleep 0\u000a    Loop\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 10}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.3", "CS §17"],
+ "title": "An infinite loop of Sleep 0 fails with 1050 instead of freezing the host"
+}

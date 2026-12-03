@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1000000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 50000, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [], "event": "Click", "source": "a", "t": 50000, "type": "script-event-queued"},
+   {"arguments": [], "by": "rebinding", "event": "Click", "source": "a", "t": 100000, "type": "script-event-removed"},
+   {"arguments": [["Boolean", false]], "event": "Result", "execution": 1, "t": 300000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 300000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "8cf640860278dbd11a1f42e1dae796bfc6648bfa1815676155cfaba57f5211da",
+ "format": "characterscript-conformance/1",
+ "group": "S12",
+ "id": "S12-rebinding-discards",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim WithEvents A As Character\u000aEvent Result(ByVal Clicked As Boolean)\u000aPublic Sub Main()\u000a    Dim Clicked As Boolean\u000a    Set A = HostCharacter(\"a\")\u000a    Sleep 100\u000a    Set A = A\u000a    Parallel Any\u000a    Branch\u000a        Wait For A.Click\u000a        Clicked = True\u000a    Branch\u000a        Sleep 200\u000a    End Parallel\u000a    RaiseEvent Result(Clicked)\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 50},
+   {"agent": "a", "op": "reportClick"},
+   {"op": "advance", "target": 1000}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.5", "CS §9.4"],
+ "title": "Re-setting a WithEvents variable removes its stale events; the timeout branch wins"
+}

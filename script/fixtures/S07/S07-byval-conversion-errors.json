@@ -1,0 +1,33 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 6, "statement": 4},
+   {"handled": true, "number": 6, "statement": 7},
+   {"handled": true, "number": 6, "statement": 10},
+   {"handled": true, "number": 6, "statement": 13}
+  ],
+  "raised": [
+   ["Intg", [["Integer", 2]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Sngl", [["Single", "00000000"]]],
+   ["Lng", [["Long", 0]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "5d9b631eebdb7f9ea6f1faf299c04c048136eb1ba58572fb98a7db8a49b8e12f",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-byval-conversion-errors",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    On Error Resume Next\u000a    Small 1.5: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    Small 40000: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    Tiny -1: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    Tiny 255.5: RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    Real 1E+39: RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    Real 1E-50: RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000aEnd Sub\u000a\u000aPrivate Sub Small(ByVal X As Integer)\u000a    RaiseEvent Intg(X)\u000aEnd Sub\u000a\u000aPrivate Sub Tiny(ByVal X As Byte)\u000a    RaiseEvent Byt(X)\u000aEnd Sub\u000a\u000aPrivate Sub Real(ByVal X As Single)\u000a    RaiseEvent Sngl(X)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4", "CS §6.2", "CS §12.2"],
+ "title": "ByVal arguments convert as assignment; a failing conversion raises at the call statement and the callee does not run"
+}

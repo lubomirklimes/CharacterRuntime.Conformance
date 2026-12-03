@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unknown-id"},
+ "expectedSha256": "7d6ba2dcc61f2be32e7c1d73654560640e25d58d019d9e0c76dc5a61748b815e",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-default-character-names-script",
+ "input": {"archive": "pack-default-character-names-script", "archiveSha256": "9b47f8f509e404c69833d97455317da854c126ee628c832f952d0836af220aa1"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.3", "CP §10.3"],
+ "title": "defaultCharacter names a script id (wrong kind)"
+}

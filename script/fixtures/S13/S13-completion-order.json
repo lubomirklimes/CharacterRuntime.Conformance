@@ -1,0 +1,76 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 200000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 1], ["Long", 1]], "call": 1, "execution": 1, "member": "Add", "object": "calc", "statement": 4, "t": 0, "type": "script-host-call"},
+   {"arguments": [["Long", 2], ["Long", 2]], "call": 2, "execution": 1, "member": "Add", "object": "calc2", "statement": 6, "t": 0, "type": "script-host-call"},
+   {"call": 2, "result": ["Long", 40], "t": 100000, "type": "script-host-result"},
+   {"call": 1, "result": ["Long", 10], "t": 100000, "type": "script-host-result"},
+   {"arguments": [["Long", 10]], "event": "R", "execution": 1, "t": 100000, "type": "script-raised"},
+   {"arguments": [["Long", 40]], "event": "R", "execution": 1, "t": 100000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 100000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "56812c07cc7ee2970b863cefed29db057ec010580da1819454956d6bd52d72c4",
+ "format": "characterscript-conformance/1",
+ "group": "S13",
+ "id": "S13-completion-order",
+ "input": {
+  "agents": [],
+  "bindings": {
+   "characters": {},
+   "hostObjects": [
+    {
+     "behavior": {"Add": {"defer": true}},
+     "interface": {
+      "events": [],
+      "interface": "Calc",
+      "members": [
+       {"kind": "function", "name": "Add", "parameters": [{"name": "A", "type": "Long"}, {"name": "B", "type": "Long"}], "returns": "Long"},
+       {"kind": "sub", "name": "Hint", "optional": true, "parameters": []},
+       {"access": "readwrite", "kind": "property", "name": "Count", "type": "Long"}
+      ]
+     },
+     "name": "calc",
+     "properties": {"Count": ["Long", 0]}
+    },
+    {
+     "behavior": {"Add": {"defer": true}},
+     "interface": {
+      "events": [],
+      "interface": "Calc",
+      "members": [
+       {"kind": "function", "name": "Add", "parameters": [{"name": "A", "type": "Long"}, {"name": "B", "type": "Long"}], "returns": "Long"},
+       {"kind": "sub", "name": "Hint", "optional": true, "parameters": []},
+       {"access": "readwrite", "kind": "property", "name": "Count", "type": "Long"}
+      ]
+     },
+     "name": "calc2",
+     "properties": {"Count": ["Long", 0]}
+    }
+   ]
+  },
+  "source": "Version 1.0\u000aDim C As Calc\u000aDim D As Calc\u000aEvent R(ByVal N As Long)\u000aPublic Sub Main()\u000a    Set C = HostObject(\"calc\")\u000a    Set D = HostObject(\"calc2\")\u000a    Parallel\u000a    Branch\u000a        RaiseEvent R(C.Add(1, 1))\u000a    Branch\u000a        RaiseEvent R(D.Add(2, 2))\u000a    End Parallel\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 100},
+   {"call": 2, "op": "hostCallComplete", "result": ["Long", 40]},
+   {"call": 1, "op": "hostCallComplete", "result": ["Long", 10]},
+   {"op": "advance", "target": 200}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.3", "CS §9.4", "CS §10.2"],
+ "title": "Completions are applied in delivery order; resumed branches then run in source order"
+}

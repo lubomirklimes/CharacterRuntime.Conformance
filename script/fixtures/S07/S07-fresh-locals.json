@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Txt", [["String", "0|0|0|"]]], ["Txt", [["String", "0|0|0|"]]], ["Txt", [["String", "0|0|0|"]]]], "status": "completed"},
+ "expectedSha256": "376597b23dca5f10074f3cad97be8ba2f29eed9e73f849eac5cfaf9700660b36",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-fresh-locals",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000a    Y As Double\u000aEnd Type\u000aPublic Sub Main()\u000a    Level 2\u000aEnd Sub\u000a\u000aPrivate Sub Level(ByVal D As Long)\u000a    Dim N As Long\u000a    Dim A(2) As Long\u000a    Dim P As Point\u000a    Dim S As String\u000a    RaiseEvent Txt(N & \"|\" & A(2) & \"|\" & P.Y & \"|\" & S)\u000a    N = 9: A(2) = 9: P.Y = 9: S = \"x\"\u000a    If D > 0 Then Level D - 1\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4", "CS §5.1"],
+ "title": "Every call gets fresh, default-initialized locals (scalars, fixed arrays, records), also in recursion"
+}

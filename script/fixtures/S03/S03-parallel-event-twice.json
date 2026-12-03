@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "event-observed-twice", "column": 5, "line": 6, "severity": "error"}]},
+ "expectedSha256": "10f9f833df0cef6004d26c09287f056bad00744bc1b6ca1aa06ebdc5753c756f",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-parallel-event-twice",
+ "input": {
+  "source": "Version 1.0\u000aDim WithEvents Owl As Character\u000a\u000aPublic Sub Main()\u000a    Set Owl = LoadCharacter(\"owl\")\u000a    Parallel Any\u000a    Branch\u000a        Wait For Owl.Click\u000a    Branch\u000a        Wait For Owl.Click\u000a    End Parallel\u000a    Parallel Any\u000a    Branch\u000a        Wait For Owl.Click\u000a    Branch\u000a        Wait For Owl.DoubleClick\u000a    End Parallel\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §9.4", "decision G.4"],
+ "title": "Two branches of one Parallel waiting for the same event kind: event-observed-twice at the Parallel keyword"
+}

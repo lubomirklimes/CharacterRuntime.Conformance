@@ -1,0 +1,16 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Txt", [["String", "3,5,x"]]]], "status": "completed"},
+ "expectedSha256": "dc065c5543696635f650c1515883f286544c41c6f073d10fd4643f4822164f89",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-entry-named-arguments",
+ "input": {
+  "arguments": {"A": ["Integer", 3], "C": ["String", "x"]},
+  "entry": "Run",
+  "source": "Version 1.0\u000aPublic Sub Run(ByVal A As Long, Optional ByVal B As Long = 5, Optional ByVal C As String = \"c\")\u000a    RaiseEvent Txt(A & \",\" & B & \",\" & C)\u000aEnd Sub\u000a\u000aPublic Sub Small(ByVal X As Integer, Y As Byte)\u000a    Y = Y + 1\u000a    RaiseEvent Txt(X & \",\" & Y)\u000aEnd Sub\u000a\u000aPrivate Sub Hidden()\u000aEnd Sub\u000a\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §3.2", "CS §10.1"],
+ "title": "Entry arguments given by name, in any order, with Optional parameters omitted"
+}

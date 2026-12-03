@@ -1,0 +1,44 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 5, "statement": 15},
+   {"handled": true, "number": 5, "statement": 18},
+   {"handled": true, "number": 5, "statement": 21},
+   {"handled": true, "number": 5, "statement": 24},
+   {"handled": true, "number": 5, "statement": 27}
+  ],
+  "raised": [
+   ["Txt", [["String", "a b"]]],
+   ["Txt", [["String", "a "]]],
+   ["Txt", [["String", "  a"]]],
+   ["Txt", [["String", "\u0009a"]]],
+   ["Txt", [["String", " a"]]],
+   ["Txt", [["String", "   "]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "aaa"]]],
+   ["Txt", [["String", "AA"]]],
+   ["Txt", [["String", "😀😀"]]],
+   ["Txt", [["String", "😀😀"]]],
+   ["Txt", [["String", ""]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "cf54432e29d6e0cde71318ef7101e85407fc2e712a5ec9a9557ef20fa36275dc",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-trim-space-string",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(Trim$(\"  a b  \"))\u000a    RaiseEvent Txt(LTrim$(\"  a \"))\u000a    RaiseEvent Txt(RTrim$(\"  a \"))\u000a    RaiseEvent Txt(Trim$(vbTab & \"a \"))\u000a    RaiseEvent Txt(Trim$(\" a\"))\u000a    RaiseEvent Txt(Space$(3))\u000a    RaiseEvent Txt(Space$(0))\u000a    RaiseEvent Txt(String$(3, \"ab\"))\u000a    RaiseEvent Txt(String$(2, 65))\u000a    RaiseEvent Txt(String$(2, \"😀\"))\u000a    RaiseEvent Txt(String$(2, &H1F600))\u000a    RaiseEvent Txt(String$(0, \"a\"))\u000a    RaiseEvent Lng(Len(String$(1, 0)))\u000a    Dim s As String\u000a    On Error Resume Next\u000a    s = Space$(-1): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    s = String$(1, \"\"): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    s = String$(1, &HD800): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s = String$(-1, 65): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    s = String$(1, &H110000): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "Trim$ removes spaces only; Space$ and String$"
+}

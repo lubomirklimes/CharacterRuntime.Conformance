@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-syntax"},
+ "expectedSha256": "f971d18007b12ebbb2dbc7795e89e78d0abed8a28e09a7eee884b8e9b6c8d40c",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-manifest-too-deep",
+ "input": {"archive": "pack-manifest-deep", "archiveSha256": "bbe39376edda38d55065ec3075e63f4522fcfdf660a166b5cdd1db417641b2b9"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.1", "CP §13"],
+ "title": "A manifest nested 40 levels deep (limit 16)"
+}

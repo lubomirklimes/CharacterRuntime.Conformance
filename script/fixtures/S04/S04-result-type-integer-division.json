@@ -1,0 +1,45 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 6, "statement": 21},
+   {"handled": true, "number": 6, "statement": 40},
+   {"handled": true, "number": 6, "statement": 48},
+   {"handled": true, "number": 11, "statement": 62}
+  ],
+  "raised": [
+   ["Byt", [["Byte", 28]]],
+   ["Byt", [["Byte", 4]]],
+   ["Intg", [["Integer", -200]]],
+   ["Intg", [["Integer", 0]]],
+   ["Lng", [["Long", 6]]],
+   ["Intg", [["Integer", 0]]],
+   ["Lng", [["Long", 32768]]],
+   ["Intg", [["Integer", -10922]]],
+   ["Intg", [["Integer", -2]]],
+   ["Lng", [["Long", 40000]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", -2147483648]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", -1]]],
+   ["Lng", [["Long", -2]]],
+   ["Lng", [["Long", 11]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "857e5e565ee39730566486a34e48e1dd7413a8d1dc73283b5c9eb14a04d86e4c",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-result-type-integer-division",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b1 As Byte\u000a    Dim b2 As Byte\u000a    Dim i1 As Integer\u000a    Dim i2 As Integer\u000a    Dim l1 As Long\u000a    Dim l2 As Long\u000a    Dim s1 As Single\u000a    Dim s2 As Single\u000a    Dim d1 As Double\u000a    Dim d2 As Double\u000a    On Error Resume Next\u000a    b1 = 200: b2 = 7\u000a    RaiseEvent Byt(b1 \\ b2)\u000a    RaiseEvent Byt(b1 Mod b2)\u000a    b1 = 200: i2 = -1\u000a    RaiseEvent Intg(b1 \\ i2)\u000a    RaiseEvent Intg(b1 Mod i2)\u000a    i1 = -32768: i2 = -1\u000a    l1 = i1 \\ i2: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    RaiseEvent Intg(i1 Mod i2)\u000a    l1 = -32768: i2 = -1\u000a    RaiseEvent Lng(l1 \\ i2)\u000a    i1 = -32768: b2 = 3\u000a    RaiseEvent Intg(i1 \\ b2)\u000a    RaiseEvent Intg(i1 Mod b2)\u000a    s1 = 40000: i2 = 1\u000a    RaiseEvent Lng(s1 \\ i2)\u000a    d1 = 100000.5: b2 = 7\u000a    RaiseEvent Lng(d1 Mod b2)\u000a    d1 = 2147483647.5: i2 = 1\u000a    l1 = d1 \\ i2: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    d1 = -2147483648.5: i2 = 1\u000a    RaiseEvent Lng(d1 \\ i2)\u000a    l1 = -2147483647 - 1: l2 = -1\u000a    l1 = l1 \\ l2: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    RaiseEvent Lng(l1 Mod l2)\u000a    s1 = 2.5: s2 = 1.5\u000a    RaiseEvent Lng(s1 \\ s2)\u000a    RaiseEvent Lng(s1 Mod s2)\u000a    d1 = -5.5: d2 = 4\u000a    RaiseEvent Lng(d1 \\ d2)\u000a    RaiseEvent Lng(d1 Mod d2)\u000a    d1 = 5.5: d2 = 0.4\u000a    l1 = d1 Mod d2: RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.3"],
+ "title": "\\ and Mod: Byte for two Bytes, Integer for Byte/Integer pairs, otherwise Long; operands are converted first"
+}

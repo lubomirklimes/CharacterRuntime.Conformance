@@ -1,0 +1,36 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 18}, {"handled": true, "number": 6, "statement": 21}, {"handled": true, "number": 6, "statement": 27}],
+  "raised": [
+   ["Intg", [["Integer", -255]]],
+   ["Intg", [["Integer", 0]]],
+   ["Intg", [["Integer", 32767]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 32768]]],
+   ["Lng", [["Long", 6]]],
+   ["Sngl", [["Single", "80000000"]]],
+   ["Dbl", [["Double", "8000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Txt", [["String", "-0.1"]]],
+   ["Sngl", [["Single", "bdcccccd"]]],
+   ["Dbl", [["Double", "41e0000000000000"]]],
+   ["Dbl", [["Double", "c010000000000000"]]],
+   ["Dbl", [["Double", "3fd0000000000000"]]],
+   ["Dbl", [["Double", "c010000000000000"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "51ec035c70b5618df9d92b04192eb8f44f72bc2e3c108a485dd7fca679f8589b",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-unary-minus",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b1 As Byte\u000a    Dim b2 As Byte\u000a    Dim i1 As Integer\u000a    Dim i2 As Integer\u000a    Dim l1 As Long\u000a    Dim l2 As Long\u000a    Dim s1 As Single\u000a    Dim s2 As Single\u000a    Dim d1 As Double\u000a    Dim d2 As Double\u000a    On Error Resume Next\u000a    b1 = 255\u000a    RaiseEvent Intg(-b1)\u000a    b1 = 0\u000a    RaiseEvent Intg(-b1)\u000a    i1 = -32767\u000a    RaiseEvent Intg(-i1)\u000a    i1 = -32768\u000a    i2 = -i1: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    l2 = -i1: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    l1 = -32768\u000a    RaiseEvent Lng(-l1)\u000a    l1 = -2147483647 - 1\u000a    l2 = -l1: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s1 = 0\u000a    RaiseEvent Sngl(-s1)\u000a    d1 = 0\u000a    RaiseEvent Dbl(-d1)\u000a    RaiseEvent Dbl(-(-d1))\u000a    s1 = CSng(0.1)\u000a    RaiseEvent Txt(CStr(-s1))\u000a    RaiseEvent Sngl(-s1)\u000a    d1 = -2147483648\u000a    RaiseEvent Dbl(-d1)\u000a    RaiseEvent Dbl(-2 ^ 2)\u000a    RaiseEvent Dbl(2 ^ -2)\u000a    RaiseEvent Dbl(-(2 ^ 2))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.3"],
+ "title": "Unary minus keeps the operand's type except Byte -> Integer; -0 for Single and Double; minimum values overflow"
+}

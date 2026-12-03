@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "read-only", "column": 5, "line": 5, "severity": "error"}, {"code": "read-only", "column": 5, "line": 6, "severity": "error"}]},
+ "expectedSha256": "0b39a7bb054f08f9a742f5253151472d52a02c63bd63833a5a88003f86b090df",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-read-only",
+ "input": {
+  "source": "Version 1.0\u000aConst N As Long = 1\u000a\u000aPublic Sub Main()\u000a    N = 2\u000a    Pi = 3\u000a    RaiseEvent Out(N)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.1", "CS §11.4"],
+ "title": "Constants and Pi cannot be assigned"
+}

@@ -1,0 +1,37 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 6, "statement": 4},
+   {"handled": true, "number": 6, "statement": 9},
+   {"handled": true, "number": 6, "statement": 14},
+   {"handled": true, "number": 6, "statement": 17}
+  ],
+  "raised": [
+   ["Lng", [["Long", 6]]],
+   ["Dbl", [["Double", "7fe1ccf385ebc8a0"]]],
+   ["Lng", [["Long", 6]]],
+   ["Sngl", [["Single", "7f61b1e6"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Dbl", [["Double", "00000000000316a2"]]],
+   ["Dbl", [["Double", "0000000000000001"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "8000000000000001"]]],
+   ["Sngl", [["Single", "00000000"]]],
+   ["Bool", [["Boolean", true]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "ddf2ab91479d1ac925200076e1d0b594c0dd85df78b8006c3442177e7c2bf222",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-float-overflow",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As Single\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    d = 1E+308\u000a    d = d * 10: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    RaiseEvent Dbl(d)\u000a    s = 3E+38\u000a    s = s * 2: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    RaiseEvent Sngl(s)\u000a    d = 1E+39\u000a    s = d: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s = -d: RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    d = 1E-308\u000a    RaiseEvent Dbl(d / 1E+10)\u000a    d = 5E-324\u000a    RaiseEvent Dbl(d)\u000a    RaiseEvent Dbl(d / 2)\u000a    RaiseEvent Dbl(d * -1)\u000a    s = d\u000a    RaiseEvent Sngl(s)\u000a    d = -1E-300\u000a    s = d\u000a    RaiseEvent Bool(CDbl(s) = 0)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.1", "CS §6.2", "CS §6.3"],
+ "title": "Infinite Single and Double results are error 6; underflow to a subnormal is not an error"
+}

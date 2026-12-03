@@ -1,0 +1,40 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "yes"]]],
+   ["Txt", [["String", "yes"]]],
+   ["Txt", [["String", "yes"]]],
+   ["Txt", [["String", "no"]]],
+   ["Txt", [["String", "yes"]]],
+   ["Txt", [["String", "yes"]]],
+   ["Txt", [["String", "no"]]],
+   ["Txt", [["String", "no"]]],
+   ["Txt", [["String", "yes"]]],
+   ["Txt", [["String", "no"]]],
+   ["Lng", [["Long", 8]]],
+   ["Dbl", [["Double", "400921fb54442d19"]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", -1]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", -1]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", -1]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", -1]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "063b808a6a65ceef49915bf156915de0bb96581b6434afa70aa8722701e60493",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-boundary-control-flow",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Double\u000a    Dim n As Long\u000a    If Sin(Pi) > 0 Then\u000a        RaiseEvent Txt(\"yes\")\u000a    Else\u000a        RaiseEvent Txt(\"no\")\u000a    End If\u000a    If Cos(Pi / 2) > 0 Then\u000a        RaiseEvent Txt(\"yes\")\u000a    Else\u000a        RaiseEvent Txt(\"no\")\u000a    End If\u000a    If Tan(Pi / 4) < 1 Then\u000a        RaiseEvent Txt(\"yes\")\u000a    Else\u000a        RaiseEvent Txt(\"no\")\u000a    End If\u000a    If Exp(Log(10)) = 10 Then\u000a        RaiseEvent Txt(\"yes\")\u000a    Else\u000a        RaiseEvent Txt(\"no\")\u000a    End If\u000a    If 10 ^ -1 = 0.1 Then\u000a        RaiseEvent Txt(\"yes\")\u000a    Else\u000a        RaiseEvent Txt(\"no\")\u000a    End If\u000a    If Atn(1) * 4 = Pi Then\u000a        RaiseEvent Txt(\"yes\")\u000a    Else\u000a        RaiseEvent Txt(\"no\")\u000a    End If\u000a    If Sin(Pi / 6) = 0.5 Then\u000a        RaiseEvent Txt(\"yes\")\u000a    Else\u000a        RaiseEvent Txt(\"no\")\u000a    End If\u000a    If Cos(Pi / 3) < 0.5 Then\u000a        RaiseEvent Txt(\"yes\")\u000a    Else\u000a        RaiseEvent Txt(\"no\")\u000a    End If\u000a    If Log(Exp(1)) = 1 Then\u000a        RaiseEvent Txt(\"yes\")\u000a    Else\u000a        RaiseEvent Txt(\"no\")\u000a    End If\u000a    If Sqr(0.5) * Sqr(2) = 1 Then\u000a        RaiseEvent Txt(\"yes\")\u000a    Else\u000a        RaiseEvent Txt(\"no\")\u000a    End If\u000a    x = 3.14159265358979\u000a    n = 0\u000a    Do While Sin(x) > 0\u000a        x = x + 2 ^ -51\u000a        n = n + 1\u000a    Loop\u000a    RaiseEvent Lng(n)\u000a    RaiseEvent Dbl(x)\u000a    For n = 1 To 8\u000a        Select Case Sin(n * Pi)\u000a        Case Is > 0\u000a            RaiseEvent Lng(1)\u000a        Case 0\u000a            RaiseEvent Lng(0)\u000a        Case Else\u000a            RaiseEvent Lng(-1)\u000a        End Select\u000a    Next\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.9", "CS §11.4"],
+ "title": "Conditions and loop counts that depend on the last bit of class-2 results (no tolerance)"
+}

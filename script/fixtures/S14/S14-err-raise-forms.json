@@ -1,0 +1,38 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 2, "statement": 2},
+   {"handled": true, "number": 1000, "statement": 4},
+   {"handled": true, "number": 1001, "statement": 6},
+   {"handled": true, "number": 1002, "statement": 8},
+   {"handled": true, "number": 11, "statement": 9},
+   {"handled": true, "number": 5, "statement": 11},
+   {"handled": true, "number": 5, "statement": 13},
+   {"handled": true, "number": 5, "statement": 15},
+   {"handled": true, "number": 65535, "statement": 17}
+  ],
+  "raised": [
+   ["Txt", [["String", "2|"]]],
+   ["Txt", [["String", "1000|only source"]]],
+   ["Txt", [["String", "1001||only description"]]],
+   ["Txt", [["String", "11|"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 65535]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "fa611daeb995e3ee21f9ab062175409a7c106b1fd002483aef68f5c053d61e64",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-err-raise-forms",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    Err.Raise 2.5 '@a\u000a    RaiseEvent Txt(Err.Number & \"|\" & Err.Source)\u000a    Err.Raise 1000, \"only source\" '@b\u000a    RaiseEvent Txt(Err.Number & \"|\" & Err.Source)\u000a    Err.Raise 1001, \"\", \"only description\" '@c\u000a    RaiseEvent Txt(Err.Number & \"|\" & Err.Source & \"|\" & Err.Description)\u000a    Err.Raise 1002, \"s\" '@d\u000a    d = 1 / d '@e\u000a    RaiseEvent Txt(Err.Number & \"|\" & Err.Source)\u000a    Err.Raise -1 '@f\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Raise 65536 '@g\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Raise 0.4 '@h\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Raise 65535.4 '@i\u000a    RaiseEvent Lng(Err.Number)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2", "CS §12.3", "decision E.3"],
+ "title": "Err.Raise converts the number with CLng; Source defaults to \"\" and Description is observed only when given; numbers outside 1 … 65,535 are error 5; built-in errors have Source \"\""
+}

@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [["Lng", [["Long", 2]]], ["Lng", [["Long", 20]]], ["Lng", [["Long", 20]]], ["Lng", [["Long", 5]]], ["Lng", [["Long", 6]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "f401ba0876e2c4361540b9b2f7d3926645d27776c7dccc16f4f1c2fafbbbc495",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-aliasing",
+ "input": {
+  "source": "Version 1.0\u000aDim G As Long\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    x = 1\u000a    Two x, x\u000a    RaiseEvent Lng(x)\u000a    G = 3\u000a    ViaModule G\u000a    RaiseEvent Lng(G)\u000aEnd Sub\u000a\u000aPrivate Sub Two(A As Long, B As Long)\u000a    A = A + 1\u000a    RaiseEvent Lng(B)\u000a    B = B * 10\u000a    RaiseEvent Lng(A)\u000aEnd Sub\u000a\u000aPrivate Sub ViaModule(A As Long)\u000a    A = 5\u000a    RaiseEvent Lng(G)\u000a    G = G + 1\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4"],
+ "title": "The same location passed twice ByRef, or a module variable passed ByRef, is seen through both names at once"
+}

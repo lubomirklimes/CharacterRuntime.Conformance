@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [["Lng", [["Long", 1]]], ["Lng", [["Long", 2]]], ["Lng", [["Long", 3]]], ["Txt", [["String", "1|2|3"]]], ["Txt", [["String", "2|4"]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "d63dde761cbf028f151534930cbcbcd3dfbe913683d0285093f3c56919dd9cd8",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-argument-order",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Three Side(1), Side(2), Side(3)\u000a    Conv 2.5, 3.5\u000aEnd Sub\u000a\u000aPrivate Function Side(ByVal N As Long) As Long\u000a    RaiseEvent Lng(N)\u000a    Side = N\u000aEnd Function\u000a\u000aPrivate Sub Three(ByVal A As Long, ByVal B As Long, ByVal C As Long)\u000a    RaiseEvent Txt(A & \"|\" & B & \"|\" & C)\u000aEnd Sub\u000a\u000aPrivate Sub Conv(ByVal A As Integer, ByVal B As Byte)\u000a    RaiseEvent Txt(A & \"|\" & B)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.8", "CS §7.4"],
+ "title": "Arguments are evaluated left to right, each completely, before the call; ByVal converts as assignment"
+}

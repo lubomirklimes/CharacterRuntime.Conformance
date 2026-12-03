@@ -1,0 +1,26 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "255|-32768|-2147483648"]]],
+   ["Txt", [["String", "0.6666667|0.666666666666667"]]],
+   ["Txt", [["String", "True|False"]]],
+   ["Txt", [["String", "123"]]],
+   ["Txt", [["String", "33"]]],
+   ["Txt", [["String", "15"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "48b192d3bbd23e5ef1e975ce56c7af33b24e694e7e6ccfad322435e7c67e40e3",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-concatenation-formatting",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b1 As Byte\u000a    Dim b2 As Byte\u000a    Dim i1 As Integer\u000a    Dim i2 As Integer\u000a    Dim l1 As Long\u000a    Dim l2 As Long\u000a    Dim s1 As Single\u000a    Dim s2 As Single\u000a    Dim d1 As Double\u000a    Dim d2 As Double\u000a    b1 = 255: i1 = -32768: l1 = -2147483647 - 1: s1 = CSng(2) / 3: d1 = 2 / 3\u000a    RaiseEvent Txt(b1 & \"|\" & i1 & \"|\" & l1)\u000a    RaiseEvent Txt(s1 & \"|\" & d1)\u000a    RaiseEvent Txt(True & \"|\" & False)\u000a    RaiseEvent Txt(1 & 2 & 3)\u000a    RaiseEvent Txt(1 + 2 & 3)\u000a    RaiseEvent Txt(1 & 2 + 3)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.6", "CS §11.3"],
+ "title": "& formats each numeric type with CStr: integer types, Single 7 digits, Double 15 digits, Booleans"
+}

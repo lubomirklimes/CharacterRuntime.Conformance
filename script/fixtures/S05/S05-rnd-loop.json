@@ -1,0 +1,33 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Intg", [["Integer", 80]]],
+   ["Intg", [["Integer", 42]]],
+   ["Intg", [["Integer", 88]]],
+   ["Intg", [["Integer", 5]]],
+   ["Intg", [["Integer", 35]]],
+   ["Intg", [["Integer", 86]]],
+   ["Intg", [["Integer", 90]]],
+   ["Intg", [["Integer", 14]]],
+   ["Intg", [["Integer", 24]]],
+   ["Intg", [["Integer", 12]]],
+   ["Intg", [["Integer", 49]]],
+   ["Intg", [["Integer", 98]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "a2e68947e1436c9407a6d574cffc0ae9a46be3cc147e6f00360490bdc3fa5680",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-rnd-loop",
+ "input": {
+  "seed": 77,
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim k As Integer\u000a    For k = 1 To 12\u000a        RaiseEvent Intg(Int(Rnd * 100))\u000a    Next\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.5", "RT §3"],
+ "title": "Twelve draws of Int(Rnd * 100) in a loop"
+}

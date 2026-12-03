@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-missing-characters",
+ "input": {"archive": "pack-missing-characters", "archiveSha256": "69755e3b44391886f66dc8e0a3df0ff2433a8f77d79f07252583f056c6bb47ce"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5", "CP §10.3"],
+ "title": "The characters list is missing"
+}

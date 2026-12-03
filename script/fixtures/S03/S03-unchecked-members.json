@@ -1,0 +1,16 @@
+{
+ "expected": {
+  "diagnostics": [{"code": "unchecked-member", "column": 12, "line": 6, "severity": "warning"}, {"code": "unchecked-member", "column": 27, "line": 7, "severity": "warning"}]
+ },
+ "expectedSha256": "80b99c80ae6c760c0ca54dddcec220b84742125012b1fad53ae1ad407f498a5c",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-unchecked-members",
+ "input": {
+  "source": "Version 1.0\u000aDim Editor As CodeEditor\u000a\u000aPublic Sub Main()\u000a    Set Editor = HostObject(\"editor\")\u000a    Editor.HighlightLine 5\u000a    RaiseEvent Out(Editor.LineCount())\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §10.2", "CS §16.3"],
+ "title": "Without interface descriptions host members are reported as unchecked, never as valid"
+}

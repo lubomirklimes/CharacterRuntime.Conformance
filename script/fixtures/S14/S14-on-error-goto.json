@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [{"handled": true, "number": 11, "statement": 2}], "raised": [["Lng", [["Long", 11]]]], "status": "completed"},
+ "expectedSha256": "96f1f5ef563bbb2cb787091e54dbec44c930e8a0a53aa4ec5c98c73bbfafabc6",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-on-error-goto",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    On Error GoTo Failed\u000a    d = 1 / d '@a\u000a    RaiseEvent Txt(\"not reached\")\u000a    Exit Sub\u000a    Failed:\u000a    RaiseEvent Lng(Err.Number)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "On Error GoTo jumps to the handler; the error is reported as handled"
+}

@@ -1,0 +1,38 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 18}, {"handled": true, "number": 13, "statement": 21}, {"handled": true, "number": 13, "statement": 24}],
+  "raised": [
+   ["Intg", [["Integer", -1]]],
+   ["Lng", [["Long", 0]]],
+   ["Dbl", [["Double", "bff0000000000000"]]],
+   ["Sngl", [["Single", "bf800000"]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", false]]],
+   ["Txt", [["String", "True"]]],
+   ["Txt", [["String", "xFalse"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 13]]],
+   ["Lng", [["Long", 13]]],
+   ["Bool", [["Boolean", true]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "981cae5945ad88921770321bbaea25a100ad468b675596fb6e74e99342b7b008",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-boolean-conversions",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b As Byte\u000a    Dim t As Boolean\u000a    t = True\u000a    RaiseEvent Intg(CInt(True))\u000a    RaiseEvent Lng(CLng(False))\u000a    RaiseEvent Dbl(CDbl(t))\u000a    RaiseEvent Sngl(CSng(t))\u000a    RaiseEvent Bool(CBool(5))\u000a    RaiseEvent Bool(CBool(0))\u000a    RaiseEvent Bool(CBool(0.1))\u000a    RaiseEvent Bool(CBool(\"true\"))\u000a    RaiseEvent Bool(CBool(\"FALSE\"))\u000a    RaiseEvent Bool(CBool(\" 2 \"))\u000a    RaiseEvent Bool(CBool(\"0\"))\u000a    RaiseEvent Bool(CBool(\"&H0\"))\u000a    RaiseEvent Txt(CStr(t))\u000a    RaiseEvent Txt(\"x\" & False)\u000a    On Error Resume Next\u000a    b = CByte(t): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    t = CBool(\"yes\"): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    t = CBool(\"\"): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    RaiseEvent Bool(t)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.2", "CS §11.2"],
+ "title": "Booleans convert to numbers and back only through the conversion functions"
+}

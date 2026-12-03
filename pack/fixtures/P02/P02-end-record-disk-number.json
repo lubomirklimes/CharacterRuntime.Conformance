@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "unsupported-archive-feature"},
+ "expectedSha256": "35c842f7c7944e5f8921bff81c6e70993027fe191aa0ad1f7cb08e61ad5baff8",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-end-record-disk-number",
+ "input": {
+  "archive": "pack-small",
+  "archiveSha256": "0f6dc727752ff086fdf157dbbd1ab803f137ab4f7c322d017840200150eb2f25",
+  "mutations": [{"offset": 1341, "op": "u16", "value": 1}]
+ },
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "Disk number 1 (multi-disk)"
+}

@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": []},
+ "expectedSha256": "9beeec8c318f0ed7c62895e0e6b3048b5e4e23facd3a1783ab7dfa32ef0d2d8e",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-valid-script",
+ "input": {
+  "source": "Version 1.0\u000aConst Limit As Integer = 3\u000aDim Total As Long\u000a\u000aPrivate Type Point\u000a    X As Double\u000a    Y As Double\u000aEnd Type\u000a\u000aPublic Sub Main()\u000a    Dim i As Integer\u000a    Dim p As Point\u000a    Dim a() As Long\u000a    ReDim a(1 To Limit)\u000a    For i = 1 To Limit\u000a        a(i) = Square(i)\u000a    Next\u000a    Accumulate a\u000a    p.X = Total\u000a    Select Case Total\u000a    Case Is > 10\u000a        RaiseEvent Say(\"large\")\u000a    Case 1 To 10\u000a        RaiseEvent Say(\"small\")\u000a    Case Else\u000a        RaiseEvent Say(\"none\")\u000a    End Select\u000a    RaiseEvent Out(CLng(p.X))\u000aEnd Sub\u000a\u000aPrivate Function Square(ByVal N As Integer) As Long\u000a    Square = CLng(N) * N\u000aEnd Function\u000a\u000aPrivate Sub Accumulate(Values() As Long)\u000a    Dim k As Long\u000a    For k = LBound(Values) To UBound(Values)\u000a        Total = Total + Values(k)\u000a    Next\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5", "CS §7", "CS §16.3"],
+ "title": "A script using declarations, procedures, arrays, records and control flow validates without diagnostics"
+}

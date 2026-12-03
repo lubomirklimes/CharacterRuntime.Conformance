@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-duration-on-wav",
+ "input": {"archive": "pack-duration-on-wav", "archiveSha256": "e7d07e4330e91815db79fc4cedb3756b4d843e7a0bf3b63e6fc74f11e516b10a"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.5"],
+ "title": "durationMs on an audio/wav resource"
+}

@@ -1,0 +1,29 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "script-variant-mismatch", "path": "scripts/cs/variant.charscript", "severity": "warning"},
+   {"code": "script-entries", "path": "scripts/entries.charscript", "severity": "error"},
+   {"code": "script-invalid", "path": "scripts/parse.charscript", "scriptCode": "unexpected-token", "severity": "error"},
+   {"code": "script-reference", "path": "scripts/reference.charscript", "severity": "error"},
+   {"code": "script-requirements", "path": "scripts/requirements.charscript", "severity": "error"},
+   {"code": "script-reference", "path": "scripts/resource.charscript", "severity": "error"},
+   {"code": "script-invalid", "path": "scripts/static.charscript", "scriptCode": "type-mismatch", "severity": "error"},
+   {"code": "script-invalid", "path": "scripts/version.charscript", "scriptCode": "unsupported-version", "severity": "error"}
+  ],
+  "result": "invalid"
+ },
+ "expectedSha256": "0ab68bf436cfff4c659b9985dd4b0c125613be5b78bac6e54a9ae32670ce5a67",
+ "format": "characterpack-conformance/1",
+ "group": "P05",
+ "id": "P05-checks-deep",
+ "input": {
+  "archive": "pack-checks",
+  "archiveSha256": "f669e64b305c76dc48b88fb84a9adafc53cdf4e1d479c2e38b66ff36b710a3c1",
+  "level": "deep",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §5.4", "CP §6.3", "CP §12.1", "CP §12.2"],
+ "title": "deep level adds script-reference (character, resource), script-invalid (static), script-requirements and script-variant-mismatch"
+}

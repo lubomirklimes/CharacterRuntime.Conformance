@@ -1,0 +1,12 @@
+{
+ "expected": {"diagnostics": [], "result": "valid"},
+ "expectedSha256": "30e308b718a5605e646419a2513b9e9856479fe51d237b3e681e2ddc9a1e9ffd",
+ "format": "characterpack-conformance/1",
+ "group": "P06",
+ "id": "P06-acs15-deep",
+ "input": {"archive": "pack-acs15", "archiveSha256": "283b661a51ceed1e239c02045faca955331bd05459fdf8c3e1df7eb74805cefc", "level": "deep", "scriptChecker": "none"},
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §7", "CP §12.1"],
+ "title": "deep validation decodes an ACS 1.5 character completely"
+}

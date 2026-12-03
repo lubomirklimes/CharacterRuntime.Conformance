@@ -1,0 +1,36 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Sngl", [["Single", "3dcccccd"]]],
+   ["Dbl", [["Double", "3fb99999a0000000"]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Sngl", [["Single", "4b800000"]]],
+   ["Sngl", [["Single", "4b800002"]]],
+   ["Sngl", [["Single", "4b800001"]]],
+   ["Sngl", [["Single", "4f000000"]]],
+   ["Sngl", [["Single", "3f800000"]]],
+   ["Sngl", [["Single", "3f800000"]]],
+   ["Sngl", [["Single", "3f800000"]]],
+   ["Sngl", [["Single", "00000000"]]],
+   ["Sngl", [["Single", "00000001"]]],
+   ["Sngl", [["Single", "7f7fffff"]]],
+   ["Dbl", [["Double", "3fd5555560000000"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "87e9d6ffe588070e24281b3a87e7e05bc47cf7b164e8ec5aeb8c55733eacd531",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-single-rounding",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As Single\u000a    s = 0.1\u000a    RaiseEvent Sngl(s)\u000a    RaiseEvent Dbl(CDbl(s))\u000a    RaiseEvent Bool(CSng(0.1) = 0.1)\u000a    RaiseEvent Bool(CSng(0.5) = 0.5)\u000a    RaiseEvent Bool(s = CSng(0.1))\u000a    RaiseEvent Sngl(CSng(16777217))\u000a    RaiseEvent Sngl(CSng(16777219))\u000a    RaiseEvent Sngl(CSng(16777218))\u000a    RaiseEvent Sngl(CSng(2147483647))\u000a    RaiseEvent Sngl(CSng(1.000000059604644775390625))\u000a    RaiseEvent Sngl(CSng(\"1.000000059604644775390625000000001\"))\u000a    RaiseEvent Sngl(CSng(1.000000059604644775390625000000001))\u000a    RaiseEvent Sngl(CSng(1E-46))\u000a    RaiseEvent Sngl(CSng(1E-45))\u000a    RaiseEvent Sngl(CSng(3.4028235E+38))\u000a    RaiseEvent Dbl(CDbl(CSng(1) / 3))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.2", "CS §11.2", "CS §6.5"],
+ "title": "Conversion to Single rounds to nearest, ties to even; CSng of a string rounds twice"
+}

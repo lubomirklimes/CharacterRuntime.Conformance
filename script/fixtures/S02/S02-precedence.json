@@ -1,0 +1,339 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "access": "Public",
+     "body": [
+      {
+       "column": 5,
+       "id": 0,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 4,
+       "target": {"column": 5, "kind": "NameExpression", "line": 4, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "UnaryExpression",
+        "line": 4,
+        "operand": {
+         "column": 10,
+         "kind": "BinaryExpression",
+         "left": {"column": 10, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 2},
+         "line": 4,
+         "operator": "^",
+         "right": {"column": 14, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 2}
+        },
+        "operator": "-"
+       }
+      },
+      {
+       "column": 5,
+       "id": 1,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 5,
+       "target": {"column": 5, "kind": "NameExpression", "line": 5, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {"column": 9, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 2},
+        "line": 5,
+        "operator": "^",
+        "right": {"column": 13, "kind": "UnaryExpression", "line": 5, "operand": {"column": 14, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 1}, "operator": "-"}
+       }
+      },
+      {
+       "column": 5,
+       "id": 2,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 6,
+       "target": {"column": 5, "kind": "NameExpression", "line": 6, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {
+         "column": 9,
+         "kind": "BinaryExpression",
+         "left": {"column": 9, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 2},
+         "line": 6,
+         "operator": "^",
+         "right": {"column": 13, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 3}
+        },
+        "line": 6,
+        "operator": "^",
+        "right": {"column": 17, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 2}
+       }
+      },
+      {
+       "column": 5,
+       "id": 3,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 7,
+       "target": {"column": 5, "kind": "NameExpression", "line": 7, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {
+         "column": 9,
+         "kind": "BinaryExpression",
+         "left": {"column": 9, "kind": "NameExpression", "line": 7, "name": "a"},
+         "line": 7,
+         "operator": "+",
+         "right": {
+          "column": 13,
+          "kind": "BinaryExpression",
+          "left": {"column": 13, "kind": "NameExpression", "line": 7, "name": "b"},
+          "line": 7,
+          "operator": "*",
+          "right": {"column": 17, "kind": "NameExpression", "line": 7, "name": "c"}
+         }
+        },
+        "line": 7,
+        "operator": "-",
+        "right": {
+         "column": 21,
+         "kind": "BinaryExpression",
+         "left": {"column": 21, "kind": "NameExpression", "line": 7, "name": "d"},
+         "line": 7,
+         "operator": "/",
+         "right": {"column": 25, "kind": "NameExpression", "line": 7, "name": "e"}
+        }
+       }
+      },
+      {
+       "column": 5,
+       "id": 4,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 8,
+       "target": {"column": 5, "kind": "NameExpression", "line": 8, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {
+         "column": 9,
+         "kind": "BinaryExpression",
+         "left": {"column": 9, "kind": "NameExpression", "line": 8, "name": "a"},
+         "line": 8,
+         "operator": "\\",
+         "right": {
+          "column": 13,
+          "kind": "BinaryExpression",
+          "left": {"column": 13, "kind": "NameExpression", "line": 8, "name": "b"},
+          "line": 8,
+          "operator": "*",
+          "right": {"column": 17, "kind": "NameExpression", "line": 8, "name": "c"}
+         }
+        },
+        "line": 8,
+        "operator": "Mod",
+        "right": {"column": 23, "kind": "NameExpression", "line": 8, "name": "d"}
+       }
+      },
+      {
+       "column": 5,
+       "id": 5,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 9,
+       "target": {"column": 5, "kind": "NameExpression", "line": 9, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {"column": 9, "kind": "NameExpression", "line": 9, "name": "a"},
+        "line": 9,
+        "operator": "&",
+        "right": {
+         "column": 13,
+         "kind": "BinaryExpression",
+         "left": {"column": 13, "kind": "NameExpression", "line": 9, "name": "b"},
+         "line": 9,
+         "operator": "+",
+         "right": {"column": 17, "kind": "NameExpression", "line": 9, "name": "c"}
+        }
+       }
+      },
+      {
+       "column": 5,
+       "id": 6,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 10,
+       "target": {"column": 5, "kind": "NameExpression", "line": 10, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {
+         "column": 9,
+         "kind": "BinaryExpression",
+         "left": {
+          "column": 9,
+          "kind": "BinaryExpression",
+          "left": {
+           "column": 9,
+           "kind": "BinaryExpression",
+           "left": {
+            "column": 9,
+            "kind": "BinaryExpression",
+            "left": {
+             "column": 9,
+             "kind": "UnaryExpression",
+             "line": 10,
+             "operand": {
+              "column": 13,
+              "kind": "BinaryExpression",
+              "left": {"column": 13, "kind": "NameExpression", "line": 10, "name": "a"},
+              "line": 10,
+              "operator": "=",
+              "right": {"column": 17, "kind": "NameExpression", "line": 10, "name": "b"}
+             },
+             "operator": "Not"
+            },
+            "line": 10,
+            "operator": "And",
+            "right": {"column": 23, "kind": "NameExpression", "line": 10, "name": "c"}
+           },
+           "line": 10,
+           "operator": "Or",
+           "right": {"column": 28, "kind": "NameExpression", "line": 10, "name": "d"}
+          },
+          "line": 10,
+          "operator": "Xor",
+          "right": {"column": 34, "kind": "NameExpression", "line": 10, "name": "e"}
+         },
+         "line": 10,
+         "operator": "Eqv",
+         "right": {"column": 40, "kind": "NameExpression", "line": 10, "name": "f"}
+        },
+        "line": 10,
+        "operator": "Imp",
+        "right": {"column": 46, "kind": "NameExpression", "line": 10, "name": "g"}
+       }
+      },
+      {
+       "column": 5,
+       "id": 7,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 11,
+       "target": {"column": 5, "kind": "NameExpression", "line": 11, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {
+         "column": 9,
+         "kind": "BinaryExpression",
+         "left": {"column": 9, "kind": "NameExpression", "line": 11, "name": "a"},
+         "line": 11,
+         "operator": "<",
+         "right": {"column": 13, "kind": "NameExpression", "line": 11, "name": "b"}
+        },
+        "line": 11,
+        "operator": "=",
+        "right": {"column": 17, "kind": "NameExpression", "line": 11, "name": "c"}
+       }
+      },
+      {
+       "column": 5,
+       "id": 8,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 12,
+       "target": {"column": 5, "kind": "NameExpression", "line": 12, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {"column": 9, "kind": "NameExpression", "line": 12, "name": "a"},
+        "line": 12,
+        "operator": "*",
+        "right": {"column": 13, "kind": "UnaryExpression", "line": 12, "operand": {"column": 14, "kind": "NameExpression", "line": 12, "name": "b"}, "operator": "-"}
+       }
+      },
+      {
+       "column": 5,
+       "id": 9,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 13,
+       "target": {"column": 5, "kind": "NameExpression", "line": 13, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {
+         "column": 9,
+         "expression": {
+          "column": 10,
+          "kind": "BinaryExpression",
+          "left": {"column": 10, "kind": "NameExpression", "line": 13, "name": "a"},
+          "line": 13,
+          "operator": "+",
+          "right": {"column": 14, "kind": "NameExpression", "line": 13, "name": "b"}
+         },
+         "kind": "ParenthesizedExpression",
+         "line": 13
+        },
+        "line": 13,
+        "operator": "*",
+        "right": {"column": 19, "kind": "NameExpression", "line": 13, "name": "c"}
+       }
+      },
+      {
+       "column": 5,
+       "id": 10,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 14,
+       "target": {"column": 5, "kind": "NameExpression", "line": 14, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "BinaryExpression",
+        "left": {"column": 9, "kind": "NameExpression", "line": 14, "name": "c"},
+        "line": 14,
+        "operator": "Is",
+        "right": {"column": 14, "kind": "LiteralExpression", "line": 14, "type": "Nothing", "value": null}
+       }
+      },
+      {
+       "column": 5,
+       "id": 11,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 15,
+       "target": {"column": 5, "kind": "NameExpression", "line": 15, "name": "r"},
+       "value": {
+        "column": 9,
+        "kind": "UnaryExpression",
+        "line": 15,
+        "operand": {"column": 11, "kind": "UnaryExpression", "line": 15, "operand": {"column": 13, "kind": "NameExpression", "line": 15, "name": "a"}, "operator": "-"},
+        "operator": "-"
+       }
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 3,
+     "name": "Main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "f79dd3d4f047e4b9f30a7d7ad93c365d3b51fe43ab55851a06a56a990e7dcc25",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-precedence",
+ "input": {
+  "source": "Version 1.0\u000a\u000aPublic Sub Main()\u000a    r = -2 ^ 2\u000a    r = 2 ^ -1\u000a    r = 2 ^ 3 ^ 2\u000a    r = a + b * c - d / e\u000a    r = a \\ b * c Mod d\u000a    r = a & b + c\u000a    r = Not a = b And c Or d Xor e Eqv f Imp g\u000a    r = a < b = c\u000a    r = a * -b\u000a    r = (a + b) * c\u000a    r = c Is Nothing\u000a    r = - - a\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.4", "CS §15.5", "CS §6.7"],
+ "title": "Operator precedence and associativity as nesting: unary minus and ^ (CS §15.5 rule 11), * / above \\ above Mod above + -, & below + -, Not over a comparison, the logical chain, left-associative comparisons, Is Nothing, parentheses"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "path-collision"},
+ "expectedSha256": "c87324c523d3973166a5bc388cd902fdbe80ca25daaa8e3a2198fcc0088a6699",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-path-collision-manifest-folder",
+ "input": {"archive": "pack-collision-manifest", "archiveSha256": "ebefcf51bf65d87db7191d9483c32cb9f3287741f19035685ed4b794a13a7b48"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A file characterpack.json/x makes the manifest name a folder"
+}

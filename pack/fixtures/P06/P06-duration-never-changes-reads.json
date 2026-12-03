@@ -1,0 +1,16 @@
+{
+ "expected": {"reads": [{"id": "d-ratio-over", "language": null, "sha256": "ffa2dca1aab199d917138c8b1faa8206969b1beba5e470a33566c7c495fc42d4", "type": "audio/mpeg"}]},
+ "expectedSha256": "51193fff0f54d39303f470de21917e1ab5729fcf3bb68d366f9bb05fd0e897e7",
+ "format": "characterpack-conformance/1",
+ "group": "P06",
+ "id": "P06-duration-never-changes-reads",
+ "input": {
+  "archive": "pack-durations",
+  "archiveSha256": "411a86d822699948dd67222115998135b81e5c101e3b0d36035a5afd64573080",
+  "reads": [{"id": "d-ratio-over", "kind": "resource"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §8", "CP §8.1"],
+ "title": "A resource with a duration warning reads normally (the declared duration stays the duration)"
+}

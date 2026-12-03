@@ -1,0 +1,36 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 10, "statement": 16},
+   {"handled": true, "number": 10, "statement": 19},
+   {"handled": true, "number": 10, "statement": 22},
+   {"handled": true, "number": 10, "statement": 25},
+   {"handled": true, "number": 9, "statement": 10}
+  ],
+  "raised": [
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 9]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "58d6d883a7688014f8e3d94cc086b47407a37ff2e3eecedc2d71eb58d2a21103",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-locks",
+ "input": {
+  "source": "Version 1.0\u000aDim A() As Long\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    ReDim A(1 To 3)\u000a    A(2) = 5\u000a    Hold A(2)\u000a    RaiseEvent Lng(A(2))\u000a    ReDim Preserve A(1 To 4)\u000a    RaiseEvent Lng(UBound(A))\u000a    RaiseEvent Lng(A(2))\u000a    Erase A\u000a    On Error Resume Next\u000a    x = UBound(A): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000aEnd Sub\u000a\u000aPrivate Sub Hold(E As Long)\u000a    Dim B() As Long\u000a    ReDim B(1)\u000a    On Error Resume Next\u000a    ReDim A(1 To 9) '@l1\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    ReDim Preserve A(1 To 9) '@l2\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    Erase A '@l3\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    A = B '@l4\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    RaiseEvent Lng(UBound(A))\u000a    RaiseEvent Lng(A(2))\u000a    E = E + 1\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2", "CS §7.4"],
+ "title": "An array is locked while an element reference is alive: ReDim, ReDim Preserve, Erase and array assignment are error 10 and change nothing; the lock ends with the call"
+}

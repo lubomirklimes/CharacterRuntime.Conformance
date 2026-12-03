@@ -1,0 +1,44 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 6, "statement": 25},
+   {"handled": true, "number": 10, "statement": 28},
+   {"handled": true, "number": 10, "statement": 31},
+   {"handled": true, "number": 10, "statement": 34},
+   {"handled": true, "number": 10, "statement": 37},
+   {"handled": true, "number": 9, "statement": 5},
+   {"handled": true, "number": 9, "statement": 8},
+   {"handled": true, "number": 7, "statement": 11},
+   {"handled": true, "number": 9, "statement": 14},
+   {"handled": true, "number": 9, "statement": 17},
+   {"handled": true, "number": 7, "statement": 20}
+  ],
+  "raised": [
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 3]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "549a169f526f847d4b5c995481582cda1dfcacf2c5c012d357ff841eef9c407d",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-check-order",
+ "input": {
+  "source": "Version 1.0\u000aDim A() As Long\u000aPublic Sub Main()\u000a    Dim big As Double\u000a    big = 3E+9\u000a    ReDim A(3)\u000a    Locked A(0), big\u000a    On Error Resume Next\u000a    ReDim A(3 To 2): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    ReDim Preserve A(1 To 2000000): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    ReDim A(2000000): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    ReDim A(1 To 0, 1 To 3000000): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    ReDim Preserve A(3, 2000000): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    ReDim Preserve A(2000000): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    RaiseEvent Lng(UBound(A))\u000aEnd Sub\u000a\u000aPrivate Sub Locked(N As Long, ByVal Big As Double)\u000a    On Error Resume Next\u000a    ReDim A(Big) '@b\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    ReDim A(3 To 2) '@l1\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    ReDim A(2000000) '@l2\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    ReDim Preserve A(1 To 5) '@l3\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    Erase A '@l4\u000a    RaiseEvent Lng(Err.Number): Err.Clear\u000a    N = 1\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "ReDim checks in order: bound conversion (6), lock (10), rank and bounds (9), Preserve rules (9), element limit (7)"
+}

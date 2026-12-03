@@ -1,0 +1,17 @@
+{
+ "expected": {"diagnostics": [], "result": "valid"},
+ "expectedSha256": "30e308b718a5605e646419a2513b9e9856479fe51d237b3e681e2ddc9a1e9ffd",
+ "format": "characterpack-conformance/1",
+ "group": "P05",
+ "id": "P05-host-requirements-content-level",
+ "input": {
+  "archive": "pack-host-extra-character",
+  "archiveSha256": "f3c3574114ed9a050cf69a6c051320bd7d6dfe23114022f65c01d9ff96614046",
+  "level": "content",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §5.4", "CP §12.1"],
+ "title": "Host requirements are checked at the deep level only"
+}

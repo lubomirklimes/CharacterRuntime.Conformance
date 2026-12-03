@@ -1,0 +1,48 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 27}],
+  "raised": [
+   ["Intg", [["Integer", -11]]],
+   ["Byt", [["Byte", 245]]],
+   ["Lng", [["Long", -1]]],
+   ["Byt", [["Byte", 8]]],
+   ["Intg", [["Integer", 14]]],
+   ["Intg", [["Integer", 6]]],
+   ["Intg", [["Integer", -7]]],
+   ["Intg", [["Integer", -5]]],
+   ["Lng", [["Long", 255]]],
+   ["Lng", [["Long", 127]]],
+   ["Lng", [["Long", -2147483647]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 2]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 2]]],
+   ["Bool", [["Boolean", true]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 4]]],
+   ["Bool", [["Boolean", false]]],
+   ["Lng", [["Long", 6]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "1aa5ad1d4c803e72435d779f3e51059883a0385a4c4348ecc2671c7c3dd53b2c",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-logic-bitwise",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim l As Long\u000a    Dim d As Double\u000a    RaiseEvent Intg(Not 10)\u000a    RaiseEvent Byt(Not CByte(10))\u000a    RaiseEvent Lng(Not CLng(0))\u000a    RaiseEvent Byt(CByte(12) And CByte(10))\u000a    RaiseEvent Intg(CByte(12) Or 10)\u000a    RaiseEvent Intg(12 Xor 10)\u000a    RaiseEvent Intg(12 Eqv 10)\u000a    RaiseEvent Intg(12 Imp 10)\u000a    RaiseEvent Lng(&HFFFF And 255)\u000a    RaiseEvent Lng(&HFFFFFFFF And &H7F)\u000a    RaiseEvent Lng(&H80000000 Or 1)\u000a    RaiseEvent Lng(2.5 And 7)\u000a    RaiseEvent Lng(3.5 Or 0)\u000a    RaiseEvent Lng(CSng(1.5) Xor 0)\u000a    RaiseEvent Bool(True And False)\u000a    RaiseEvent Bool(True Xor True)\u000a    RaiseEvent Bool(Not True)\u000a    RaiseEvent Bool(True Imp False)\u000a    RaiseEvent Bool(False Imp False)\u000a    RaiseEvent Bool(True Eqv False)\u000a    RaiseEvent Bool(Not 1 = 2)\u000a    RaiseEvent Bool(Side(1) Or Side(2))\u000a    RaiseEvent Bool(Side(3) And Side(4) And False)\u000a    On Error Resume Next\u000a    d = 3E+9\u000a    l = d And 1: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000aEnd Sub\u000a\u000aPrivate Function Side(ByVal N As Long) As Boolean\u000a    RaiseEvent Lng(N)\u000a    Side = True\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.5", "CS §6.8"],
+ "title": "Not, And, Or, Xor, Eqv and Imp on Booleans and bitwise on integer types; no short-circuit"
+}

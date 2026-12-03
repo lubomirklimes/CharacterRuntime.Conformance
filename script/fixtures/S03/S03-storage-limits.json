@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "limit-exceeded", "column": 12, "line": 10, "severity": "error"}]},
+ "expectedSha256": "f639c0cb47cc1fe4eead0bc9d96976d08a408fe8383da080210bfef8b7dd6aec",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-storage-limits",
+ "input": {
+  "source": "Version 1.0\u000aDim A(1 To 600000) As Byte\u000a\u000aPublic Sub Main()\u000a    A(1) = 1\u000a    RaiseEvent Out(Keep())\u000aEnd Sub\u000a\u000aPrivate Function Keep() As Long\u000a    Static B(1 To 400001) As Byte\u000a    B(1) = B(1) + 1\u000a    Keep = A(1) + B(1)\u000aEnd Function\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §17.1"],
+ "title": "Module variables plus every Static local over 1,000,000 cells is a static limit-exceeded"
+}

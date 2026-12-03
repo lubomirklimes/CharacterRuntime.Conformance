@@ -1,0 +1,28 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 4]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "21adbe3dce63bbb5d6a75ba92ddbee1e1d4a934c0bf4486ece6cb5565a8467e0",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-byref-default",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    x = 1\u000a    Inc x\u000a    RaiseEvent Lng(x)\u000a    Inc (x)\u000a    RaiseEvent Lng(x)\u000a    Call Inc(x)\u000a    RaiseEvent Lng(x)\u000a    Call Inc((x))\u000a    RaiseEvent Lng(x)\u000a    Inc x + 0\u000a    RaiseEvent Lng(x)\u000a    Inc 5\u000a    Inc Twice(x)\u000a    RaiseEvent Lng(x)\u000a    Bump x\u000a    RaiseEvent Lng(x)\u000a    Pass x\u000a    RaiseEvent Lng(x)\u000aEnd Sub\u000a\u000aPrivate Sub Inc(N As Long)\u000a    N = N + 1\u000aEnd Sub\u000a\u000aPrivate Sub Bump(ByVal N As Long)\u000a    N = N + 100\u000aEnd Sub\u000a\u000aPrivate Sub Pass(N As Long)\u000a    Inc N\u000aEnd Sub\u000a\u000aPrivate Function Twice(ByVal N As Long) As Long\u000a    Twice = 2 * N\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4"],
+ "title": "A parameter without ByVal is ByRef; parenthesized arguments, expressions and constants pass temporaries"
+}

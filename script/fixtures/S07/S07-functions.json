@@ -1,0 +1,28 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", -5]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 1]]],
+   ["Txt", [["String", ""]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "44ea329ab87118466d0749f5c98515491372df8ab9fae136005b72d828a3d792",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-functions",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Lng(Nothing0())\u000a    RaiseEvent Lng(Early(1))\u000a    RaiseEvent Lng(Early(-1))\u000a    Counter\u000a    Call Counter\u000a    RaiseEvent Lng(Counter())\u000a    RaiseEvent Lng(Counter)\u000a    RaiseEvent Lng(Fresh())\u000a    RaiseEvent Lng(Fresh())\u000a    RaiseEvent Txt(Label())\u000aEnd Sub\u000a\u000aPrivate Function Nothing0() As Long\u000aEnd Function\u000a\u000aPrivate Function Early(ByVal N As Long) As Long\u000a    Early = -5\u000a    If N < 0 Then Exit Function\u000a    Early = N\u000aEnd Function\u000a\u000aPrivate Function Counter() As Long\u000a    Static C As Long\u000a    C = C + 1\u000a    Counter = C\u000aEnd Function\u000a\u000aPrivate Function Fresh() As Long\u000a    Dim C As Long\u000a    C = C + 1\u000a    Fresh = C\u000aEnd Function\u000a\u000aPrivate Function Label() As String\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4", "CS §5.1"],
+ "title": "Function results start at the default, Exit Function, a function called as a statement, Static locals"
+}

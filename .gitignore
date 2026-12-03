@@ -6,3 +6,4 @@ node_modules/
 .vs/
 .vscode/
 .idea/
+.DS_Store

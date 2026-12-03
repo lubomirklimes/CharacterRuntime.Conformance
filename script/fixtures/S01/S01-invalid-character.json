@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "invalid-character", "column": 22, "line": 4}]},
+ "expectedSha256": "ccb351b254ea6db13689602b728fe22ff88d7c355dcd700f38209bec60a5f4e6",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-invalid-character",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Say(\"× é 😀\") ' × é 😀\u000a    RaiseEvent Out(2 × 3)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §4.1", "CS §4.2", "CS §16.3"],
+ "title": "Outside strings and comments only ASCII is allowed; non-ASCII in strings and comments is fine"
+}

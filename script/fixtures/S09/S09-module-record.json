@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Txt", [["String", "xx2"]]]], "status": "completed"},
+ "expectedSha256": "a64c396d30ee02f9ad8d5fea0055693ed72c2ea131d95f6b767160784f61d3e3",
+ "format": "characterscript-conformance/1",
+ "group": "S09",
+ "id": "S09-module-record",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000a    Y As Double\u000aEnd Type\u000a\u000aPrivate Type Waypoint\u000a    Place As Point\u000a    Pause As Long\u000a    Note As String\u000a    Done As Boolean\u000aEnd Type\u000a\u000aType Shape\u000a    Corners(1 To 4) As Point\u000a    Name As String\u000aEnd Type\u000aDim State As Waypoint\u000aPublic Sub Main()\u000a    Step1\u000a    Step1\u000a    RaiseEvent Txt(State.Note & State.Pause)\u000aEnd Sub\u000a\u000aPrivate Sub Step1()\u000a    State.Pause = State.Pause + 1\u000a    State.Note = State.Note & \"x\"\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.3"],
+ "title": "A module-level record keeps its value between procedure calls and is shared by every procedure"
+}

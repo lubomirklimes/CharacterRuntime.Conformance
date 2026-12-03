@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-version"},
+ "expectedSha256": "684e2f8a5d7d01585d8a583f72fa4a46ea917aaed328d3cf1f0be08d5b0b74d6",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-unsupported-major-version",
+ "input": {"archive": "pack-version-2", "archiveSha256": "8d9cef1b8861b3ddb9acda7ab25b30618093c2944bdfeede0aca294e1cfca98a"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §14"],
+ "title": "characterpack 2.0"
+}

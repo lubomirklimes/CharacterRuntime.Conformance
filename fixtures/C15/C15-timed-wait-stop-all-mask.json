@@ -1,0 +1,50 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "stopAll", "result": 1, "step": 3}],
+  "end": 300000,
+  "events": [
+   {"agent": "a", "kind": "wait", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "wait", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "play", "reason": "stopped", "request": 2, "t": 100000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "wait", "request": 1, "t": 300000, "type": "request-completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [
+   {"agent": "a", "code": null, "ended": 300000, "id": 1, "kind": "wait", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 100000, "id": 2, "kind": "play", "reason": "stopped", "started": null, "status": "cancelled"}
+  ]
+ },
+ "expectedSha256": "00315e5d52184e9721c7cf9bc044e8a038be7be0cb2c123e53e141b8651d9022",
+ "format": "characterruntime-conformance/1",
+ "group": "C15",
+ "id": "C15-timed-wait-stop-all-mask",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [
+   {"ms": 300, "op": "timedWait"},
+   {"animation": "Wave", "op": "play"},
+   {"ms": 100, "op": "advance"},
+   {"kinds": ["play"], "op": "stopAll"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §4.6", "RT §4.2"],
+ "title": "StopAll limited to Play leaves a timed wait running"
+}

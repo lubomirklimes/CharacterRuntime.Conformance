@@ -1,0 +1,12 @@
+{
+ "expected": {"diagnostics": [{"code": "not-supported", "column": 1, "line": 2}]},
+ "expectedSha256": "63c3f99c91c63f4d7928abf39d92cc27e5a0cb436d2083adfa1acd2499b74f43",
+ "format": "characterscript-conformance/1",
+ "group": "S09",
+ "id": "S09-public-type",
+ "input": {"source": "Version 1.0\u000aPublic Type Point\u000a    X As Double\u000aEnd Type\u000a\u000aPublic Sub Main()\u000aEnd Sub\u000a"},
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §5.3", "decision D-13"],
+ "title": "Public Type is not-supported: records do not cross the host boundary"
+}

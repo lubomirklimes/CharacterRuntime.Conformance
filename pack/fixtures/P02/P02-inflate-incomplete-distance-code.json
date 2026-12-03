@@ -1,0 +1,21 @@
+{
+ "expected": {
+  "reads": [
+   {"error": "decompression"},
+   {"id": "fine", "language": null, "sha256": "adaa2dd798387d885877c688fd166b4050f60210ec9c9efc785156ef98190272", "type": "text/plain"}
+  ]
+ },
+ "expectedSha256": "9883e4b3b1b003fc208e768200fac61f5d9a9feb80bd81c7f7504ba6963b8888",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-inflate-incomplete-distance-code",
+ "input": {
+  "archive": "pack-incomplete-codes",
+  "archiveSha256": "fc6ecb9f058936a9b7ff399b8c07e26786a7a2ac7bc8902a02473d53ecd4617f",
+  "reads": [{"id": "distances", "kind": "resource"}, {"id": "fine", "kind": "resource"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §10.2", "CP §2.3", "CS §20 V-5"],
+ "title": "A dynamic block whose distance code is incomplete (one code of length 2) (decompression), although the data decodes without the missing codes; the next entry still reads"
+}

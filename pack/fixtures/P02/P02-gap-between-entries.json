@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "archive-structure"},
+ "expectedSha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-gap-between-entries",
+ "input": {"archive": "pack-gap", "archiveSha256": "8871284e327d064875e9f7a183cefd184dae1064886deadbedd005afae58dd12"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "Four unaccounted bytes between two entries"
+}

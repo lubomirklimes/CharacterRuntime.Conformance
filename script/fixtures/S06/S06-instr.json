@@ -1,0 +1,38 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 5, "statement": 19}, {"handled": true, "number": 5, "statement": 22}, {"handled": true, "number": 6, "statement": 25}],
+  "raised": [
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 6]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "1ca5073fc1266664ccdaf412b122cd60ca57f5c0aead98620b7041aa0d28d2a9",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-instr",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim n As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Lng(InStr(\"abcabc\", \"c\"))\u000a    RaiseEvent Lng(InStr(4, \"abcabc\", \"c\"))\u000a    RaiseEvent Lng(InStr(7, \"abcabc\", \"c\"))\u000a    RaiseEvent Lng(InStr(6, \"abcabc\", \"c\"))\u000a    RaiseEvent Lng(InStr(\"abc\", \"\"))\u000a    RaiseEvent Lng(InStr(3, \"abc\", \"\"))\u000a    RaiseEvent Lng(InStr(4, \"abc\", \"\"))\u000a    RaiseEvent Lng(InStr(\"\", \"\"))\u000a    RaiseEvent Lng(InStr(\"\", \"a\"))\u000a    RaiseEvent Lng(InStr(\"😀a𐍈a\" , \"a\"))\u000a    RaiseEvent Lng(InStr(3, \"😀a𐍈a\", \"a\"))\u000a    RaiseEvent Lng(InStr(\"aAa\", \"A\"))\u000a    RaiseEvent Lng(InStr(\"abc\", \"abcd\"))\u000a    RaiseEvent Lng(InStr(1.5, \"abcabc\", \"a\"))\u000a    RaiseEvent Lng(InStr(\"ababab\", \"bab\"))\u000a    n = InStr(0, \"abc\", \"a\"): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    n = InStr(-1, \"abc\", \"a\"): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    n = InStr(3E+09, \"abc\", \"a\"): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "InStr: start defaults to 1; empty strings; start past the end; non-BMP positions; errors"
+}

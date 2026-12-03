@@ -1,0 +1,17 @@
+{
+ "expected": {"diagnostics": [], "result": "valid"},
+ "expectedSha256": "30e308b718a5605e646419a2513b9e9856479fe51d237b3e681e2ddc9a1e9ffd",
+ "format": "characterpack-conformance/1",
+ "group": "P04",
+ "id": "P04-validate-structure-damaged",
+ "input": {
+  "archive": "pack-damaged",
+  "archiveSha256": "19468248c0fcba47e931c6748c914f2735c60c0cbc57e3f5b3cd23b18fadcf62",
+  "level": "structure",
+  "scriptChecker": "none"
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §12.1"],
+ "title": "structure validation reads no entry: the damaged package is valid at that level"
+}

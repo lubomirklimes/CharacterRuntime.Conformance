@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-manifest-declared-as-entry",
+ "input": {"archive": "pack-manifest-declared-as-entry", "archiveSha256": "1fd3c7bd1090224ced79f6fef9a91db560de6c08e235d396f592240f9c8a23ce"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1"],
+ "title": "characterpack.json declared as a resource"
+}

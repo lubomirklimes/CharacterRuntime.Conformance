@@ -1,0 +1,29 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "1|a"]]],
+   ["Txt", [["String", "2|aa"]]],
+   ["Txt", [["String", "3|aaa"]]],
+   ["Lng", [["Long", 1]]],
+   ["Txt", [["String", "4|aaaa"]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 4]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "46074e94e6a9bdbf3705337445b52ed0830a87dd6b4e40f935dd2e96db085d09",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-static-locals",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim k As Long\u000a    For k = 1 To 3\u000a        Tick\u000a    Next\u000a    Other\u000a    Tick\u000a    Rec 3\u000aEnd Sub\u000a\u000aPrivate Sub Tick()\u000a    Static N As Long\u000a    Static S As String\u000a    N = N + 1\u000a    S = S & \"a\"\u000a    RaiseEvent Txt(N & \"|\" & S)\u000aEnd Sub\u000a\u000aPrivate Sub Other()\u000a    Static N As Long\u000a    N = N + 1\u000a    RaiseEvent Lng(N)\u000aEnd Sub\u000a\u000aPrivate Sub Rec(ByVal D As Long)\u000a    Static Hits(3) As Long\u000a    Hits(D) = Hits(D) + 1\u000a    Static Total As Long\u000a    Total = Total + 1\u000a    RaiseEvent Lng(Total)\u000a    If D > 0 Then Rec D - 1\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4", "CS §5.1"],
+ "title": "Static locals keep their values across calls and recursion; two procedures' Statics are independent; Static arrays and Strings"
+}

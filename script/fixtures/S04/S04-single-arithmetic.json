@@ -1,0 +1,46 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Sngl", [["Single", "3e99999a"]]],
+   ["Sngl", [["Single", "bdcccccd"]]],
+   ["Sngl", [["Single", "3ca3d70b"]]],
+   ["Sngl", [["Single", "3f000000"]]],
+   ["Sngl", [["Single", "40800000"]]],
+   ["Sngl", [["Single", "c0000000"]]],
+   ["Sngl", [["Single", "40400000"]]],
+   ["Sngl", [["Single", "3eaaaaab"]]],
+   ["Sngl", [["Single", "4b800000"]]],
+   ["Sngl", [["Single", "4b7fffff"]]],
+   ["Sngl", [["Single", "4b800000"]]],
+   ["Sngl", [["Single", "4b800000"]]],
+   ["Sngl", [["Single", "7f16769a"]]],
+   ["Sngl", [["Single", "c0400000"]]],
+   ["Sngl", [["Single", "33d6bf95"]]],
+   ["Sngl", [["Single", "b3d6bf95"]]],
+   ["Sngl", [["Single", "00000001"]]],
+   ["Sngl", [["Single", "0c01ceb3"]]],
+   ["Sngl", [["Single", "3f800000"]]],
+   ["Sngl", [["Single", "3ecccccc"]]],
+   ["Sngl", [["Single", "3e570a3e"]]],
+   ["Sngl", [["Single", "40155555"]]],
+   ["Sngl", [["Single", "47f1205a"]]],
+   ["Sngl", [["Single", "47f1205a"]]],
+   ["Sngl", [["Single", "43b92f60"]]],
+   ["Sngl", [["Single", "4c1cfbbb"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "db3b4e883c0cacf2b685f6932c834352badea1c4ffcbe170e770ab563ac71d56",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-single-arithmetic",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a As Single\u000a    Dim b As Single\u000a    a = 0.1: b = 0.2\u000a    RaiseEvent Sngl(a + b)\u000a    RaiseEvent Sngl(a - b)\u000a    RaiseEvent Sngl(a * b)\u000a    RaiseEvent Sngl(a / b)\u000a    a = 1: b = 3\u000a    RaiseEvent Sngl(a + b)\u000a    RaiseEvent Sngl(a - b)\u000a    RaiseEvent Sngl(a * b)\u000a    RaiseEvent Sngl(a / b)\u000a    a = 16777216: b = 1\u000a    RaiseEvent Sngl(a + b)\u000a    RaiseEvent Sngl(a - b)\u000a    RaiseEvent Sngl(a * b)\u000a    RaiseEvent Sngl(a / b)\u000a    a = 3E+38: b = -1E+38\u000a    RaiseEvent Sngl(a + b)\u000a    RaiseEvent Sngl(a / b)\u000a    a = 1E-38: b = 1E-07\u000a    RaiseEvent Sngl(a + b)\u000a    RaiseEvent Sngl(a - b)\u000a    RaiseEvent Sngl(a * b)\u000a    RaiseEvent Sngl(a / b)\u000a    a = 0.7: b = 0.3\u000a    RaiseEvent Sngl(a + b)\u000a    RaiseEvent Sngl(a - b)\u000a    RaiseEvent Sngl(a * b)\u000a    RaiseEvent Sngl(a / b)\u000a    a = 123456.7: b = 0.003\u000a    RaiseEvent Sngl(a + b)\u000a    RaiseEvent Sngl(a - b)\u000a    RaiseEvent Sngl(a * b)\u000a    RaiseEvent Sngl(a / b)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.3", "CS §6.9"],
+ "title": "Single + - * / are the correctly rounded binary32 results of the exact operation"
+}

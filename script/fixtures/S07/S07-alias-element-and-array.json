@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 10, "statement": 11}],
+  "raised": [["Lng", [["Long", 5]]], ["Lng", [["Long", 6]]], ["Lng", [["Long", 10]]], ["Lng", [["Long", 6]]], ["Lng", [["Long", 2]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "c52987412996bb9e607f8a3c3fe96edf874b783537b97b145144b94c49f0a978",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-alias-element-and-array",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a() As Long\u000a    ReDim a(2)\u000a    a(1) = 1\u000a    P a(1), a\u000a    RaiseEvent Lng(a(1))\u000a    RaiseEvent Lng(UBound(a))\u000aEnd Sub\u000a\u000aPrivate Sub P(E As Long, Arr() As Long)\u000a    Arr(1) = 5\u000a    RaiseEvent Lng(E)\u000a    E = E + 1\u000a    RaiseEvent Lng(Arr(1))\u000a    On Error Resume Next\u000a    ReDim Arr(5) '@lock\u000a    RaiseEvent Lng(Err.Number)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4", "CS §5.2"],
+ "title": "An element passed ByRef together with its whole array: both names see each other's writes; the element reference locks the array"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-manifest-not-an-object",
+ "input": {"archive": "pack-manifest-array", "archiveSha256": "6e1ebdda1853ac92f0e414c78d86a7b4b1f35e6c506e50db4ac7b44a88b68b90"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.1", "CP §5.2"],
+ "title": "A manifest that is a JSON array"
+}

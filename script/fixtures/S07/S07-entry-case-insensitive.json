@@ -1,0 +1,16 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Txt", [["String", "2,255"]]]], "status": "completed"},
+ "expectedSha256": "20c0f2299cb9363c79b7f19d29d61f23194ab6f6c53ff26d799784c1badf50f6",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-entry-case-insensitive",
+ "input": {
+  "arguments": [["Double", "4004000000000000"], ["Long", 254]],
+  "entry": "small",
+  "source": "Version 1.0\u000aPublic Sub Run(ByVal A As Long, Optional ByVal B As Long = 5, Optional ByVal C As String = \"c\")\u000a    RaiseEvent Txt(A & \",\" & B & \",\" & C)\u000aEnd Sub\u000a\u000aPublic Sub Small(ByVal X As Integer, Y As Byte)\u000a    Y = Y + 1\u000a    RaiseEvent Txt(X & \",\" & Y)\u000aEnd Sub\u000a\u000aPrivate Sub Hidden()\u000aEnd Sub\u000a\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §3.2", "CS §10.1"],
+ "title": "Entries are found ignoring case; a ByRef entry parameter is the execution's own copy"
+}

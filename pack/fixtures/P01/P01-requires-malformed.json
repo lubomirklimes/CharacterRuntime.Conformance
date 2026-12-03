@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-requires-malformed",
+ "input": {"archive": "pack-requires-malformed", "archiveSha256": "9a263173447af51f21200ee1c6e4fdd5c7c12d01bdb113506a17cf5f020f02e4"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.2", "CP §16"],
+ "title": "requires.characterScript written \"1\""
+}

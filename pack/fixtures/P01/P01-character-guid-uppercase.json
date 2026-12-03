@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-character-guid-uppercase",
+ "input": {"archive": "pack-character-guid-uppercase", "archiveSha256": "ad2ebb5fcffe601b8d07063c1e66b17e2641ba47e0c06d3a315bc0777db9d2c1"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.3"],
+ "title": "A character guid in uppercase text form"
+}

@@ -1,0 +1,51 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "scriptCancel", "result": true, "step": 3}, {"op": "scriptCancel", "result": false, "step": 4}],
+  "end": 500000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 19, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 19, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 300000, "type": "frame"},
+   {"agent": "a", "kind": "play", "reason": "cancelled-by-caller", "request": 1, "t": 300000, "type": "request-cancelled"}
+  ],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "cancelled"}],
+  "final": {
+   "a": {"active": null, "animation": 19, "balloon": false, "blank": false, "frame": 0, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": 19, "blank": false, "frame": 0, "image": "19/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}],
+  "images": {"a": {"19/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}},
+  "requests": [{"agent": "a", "code": null, "ended": 300000, "id": 1, "kind": "play", "reason": "cancelled-by-caller", "started": 0, "status": "cancelled"}],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"agent": "a", "execution": 1, "request": 1, "statement": 1, "t": 0, "type": "script-submitted"},
+   {"agent": "a", "code": null, "execution": 1, "request": 1, "status": "cancelled", "t": 300000, "type": "script-request-ended"},
+   {"error": null, "execution": 1, "status": "cancelled", "t": 300000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "7fb08ed7fff85a27ce0f6ac9080cef68d8c858a4a23a41f50c2f6eb7908a14ae",
+ "format": "characterscript-conformance/1",
+ "group": "S10",
+ "id": "S10-cancel-awaited",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim A As Character\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    A.Play \"Forever\"\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 300},
+   {"execution": 1, "op": "scriptCancel"},
+   {"execution": 1, "op": "scriptCancel"},
+   {"op": "advance", "target": 500}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.6"],
+ "title": "Cancelling an execution waiting for a looping Play cancels the request at that time; not an error"
+}

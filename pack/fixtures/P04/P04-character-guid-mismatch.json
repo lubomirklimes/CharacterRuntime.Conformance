@@ -1,0 +1,21 @@
+{
+ "expected": {
+  "reads": [
+   {"error": "character-mismatch"},
+   {"id": "fine", "language": null, "sha256": "adaa2dd798387d885877c688fd166b4050f60210ec9c9efc785156ef98190272", "type": "text/plain"}
+  ]
+ },
+ "expectedSha256": "2a262aaa12f72960987518bf134443d5b10d18d576e70487c062f8d58cb2ee0d",
+ "format": "characterpack-conformance/1",
+ "group": "P04",
+ "id": "P04-character-guid-mismatch",
+ "input": {
+  "archive": "pack-damaged",
+  "archiveSha256": "19468248c0fcba47e931c6748c914f2735c60c0cbc57e3f5b3cd23b18fadcf62",
+  "reads": [{"id": "impostor", "kind": "character"}, {"id": "fine", "kind": "resource"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §5.3", "CP §12"],
+ "title": "A character whose ACS GUID differs from the manifest guid"
+}

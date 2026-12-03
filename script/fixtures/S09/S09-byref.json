@@ -1,0 +1,25 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 10, "statement": 12}],
+  "raised": [
+   ["Dbl", [["Double", "4024000000000000"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Lng", [["Long", 10]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Lng", [["Long", 2]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "23af97a6af22fdcc56d51ca519bb4c1a0b3485fd12eab362528ff20ec8672769",
+ "format": "characterscript-conformance/1",
+ "group": "S09",
+ "id": "S09-byref",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000a    Y As Double\u000aEnd Type\u000a\u000aPrivate Type Waypoint\u000a    Place As Point\u000a    Pause As Long\u000a    Note As String\u000a    Done As Boolean\u000aEnd Type\u000a\u000aType Shape\u000a    Corners(1 To 4) As Point\u000a    Name As String\u000aEnd Type\u000aDim Route() As Waypoint\u000aPublic Sub Main()\u000a    Dim p As Point\u000a    Move p\u000a    RaiseEvent Dbl(p.X)\u000a    Nudge p.Y\u000a    RaiseEvent Dbl(p.Y)\u000a    ReDim Route(1 To 2)\u000a    NudgeLocked Route(2).Place.X\u000a    RaiseEvent Dbl(Route(2).Place.X)\u000a    RaiseEvent Lng(UBound(Route))\u000aEnd Sub\u000a\u000aPrivate Sub Move(P As Point)\u000a    P.X = 10\u000aEnd Sub\u000a\u000aPrivate Sub Nudge(V As Double)\u000a    V = V + 1\u000aEnd Sub\u000a\u000aPrivate Sub NudgeLocked(V As Double)\u000a    On Error Resume Next\u000a    ReDim Route(1 To 5) '@locked\u000a    RaiseEvent Lng(Err.Number)\u000a    V = V + 1\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.3", "CS §7.4"],
+ "title": "Records are passed by reference; a field and a field of an array element may be passed ByRef (the element locks the array)"
+}

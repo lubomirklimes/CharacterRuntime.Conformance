@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-version-not-a-string",
+ "input": {"archive": "pack-version-number", "archiveSha256": "797015e5c7e6ff27f5be5a0306ff82bc026c5268ae81782c924c0f09fce6e256"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.2"],
+ "title": "characterpack given as a number"
+}

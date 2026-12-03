@@ -1,0 +1,16 @@
+{
+ "expected": {
+  "diagnostics": [{"code": "duplicate-declaration", "column": 7, "line": 2, "severity": "error"}, {"code": "duplicate-declaration", "column": 9, "line": 6, "severity": "error"}]
+ },
+ "expectedSha256": "505a71eeffe14f79991e5197a0543a6aef3b899b1969572f1d545143dc8ad5bf",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-duplicate-declaration",
+ "input": {
+  "source": "Version 1.0\u000aConst Pi As Double = 3.14\u000a\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    Dim x As Long\u000a    x = 1\u000a    RaiseEvent Out(x)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.1", "CS §4.3"],
+ "title": "A name declared twice in one scope, and a built-in constant name redeclared"
+}

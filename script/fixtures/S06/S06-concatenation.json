@@ -1,0 +1,31 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "ab"]]],
+   ["Txt", [["String", "a1"]]],
+   ["Txt", [["String", "1.5x"]]],
+   ["Txt", [["String", "True"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "abc"]]],
+   ["Txt", [["String", "0.3333333"]]],
+   ["Txt", [["String", "-12"]]],
+   ["Txt", [["String", "x\u0009y"]]],
+   ["Txt", [["String", "q\u000d\u000a"]]],
+   ["Txt", [["String", "q\u000a"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "d2cb4990987be11ec31dbbed5a34c8b5fe0982ad12044bfb91b609faa8dcab2e",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-concatenation",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(\"a\" + \"b\")\u000a    RaiseEvent Txt(\"a\" & 1)\u000a    RaiseEvent Txt(1.5 & \"x\")\u000a    RaiseEvent Txt(True & \"\")\u000a    RaiseEvent Txt(\"\" + \"\")\u000a    RaiseEvent Txt(\"a\" & \"b\" + \"c\")\u000a    RaiseEvent Txt(CSng(1) / 3 & \"\")\u000a    RaiseEvent Txt(-1 & 2)\u000a    RaiseEvent Txt(\"x\" & vbTab & \"y\")\u000a    RaiseEvent Txt(\"q\" & vbCrLf)\u000a    RaiseEvent Txt(\"q\" & vbLf)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.6", "CS §11.3"],
+ "title": "+ joins two Strings; & converts numbers and Booleans with CStr"
+}

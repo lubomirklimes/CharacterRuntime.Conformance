@@ -1,0 +1,52 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 5, "statement": 15},
+   {"handled": true, "number": 14, "statement": 18},
+   {"handled": true, "number": 6, "statement": 21},
+   {"handled": true, "number": 5, "statement": 24},
+   {"handled": true, "number": 14, "statement": 27},
+   {"handled": true, "number": 5, "statement": 30},
+   {"handled": true, "number": 5, "statement": 33},
+   {"handled": true, "number": 5, "statement": 36},
+   {"handled": true, "number": 5, "statement": 39},
+   {"handled": true, "number": 6, "statement": 42}
+  ],
+  "raised": [
+   ["Txt", [["String", ""]]],
+   ["Lng", [["Long", 65536]]],
+   ["Txt", [["String", "  "]]],
+   ["Txt", [["String", "  "]]],
+   ["Txt", [["String", "xxx"]]],
+   ["Txt", [["String", "BB"]]],
+   ["Txt", [["String", "\u0000"]]],
+   ["Txt", [["String", "􏿿"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", ""]]],
+   ["Lng", [["Long", 65536]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 14]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 14]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 6]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "1de4d17cce9e65a4d1c3a182a01da7ec28409f28d2a5114630b38a45194776d1",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-space-string",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim n As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Txt(Space$(0))\u000a    RaiseEvent Lng(Len(Space$(65536)))\u000a    RaiseEvent Txt(Space$(1.5))\u000a    RaiseEvent Txt(Space$(2.5))\u000a    RaiseEvent Txt(String$(3, \"xyz\"))\u000a    RaiseEvent Txt(String$(2, 65.5))\u000a    RaiseEvent Txt(String$(1, 0))\u000a    RaiseEvent Txt(String$(1, &H10FFFF))\u000a    RaiseEvent Txt(String$(1, &HE000))\u000a    RaiseEvent Txt(String$(0, \"z\"))\u000a    RaiseEvent Lng(Len(String$(65536, 32)))\u000a    s = Space$(-1): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    s = Space$(65537): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    s = Space$(3E+09): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s = String$(-1, \"a\"): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    s = String$(65537, \"a\"): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    s = String$(65537, \"\"): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    s = String$(65537, &HD800): RaiseEvent Lng(Err.Number): Err.Clear '@e7\u000a    s = String$(1, -1): RaiseEvent Lng(Err.Number): Err.Clear '@e8\u000a    s = String$(1, &HDFFF): RaiseEvent Lng(Err.Number): Err.Clear '@e9\u000a    s = String$(1, 3E+09): RaiseEvent Lng(Err.Number): Err.Clear '@e10\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1", "CS §11"],
+ "title": "Space$ and String$: zero, the maximum, conversion of n and of the code point, argument errors before the length error"
+}

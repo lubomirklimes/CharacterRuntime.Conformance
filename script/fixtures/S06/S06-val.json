@@ -1,0 +1,62 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 6, "statement": 31},
+   {"handled": true, "number": 6, "statement": 34},
+   {"handled": true, "number": 6, "statement": 37},
+   {"handled": true, "number": 6, "statement": 40},
+   {"handled": true, "number": 6, "statement": 43}
+  ],
+  "raised": [
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "4014000000000000"]]],
+   ["Dbl", [["Double", "bfe0000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "3ff8000000000000"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "40c7700000000000"]]],
+   ["Dbl", [["Double", "4028000000000000"]]],
+   ["Dbl", [["Double", "408f400000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "403f000000000000"]]],
+   ["Dbl", [["Double", "40e0000000000000"]]],
+   ["Dbl", [["Double", "41b2345678000000"]]],
+   ["Dbl", [["Double", "bff0000000000000"]]],
+   ["Dbl", [["Double", "40affe0000000000"]]],
+   ["Dbl", [["Double", "7fe1ccf385ebc8a0"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "8000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000001"]]],
+   ["Dbl", [["Double", "0000000000000001"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "4028000000000000"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "d0959757ff237d43506d9273c69afd466a832630dab7189f5cf25e5d9758a5b2",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-val",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Dbl(Val(\"1.\"))\u000a    RaiseEvent Dbl(Val(\"5.\"))\u000a    RaiseEvent Dbl(Val(\"-.5\"))\u000a    RaiseEvent Dbl(Val(\".\"))\u000a    RaiseEvent Dbl(Val(\"1.5E+\"))\u000a    RaiseEvent Dbl(Val(\"1d2\"))\u000a    RaiseEvent Dbl(Val(\"12e3e4\"))\u000a    RaiseEvent Dbl(Val(\"  12  \"))\u000a    RaiseEvent Dbl(Val(\"1 000\"))\u000a    RaiseEvent Dbl(Val(\"+&H10\"))\u000a    RaiseEvent Dbl(Val(\"&HG\"))\u000a    RaiseEvent Dbl(Val(\"&h1f\"))\u000a    RaiseEvent Dbl(Val(\"&H8000\"))\u000a    RaiseEvent Dbl(Val(\"&H123456789\"))\u000a    RaiseEvent Dbl(Val(\"&O37777777777\"))\u000a    RaiseEvent Dbl(Val(\"&O7777\"))\u000a    RaiseEvent Dbl(Val(\"1e308\"))\u000a    RaiseEvent Dbl(Val(\"1e-400\"))\u000a    RaiseEvent Dbl(Val(\"-1e-400\"))\u000a    RaiseEvent Dbl(Val(\"4.9406564584124654e-324\"))\u000a    RaiseEvent Dbl(Val(\"2.4703282292062328e-324\"))\u000a    RaiseEvent Dbl(Val(\"2.4703282292062327e-324\"))\u000a    RaiseEvent Dbl(Val(\"１２\"))\u000a    RaiseEvent Dbl(Val(\"0x10\"))\u000a    RaiseEvent Dbl(Val(\"1,5\"))\u000a    RaiseEvent Dbl(Val(\"-\"))\u000a    RaiseEvent Dbl(Val(\"--1\"))\u000a    RaiseEvent Dbl(Val(\"1e+\"))\u000a    RaiseEvent Dbl(Val(\"1\" & vbCrLf & \"2\"))\u000a    d = Val(\"&O777777777777\"): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    d = Val(\"1e309\"): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    d = Val(\"-1.8e308\"): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    d = Val(\"&O40000000000\"): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    d = CDbl(\"1e400\"): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    d = CDbl(\"1.\"): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    RaiseEvent Dbl(d)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.2", "decision F.3"],
+ "title": "Val: whitespace removal, longest number-string prefix, trailing '.', hex and octal prefixes cut after 8 and 11 digits, underflow to signed zero, overflow error 6"
+}

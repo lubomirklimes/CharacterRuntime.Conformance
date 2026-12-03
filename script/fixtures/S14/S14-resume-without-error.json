@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": {"number": 20, "statement": 3},
+  "errors": [{"handled": false, "number": 20, "statement": 3}],
+  "raised": [["Txt", [["String", "before"]]]],
+  "status": "failed"
+ },
+ "expectedSha256": "67d09198b7d7def1b3d4cba97d955f56f7468773773d50ba82a3304d613a0e47",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-resume-without-error",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(\"before\")\u000a    Q\u000a    RaiseEvent Txt(\"after\")\u000aEnd Sub\u000a\u000aPrivate Sub Q()\u000a    Resume Next '@r\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "Resume outside a handler is error 20; unhandled, it fails the execution"
+}

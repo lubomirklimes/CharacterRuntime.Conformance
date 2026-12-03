@@ -1,0 +1,20 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [["Sngl", [["Single", "3f09f4be"]]], ["Sngl", [["Single", "3f14e95a"]]], ["Sngl", [["Single", "3ef50526"]]], ["Sngl", [["Single", "3f70f3cc"]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "2d3a050eeaa95ecb661545f13813895ddf50c67578b639cef7f2792ba4e90137",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-rnd-seeded",
+ "input": {
+  "seed": 12345,
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Sngl(Rnd)\u000a    RaiseEvent Sngl(Rnd)\u000a    RaiseEvent Sngl(Rnd)\u000a    RaiseEvent Sngl(Rnd)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.5", "RT §3"],
+ "title": "The host's instance seed selects the sequence"
+}

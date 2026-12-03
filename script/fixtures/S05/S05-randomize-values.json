@@ -1,0 +1,29 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 6}],
+  "raised": [
+   ["Sngl", [["Single", "3f48b092"]]],
+   ["Sngl", [["Single", "3f5ec904"]]],
+   ["Sngl", [["Single", "3efb9b36"]]],
+   ["Lng", [["Long", 6]]],
+   ["Sngl", [["Single", "3f4207c8"]]],
+   ["Sngl", [["Single", "3f655313"]]],
+   ["Sngl", [["Single", "3f5ec904"]]],
+   ["Sngl", [["Single", "3f48b092"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "0b7c0b2820796c430eba3f5dcd6519c0619eeace4bc3a70476798794d533ddb8",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-randomize-values",
+ "input": {
+  "seed": 5,
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    On Error Resume Next\u000a    RaiseEvent Sngl(Rnd)\u000a    Randomize 0\u000a    RaiseEvent Sngl(Rnd)\u000a    Randomize 2147483647\u000a    RaiseEvent Sngl(Rnd)\u000a    Randomize 3E+09 '@big\u000a    RaiseEvent Lng(Err.Number)\u000a    RaiseEvent Sngl(Rnd)\u000a    Randomize -2147483648\u000a    RaiseEvent Sngl(Rnd)\u000a    Randomize -0.5\u000a    RaiseEvent Sngl(Rnd)\u000a    Randomize CByte(5)\u000a    RaiseEvent Sngl(Rnd)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.5", "RT §3"],
+ "title": "Randomize converts its argument with CLng (Banker's rounding, error 6 leaves the generator unchanged); Randomize 0 is seed 0"
+}

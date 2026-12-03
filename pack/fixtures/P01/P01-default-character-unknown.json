@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unknown-id"},
+ "expectedSha256": "7d6ba2dcc61f2be32e7c1d73654560640e25d58d019d9e0c76dc5a61748b815e",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-default-character-unknown",
+ "input": {"archive": "pack-default-character-unknown", "archiveSha256": "b55ebf6b6db24485b22e2b84eab80192d3bde86664be73e47f4e8c85c7fe755f"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.3", "CP §10.3"],
+ "title": "defaultCharacter names no character"
+}

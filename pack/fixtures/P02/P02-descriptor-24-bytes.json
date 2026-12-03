@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "archive-structure"},
+ "expectedSha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-descriptor-24-bytes",
+ "input": {"archive": "pack-descriptor-24", "archiveSha256": "32a2b9b33cfff0098f84cc6754a98315b36e2eaf6f697cd46ea08498f4099bff"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A ZIP64 data descriptor (24 bytes) is not allowed"
+}

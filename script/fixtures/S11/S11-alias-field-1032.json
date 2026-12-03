@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 10000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": {"number": 1032, "statement": 2}, "execution": 1, "status": "failed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "P", "statement": 2}, {"procedure": "Main", "statement": 1}],
+    "execution": 1,
+    "handled": false,
+    "number": 1032,
+    "source": "",
+    "statement": 2,
+    "t": 0,
+    "type": "script-error"
+   },
+   {"error": {"number": 1032, "statement": 2}, "execution": 1, "status": "failed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "a4ad48a409a7967c35df66c1e534bf063abf1c13b7bb5fa9d044bb8140386fcb",
+ "format": "characterscript-conformance/1",
+ "group": "S11",
+ "id": "S11-alias-field-1032",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aPrivate Type Pt\u000a    X As Long\u000a    Y As Long\u000aEnd Type\u000aPublic Sub Main()\u000a    Dim R As Pt\u000a    P R.X, R.Y\u000aEnd Sub\u000aPrivate Sub P(U As Long, W As Long)\u000a    Parallel\u000a    Branch\u000a        U = 1\u000a    Branch\u000a        W = 2\u000a    End Parallel\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 10}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.4"],
+ "title": "ByRef fields of one record resolve to the whole record: error 1032 at the Parallel statement"
+}

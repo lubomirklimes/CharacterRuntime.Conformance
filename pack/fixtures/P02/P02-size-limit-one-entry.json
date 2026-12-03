@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "size-limit"},
+ "expectedSha256": "b9401d6c1fdea4be2dd645a6a4bcb3e52403b3b73372050cebf815fcc264f167",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-size-limit-one-entry",
+ "input": {
+  "archive": "pack-small",
+  "archiveSha256": "0f6dc727752ff086fdf157dbbd1ab803f137ab4f7c322d017840200150eb2f25",
+  "mutations": [{"offset": 1300, "op": "u32", "value": 134217729}]
+ },
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A declared uncompressed size of 128 MiB + 1"
+}

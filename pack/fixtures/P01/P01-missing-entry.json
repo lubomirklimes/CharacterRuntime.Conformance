@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "missing-entry"},
+ "expectedSha256": "716fc73654c801976c8f751415852a600c4136171dea0ff567320b744c8c854c",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-missing-entry",
+ "input": {"archive": "pack-missing-entry", "archiveSha256": "2a1cc322ae958358f3a877fada8c7520aaeb65a10f526a14958ca19b04acabbc"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.3", "CP §14"],
+ "title": "A declared path that is not in the archive"
+}

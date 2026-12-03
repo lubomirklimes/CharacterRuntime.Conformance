@@ -1,0 +1,37 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "read-only", "column": 12, "line": 6, "severity": "error"},
+   {"code": "type-mismatch", "column": 26, "line": 7, "severity": "error"},
+   {"code": "handler-signature", "column": 13, "line": 10, "severity": "error"}
+  ]
+ },
+ "expectedSha256": "86ea89ee47bdae9919226896f068cc252e528762bc21345712f552b661e8514e",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-resolution-interface-checks",
+ "input": {
+  "environment": {
+   "characters": [{"animations": ["Wave", "Greet"], "id": "owl", "states": ["Hearing", "Speaking"]}],
+   "hostCharacters": ["Guide"],
+   "hostObjects": [{"interface": "CodeEditor", "name": "editor"}],
+   "interfaces": [
+    {
+     "events": [{"name": "RunFinished", "parameters": [{"name": "Success", "type": "Boolean"}]}],
+     "interface": "CodeEditor",
+     "members": [
+      {"kind": "sub", "name": "HighlightLine", "parameters": [{"name": "Line", "type": "Long"}]},
+      {"kind": "function", "name": "LineCount", "parameters": [], "returns": "Long"},
+      {"access": "read", "kind": "property", "name": "CurrentLine", "type": "Long"}
+     ]
+    }
+   ],
+   "resources": [{"durationMs": 1200, "id": "intro", "type": "audio/wav"}, {"id": "notes", "type": "text/plain"}]
+  },
+  "source": "Version 1.0\u000aDim WithEvents Editor As CodeEditor\u000a\u000aPublic Sub Main()\u000a    Set Editor = HostObject(\"editor\")\u000a    Editor.CurrentLine = 3\u000a    Editor.HighlightLine \"three\"\u000aEnd Sub\u000a\u000aPrivate Sub Editor_RunFinished(ByVal Success As Long)\u000a    RaiseEvent Out(Success)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §10.2", "CS §9.5"],
+ "title": "Read-only host properties, host member argument types and a handler for an event the interface lacks"
+}

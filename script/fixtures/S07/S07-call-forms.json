@@ -1,0 +1,29 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "hello"]]],
+   ["Txt", [["String", "hello"]]],
+   ["Txt", [["String", "a1"]]],
+   ["Txt", [["String", "b2"]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 2]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "3975b33efebd38bb54309ea10ed5f66ef297952f3786d1d54aab29b569142137",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-call-forms",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Hello\u000a    Call Hello\u000a    Say \"a\", 1\u000a    Call Say(\"b\", 2)\u000a    Shout 3\u000a    Call Shout(4)\u000a    Shout (5)\u000a    Loops\u000aEnd Sub\u000a\u000aPrivate Sub Hello()\u000a    RaiseEvent Txt(\"hello\")\u000aEnd Sub\u000a\u000aPrivate Sub Say(ByVal S As String, ByVal N As Long)\u000a    RaiseEvent Txt(S & N)\u000aEnd Sub\u000a\u000aPrivate Function Shout(ByVal N As Long) As Long\u000a    RaiseEvent Lng(N)\u000a    Shout = N\u000aEnd Function\u000a\u000aPrivate Sub Loops()\u000a    Dim i As Long\u000a    For i = 1 To 10\u000a        RaiseEvent Lng(i)\u000a        If i = 2 Then Exit Sub\u000a    Next\u000a    RaiseEvent Lng(99)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4"],
+ "title": "Statement and Call forms with and without arguments; a function called as a statement discards its value; Exit Sub from a loop"
+}

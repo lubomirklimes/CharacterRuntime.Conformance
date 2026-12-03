@@ -1,0 +1,44 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1000000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 19, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 19, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "a", "kind": "play", "reason": "cancelled-by-caller", "request": 1, "t": 250000, "type": "request-cancelled"}
+  ],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {
+   "a": {"active": null, "animation": 19, "balloon": false, "blank": false, "frame": 0, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": 19, "blank": false, "frame": 0, "image": "19/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}],
+  "images": {"a": {"19/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}},
+  "requests": [{"agent": "a", "code": null, "ended": 250000, "id": 1, "kind": "play", "reason": "cancelled-by-caller", "started": 0, "status": "cancelled"}],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"agent": "a", "execution": 1, "request": 1, "statement": 3, "t": 0, "type": "script-submitted"},
+   {"agent": "a", "code": null, "execution": 1, "request": 1, "status": "cancelled", "t": 250000, "type": "script-request-ended"},
+   {"arguments": [], "event": "Done", "execution": 1, "t": 250000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 250000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "021581662c281f17b01131b96bc709ac0db91a2adac9781ab3bf415b5b74079c",
+ "format": "characterscript-conformance/1",
+ "group": "S11",
+ "id": "S11-parallel-any",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim A As Character\u000aEvent Done()\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    Parallel Any\u000a    Branch\u000a        A.Play \"Forever\"\u000a    Branch\u000a        Sleep 250\u000a    End Parallel\u000a    RaiseEvent Done()\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 1000}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.4", "CS §9.6"],
+ "title": "Parallel Any: the Sleep branch wins; the looping Play is cancelled; cancelling losers is not an error"
+}

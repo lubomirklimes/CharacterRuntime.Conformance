@@ -1,0 +1,20 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "dynamic-name", "column": 27, "line": 10, "severity": "error"},
+   {"code": "dynamic-name", "column": 27, "line": 11, "severity": "error"},
+   {"code": "dynamic-name", "column": 26, "line": 12, "severity": "error"}
+  ]
+ },
+ "expectedSha256": "dcdecbd631d25efc8c2c17be2918b4b0b4b364903542da862510044ef9d229a8",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-dynamic-name",
+ "input": {
+  "source": "Version 1.0\u000aConst Prefix As String = \"o\"\u000a\u000aPublic Sub Main()\u000a    Dim c As Character\u000a    Dim r As Resource\u000a    Dim id As String\u000a    id = \"owl\"\u000a    Set c = LoadCharacter(Prefix & \"wl\")\u000a    Set c = LoadCharacter(id)\u000a    Set c = HostCharacter(id & \"\")\u000a    Set r = LoadResource(id)\u000a    If c Is Nothing Then RaiseEvent Say(r.Name)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §8.1", "CS §10.2", "CS §10.3"],
+ "title": "LoadCharacter, HostCharacter, HostObject and LoadResource need constant names"
+}

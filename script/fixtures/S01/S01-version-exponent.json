@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "unexpected-token", "column": 9, "line": 1}]},
+ "expectedSha256": "45818b86bb6fe118e408de8deebe2317849d4801f37d48d2110372da47595ec2",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-version-exponent",
+ "input": {
+  "source": "Version 1.0E0\u000aPublic Sub Main()\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §3.1", "decision B.4"],
+ "title": "A version with an exponent is unexpected-token"
+}

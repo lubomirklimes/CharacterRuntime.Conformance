@@ -31,6 +31,7 @@ and display text never is.
 | Late ticks | The bounded pump catches up (at most 2,048 steps per advance, §19); sound cues more than 250 ms late are skipped (§9); speech audio starts at the right offset |
 | Pause / resume | `Pause` freezes logical time for the agent; `Resume` shifts every pending deadline, the running activity (movement, speech), the idle reference and the balloon hide timer by the paused duration. Speech audio stops on pause and restarts at its offset. While paused the presented position is the position at the pause time and no mouth overlay is shown; a move cancelled while paused ends at its paused position |
 | Manual clock | Moves only when the host sets or advances it; with it every run is deterministic |
+| Next due time | `NextDueTime()` (§4.7, extension R2) reports the earliest logical time at which an agent has unprocessed work — the processed time itself for work that became due without time passing — so that a host driving a manual clock can step it exactly to that time; the query changes nothing |
 | System clock | Derived from a monotonic counter as the integer difference since creation on every read (no accumulated drift) |
 | Cross-agent time | Agents of one host share its clock and are advanced in a fixed order (§17) |
 
@@ -85,7 +86,8 @@ SplitMix64 from state 0: 16294208416658607535 (0xE220A8397B1DCDAF, the widely pu
 
 ### 4.1 One queue for every request kind
 
-Play, State, Show, Hide, Move (MoveTo), Gesture (GestureAt), Speak, Think, Wait and Idle requests share the agent's single FIFO queue
+Play, State, Show, Hide, Move (MoveTo), Gesture (GestureAt), Speak, Think, Wait (on another request, §4.4, or timed, §4.6) and Idle
+requests share the agent's single FIFO queue
 (**N** for the FIFO order; limit 32 queued, §19). A request consists of an optional animation (fixed, or chosen when it starts: a
 state's animation, a direction) and an optional *activity* (movement, speech, balloon pacing, visibility, waiting). The scheduler
 starts the activity when the request's own animation begins (after any exit path or return of the previous animation, §6) and
@@ -187,6 +189,48 @@ waiting agent.
 The scheduler keeps at most 127 terminal request records plus the queued and running ones (also for idle requests); handles are
 owned by the caller and keep their outcome. Events are drained on every advance (at most 8,192 per operation, §19).
 
+### 4.6 Timed wait (R1, CR)
+
+`Wait(durationMs, interrupt = false)` submits a request of kind Wait that waits for a duration instead of another request (extension
+R1, used by CharacterScript's `Character.Wait`, CharacterScript.md §8.3). It keeps the agent busy and ordered with its other requests.
+The asynchronous form `WaitAsync(durationMs, cancellation)` returns the request result like every asynchronous call (§4.2); the
+largest duration is exposed as a constant (`MaxWaitMs` = 600,000 in .NET).
+
+| Item | Rule |
+|---|---|
+| Duration | an integer number of milliseconds, 0 … 600,000; any other value is misuse (the call throws and submits nothing, §4.2) |
+| Queue | FIFO with every other request (§4.1); it starts by the start-time rule of §4.2 |
+| Completion | at its start time + duration. A zero duration completes at its start; `Wait(0)` submitted to an empty queue therefore completes inside the submission call (§4.2) |
+| Interrupt | with `interrupt`, it interrupts the running request and the queue like any interrupting request (§4.2) |
+| Animation | none: it keeps showing the current frame and leaves a pending exit path or named return for the next animation request (§6) |
+| Idle | no idle request starts while the wait is queued or running; like any non-idle request, its submission resets the idle progression and the first delay counts from its end (§12) |
+| Cancellation | cancellable like every request: `Cancel()`, an interrupting request, `StopAll` with the Wait kind (part of the default mask), `Reset`, disposal; it is never interrupted implicitly (§4.3) |
+| Pause | its end shifts by the paused duration (§2); a wait submitted while paused starts at resume (§4.2) |
+| Hidden agent | unchanged: the wait takes its duration |
+| Events | `request-queued`, `request-started` (animation −1: none), then `request-completed` or `request-cancelled`, all with kind `wait` (Conformance.md §6.3) |
+
+### 4.7 Scheduling query (R2, CR)
+
+`NextDueTime()` (extension R2) exists on the agent and on the host. On an agent it returns the earliest logical time at which that
+agent has **unprocessed work**, or *none* when nothing is scheduled; on the host it returns the earliest of its agents' results, or
+*none*. The *processed time* P is the time of the latest `Advance` (of the host, or of the agent; before the first one, the clock's
+time at creation). The query is read-only: it changes no agent, request, random stream or event and may be called any number of times.
+
+| Item | Rule |
+|---|---|
+| Work due later | every time after P at which `Advance` would change the agent's state or produce an event: the end of a frame, the end of a sound clip a request waits for (§9), the end of an activity (movement, timed wait, §4.6), the word marks, mouth changes and end of a speech, the idle due time (§12), the balloon's hide time (§14) |
+| Work due without time passing | the result is **P itself** when work became due at P without time passing: events and sound cues that a call (a submission, `Cancel`, `Pause`, `Resume`, …) recorded and only an `Advance` delivers or starts; a synthesis that finished after its speech's turn (§16.1); the end of another agent's request that a cross-agent wait observes (§4.4) |
+| Not scheduled | anything that does not depend on the clock: a pending asynchronous synthesis, a cross-agent wait whose target has no scheduled end, the requests and timers of a **paused** agent (its undelivered events still count) and the idle of a hidden agent |
+| Never | a time before P |
+| Guarantee | no agent produces an event or changes state at a time strictly between P and the result unless the host calls it (a submission, a cancellation, a pause) in between. An `Advance` at P processes all work due at P: immediately after it, with no call in between, the result is greater than P or *none* |
+
+A host that advances a manual clock only to the reported times (advancing at once, without moving the clock, when the result equals
+P) observes exactly the events and samples it would observe with 1 ms steps (§2 *Host rendering ticks*), when all due times are whole
+milliseconds. With 1 ms stepping, work due at a non-integral time is processed at the next whole millisecond; that stepping is the
+reference. CharacterScript's script host
+relies on this query (CharacterScript.md §9.3).
+
+
 ## 5. Branch selection (N)
 
 For a frame with records r₀…rₙ₋₁ (target tᵢ, percent pᵢ): draw s = `NextPercent()` ∈ [0, 100) once — also when every pᵢ is 0, so
@@ -282,7 +326,8 @@ scale and size.
 * **Speech audio** starts when the speech starts, at offset = (advance time − speech start); audio that would start after its end is
   skipped (with a `speech-audio` runtime error). Cancel, interrupt and pause stop it; resume restarts it at the offset of the logical
   time.
-* MPEG Layer-3 clips are timed from their frame headers; decoding them is a platform service (**P**).
+* MPEG Layer-3 clips are timed from their frame headers; decoding them is a platform service (**P**). Encoded recorded speech is
+  timed by its declared duration instead (§16.5).
 
 ## 10. Visibility
 
@@ -488,7 +533,8 @@ public interface ISpeechProvider
   provider failure: the speech is presented without audio, with reading-time pacing and approximate lip-sync, a `speech` runtime error
   and a note on the speech-started event; the request still completes.
 * Audio is played through the platform's speech audio sink (a second voice; effects keep theirs).
-* Recorded speech: Speak with recorded content (audio, optional duration, word marks and mouth cues); no provider involved.
+* Recorded speech: Speak with recorded content (audio, optional duration, word marks and mouth cues); no provider involved. Recorded
+  content may also be **encoded audio with a declared duration** (§16.5).
 * Completion: when the speech duration (audio or paced) has passed; a held Speaking animation then leaves through its exit branch.
 * Several agents may speak at the same time with independent speech streams (the native single-stream limit is not reproduced).
 
@@ -536,6 +582,29 @@ What a provider can report is platform-dependent:
 * Other engines (AVSpeechSynthesizer, cloud or embedded services) implement the same contract: audio (or none) plus whatever timing
   they have. Lip-sync falls back automatically to the best available timing (§15.1).
 
+### 16.5 Recorded speech from encoded audio (R3)
+
+`Speak(text, encodedAudio, options)` (and its asynchronous form) speaks recorded content made of **encoded audio** — the bytes, their
+media type and a **declared duration** (`EncodedAudio` in .NET) — without a provider (extension R3, used for MP3 speech from
+CharacterPack resources, CharacterPack.md §8.1). The declared duration is the logical duration of the speech on every platform,
+whatever the audio contains.
+
+| Item | Rule |
+|---|---|
+| Media type | `audio/mpeg` (MPEG-1 or MPEG-2 Layer III) only in this version. Any other type, including `audio/wav`, is misuse; WAVE speech is recorded speech with decoded audio (§16.1), decoded by the portable codecs |
+| Declared duration | an integer number of milliseconds, 0 … 600,000; any other value, a media type other than `audio/mpeg` or text over the limit (§19) is misuse (the call throws and submits nothing, §4.2) |
+| Timing (logical, normative) | the speech is timed exactly as recorded speech with the declared duration and without word marks or mouth cues: speech duration, balloon pacing (§14.3), request completion and the held Speaking animation (§4.1, §15.3), and idle (§12) follow the declared duration. There are **no word marks** and therefore no `speech word` events. The decoded length of the audio is never used |
+| Lip-sync | `approximate`, from the text (§15.1, §15.2) |
+| Zero duration | the speech starts and ends at its start time; nothing is sent to the output and nothing is reported |
+| Audio (platform) | when the speech starts, the encoded audio is handed to the agent's speech audio output at offset = advance time − speech start (§9); the output decodes it. The output is stopped at the logical end of the speech (audio that is longer is never heard), on cancel, interrupt, stop and pause; resume hands it over again at the offset of the logical time; audio that would start after the speech's end is skipped (§9) |
+| Failures | an output that cannot decode or play the audio (unsupported type, malformed data, no device, device lost) reports the problem to the runtime and changes nothing logical: the speech completes as specified. The agent reports **at most one** `speech-audio` runtime error per speech (a skipped late start, §9, included), also when the audio is handed over again after a resume |
+| Content | the runtime does not parse the encoded audio and never derives a duration from it; checking the bytes is the caller's responsibility (CharacterPack.md §8, §10.2) |
+
+The audio-output contract gains one member: play encoded audio from an offset and report a problem through a callback
+(`IEncodedAudioSink.PlayEncoded(audio, offsetMs, problem)` in .NET); stopping uses the output's existing stop. How an output decodes
+MPEG audio is a platform service (**P**, §20): for example, a Web Audio output decodes it with `decodeAudioData`, and a WPF output plays it
+from a temporary `.mp3` file through `MediaPlayer`.
+
 ## 17. Multiple agents and the host (CR)
 
 ### 17.1 Independence
@@ -555,6 +624,7 @@ resources; the runtime never shares across characters on its own.
 | `Advance()` | advances every agent to the clock's time and returns all their events |
 | `Unload(agent)` | removes and disposes one agent; its requests are cancelled (`Disposed`), which releases waits of other agents on them |
 | `RunUntil(predicate)` | manual-clock helper for deterministic hosts |
+| `NextDueTime()` | the earliest due time of its agents (§4.7, extension R2) |
 | Dispose | disposes every agent; every handle completes |
 
 The host and every agent are thread-safe; agents that wait for each other should be advanced by one host (one thread), so that the
@@ -590,7 +660,8 @@ canonical, language-independent form of every event is Conformance.md §6.3.
 | Errors | runtime error | source and message |
 
 **Runtime errors** are problems that fail no request. Their sources are normative: `speech` (provider failure; the speech is paced
-without audio), `speech-audio` (a Speak without audio that the host did not choose, §16.2, or audio that could not be played),
+without audio), `speech-audio` (a Speak without audio that the host did not choose, §16.2, speech audio skipped as late, §9, or encoded
+audio that could not be decoded or played, at most once per speech, §16.5),
 `exit-cycle` (§6), `return-skipped` (§6).
 
 **Other diagnostics.**
@@ -616,6 +687,8 @@ without audio), `speech-audio` (a Speak without audio that the host did not choo
 | Branch records on a frame; return type | 3; 2 | the animation is refused: `invalid-animation` |
 | Speak/Think text | 4,096 UTF-16 units | the call throws (misuse); nothing is submitted |
 | Speech duration; lip-sync cues of one speech | 600,000 ms; 4,096 | capped; later cues are merged away |
+| Timed wait duration (§4.6) | 0 … 600,000 ms (`MaxWaitMs`) | other values are misuse: the call throws, nothing is submitted |
+| Declared duration of encoded recorded speech (§16.5) | 0 … 600,000 ms | other values are misuse: the call throws, nothing is submitted |
 | Movement duration | 60,000 ms | capped |
 | Sound-effect duration counted for completion | 60,000 ms | a longer value fails the request: `effect-duration` |
 | Late sound cue | 250 ms | skipped (§9) |
@@ -649,11 +722,12 @@ offset; decoded PCM of the portable codecs; error codes of the format reader.
 | Threads | which thread completes request tasks; events are always raised on the thread that advances |
 
 **Portable contract.** The members a second implementation provides: the agent with Play, PlayState, Show, Hide, MoveTo, GestureAt,
-Speak, Think, Wait, Cancel, StopAll, Reset, Pause, Resume, SetPosition, DismissBalloon and Advance; its session settings (idle, sound
-effects, balloon, speech enablement, voice); its state (visibility, position, scale, presented frame, balloon, idle level, active and
+Speak (including recorded speech from encoded audio with a declared duration, §16.5), Think, Wait (on a request, §4.4, and timed,
+§4.6), Cancel, StopAll, Reset, Pause, Resume, SetPosition, DismissBalloon and Advance; its session settings (idle, sound effects,
+balloon, speech enablement, voice); its state (visibility, position, scale, presented frame, balloon, idle level, active and
 queued requests); the request handle (id, kind, status, reason, failure code, start and end times); the host (one clock, agents
-advanced in the order added); the manual clock; the random generator (§3); the typed events (§18); the speech-provider and
-audio-output contracts. Caches, schedulers and diagnostic traces of an implementation are not part of the portable contract.
+advanced in the order added); `NextDueTime()` of the agent and of the host (§4.7); the manual clock; the random generator (§3); the typed events (§18); the
+speech-provider and audio-output contracts (the speech output also accepts encoded audio with its media type, §16.5). Caches, schedulers and diagnostic traces of an implementation are not part of the portable contract.
 
 ## 21. Compatibility with Microsoft Agent 6.1
 

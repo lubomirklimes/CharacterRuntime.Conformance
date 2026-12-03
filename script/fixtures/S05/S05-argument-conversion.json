@@ -1,0 +1,27 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Dbl", [["Double", "3feaed548f090cee"]]],
+   ["Dbl", [["Double", "bfefae04be85e5d2"]]],
+   ["Dbl", [["Double", "bfa250a9d503313d"]]],
+   ["Dbl", [["Double", "3fb983e28938f9ec"]]],
+   ["Dbl", [["Double", "3ffa61298e1e069c"]]],
+   ["Dbl", [["Double", "40026bb1bbb55516"]]],
+   ["Dbl", [["Double", "403b000000000000"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "1587cf518fc8bd5d2bc28cb42abacffd21da4d072295047e3e0aecd9f4394fa0",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-argument-conversion",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Dbl(Sin(CByte(1)))\u000a    RaiseEvent Dbl(Cos(CInt(-3)))\u000a    RaiseEvent Dbl(Tan(CLng(100000)))\u000a    RaiseEvent Dbl(Atn(CSng(0.1)))\u000a    RaiseEvent Dbl(Exp(CSng(0.5)))\u000a    RaiseEvent Dbl(Log(CInt(10)))\u000a    RaiseEvent Dbl(CByte(3) ^ CByte(3))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4"],
+ "title": "Byte, Integer, Long and Single arguments of the class-2 functions are converted to Double exactly"
+}

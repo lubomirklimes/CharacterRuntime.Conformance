@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "content-type-mismatch", "path": "audio/mp3-bitrate-15.mp3", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "audio/mp3-free-format.mp3", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "audio/mp3-garbage-first.mp3", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "audio/mp3-layer2.mp3", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "audio/mp3-mpeg25.mp3", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "audio/mp3-no-second-header.mp3", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "audio/mp3-rate-reserved.mp3", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "audio/mp3-trailing-garbage.mp3", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "audio/mp3-two-id3v2.mp3", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "audio/wav-not-wave.wav", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "audio/wav-rifx.wav", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "data/json-bad-utf8.json", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "data/json-missing-value.json", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "data/json-trailing-comma.json", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "docs/markdown-bad.md", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "docs/text-invalid-sequence.txt", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "docs/text-overlong.txt", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "docs/text-surrogate.txt", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "images/jpeg-bad.jpg", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "images/png-bad.png", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "images/png-short.png", "severity": "error"}
+  ],
+  "result": "invalid"
+ },
+ "expectedSha256": "8acbde56c9b7cad5053dfff84193ee21991ae24a6e020bf446c9c632868cdcb5",
+ "format": "characterpack-conformance/1",
+ "group": "P06",
+ "id": "P06-validate-deep",
+ "input": {
+  "archive": "pack-media",
+  "archiveSha256": "33c106442095770e5cbb8374feefa9086289e9b6b39cc6af4cbafb6ad56f4ba3",
+  "level": "deep",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §8", "CP §8.1"],
+ "title": "deep level: the MP3 frame walk must end exactly at the end of the entry (an ID3v1 tag skipped)"
+}

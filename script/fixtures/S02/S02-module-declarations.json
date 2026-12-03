@@ -1,0 +1,191 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {"column": 1, "kind": "OptionExplicitStatement", "line": 2},
+    {
+     "column": 1,
+     "constants": [
+      {
+       "column": 7,
+       "kind": "Constant",
+       "line": 3,
+       "name": "Speed",
+       "type": "Long",
+       "value": {"column": 23, "kind": "LiteralExpression", "line": 3, "type": "Integer", "value": 4}
+      },
+      {
+       "column": 26,
+       "kind": "Constant",
+       "line": 3,
+       "name": "Title",
+       "type": null,
+       "value": {"column": 34, "kind": "LiteralExpression", "line": 3, "type": "String", "value": "owl"}
+      }
+     ],
+     "id": null,
+     "kind": "ConstStatement",
+     "line": 3
+    },
+    {
+     "column": 1,
+     "id": null,
+     "kind": "DimStatement",
+     "line": 4,
+     "variables": [
+      {"bounds": null, "column": 5, "kind": "Variable", "line": 4, "name": "Count", "type": "Integer"},
+      {
+       "bounds": [
+        {
+         "column": 28,
+         "kind": "ArrayBound",
+         "line": 4,
+         "lower": {"column": 28, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 1},
+         "upper": {"column": 33, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 3}
+        },
+        {"column": 36, "kind": "ArrayBound", "line": 4, "lower": null, "upper": {"column": 36, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 5}}
+       ],
+       "column": 23,
+       "kind": "Variable",
+       "line": 4,
+       "name": "Grid",
+       "type": "Double"
+      },
+      {"bounds": [], "column": 50, "kind": "Variable", "line": 4, "name": "Items", "type": "String"}
+     ],
+     "withEvents": false
+    },
+    {
+     "column": 1,
+     "id": null,
+     "kind": "DimStatement",
+     "line": 5,
+     "variables": [{"bounds": null, "column": 16, "kind": "Variable", "line": 5, "name": "Owl", "type": "Character"}],
+     "withEvents": true
+    },
+    {
+     "column": 1,
+     "kind": "EventDeclaration",
+     "line": 6,
+     "name": "Moved",
+     "parameters": [
+      {"array": false, "column": 13, "default": null, "kind": "Parameter", "line": 6, "name": "X", "optional": false, "passing": "ByVal", "type": "Long"},
+      {"array": false, "column": 30, "default": null, "kind": "Parameter", "line": 6, "name": "Y", "optional": false, "passing": "ByVal", "type": "Double"}
+     ]
+    },
+    {"column": 1, "kind": "EventDeclaration", "line": 7, "name": "Ping", "parameters": []},
+    {
+     "column": 1,
+     "fields": [
+      {"bounds": null, "column": 5, "kind": "Field", "line": 9, "name": "X", "type": "Double"},
+      {
+       "bounds": [
+        {
+         "column": 13,
+         "kind": "ArrayBound",
+         "line": 10,
+         "lower": {"column": 13, "kind": "LiteralExpression", "line": 10, "type": "Integer", "value": 1},
+         "upper": {"column": 18, "kind": "LiteralExpression", "line": 10, "type": "Integer", "value": 4}
+        }
+       ],
+       "column": 5,
+       "kind": "Field",
+       "line": 10,
+       "name": "Corners",
+       "type": "Single"
+      }
+     ],
+     "kind": "TypeDeclaration",
+     "line": 8,
+     "name": "Point",
+     "private": true
+    },
+    {
+     "column": 1,
+     "fields": [{"bounds": null, "column": 5, "kind": "Field", "line": 13, "name": "Text", "type": "String"}],
+     "kind": "TypeDeclaration",
+     "line": 12,
+     "name": "Tag",
+     "private": false
+    },
+    {
+     "access": "Public",
+     "body": [
+      {
+       "column": 5,
+       "id": 0,
+       "kind": "DimStatement",
+       "line": 17,
+       "variables": [{"bounds": null, "column": 9, "kind": "Variable", "line": 17, "name": "n", "type": "Long"}],
+       "withEvents": false
+      },
+      {
+       "column": 5,
+       "constants": [
+        {
+         "column": 11,
+         "kind": "Constant",
+         "line": 18,
+         "name": "Half",
+         "type": null,
+         "value": {"column": 18, "kind": "LiteralExpression", "line": 18, "type": "Double", "value": "0.5"}
+        }
+       ],
+       "id": 1,
+       "kind": "ConstStatement",
+       "line": 18
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 16,
+     "name": "Main",
+     "parameters": []
+    },
+    {
+     "access": "Private",
+     "body": [
+      {
+       "column": 5,
+       "id": 2,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 22,
+       "target": {"column": 5, "kind": "NameExpression", "line": 22, "name": "Twice"},
+       "value": {
+        "column": 13,
+        "kind": "BinaryExpression",
+        "left": {"column": 13, "kind": "LiteralExpression", "line": 22, "type": "Integer", "value": 2},
+        "line": 22,
+        "operator": "*",
+        "right": {"column": 17, "kind": "NameExpression", "line": 22, "name": "N"}
+       }
+      }
+     ],
+     "column": 1,
+     "kind": "FunctionProcedure",
+     "line": 21,
+     "name": "Twice",
+     "parameters": [{"array": false, "column": 24, "default": null, "kind": "Parameter", "line": 21, "name": "N", "optional": false, "passing": "ByVal", "type": "Long"}],
+     "returnType": "Long"
+    },
+    {"access": null, "body": [], "column": 1, "kind": "SubProcedure", "line": 24, "name": "Bare", "parameters": []}
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "1f208ab0aaa3d2dd37bf6ffe508ecfc22c374197fdca0c5ac822dbb1838ca78a",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-module-declarations",
+ "input": {
+  "source": "Version 1.0\u000aOption Explicit\u000aConst Speed As Long = 4, Title = \"owl\"\u000aDim Count As Integer, Grid(1 To 3, 5) As Double, Items() As String\u000aDim WithEvents Owl As Character\u000aEvent Moved(ByVal X As Long, ByVal Y As Double)\u000aEvent Ping\u000aPrivate Type Point\u000a    X As Double\u000a    Corners(1 To 4) As Single\u000aEnd Type\u000aType Tag\u000a    Text As String\u000aEnd Type\u000a\u000aPublic Sub Main()\u000a    Dim n As Long\u000a    Const Half = 0.5\u000aEnd Sub\u000a\u000aPrivate Function Twice(ByVal N As Long) As Long\u000a    Twice = 2 * N\u000aEnd Function\u000aSub Bare\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.2", "decision G.1"],
+ "title": "Module-level declarations (Const, Dim, WithEvents, Event, Type) carry no statement id; procedure-level Dim and Const do; ids run over all procedures"
+}

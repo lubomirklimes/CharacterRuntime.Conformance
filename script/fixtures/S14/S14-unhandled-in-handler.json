@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": {"number": 3000, "statement": 5},
+  "errors": [{"handled": true, "number": 11, "statement": 2}, {"handled": false, "number": 3000, "statement": 5}],
+  "raised": [["Lng", [["Long", 11]]]],
+  "status": "failed"
+ },
+ "expectedSha256": "6e80b6a4b5555a6c952a1e51373fa44dfcefc7ff4ed6124c139f4a47d7679e91",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-unhandled-in-handler",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    On Error GoTo H\u000a    d = 1 / d '@a\u000a    Exit Sub\u000a    H:\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Raise 3000 '@b\u000a    RaiseEvent Txt(\"never\")\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2", "CS §12.1"],
+ "title": "An error inside the outermost active handler fails the execution; the first error is reported handled, the second unhandled"
+}

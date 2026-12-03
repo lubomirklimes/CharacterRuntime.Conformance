@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-package-id-uppercase",
+ "input": {"archive": "pack-package-id-uppercase", "archiveSha256": "d87060707b94ffaaf1485cb60588e7f60c0ea1259bacf746054b87460ff2c424"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.2", "CP §16"],
+ "title": "A package id with an uppercase letter"
+}

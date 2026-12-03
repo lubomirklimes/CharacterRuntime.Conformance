@@ -1,0 +1,31 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 9, "statement": 14}, {"handled": true, "number": 9, "statement": 17}],
+  "raised": [
+   ["Lng", [["Long", -1]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 1]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "c65524dbae28fbd85c8b7a2fa9115d71887bdca0b01315046b3b595bcbfd187b",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-redim",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d() As Long\u000a    ReDim d(2)\u000a    d(2) = 5\u000a    ReDim d(-1 To 3)\u000a    RaiseEvent Lng(LBound(d))\u000a    RaiseEvent Lng(d(2))\u000a    ReDim d(1 To 2, 1 To 3)\u000a    RaiseEvent Lng(UBound(d, 2))\u000a    RaiseEvent Lng(UBound(d, 1))\u000a    ReDim d(Side(1) To Side(4))\u000a    RaiseEvent Lng(UBound(d) - LBound(d))\u000a    ReDim d(1, 1, 1, 1, 1, 1, 1, 1)\u000a    RaiseEvent Lng(UBound(d, 8))\u000a    On Error Resume Next\u000a    ReDim d(1, 1, 1, 1, 1, 1, 1, 1, 1): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    ReDim d(3 To 2): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    RaiseEvent Lng(UBound(d, 8))\u000aEnd Sub\u000a\u000aPrivate Function Side(ByVal N As Long) As Long\u000a    RaiseEvent Lng(N)\u000a    Side = N\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "ReDim creates new default-initialized storage, may change the rank, evaluates bounds left to right"
+}

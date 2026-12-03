@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "nested-single-line-if", "column": 18, "line": 3}]},
+ "expectedSha256": "205a049cb5f06d84a36809e8b7f43d1051fdcf292bddf5250aca37d4a9226980",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-nested-single-line-if",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    If True Then If True Then RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §15.5"],
+ "title": "A single-line If cannot contain another If"
+}

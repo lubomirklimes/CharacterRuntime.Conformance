@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-syntax"},
+ "expectedSha256": "f971d18007b12ebbb2dbc7795e89e78d0abed8a28e09a7eee884b8e9b6c8d40c",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-manifest-trailing-comma",
+ "input": {"archive": "pack-manifest-trailing-comma", "archiveSha256": "ab976957504a163b5e887fc15d043ac39c5e3b1ddf4cbc8f3b83f2fe51d01fb4"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.1"],
+ "title": "A manifest with a trailing comma"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "size-limit"},
+ "expectedSha256": "b9401d6c1fdea4be2dd645a6a4bcb3e52403b3b73372050cebf815fcc264f167",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-package-size-limit",
+ "input": {"archive": "pack-small", "archiveSha256": "0f6dc727752ff086fdf157dbbd1ab803f137ab4f7c322d017840200150eb2f25", "limits": {"packageSize": 1363}},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1", "CP §13"],
+ "title": "A package one byte larger than a lowered package size limit"
+}

@@ -1,0 +1,22 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "a5b95af46033c6f0a34f6eb5f777a1d93979d8768a5f708e595f837414ee48fe",
+  "resources": [{"durationMs": null, "id": "readme", "language": null, "size": 65, "type": "text/plain"}],
+  "scripts": [],
+  "warnings": []
+ },
+ "expectedSha256": "4d5c8dc49aaacae1a6891a04425ef9864058e7bb982bf2f24aa4635049e26d91",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-unix-regular-file",
+ "input": {
+  "archive": "pack-small",
+  "archiveSha256": "0f6dc727752ff086fdf157dbbd1ab803f137ab4f7c322d017840200150eb2f25",
+  "mutations": [{"offset": 1280, "op": "u16", "value": 788}, {"offset": 1314, "op": "u32", "value": 2175008768}]
+ },
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A Unix regular file (mode 0100644) is accepted"
+}

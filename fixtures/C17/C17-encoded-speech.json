@@ -1,0 +1,134 @@
+{
+ "expected": {
+  "audio": [
+   {
+    "agent": "a",
+    "channel": "speech",
+    "duration": 1300000,
+    "encoded": "4ed8c63bcd89d4d0ad394413ef0255f48fc9264d215e6481f301e02cdd1401c9",
+    "offset": 0,
+    "op": "play",
+    "t": 100000,
+    "type": "audio/mpeg"
+   }
+  ],
+  "calls": [],
+  "end": 3200000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 17, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 17, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 17, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "speak", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "wait", "request": 3, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 100000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "speak", "request": 2, "t": 100000, "type": "request-started"},
+   {"agent": "a", "duration": 1300000, "lipSync": "approximate", "request": 2, "t": 100000, "text": "Mama papa world", "type": "speech-started", "voice": null},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 0,
+    "t": 100000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Mama papa world"]
+   },
+   {"agent": "a", "request": 2, "shape": 0, "t": 100000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 284167, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 468333, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 625417, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 0, "t": 717500, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 809583, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 901667, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 6, "t": 966667, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 1114000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 1335000, "type": "mouth"},
+   {"agent": "a", "completed": true, "request": 2, "t": 1400000, "type": "speech-ended"},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": true,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 15,
+    "t": 1400000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Mama papa world"]
+   },
+   {"agent": "a", "kind": "speak", "request": 2, "t": 1400000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "wait", "request": 3, "t": 1400000, "type": "request-started"},
+   {"agent": "a", "kind": "wait", "request": 3, "t": 1600000, "type": "request-completed"},
+   {"agent": "a", "t": 2900000, "type": "balloon", "visible": false}
+  ],
+  "final": {
+   "a": {"active": null, "animation": 17, "balloon": false, "blank": false, "frame": 0, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/0", "mouth": 0, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/4", "mouth": 4, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/0", "mouth": 0, "t": 300000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/4", "mouth": 4, "t": 400000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 500000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/0", "mouth": 0, "t": 550000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/4", "mouth": 4, "t": 650000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/0", "mouth": 0, "t": 750000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/4", "mouth": 4, "t": 850000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 950000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/6", "mouth": 6, "t": 1000000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 1150000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 1350000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "17/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "17/0/0": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a",
+    "17/0/1": "9caf7a8bae705102fe4f156c96af8b3a92521ef7d53995b8534f1539e7a0ae92",
+    "17/0/4": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a",
+    "17/0/6": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 100000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 1400000, "id": 2, "kind": "speak", "reason": "completed", "started": 100000, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 1600000, "id": 3, "kind": "wait", "reason": "completed", "started": 1400000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "a991b1a3ff33095dd7344bf62fe395dd47fc5c1df22009253aa442ba206c7b13",
+ "format": "characterruntime-conformance/1",
+ "group": "C17",
+ "id": "C17-encoded-speech",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [
+   {"animation": "RestPose", "op": "play"},
+   {
+    "encoded": {"data": "//MYxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MYxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "durationMs": 1300, "type": "audio/mpeg"},
+    "op": "speak",
+    "text": "Mama papa world"
+   },
+   {"ms": 200, "op": "timedWait"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50},
+   {"ms": 1600, "op": "advance"}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §16.5", "RT §15.1"],
+ "title": "Encoded MPEG audio with a declared duration: recorded speech timed by the declaration, approximate mouth, the balloon complete at the end"
+}

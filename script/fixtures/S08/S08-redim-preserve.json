@@ -1,0 +1,41 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 9, "statement": 21},
+   {"handled": true, "number": 9, "statement": 26},
+   {"handled": true, "number": 9, "statement": 29},
+   {"handled": true, "number": 9, "statement": 32}
+  ],
+  "raised": [
+   ["Lng", [["Long", 40]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 20]]],
+   ["Lng", [["Long", 12]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 20]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 12]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 0]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "40e5f6a3493ec5030fd3cb4232f1510a90c0893f4c728661203e116cc0369829",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-redim-preserve",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d() As Long\u000a    Dim m() As Long\u000a    Dim e() As Long\u000a    Dim i As Long\u000a    ReDim d(3)\u000a    For i = 0 To 3\u000a        d(i) = (i + 1) * 10\u000a    Next\u000a    ReDim Preserve d(5)\u000a    RaiseEvent Lng(d(3))\u000a    RaiseEvent Lng(d(5))\u000a    ReDim Preserve d(1)\u000a    RaiseEvent Lng(UBound(d))\u000a    RaiseEvent Lng(d(1))\u000a    ReDim m(1, 2)\u000a    m(1, 2) = 12\u000a    m(0, 1) = 1\u000a    ReDim Preserve m(1, 4)\u000a    RaiseEvent Lng(m(1, 2))\u000a    RaiseEvent Lng(m(0, 1))\u000a    RaiseEvent Lng(m(1, 4))\u000a    On Error Resume Next\u000a    ReDim Preserve d(1 To 2): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    RaiseEvent Lng(UBound(d))\u000a    RaiseEvent Lng(d(1))\u000a    ReDim Preserve m(2, 4): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    ReDim Preserve m(1): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    ReDim Preserve m(1, 2, 3): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    RaiseEvent Lng(m(1, 2))\u000a    ReDim Preserve e(2)\u000a    RaiseEvent Lng(UBound(e))\u000a    RaiseEvent Lng(e(2))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "ReDim Preserve keeps elements by index tuple; only the last upper bound may change (error 9 otherwise, array unchanged)"
+}

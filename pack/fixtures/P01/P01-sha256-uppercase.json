@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-sha256-uppercase",
+ "input": {"archive": "pack-sha256-uppercase", "archiveSha256": "c2ee3f570c203b37c5a697985ab934a573fbbc51393b06d453d76a84c38c0ca0"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §11.1"],
+ "title": "A sha256 written with uppercase digits"
+}

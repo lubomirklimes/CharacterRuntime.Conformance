@@ -1,0 +1,16 @@
+{
+ "expected": {"refused": ["argument-type"]},
+ "expectedSha256": "ce01eb933fa3fea5b20e7eee78a5adfbe0bb3e49303b741de91756e4af732639",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-entry-refused-type",
+ "input": {
+  "arguments": [["Long", 40000], ["Byte", 1]],
+  "entry": "Small",
+  "source": "Version 1.0\u000aPublic Sub Run(ByVal A As Long, Optional ByVal B As Long = 5, Optional ByVal C As String = \"c\")\u000a    RaiseEvent Txt(A & \",\" & B & \",\" & C)\u000aEnd Sub\u000a\u000aPublic Sub Small(ByVal X As Integer, Y As Byte)\u000a    Y = Y + 1\u000a    RaiseEvent Txt(X & \",\" & Y)\u000aEnd Sub\u000a\u000aPrivate Sub Hidden()\u000aEnd Sub\u000a\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §3.2", "CS §10.1", "CF §13.4"],
+ "title": "An entry argument that does not convert to its parameter type refuses the start (argument-type)"
+}

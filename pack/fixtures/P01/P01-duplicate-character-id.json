@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "duplicate-id"},
+ "expectedSha256": "519c22535e9f00d65dc0028a46a35d542638019c3d10aac3d9078fe2155a51b0",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-duplicate-character-id",
+ "input": {"archive": "pack-duplicate-character-id", "archiveSha256": "294c57bb1a77ff260eef0b1652204cfb90200582f70a8349829d95cbc487ac85"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.3", "CP §10.3"],
+ "title": "Two characters with the same id"
+}

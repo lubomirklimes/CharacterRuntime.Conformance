@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "unterminated-string", "column": 20, "line": 3}]},
+ "expectedSha256": "094cfbc8a722d0e2c4c7dd9317d50a74d2e2658e2a54dbb23b8f6af180a7a36b",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-unterminated-string",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Say(\"abc)\u000a    RaiseEvent Say(\"closed\")\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §4.1", "CS §4.2", "CS §16.3"],
+ "title": "A string literal must close on its line"
+}

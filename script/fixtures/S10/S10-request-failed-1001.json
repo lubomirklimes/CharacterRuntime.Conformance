@@ -1,0 +1,46 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 100000,
+  "events": [{"agent": "a", "code": "unknown-animation", "kind": "play", "request": 1, "t": 0, "type": "request-failed"}],
+  "executions": [{"entry": "Main", "error": {"number": 1001, "statement": 1}, "execution": 1, "status": "failed"}],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [{"agent": "a", "code": "unknown-animation", "ended": 0, "id": 1, "kind": "play", "reason": "failed", "started": null, "status": "failed"}],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"agent": "a", "execution": 1, "request": 1, "statement": 1, "t": 0, "type": "script-submitted"},
+   {"agent": "a", "code": "unknown-animation", "execution": 1, "request": 1, "status": "failed", "t": 0, "type": "script-request-ended"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Main", "statement": 1}],
+    "execution": 1,
+    "handled": false,
+    "number": 1001,
+    "source": "a",
+    "statement": 1,
+    "t": 0,
+    "type": "script-error"
+   },
+   {"error": {"number": 1001, "statement": 1}, "execution": 1, "status": "failed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "e96c7b788f07cf99609f154ddfd81c65b5f9128cad93485893fa8780332d3b3b",
+ "format": "characterscript-conformance/1",
+ "group": "S10",
+ "id": "S10-request-failed-1001",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim A As Character\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    A.Play \"Nowhere\"\u000a    A.Play \"Wave\"\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 100}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §8.3", "CS §12.3"],
+ "title": "Case 7: a submission failure raises its error (1001, Err.Source = the character's Name); later statements do not run"
+}

@@ -1,0 +1,18 @@
+{
+ "expected": {"diagnostics": [{"code": "archive-structure", "path": "", "severity": "error"}], "result": "invalid"},
+ "expectedSha256": "12a817aa4778088a2b2b57c5fdb1e0ed0e1cb40d376086685da64122ea925a52",
+ "format": "characterpack-conformance/1",
+ "group": "P04",
+ "id": "P04-validate-open-failure",
+ "input": {
+  "archive": "pack-small",
+  "archiveSha256": "0f6dc727752ff086fdf157dbbd1ab803f137ab4f7c322d017840200150eb2f25",
+  "level": "structure",
+  "mutations": [{"hex": "00", "op": "append"}],
+  "scriptChecker": "none"
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §12.1", "CP §15"],
+ "title": "Validation of an archive that cannot be opened reports the open failure"
+}

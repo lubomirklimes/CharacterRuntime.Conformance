@@ -1,0 +1,27 @@
+{
+ "expected": {"diagnostics": [{"code": "script-requirements", "path": "scripts/both.charscript", "severity": "error"}], "result": "invalid"},
+ "expectedSha256": "785733ba0857eeb1b5bc1d3ea8a5d2d4d3b06cbea05eb1fc50b3caf4f6915863",
+ "format": "characterpack-conformance/1",
+ "group": "P05",
+ "id": "P05-host-requirements-incomplete",
+ "input": {
+  "archive": "pack-host-undeclared-character",
+  "archiveSha256": "d33e593a8308d6ea9323bd5b3399fc2380835a5ed7ddd6b63c16970c8b814dca",
+  "interfaces": [
+   {
+    "events": [{"name": "RunFinished", "parameters": [{"name": "Success", "type": "Boolean"}]}],
+    "interface": "CodeEditor",
+    "members": [
+     {"kind": "sub", "name": "HighlightLine", "parameters": [{"name": "Line", "type": "Long"}]},
+     {"kind": "function", "name": "LineCount", "parameters": [], "returns": "Long"}
+    ]
+   }
+  ],
+  "level": "deep",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §5.4", "CP §12.1"],
+ "title": "A script that uses HostCharacter(\"helper\") without declaring it"
+}

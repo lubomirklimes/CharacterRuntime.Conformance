@@ -1,0 +1,33 @@
+{
+ "expected": {
+  "characters": [
+   {"id": "guide", "path": "characters/guide.acs", "size": 400},
+   {"id": "broken", "path": "characters/broken.acs", "size": 347},
+   {"id": "impostor", "path": "characters/impostor.acs", "size": 400}
+  ],
+  "digest": "bd026b49cb694fd2842b64a3b5a6cf118f4d445d06c37e551a9e22face9b3da5",
+  "resources": [
+   {"durationMs": null, "id": "truncated", "language": null, "size": 638, "type": "text/plain"},
+   {"durationMs": null, "id": "trailing", "language": null, "size": 638, "type": "text/plain"},
+   {"durationMs": null, "id": "bomb", "language": null, "size": 100, "type": "text/plain"},
+   {"durationMs": null, "id": "malformed", "language": null, "size": 638, "type": "text/plain"},
+   {"durationMs": null, "id": "badstored", "language": null, "size": 5, "type": "text/plain"},
+   {"durationMs": null, "id": "short", "language": null, "size": 120, "type": "text/plain"},
+   {"durationMs": null, "id": "crc", "language": null, "size": 638, "type": "text/plain"},
+   {"durationMs": null, "id": "hash", "language": null, "size": 638, "type": "text/plain"},
+   {"durationMs": null, "id": "notpng", "language": null, "size": 22, "type": "image/png"},
+   {"durationMs": null, "id": "fine", "language": null, "size": 22, "type": "text/plain"}
+  ],
+  "scripts": [],
+  "warnings": []
+ },
+ "expectedSha256": "3b8ab9ecb2d26595580b70fd75fee559de99f4b28b5131d923d77cd5601412bc",
+ "format": "characterpack-conformance/1",
+ "group": "P04",
+ "id": "P04-open-does-not-read-entries",
+ "input": {"archive": "pack-damaged", "archiveSha256": "19468248c0fcba47e931c6748c914f2735c60c0cbc57e3f5b3cd23b18fadcf62"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §12", "CP §10.2"],
+ "title": "Opening a package with damaged entries succeeds: open reads only the manifest"
+}

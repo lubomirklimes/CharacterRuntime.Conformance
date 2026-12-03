@@ -1,0 +1,23 @@
+{
+ "expected": {
+  "reads": [
+   {"id": "fine", "language": null, "sha256": "adaa2dd798387d885877c688fd166b4050f60210ec9c9efc785156ef98190272", "type": "text/plain"},
+   {"error": "integrity"},
+   {"error": "integrity"},
+   {"id": "fine", "language": null, "sha256": "adaa2dd798387d885877c688fd166b4050f60210ec9c9efc785156ef98190272", "type": "text/plain"}
+  ]
+ },
+ "expectedSha256": "c40d5cbd12b272dba0b35071d8bb2262bc6d226f06856eb0e4a5778d0d53cfde",
+ "format": "characterpack-conformance/1",
+ "group": "P04",
+ "id": "P04-repeated-reads-verify-again",
+ "input": {
+  "archive": "pack-damaged",
+  "archiveSha256": "19468248c0fcba47e931c6748c914f2735c60c0cbc57e3f5b3cd23b18fadcf62",
+  "reads": [{"id": "fine", "kind": "resource"}, {"id": "hash", "kind": "resource"}, {"id": "hash", "kind": "resource"}, {"id": "fine", "kind": "resource"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §10.2", "CP §11.1", "CP §17 C-9"],
+ "title": "Reading a damaged entry twice fails twice; good entries read before and after"
+}

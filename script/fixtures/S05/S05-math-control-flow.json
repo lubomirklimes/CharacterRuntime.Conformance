@@ -1,0 +1,31 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 6, "statement": 5},
+   {"handled": true, "number": 6, "statement": 5},
+   {"handled": true, "number": 6, "statement": 5},
+   {"handled": true, "number": 6, "statement": 5},
+   {"handled": true, "number": 6, "statement": 5},
+   {"handled": true, "number": 6, "statement": 5},
+   {"handled": true, "number": 6, "statement": 5},
+   {"handled": true, "number": 6, "statement": 5},
+   {"handled": true, "number": 6, "statement": 5},
+   {"handled": true, "number": 6, "statement": 5},
+   {"handled": true, "number": 6, "statement": 5}
+  ],
+  "raised": [["Lng", [["Long", 10]]], ["Txt", [["String", "+"]]], ["Txt", [["String", "-"]]], ["Lng", [["Long", 21]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "ad7d739386e4e46b21c379ebd60c0c0882e189b9a565e2fa1834246118b839ad",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-math-control-flow",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim k As Long\u000a    Dim n As Long\u000a    Dim x As Double\u000a    On Error Resume Next\u000a    For k = 700 To 720\u000a        x = Exp(k) '@exp\u000a        If Err.Number = 0 Then n = n + 1\u000a        Err.Clear\u000a    Next\u000a    RaiseEvent Lng(n)\u000a    If Tan(Pi / 2) > 0 Then RaiseEvent Txt(\"+\") Else RaiseEvent Txt(\"-\")\u000a    If Tan(1.5707963267948968) > 0 Then RaiseEvent Txt(\"+\") Else RaiseEvent Txt(\"-\")\u000a    n = 0\u000a    For k = 0 To 20\u000a        If Round(k + 0.5) Mod 2 = 0 Then n = n + 1\u000a    Next\u000a    RaiseEvent Lng(n)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.9", "CS §11.4"],
+ "title": "Branches and loop counts decided by exact boundary results: Exp overflow inside a loop, Tan signs next to a pole, Round halves"
+}

@@ -1,0 +1,26 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "2|255|-1|0.333333333333333|abc|True"]]],
+   ["Txt", [["String", "1|2|3|4|x|False"]]],
+   ["Lng", [["Long", 43]]],
+   ["Lng", [["Long", 11]]],
+   ["Lng", [["Long", 43]]],
+   ["Lng", [["Long", 11]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "cecc523059b4cbd7e693bfa748fde9727e14503526505eb75909e6cfa919d7ad",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-optional-defaults",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Defaults\u000a    Defaults 1, 2, 3, 4, \"x\", False\u000a    Dim v As Long\u000a    v = 10\u000a    ByRefDefault\u000a    ByRefDefault v\u000a    ByRefDefault\u000a    RaiseEvent Lng(v)\u000aEnd Sub\u000a\u000aPrivate Sub Defaults(Optional ByVal I As Integer = 2.5, Optional ByVal B As Byte = 255, Optional ByVal L As Long = -1, Optional ByVal D As Double = 1 / 3, Optional ByVal S As String = \"abc\", Optional ByVal T As Boolean = True)\u000a    RaiseEvent Txt(I & \"|\" & B & \"|\" & L & \"|\" & D & \"|\" & S & \"|\" & T)\u000aEnd Sub\u000a\u000aPrivate Sub ByRefDefault(Optional N As Long = 42)\u000a    N = N + 1\u000a    RaiseEvent Lng(N)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4", "CS §6.2"],
+ "title": "Optional defaults of every scalar type, converted as for assignment; an omitted ByRef Optional is a temporary holding the default"
+}

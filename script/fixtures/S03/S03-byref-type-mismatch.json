@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "byref-type-mismatch", "column": 9, "line": 5, "severity": "error"}]},
+ "expectedSha256": "8aaf71cb253dacabf33d3f3644265fb6fb236ba7b5ebd985e32585a30411868c",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-byref-type-mismatch",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim i As Integer\u000a    i = 1\u000a    Inc i\u000a    Inc (i)\u000a    Inc i + 0\u000a    RaiseEvent Out(i)\u000aEnd Sub\u000a\u000aPrivate Sub Inc(N As Long)\u000a    N = N + 1\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §7.4"],
+ "title": "A ByRef argument that is a variable must have exactly the parameter's type"
+}

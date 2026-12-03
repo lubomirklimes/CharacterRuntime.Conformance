@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 10, "statement": 11}],
+  "raised": [["Lng", [["Long", 10]]], ["Dbl", [["Double", "4000000000000000"]]], ["Txt", [["String", "w3"]]], ["Lng", [["Long", 9]]], ["Lng", [["Long", 3]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "6dea3b16a0eb3dd3b8ca6903b6679e4f64e8a0dc25e53695b7468ace8b1201d9",
+ "format": "characterscript-conformance/1",
+ "group": "S09",
+ "id": "S09-with-nested",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000a    Y As Double\u000aEnd Type\u000a\u000aPrivate Type Waypoint\u000a    Place As Point\u000a    Pause As Long\u000a    Note As String\u000a    Done As Boolean\u000aEnd Type\u000a\u000aType Shape\u000a    Corners(1 To 4) As Point\u000a    Name As String\u000aEnd Type\u000aDim Path() As Waypoint\u000aPublic Sub Main()\u000a    Dim w As Waypoint\u000a    With w\u000a        .Pause = 3\u000a        With .Place\u000a            .X = 1\u000a            .Y = .X + 1\u000a        End With\u000a        .Note = \"w\" & .Pause\u000a    End With\u000a    ReDim Path(1 To 2)\u000a    On Error Resume Next\u000a    With Path(2)\u000a        .Pause = 9\u000a        ReDim Path(1 To 5) '@lock\u000a        RaiseEvent Lng(Err.Number)\u000a    End With\u000a    ReDim Preserve Path(1 To 3)\u000a    RaiseEvent Dbl(w.Place.Y)\u000a    RaiseEvent Txt(w.Note)\u000a    RaiseEvent Lng(Path(2).Pause)\u000a    RaiseEvent Lng(UBound(Path))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.3", "CS §7.2", "CS §5.2"],
+ "title": "Nested With on records and on a field; the inner With applies; With on an array element locks the array"
+}

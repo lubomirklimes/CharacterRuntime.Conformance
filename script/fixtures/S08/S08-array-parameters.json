@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 10, "statement": 13}],
+  "raised": [["Lng", [["Long", 2]]], ["Lng", [["Long", 7]]], ["Lng", [["Long", 9]]], ["Lng", [["Long", 9]]], ["Lng", [["Long", 7]]], ["Lng", [["Long", 10]]], ["Lng", [["Long", 3]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "0646438d269b516c023b883d6668ce08843f9dd582bb21abc2aba9fd1d20c1bc",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-array-parameters",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d() As Long\u000a    Dim a(1 To 3) As Long\u000a    Fill d\u000a    RaiseEvent Lng(UBound(d))\u000a    RaiseEvent Lng(d(0))\u000a    Fill2 a\u000a    RaiseEvent Lng(a(3))\u000a    RaiseEvent Lng(Total(a))\u000a    RaiseEvent Lng(Total(d))\u000a    On Error Resume Next\u000a    Fill a '@fixed\u000a    RaiseEvent Lng(Err.Number)\u000a    RaiseEvent Lng(UBound(a))\u000aEnd Sub\u000a\u000aPrivate Sub Fill(V() As Long)\u000a    ReDim V(2) '@redim\u000a    V(0) = 7\u000aEnd Sub\u000a\u000aPrivate Sub Fill2(V() As Long)\u000a    V(UBound(V)) = 9\u000aEnd Sub\u000a\u000aPrivate Function Total(V() As Long) As Long\u000a    Dim i As Long\u000a    For i = LBound(V) To UBound(V)\u000a        Total = Total + V(i)\u000a    Next\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2", "CS §7.4"],
+ "title": "Array parameters are by reference; the callee may ReDim a dynamic argument and gets error 10 for a fixed one"
+}

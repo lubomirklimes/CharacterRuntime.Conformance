@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 11, "statement": 5}, {"handled": true, "number": 1234, "statement": 8}],
+  "raised": [["Lng", [["Long", 11]]], ["Lng", [["Long", 1234]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "b48a165894b88c4a1e659834710eaee4d195a1194af19d808157ff1921df40ad",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-error-in-handler",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    On Error Resume Next\u000a    Inner\u000a    RaiseEvent Lng(Err.Number)\u000aEnd Sub\u000a\u000aPrivate Sub Inner()\u000a    Dim d As Double\u000a    On Error GoTo H\u000a    d = 1 / d '@div\u000a    Exit Sub\u000aH:\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Raise 1234 '@raise\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "An error raised inside an active handler propagates to the caller"
+}

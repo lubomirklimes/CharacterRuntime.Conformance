@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 7, "statement": 3}, {"handled": true, "number": 7, "statement": 9}, {"handled": true, "number": 7, "statement": 15}],
+  "raised": [
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 7]]],
+   ["Txt", [["String", "q"]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 3]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "3e5f6ea22fcade57edef6cbabb873248fee06eeea9634cf7b27ff67a5e0ccde8",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-storage-cells-host-limit",
+ "input": {
+  "limits": {"storageCells": 20},
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    Dim a() As Long\u000a    On Error Resume Next\u000a    ReDim a(1 To 20): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    ReDim a(1 To 19): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    P 1: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    Call Q: RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    x = F(): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    ReDim a(1 To 18): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    P 1: RaiseEvent Lng(Err.Number): Err.Clear '@e7\u000a    x = F(): RaiseEvent Lng(Err.Number): Err.Clear '@e8\u000a    RaiseEvent Lng(x)\u000aEnd Sub\u000a\u000aPrivate Sub P(ByVal Y As Long)\u000a    RaiseEvent Lng(Y)\u000aEnd Sub\u000a\u000aPrivate Sub Q()\u000a    RaiseEvent Txt(\"q\")\u000aEnd Sub\u000a\u000aPrivate Function F() As Long\u000a    F = 3\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §17.1", "CF §13.1"],
+ "title": "With storageCells 20: a dynamic array, ByVal parameters and Function results each need cells; error 7 at the call statement; a frame without cells always fits"
+}

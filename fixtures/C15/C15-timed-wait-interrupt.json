@@ -1,0 +1,80 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 750000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 19, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 19, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "kind": "play", "reason": "interrupted", "request": 1, "t": 150000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "play", "reason": "interrupted", "request": 2, "t": 150000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "wait", "request": 3, "t": 150000, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "wait", "request": 3, "t": 150000, "type": "request-started"},
+   {"agent": "a", "kind": "play", "request": 4, "t": 150000, "type": "request-queued"},
+   {"agent": "a", "kind": "wait", "request": 3, "t": 350000, "type": "request-completed"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 4, "t": 350000, "type": "request-started"},
+   {"agent": "a", "animation": 19, "cause": "interrupt-exit", "frame": 1, "request": 4, "t": 350000, "type": "animation-started"},
+   {"agent": "a", "animation": 19, "frame": 1, "request": 4, "resting": false, "return": true, "t": 350000, "type": "frame"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 4, "t": 450000, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 4, "resting": false, "return": false, "t": 450000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 4, "resting": false, "return": false, "t": 550000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 2, "request": 4, "resting": false, "return": false, "t": 650000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 4, "t": 750000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 2, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 19, "blank": false, "frame": 0, "image": "19/0", "mouth": null, "t": 150000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 19, "blank": false, "frame": 1, "image": "19/1", "mouth": null, "t": 350000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 450000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 550000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 2, "image": "0/2", "mouth": null, "t": 650000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/2": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "19/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "19/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 150000, "id": 1, "kind": "play", "reason": "interrupted", "started": 0, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 150000, "id": 2, "kind": "play", "reason": "interrupted", "started": null, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 350000, "id": 3, "kind": "wait", "reason": "completed", "started": 150000, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 750000, "id": 4, "kind": "play", "reason": "completed", "started": 350000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "e68b409f657a4185568cf5fa11c73ae0702d80e65adfbdd4f790e33cc27bd20b",
+ "format": "characterruntime-conformance/1",
+ "group": "C15",
+ "id": "C15-timed-wait-interrupt",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [
+   {"animation": "Forever", "op": "play"},
+   {"animation": "Wave", "op": "play"},
+   {"ms": 150, "op": "advance"},
+   {"interrupt": true, "ms": 200, "op": "timedWait"},
+   {"animation": "Greet", "op": "play"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §4.6", "RT §6"],
+ "title": "An interrupting timed wait cancels the queue; the interrupted frame's exit path plays inside the next animation request"
+}

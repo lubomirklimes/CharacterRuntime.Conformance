@@ -1,0 +1,58 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "scriptCancel", "result": true, "step": 3}],
+  "end": 300000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "cancelled"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 2], ["Long", 3]], "call": 1, "execution": 1, "member": "Add", "object": "calc", "statement": 1, "t": 0, "type": "script-host-call"},
+   {"error": null, "execution": 1, "status": "cancelled", "t": 100000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "08d832f2d50a2f6925a366370fb77bc7d0d174c3ff423fdfd0e26ee75075c010",
+ "format": "characterscript-conformance/1",
+ "group": "S13",
+ "id": "S13-cancel-pending",
+ "input": {
+  "agents": [],
+  "bindings": {
+   "characters": {},
+   "hostObjects": [
+    {
+     "behavior": {"Add": {"defer": true}},
+     "interface": {
+      "events": [],
+      "interface": "Calc",
+      "members": [
+       {"kind": "function", "name": "Add", "parameters": [{"name": "A", "type": "Long"}, {"name": "B", "type": "Long"}], "returns": "Long"},
+       {"kind": "sub", "name": "Hint", "optional": true, "parameters": []},
+       {"access": "readwrite", "kind": "property", "name": "Count", "type": "Long"}
+      ]
+     },
+     "name": "calc",
+     "properties": {"Count": ["Long", 0]}
+    }
+   ]
+  },
+  "source": "Version 1.0\u000aDim C As Calc\u000aEvent R(ByVal N As Long)\u000aPublic Sub Main()\u000a    Set C = HostObject(\"calc\")\u000a    RaiseEvent R(C.Add(2, 3))\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 100},
+   {"execution": 1, "op": "scriptCancel"},
+   {"op": "advance", "target": 200},
+   {"call": 1, "op": "hostCallComplete", "result": ["Long", 9]},
+   {"op": "advance", "target": 300}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §10.2", "CS §9.6"],
+ "title": "Cancelling an execution abandons its pending host call; a late completion is ignored; cancellation is not an error"
+}

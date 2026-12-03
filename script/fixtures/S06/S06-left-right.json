@@ -1,0 +1,44 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 5, "statement": 17},
+   {"handled": true, "number": 5, "statement": 20},
+   {"handled": true, "number": 5, "statement": 23},
+   {"handled": true, "number": 6, "statement": 26},
+   {"handled": true, "number": 6, "statement": 29}
+  ],
+  "raised": [
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "abc"]]],
+   ["Txt", [["String", "abc"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "abc"]]],
+   ["Txt", [["String", "😀𐍈"]]],
+   ["Txt", [["String", "𐍈"]]],
+   ["Txt", [["String", "ab"]]],
+   ["Txt", [["String", "ab"]]],
+   ["Txt", [["String", "bc"]]],
+   ["Txt", [["String", "abc"]]],
+   ["Txt", [["String", "c"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "f5e8690147b944b7572e618c517bc0a8ec85015fb3c1beeec3be2afa569b022b",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-left-right",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim n As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Txt(Left$(\"abc\", 0))\u000a    RaiseEvent Txt(Left$(\"abc\", 3))\u000a    RaiseEvent Txt(Left$(\"abc\", 4))\u000a    RaiseEvent Txt(Left$(\"\", 2))\u000a    RaiseEvent Txt(Right$(\"abc\", 0))\u000a    RaiseEvent Txt(Right$(\"abc\", 99))\u000a    RaiseEvent Txt(Left$(\"😀𐍈b\", 2))\u000a    RaiseEvent Txt(Right$(\"a😀𐍈\", 1))\u000a    RaiseEvent Txt(Left$(\"abc\", 1.5))\u000a    RaiseEvent Txt(Left$(\"abc\", 2.5))\u000a    RaiseEvent Txt(Right$(\"abc\", CByte(2)))\u000a    RaiseEvent Txt(Left(\"abc\", 2147483647))\u000a    RaiseEvent Txt(Right(\"abc\", 1))\u000a    s = Left$(\"abc\", -1): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    s = Right$(\"abc\", -1): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    s = Left$(\"abc\", -0.6): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s = Left$(\"abc\", 3E+09): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    s = Right$(\"abc\", -3E+09): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "Left$ and Right$: n = 0, n equal to and beyond the length, non-BMP scalars, argument conversion and errors"
+}

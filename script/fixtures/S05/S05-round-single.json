@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Sngl", [["Single", "00000000"]]],
+   ["Sngl", [["Single", "40000000"]]],
+   ["Sngl", [["Single", "40000000"]]],
+   ["Sngl", [["Single", "c0000000"]]],
+   ["Sngl", [["Single", "4b000000"]]],
+   ["Sngl", [["Single", "3e4ccccd"]]],
+   ["Sngl", [["Single", "3df5c28f"]]],
+   ["Sngl", [["Single", "3f800000"]]],
+   ["Sngl", [["Single", "3e99999a"]]],
+   ["Sngl", [["Single", "becccccd"]]],
+   ["Sngl", [["Single", "42f6e979"]]],
+   ["Sngl", [["Single", "7f7fc99e"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "fbcb5eb5d66353654409df30fbc31533a5c774cb43045a7fcfcc1525a89dd32d",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-round-single",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As Single\u000a    RaiseEvent Sngl(Round(CSng(0.5), 0))\u000a    RaiseEvent Sngl(Round(CSng(1.5), 0))\u000a    RaiseEvent Sngl(Round(CSng(2.5), 0))\u000a    RaiseEvent Sngl(Round(CSng(-2.5), 0))\u000a    RaiseEvent Sngl(Round(CSng(8388607.5), 0))\u000a    RaiseEvent Sngl(Round(CSng(0.15), 1))\u000a    RaiseEvent Sngl(Round(CSng(0.125), 2))\u000a    RaiseEvent Sngl(Round(CSng(1.005), 2))\u000a    RaiseEvent Sngl(Round(CSng(0.35), 1))\u000a    RaiseEvent Sngl(Round(CSng(-0.45), 1))\u000a    RaiseEvent Sngl(Round(CSng(123.456), 3))\u000a    RaiseEvent Sngl(Round(CSng(3.4E+38), 0))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4"],
+ "title": "Round of Singles works on the exact binary32 value and returns the nearest Single"
+}

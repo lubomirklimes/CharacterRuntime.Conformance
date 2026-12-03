@@ -1,0 +1,26 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "1|2|3"]]],
+   ["Txt", [["String", "1|2|3"]]],
+   ["Txt", [["String", "1|20|9"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", -1]]],
+   ["Lng", [["Long", 9]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "d99ed23f4ffd8b01e2acee20c7a6b845d5a42977bf88812dd1ad3462aacb95df",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-named-arguments",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    Three C:=3, A:=1, B:=2\u000a    Three 1, C:=3, B:=2\u000a    Three 1, C:=9\u000a    x = 5\u000a    Inc N:=x\u000a    RaiseEvent Lng(x)\u000a    RaiseEvent Lng(Sum(B:=2, A:=1))\u000a    RaiseEvent Lng(Sum(10, B:=1))\u000aEnd Sub\u000a\u000aPrivate Sub Three(ByVal A As Long, Optional ByVal B As Long = 20, Optional ByVal C As Long = 30)\u000a    RaiseEvent Txt(A & \"|\" & B & \"|\" & C)\u000aEnd Sub\u000a\u000aPrivate Sub Inc(N As Long)\u000a    N = N + 1\u000aEnd Sub\u000a\u000aPrivate Function Sum(ByVal A As Long, ByVal B As Long) As Long\u000a    Sum = A - B\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4"],
+ "title": "Named arguments in any order after positional ones, skipping Optional parameters; named ByRef arguments pass references"
+}

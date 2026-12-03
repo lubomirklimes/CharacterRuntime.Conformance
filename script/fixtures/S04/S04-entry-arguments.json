@@ -1,0 +1,16 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Intg", [["Integer", 2]]], ["Dbl", [["Double", "401c000000000000"]]], ["Txt", [["String", "12"]]]], "status": "completed"},
+ "expectedSha256": "c74cd2fd0e975853653ccaab28c8d45ce15a0e78c86189c4aa43721fed88ed72",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-entry-arguments",
+ "input": {
+  "arguments": [["Double", "4004000000000000"], ["Integer", 7], ["String", "12"]],
+  "entry": "Run",
+  "source": "Version 1.0\u000aPublic Sub Run(ByVal X As Integer, ByVal Y As Double, Optional ByVal Z As String = \"none\")\u000a    RaiseEvent Intg(X)\u000a    RaiseEvent Dbl(Y)\u000a    RaiseEvent Txt(Z)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §3.2", "CS §6.2"],
+ "title": "Entry arguments are converted to the parameter types as for assignment"
+}

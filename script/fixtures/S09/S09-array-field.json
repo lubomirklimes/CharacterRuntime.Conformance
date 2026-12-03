@@ -1,0 +1,26 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 9, "statement": 12}],
+  "raised": [
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 4]]],
+   ["Dbl", [["Double", "4008000000000000"]]],
+   ["Dbl", [["Double", "4022000000000000"]]],
+   ["Txt", [["String", "box"]]],
+   ["Lng", [["Long", 9]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "4f06fbd1afdba9161804307748c6aba3d38af74fb04215326ef4ccca93fcf008",
+ "format": "characterscript-conformance/1",
+ "group": "S09",
+ "id": "S09-array-field",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000a    Y As Double\u000aEnd Type\u000a\u000aPrivate Type Waypoint\u000a    Place As Point\u000a    Pause As Long\u000a    Note As String\u000a    Done As Boolean\u000aEnd Type\u000a\u000aType Shape\u000a    Corners(1 To 4) As Point\u000a    Name As String\u000aEnd Type\u000aPublic Sub Main()\u000a    Dim s As Shape\u000a    Dim t As Shape\u000a    s.Corners(4).Y = 3\u000a    s.Name = \"box\"\u000a    t = s\u000a    s.Corners(4).Y = 9\u000a    RaiseEvent Lng(LBound(s.Corners))\u000a    RaiseEvent Lng(UBound(s.Corners))\u000a    RaiseEvent Dbl(t.Corners(4).Y)\u000a    RaiseEvent Dbl(s.Corners(4).Y)\u000a    RaiseEvent Txt(t.Name)\u000a    On Error Resume Next\u000a    s.Corners(5).X = 1: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.3"],
+ "title": "A fixed-size array field is part of the record value"
+}

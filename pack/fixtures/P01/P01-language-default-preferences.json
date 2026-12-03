@@ -1,0 +1,22 @@
+{
+ "expected": {
+  "reads": [
+   {"id": "greeting", "language": "en", "sha256": "185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969", "type": "text/plain"},
+   {"id": "farewell", "language": "cs", "sha256": "f9e8713f0adc8bcc07019104711b142c3c984944fe305e1a4d1f775208dacdf8", "type": "text/plain"},
+   {"id": "lesson", "language": "en", "sha256": "ef259cf52127e2c09a03977552e7f9c904050be285d85321dffc300a9d9e069a", "type": "text/x-charscript"}
+  ]
+ },
+ "expectedSha256": "f746890ca40e1e0a99ddbef2a2e4232d53e1806d0fcccb4983af2cf3c62ccccd",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-language-default-preferences",
+ "input": {
+  "archive": "pack-languages",
+  "archiveSha256": "80af3144e5242a729eea860b4b1176945422aaf4896520852d6dcc1a4ec0ebd8",
+  "reads": [{"id": "greeting", "kind": "resource"}, {"id": "farewell", "kind": "resource"}, {"id": "lesson", "kind": "script"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §9", "CP §12"],
+ "title": "Without preferences the package's languages are the preference list"
+}

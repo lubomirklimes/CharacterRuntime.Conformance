@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "size-mismatch"},
+ "expectedSha256": "a8b607f06df0a8675066325c1080086f7a4d78d8cc6869a43a0429940b107b64",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-size-mismatch",
+ "input": {"archive": "pack-size-mismatch", "archiveSha256": "cb763a475c7c3ec8aead10571f00337ef2240dc059819ee6da466db8034a1db8"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.3"],
+ "title": "A declared size that differs from the central record"
+}

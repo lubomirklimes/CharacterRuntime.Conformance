@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "recursive-type", "column": 5, "line": 3, "severity": "error"}, {"code": "recursive-type", "column": 5, "line": 7, "severity": "error"}]},
+ "expectedSha256": "dfe2666ea7d779c770aca83bf93133981b83241aab5bec4055a2997409ab3b78",
+ "format": "characterscript-conformance/1",
+ "group": "S09",
+ "id": "S09-recursive-type-indirect",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Outer\u000a    Inner As Middle\u000aEnd Type\u000a\u000aPrivate Type Middle\u000a    Back As Outer\u000aEnd Type\u000a\u000aPublic Sub Main()\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.3"],
+ "title": "A record type that contains itself through another record type"
+}

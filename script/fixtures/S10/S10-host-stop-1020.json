@@ -1,0 +1,59 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "stopAll", "result": 1, "step": 3}],
+  "end": 500000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 19, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 19, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "kind": "play", "reason": "stopped", "request": 1, "t": 100000, "type": "request-cancelled"}
+  ],
+  "executions": [{"entry": "Main", "error": {"number": 1020, "statement": 1}, "execution": 1, "status": "failed"}],
+  "final": {
+   "a": {"active": null, "animation": 19, "balloon": false, "blank": false, "frame": 0, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": 19, "blank": false, "frame": 0, "image": "19/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}],
+  "images": {"a": {"19/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}},
+  "requests": [{"agent": "a", "code": null, "ended": 100000, "id": 1, "kind": "play", "reason": "stopped", "started": 0, "status": "cancelled"}],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"agent": "a", "execution": 1, "request": 1, "statement": 1, "t": 0, "type": "script-submitted"},
+   {"agent": "a", "code": null, "execution": 1, "request": 1, "status": "cancelled", "t": 100000, "type": "script-request-ended"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Main", "statement": 1}],
+    "execution": 1,
+    "handled": false,
+    "number": 1020,
+    "source": "a",
+    "statement": 1,
+    "t": 100000,
+    "type": "script-error"
+   },
+   {"error": {"number": 1020, "statement": 1}, "execution": 1, "status": "failed", "t": 100000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "2cbfdba36effd8d8adf384c99ad14476b37fd7c6c9377e544d72e74037020e1c",
+ "format": "characterscript-conformance/1",
+ "group": "S10",
+ "id": "S10-host-stop-1020",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim A As Character\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    A.Play \"Forever\"\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 100},
+   {"agent": "a", "op": "stopAll"},
+   {"op": "advance", "target": 500}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.6", "CS §12.3"],
+ "title": "A request ended by the host (StopAll) raises 1020 in the waiting execution"
+}

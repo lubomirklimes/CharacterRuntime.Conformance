@@ -1,0 +1,153 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [
+   {"op": "runDue", "result": [0, 100000, 300000], "step": 2},
+   {"op": "nextDue", "result": null, "step": 3},
+   {"op": "nextDue", "result": 300000, "step": 5},
+   {"op": "runDue", "result": [300000, 334000, 368000, 436000, 470000, 500000, 568000, 670000, 700000, 2200000, 2800000], "step": 6}
+  ],
+  "end": 2800000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 17, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 17, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 17, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "speak", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 100000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "speak", "request": 2, "t": 100000, "type": "request-started"},
+   {
+    "agent": "a",
+    "duration": 400000,
+    "lipSync": "approximate",
+    "request": 2,
+    "t": 300000,
+    "text": "Hello world",
+    "type": "speech-started",
+    "voice": "Conformance English"
+   },
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 0,
+    "t": 300000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "length": 5, "request": 2, "start": 0, "t": 300000, "type": "speech-word", "word": 0},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 5,
+    "t": 300000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "request": 2, "shape": 1, "t": 300000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 3, "t": 334000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 368000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 6, "t": 436000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 470000, "type": "mouth"},
+   {"agent": "a", "length": 5, "request": 2, "start": 6, "t": 500000, "type": "speech-word", "word": 1},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 11,
+    "t": 500000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "request": 2, "shape": 6, "t": 500000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 1, "t": 568000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 670000, "type": "mouth"},
+   {"agent": "a", "completed": true, "request": 2, "t": 700000, "type": "speech-ended"},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": true,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 11,
+    "t": 700000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Hello world"]
+   },
+   {"agent": "a", "kind": "speak", "request": 2, "t": 700000, "type": "request-completed"},
+   {"agent": "a", "t": 2200000, "type": "balloon", "visible": false}
+  ],
+  "final": {
+   "a": {"active": null, "animation": 17, "balloon": false, "blank": false, "frame": 0, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 300000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/3", "mouth": 3, "t": 334000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 368000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/6", "mouth": 6, "t": 436000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 470000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/6", "mouth": 6, "t": 500000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/1", "mouth": 1, "t": 568000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 670000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "17/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "17/0/1": "9caf7a8bae705102fe4f156c96af8b3a92521ef7d53995b8534f1539e7a0ae92",
+    "17/0/3": "9caf7a8bae705102fe4f156c96af8b3a92521ef7d53995b8534f1539e7a0ae92",
+    "17/0/6": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 100000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 700000, "id": 2, "kind": "speak", "reason": "completed", "started": 100000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "1a1e6f761468bd2ca1faf73f92e16a9242c74d81b7980176cb34db66f2765fb8",
+ "format": "characterruntime-conformance/1",
+ "group": "C16",
+ "id": "C16-next-due-asynchronous-synthesis",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "speechEnabled": true,
+    "speechProvider": true,
+    "visible": true
+   }
+  ],
+  "steps": [
+   {"animation": "RestPose", "op": "play"},
+   {"op": "speak", "speech": {"deferred": true, "durationMs": 400, "words": [[0, 0, 5], [200, 6, 5]]}, "text": "Hello world"},
+   {"ms": 300, "op": "runDue"},
+   {"op": "nextDue"},
+   {"op": "speechReady"},
+   {"op": "nextDue"},
+   {"ms": 2500, "op": "runDue"}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §4.7", "RT §16.1"],
+ "title": "Synthesis that finishes after its turn makes work due at the processed time; advancing there starts the speech"
+}

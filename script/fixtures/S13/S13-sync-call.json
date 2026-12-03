@@ -1,0 +1,52 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 2], ["Long", 3]], "call": 1, "execution": 1, "member": "Add", "object": "calc", "statement": 1, "t": 0, "type": "script-host-call"},
+   {"call": 1, "result": ["Long", 5], "t": 0, "type": "script-host-result"},
+   {"arguments": [["Long", 5]], "event": "R", "execution": 1, "t": 0, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "09d08bbcc64e950960394ae66fbf82de16d13619e96ef0ad1ec89baddf027ac7",
+ "format": "characterscript-conformance/1",
+ "group": "S13",
+ "id": "S13-sync-call",
+ "input": {
+  "agents": [],
+  "bindings": {
+   "characters": {},
+   "hostObjects": [
+    {
+     "behavior": {"Add": {"result": ["Long", 5]}},
+     "interface": {
+      "events": [],
+      "interface": "Calc",
+      "members": [
+       {"kind": "function", "name": "Add", "parameters": [{"name": "A", "type": "Long"}, {"name": "B", "type": "Long"}], "returns": "Long"},
+       {"kind": "sub", "name": "Hint", "optional": true, "parameters": []},
+       {"access": "readwrite", "kind": "property", "name": "Count", "type": "Long"}
+      ]
+     },
+     "name": "calc",
+     "properties": {"Count": ["Long", 0]}
+    }
+   ]
+  },
+  "source": "Version 1.0\u000aDim C As Calc\u000aEvent R(ByVal N As Long)\u000aPublic Sub Main()\u000a    Set C = HostObject(\"calc\")\u000a    RaiseEvent R(C.Add(2, 3))\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 0}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §10.2"],
+ "title": "A host function that completes at once"
+}

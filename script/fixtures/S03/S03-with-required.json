@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "with-required", "column": 5, "line": 11, "severity": "error"}]},
+ "expectedSha256": "755a7f38f32e3e2bd4cfd31eed5ce85893cbe88d4174e872087c695fffbba1c0",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-with-required",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000aEnd Type\u000a\u000aPublic Sub Main()\u000a    Dim p As Point\u000a    With p\u000a        .X = 1\u000a    End With\u000a    .X = 2\u000a    RaiseEvent Out(CLng(p.X))\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §7.2", "CS §15.5"],
+ "title": "A leading dot needs an enclosing With"
+}

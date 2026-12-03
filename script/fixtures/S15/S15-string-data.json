@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 7, "statement": 6}],
+  "raised": [["Lng", [["Long", 7]]], ["Lng", [["Long", 0]]], ["Lng", [["Long", 0]]], ["Lng", [["Long", 0]]], ["Lng", [["Long", 0]]], ["Txt", [["String", "b"]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "3e835c4bcd86da14a5ac2e6c17a183a89f2f402ccf3a6e86cea9f0ff70d45162",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-string-data",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s(1 To 256) As String\u000a    Dim t As String\u000a    Dim i As Long\u000a    For i = 1 To 256\u000a        s(i) = String$(65536, \"a\")\u000a    Next\u000a    On Error Resume Next\u000a    t = \"b\": RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    RaiseEvent Lng(Len(t))\u000a    s(1) = s(1) & \"\": RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    s(2) = \"c\" & Left$(s(2), 65535): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s(256) = \"\"\u000a    t = \"b\": RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    RaiseEvent Txt(t)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "decision B.6"],
+ "title": "Strings held in storage cells total at most 16,777,216 scalar values; a write beyond is error 7 and changes nothing"
+}

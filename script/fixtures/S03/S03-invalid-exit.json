@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "invalid-exit", "column": 23, "line": 6, "severity": "error"}, {"code": "invalid-exit", "column": 5, "line": 9, "severity": "error"}]},
+ "expectedSha256": "0984225446cc0af91bd79a24a46fe18c0b05c2d8c3be00151eff4170611637ec",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-invalid-exit",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim n As Long\u000a    Do While n < 3\u000a        n = n + 1\u000a        If n = 2 Then Exit For\u000a    Loop\u000a    RaiseEvent Out(n)\u000a    Exit Function\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §7.2"],
+ "title": "Exit For outside a For loop and Exit Function in a Sub"
+}

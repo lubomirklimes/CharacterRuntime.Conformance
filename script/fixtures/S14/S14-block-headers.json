@@ -1,0 +1,37 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 11, "statement": 4},
+   {"handled": true, "number": 11, "statement": 13},
+   {"handled": true, "number": 11, "statement": 20},
+   {"handled": true, "number": 11, "statement": 24},
+   {"handled": true, "number": 11, "statement": 28},
+   {"handled": true, "number": 11, "statement": 31},
+   {"handled": true, "number": 9, "statement": 33},
+   {"handled": true, "number": 13, "statement": 39}
+  ],
+  "raised": [
+   ["Txt", [["String", "after if"]]],
+   ["Txt", [["String", "first"]]],
+   ["Txt", [["String", "after elseif"]]],
+   ["Txt", [["String", "after select"]]],
+   ["Txt", [["String", "after for"]]],
+   ["Lng", [["Long", 1]]],
+   ["Txt", [["String", "after with"]]],
+   ["Txt", [["String", "end"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "cad49da2d163b0cf63de508c8e76eda01a90a4ea7c1735e98028d033f367e6cc",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-block-headers",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Cell\u000a    V As Long\u000aEnd Type\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    Dim n As Long\u000a    Dim cells(1) As Cell\u000a    On Error Resume Next\u000a    If 1 / d > 0 Then '@if\u000a        RaiseEvent Txt(\"then\")\u000a    Else\u000a        RaiseEvent Txt(\"else\")\u000a    End If\u000a    RaiseEvent Txt(\"after if\")\u000a    If d = 0 Then\u000a        RaiseEvent Txt(\"first\")\u000a    ElseIf 1 / d > 0 Then\u000a        RaiseEvent Txt(\"second\")\u000a    End If\u000a    If d = 1 Then '@elseif\u000a        RaiseEvent Txt(\"first\")\u000a    ElseIf 1 / d > 0 Then\u000a        RaiseEvent Txt(\"second\")\u000a    Else\u000a        RaiseEvent Txt(\"third\")\u000a    End If\u000a    RaiseEvent Txt(\"after elseif\")\u000a    Select Case 1 \\ d '@select\u000a    Case 0\u000a        RaiseEvent Txt(\"case\")\u000a    End Select\u000a    RaiseEvent Txt(\"after select\")\u000a    For n = 1 To 1 / d '@for\u000a        RaiseEvent Txt(\"body\")\u000a    Next\u000a    RaiseEvent Txt(\"after for\")\u000a    n = 0\u000a    Do '@do\u000a        n = n + 1\u000a    Loop Until 1 / d > 0\u000a    RaiseEvent Lng(n)\u000a    While 1 / d > 0 '@while\u000a        RaiseEvent Txt(\"body\")\u000a    Wend\u000a    With cells(5) '@with\u000a        .V = 1\u000a    End With\u000a    RaiseEvent Txt(\"after with\")\u000a    If Fails() Then '@iff\u000a        RaiseEvent Txt(\"then\")\u000a    End If\u000a    RaiseEvent Txt(\"end\")\u000aEnd Sub\u000a\u000aPrivate Function Fails() As Boolean\u000a    Fails = CBool(\"maybe\") '@fails\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "An error in a block header makes the whole block the statement: Resume Next continues after its end"
+}

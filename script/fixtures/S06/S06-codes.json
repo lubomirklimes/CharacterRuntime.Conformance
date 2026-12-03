@@ -1,0 +1,41 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 5, "statement": 13},
+   {"handled": true, "number": 5, "statement": 16},
+   {"handled": true, "number": 5, "statement": 19},
+   {"handled": true, "number": 5, "statement": 22},
+   {"handled": true, "number": 5, "statement": 25}
+  ],
+  "raised": [
+   ["Lng", [["Long", 65]]],
+   ["Lng", [["Long", 128512]]],
+   ["Lng", [["Long", 233]]],
+   ["Txt", [["String", "A"]]],
+   ["Txt", [["String", "😀"]]],
+   ["Txt", [["String", "￿"]]],
+   ["Lng", [["Long", 1]]],
+   ["Bool", [["Boolean", true]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "38ed4e26c2d6eff5c0aba8f9e14f80f699392c11bbfd6d2da0f9122f5e996c19",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-codes",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Lng(Asc(\"A\"))\u000a    RaiseEvent Lng(Asc(\"😀\"))\u000a    RaiseEvent Lng(Asc(\"éa\"))\u000a    RaiseEvent Txt(Chr$(65))\u000a    RaiseEvent Txt(Chr$(&H1F600))\u000a    RaiseEvent Txt(Chr(&HFFFF))\u000a    RaiseEvent Lng(Len(Chr$(0)))\u000a    RaiseEvent Bool(vbTab = Chr$(9))\u000a    RaiseEvent Lng(Len(vbCrLf))\u000a    RaiseEvent Lng(Asc(vbLf))\u000a    Dim s As String\u000a    Dim n As Long\u000a    On Error Resume Next\u000a    n = Asc(\"\"): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    s = Chr$(&HD800): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    s = Chr$(&HDFFF): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s = Chr$(&H110000): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    s = Chr$(-1): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "Asc returns the code point as Long; Chr$ refuses surrogates and values beyond U+10FFFF"
+}

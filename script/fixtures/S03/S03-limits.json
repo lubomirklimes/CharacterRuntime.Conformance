@@ -1,0 +1,21 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "limit-exceeded", "column": 9, "line": 3, "severity": "error"},
+   {"code": "limit-exceeded", "column": 9, "line": 4, "severity": "error"},
+   {"code": "limit-exceeded", "column": 5, "line": 25, "severity": "error"},
+   {"code": "limit-exceeded", "column": 1, "line": 30, "severity": "error"}
+  ]
+ },
+ "expectedSha256": "5450c6cdefabd3613efe7a092089146da7ed44ab88dffd09278d91b928490618",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-limits",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a(1, 1, 1, 1, 1, 1, 1, 1, 1) As Byte\u000a    Dim b(1000000) As Byte\u000a    a(0, 0, 0, 0, 0, 0, 0, 0, 0) = 1\u000a    b(0) = 1\u000a    Many 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17\u000a    Parallel\u000a    Branch\u000a        Sleep 1\u000a    Branch\u000a        Sleep 2\u000a    Branch\u000a        Sleep 3\u000a    Branch\u000a        Sleep 4\u000a    Branch\u000a        Sleep 5\u000a    Branch\u000a        Sleep 6\u000a    Branch\u000a        Sleep 7\u000a    Branch\u000a        Sleep 8\u000a    Branch\u000a        Sleep 9\u000a    End Parallel\u000aEnd Sub\u000a\u000aPrivate Sub Many(ByVal P1 As Long, ByVal P2 As Long, ByVal P3 As Long, ByVal P4 As Long, ByVal P5 As Long, ByVal P6 As Long, _\u000a    ByVal P7 As Long, ByVal P8 As Long, ByVal P9 As Long, ByVal P10 As Long, ByVal P11 As Long, ByVal P12 As Long, ByVal P13 As Long, _\u000a    ByVal P14 As Long, ByVal P15 As Long, ByVal P16 As Long, ByVal P17 As Long)\u000a    RaiseEvent Out(P1 + P2 + P3 + P4 + P5 + P6 + P7 + P8 + P9 + P10 + P11 + P12 + P13 + P14 + P15 + P16 + P17)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §5.2", "decision B.6"],
+ "title": "Static limits: 9 dimensions, more than 1,000,000 elements, 17 parameters, 9 branches"
+}

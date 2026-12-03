@@ -1,0 +1,30 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "1,10,c"]]],
+   ["Txt", [["String", "1,2,c"]]],
+   ["Txt", [["String", "1,10,z"]]],
+   ["Txt", [["String", "3,10,y"]]],
+   ["Txt", [["String", "4,5,c"]]],
+   ["Lng", [["Long", 8]]],
+   ["Lng", [["Long", 8]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 3]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "3d158eac89f025c93996dbb29dd5002360102cb0984840121cbf63b0ca191abc",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-optional-named",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Opt 1\u000a    Opt 1, 2\u000a    Opt 1, C:=\"z\"\u000a    Opt C:=\"y\", A:=3\u000a    Call Opt(4, B:=5)\u000a    OptRef\u000a    OptRef\u000a    Dim v As Long\u000a    v = 1\u000a    OptRef v\u000a    OptRef B:=v\u000a    RaiseEvent Lng(v)\u000aEnd Sub\u000a\u000aPrivate Sub Opt(ByVal A As Long, Optional ByVal B As Long = 10, Optional ByVal C As String = \"c\")\u000a    RaiseEvent Txt(A & \",\" & B & \",\" & C)\u000aEnd Sub\u000a\u000aPrivate Sub OptRef(Optional B As Long = 7)\u000a    B = B + 1\u000a    RaiseEvent Lng(B)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4"],
+ "title": "Optional parameters take their defaults; named arguments in any order after positional ones"
+}

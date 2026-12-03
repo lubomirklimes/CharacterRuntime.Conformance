@@ -1,0 +1,17 @@
+{
+ "expected": {"diagnostics": [{"code": "manifest-invalid", "path": "/characters/0/id", "severity": "error"}], "result": "invalid"},
+ "expectedSha256": "49d645251f082765b61738249a0e5600f294e3f2e612ce59f30136c6a1aca919",
+ "format": "characterpack-conformance/1",
+ "group": "P04",
+ "id": "P04-validate-manifest-failure",
+ "input": {
+  "archive": "pack-character-id-pattern",
+  "archiveSha256": "c4469bb001033287b3363b597f150022bc262d45070ec05aeb133f07f09a8ed0",
+  "level": "structure",
+  "scriptChecker": "none"
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §10.3", "CP §15"],
+ "title": "A manifest error is reported with the JSON pointer of the member"
+}

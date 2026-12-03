@@ -1,0 +1,158 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "access": "Public",
+     "body": [
+      {
+       "cases": [
+        {
+         "body": [
+          {
+           "column": 9,
+           "id": 2,
+           "kind": "AssignmentStatement",
+           "let": false,
+           "line": 7,
+           "target": {"column": 9, "kind": "NameExpression", "line": 7, "name": "y"},
+           "value": {"column": 13, "kind": "LiteralExpression", "line": 7, "type": "Integer", "value": 1}
+          }
+         ],
+         "column": 5,
+         "id": 1,
+         "items": [
+          {"column": 10, "kind": "CaseValue", "line": 6, "value": {"column": 10, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 1}},
+          {
+           "column": 13,
+           "kind": "CaseRange",
+           "line": 6,
+           "lower": {"column": 13, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 3},
+           "upper": {"column": 18, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 5}
+          },
+          {"column": 21, "kind": "CaseIs", "line": 6, "operator": ">=", "value": {"column": 27, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 10}}
+         ],
+         "kind": "CaseClause",
+         "line": 6
+        },
+        {
+         "body": [],
+         "column": 5,
+         "id": 3,
+         "items": [
+          {"column": 10, "kind": "CaseIs", "line": 8, "operator": "=", "value": {"column": 15, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 0}},
+          {"column": 18, "kind": "CaseIs", "line": 8, "operator": "<>", "value": {"column": 24, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 2}},
+          {
+           "column": 27,
+           "kind": "CaseIs",
+           "line": 8,
+           "operator": "<",
+           "value": {"column": 32, "kind": "UnaryExpression", "line": 8, "operand": {"column": 33, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 1}, "operator": "-"}
+          },
+          {"column": 36, "kind": "CaseIs", "line": 8, "operator": ">", "value": {"column": 41, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 100}},
+          {"column": 46, "kind": "CaseIs", "line": 8, "operator": "<=", "value": {"column": 52, "kind": "LiteralExpression", "line": 8, "type": "Integer", "value": 7}}
+         ],
+         "kind": "CaseClause",
+         "line": 8
+        },
+        {
+         "body": [
+          {
+           "column": 9,
+           "id": 5,
+           "kind": "AssignmentStatement",
+           "let": false,
+           "line": 10,
+           "target": {"column": 9, "kind": "NameExpression", "line": 10, "name": "y"},
+           "value": {"column": 13, "kind": "LiteralExpression", "line": 10, "type": "Integer", "value": 2}
+          }
+         ],
+         "column": 5,
+         "id": 4,
+         "items": [
+          {
+           "column": 10,
+           "kind": "CaseRange",
+           "line": 9,
+           "lower": {"column": 10, "kind": "LiteralExpression", "line": 9, "type": "String", "value": "a"},
+           "upper": {"column": 17, "kind": "LiteralExpression", "line": 9, "type": "String", "value": "z"}
+          }
+         ],
+         "kind": "CaseClause",
+         "line": 9
+        }
+       ],
+       "column": 5,
+       "else": {
+        "body": [
+         {
+          "column": 9,
+          "id": 7,
+          "kind": "AssignmentStatement",
+          "let": false,
+          "line": 12,
+          "target": {"column": 9, "kind": "NameExpression", "line": 12, "name": "y"},
+          "value": {"column": 13, "kind": "LiteralExpression", "line": 12, "type": "Integer", "value": 3}
+         }
+        ],
+        "column": 5,
+        "id": 6,
+        "kind": "CaseElseClause",
+        "line": 11
+       },
+       "expression": {
+        "column": 17,
+        "kind": "BinaryExpression",
+        "left": {"column": 17, "kind": "NameExpression", "line": 4, "name": "x"},
+        "line": 4,
+        "operator": "+",
+        "right": {"column": 21, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 1}
+       },
+       "id": 0,
+       "kind": "SelectBlock",
+       "line": 4
+      },
+      {
+       "cases": [
+        {
+         "body": [],
+         "column": 5,
+         "id": 9,
+         "items": [{"column": 10, "kind": "CaseValue", "line": 15, "value": {"column": 10, "kind": "NameExpression", "line": 15, "name": "s"}}],
+         "kind": "CaseClause",
+         "line": 15
+        }
+       ],
+       "column": 5,
+       "else": null,
+       "expression": {"column": 17, "kind": "NameExpression", "line": 14, "name": "s"},
+       "id": 8,
+       "kind": "SelectBlock",
+       "line": 14
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 3,
+     "name": "Main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "370d1853e6ab821be667bab9dd6897785b7c876aca87dc4a73ca45a31dbecd10",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-select-case",
+ "input": {
+  "source": "Version 1.0\u000a\u000aPublic Sub Main()\u000a    Select Case x + 1\u000a\u000a    Case 1, 3 To 5, Is >= 10\u000a        y = 1\u000a    Case Is = 0, Is <> 2, Is < -1, Is > 100, Is <= 7\u000a    Case \"a\" To \"z\"\u000a        y = 2\u000a    Case Else\u000a        y = 3\u000a    End Select\u000a    Select Case s\u000a    Case s\u000a    End Select\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.3", "CS §15.5", "decision G.1"],
+ "title": "Select Case: value, range and Is items with every comparison operator, Case Else, an empty case, a blank line before the first Case"
+}

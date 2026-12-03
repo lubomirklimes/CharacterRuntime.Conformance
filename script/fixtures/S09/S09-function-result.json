@@ -1,0 +1,25 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Dbl", [["Double", "4010000000000000"]]],
+   ["Dbl", [["Double", "4010000000000000"]]],
+   ["Dbl", [["Double", "bff0000000000000"]]],
+   ["Dbl", [["Double", "4018000000000000"]]],
+   ["Dbl", [["Double", "4008000000000000"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "8912959553e00e46204f2615df76a8f07b4c983aa59896c7f740157684cd4079",
+ "format": "characterscript-conformance/1",
+ "group": "S09",
+ "id": "S09-function-result",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000a    Y As Double\u000aEnd Type\u000a\u000aPrivate Type Waypoint\u000a    Place As Point\u000a    Pause As Long\u000a    Note As String\u000a    Done As Boolean\u000aEnd Type\u000a\u000aType Shape\u000a    Corners(1 To 4) As Point\u000a    Name As String\u000aEnd Type\u000aDim Home As Point\u000aPublic Sub Main()\u000a    Dim p As Point\u000a    Home.X = 4\u000a    p = Origin()\u000a    p.X = 9\u000a    RaiseEvent Dbl(Home.X)\u000a    RaiseEvent Dbl(Origin().X)\u000a    RaiseEvent Dbl(Origin().Y)\u000a    With p\u000a        .Y = 3\u000a        .X = .Y * 2\u000a    End With\u000a    RaiseEvent Dbl(p.X)\u000a    RaiseEvent Dbl(p.Y)\u000aEnd Sub\u000a\u000aPrivate Function Origin() As Point\u000a    Origin = Home\u000a    Origin.Y = -1\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.3"],
+ "title": "A Function returning a record returns a copy; With on a record"
+}

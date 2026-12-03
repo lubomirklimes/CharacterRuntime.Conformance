@@ -1,0 +1,15 @@
+{
+ "expected": {"refused": ["unknown-entry"]},
+ "expectedSha256": "60fd836b3e736b57a06722dc4813ad043134bd938a2ec251c7a23af3276e15a3",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-entry-refused-private",
+ "input": {
+  "entry": "Hidden",
+  "source": "Version 1.0\u000aPublic Sub Run(ByVal A As Long, Optional ByVal B As Long = 5, Optional ByVal C As String = \"c\")\u000a    RaiseEvent Txt(A & \",\" & B & \",\" & C)\u000aEnd Sub\u000a\u000aPublic Sub Small(ByVal X As Integer, Y As Byte)\u000a    Y = Y + 1\u000a    RaiseEvent Txt(X & \",\" & Y)\u000aEnd Sub\u000a\u000aPrivate Sub Hidden()\u000aEnd Sub\u000a\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §3.2", "CS §10.1", "CF §13.4"],
+ "title": "A Private Sub is not an entry point (unknown-entry)"
+}

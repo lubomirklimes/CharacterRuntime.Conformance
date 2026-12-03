@@ -1,0 +1,17 @@
+{
+ "expected": {"diagnostics": [], "result": "valid"},
+ "expectedSha256": "30e308b718a5605e646419a2513b9e9856479fe51d237b3e681e2ddc9a1e9ffd",
+ "format": "characterpack-conformance/1",
+ "group": "P05",
+ "id": "P05-checks-structure",
+ "input": {
+  "archive": "pack-checks",
+  "archiveSha256": "f669e64b305c76dc48b88fb84a9adafc53cdf4e1d479c2e38b66ff36b710a3c1",
+  "level": "structure",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §12.1"],
+ "title": "structure level does not look into scripts"
+}

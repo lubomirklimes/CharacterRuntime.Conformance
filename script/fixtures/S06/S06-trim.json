@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "a"]]],
+   ["Txt", [["String", "a "]]],
+   ["Txt", [["String", " a"]]],
+   ["Txt", [["String", "\u0009 a\u0009"]]],
+   ["Txt", [["String", " a "]]],
+   ["Txt", [["String", "　a"]]],
+   ["Txt", [["String", "\u000a"]]],
+   ["Txt", [["String", "😀"]]],
+   ["Lng", [["Long", 1]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "990c226298c2a07c6e64adc1e1840567a632b75686bb3d499a2842e0d8516892",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-trim",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim n As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Txt(Trim$(\"\"))\u000a    RaiseEvent Txt(Trim$(\"   \"))\u000a    RaiseEvent Txt(LTrim$(\"   \"))\u000a    RaiseEvent Txt(Trim$(\" a \"))\u000a    RaiseEvent Txt(LTrim$(\" a \"))\u000a    RaiseEvent Txt(RTrim$(\" a \"))\u000a    RaiseEvent Txt(Trim$(vbTab & \" a\" & vbTab))\u000a    RaiseEvent Txt(Trim$(\" a \"))\u000a    RaiseEvent Txt(Trim$(\"　a \"))\u000a    RaiseEvent Txt(Trim$(\" \" & vbLf))\u000a    RaiseEvent Txt(Trim(\" 😀 \"))\u000a    RaiseEvent Lng(Len(RTrim$(\"a\" & Space$(1000))))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "Trim$, LTrim$ and RTrim$ remove U+0020 only (not tabs, NBSP, ideographic space or line ends)"
+}

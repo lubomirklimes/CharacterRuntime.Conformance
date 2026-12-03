@@ -1,0 +1,86 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "access": "Public",
+     "body": [
+      {
+       "column": 5,
+       "id": 0,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 4,
+       "target": {"column": 5, "kind": "NameExpression", "line": 4, "name": "x"},
+       "value": {
+        "arguments": [
+         {"column": 13, "kind": "Argument", "line": 4, "name": "B", "value": {"column": 16, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 2}},
+         {"column": 19, "kind": "Argument", "line": 4, "name": "A", "value": {"column": 22, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 1}}
+        ],
+        "column": 9,
+        "kind": "InvocationExpression",
+        "line": 4,
+        "target": {"column": 9, "kind": "NameExpression", "line": 4, "name": "Sum"}
+       }
+      },
+      {
+       "arguments": [
+        {"column": 16, "kind": "Argument", "line": 5, "name": null, "value": {"column": 16, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 1}},
+        {"column": 19, "kind": "Argument", "line": 5, "name": "C", "value": {"column": 22, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 3}}
+       ],
+       "call": true,
+       "callee": {"column": 10, "kind": "NameExpression", "line": 5, "name": "Three"},
+       "column": 5,
+       "id": 1,
+       "kind": "CallStatement",
+       "line": 5
+      },
+      {
+       "arguments": [
+        {"column": 11, "kind": "Argument", "line": 6, "name": "C", "value": {"column": 14, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 3}},
+        {"column": 17, "kind": "Argument", "line": 6, "name": "A", "value": {"column": 20, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 1}}
+       ],
+       "call": false,
+       "callee": {"column": 5, "kind": "NameExpression", "line": 6, "name": "Three"},
+       "column": 5,
+       "id": 2,
+       "kind": "CallStatement",
+       "line": 6
+      },
+      {
+       "arguments": [
+        {"column": 22, "kind": "Argument", "line": 7, "name": "Y", "value": {"column": 25, "kind": "LiteralExpression", "line": 7, "type": "Integer", "value": 2}},
+        {"column": 28, "kind": "Argument", "line": 7, "name": "X", "value": {"column": 31, "kind": "LiteralExpression", "line": 7, "type": "Integer", "value": 1}}
+       ],
+       "column": 5,
+       "id": 3,
+       "kind": "RaiseEventStatement",
+       "line": 7,
+       "name": "Moved"
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 3,
+     "name": "Main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "ecf4047545362a5f4301ec9fee8cd2ef11acb81c74c980d7471a1040a733afdf",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-named-arguments",
+ "input": {
+  "source": "Version 1.0\u000a\u000aPublic Sub Main()\u000a    x = Sum(B:=2, A:=1)\u000a    Call Three(1, C:=3)\u000a    Three C:=3, A:=1\u000a    RaiseEvent Moved(Y:=2, X:=1)\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.3", "CS §7.3"],
+ "title": "Named arguments are Argument nodes with their name, in source order (not reordered to the parameter order), at the position of the name"
+}

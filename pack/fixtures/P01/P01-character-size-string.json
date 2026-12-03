@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-character-size-string",
+ "input": {"archive": "pack-character-size-string", "archiveSha256": "34619ce25d454f28630d9d89cb226c7ea4e6b1d7f260022fbed0629f37c0ff51"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.3", "CP §16"],
+ "title": "A size given as a string"
+}

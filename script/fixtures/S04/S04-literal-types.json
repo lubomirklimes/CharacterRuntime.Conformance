@@ -1,0 +1,45 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 4}, {"handled": true, "number": 6, "statement": 9}, {"handled": true, "number": 6, "statement": 22}],
+  "raised": [
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 65536]]],
+   ["Lng", [["Long", -65536]]],
+   ["Lng", [["Long", 6]]],
+   ["Dbl", [["Double", "41f0000000000000"]]],
+   ["Dbl", [["Double", "c1f0000000000000"]]],
+   ["Lng", [["Long", 131070]]],
+   ["Lng", [["Long", 65534]]],
+   ["Lng", [["Long", -2]]],
+   ["Lng", [["Long", -1073741824]]],
+   ["Lng", [["Long", 131070]]],
+   ["Lng", [["Long", -2]]],
+   ["Lng", [["Long", 510]]],
+   ["Lng", [["Long", 14]]],
+   ["Lng", [["Long", 6]]],
+   ["Txt", [["String", "1.000000001"]]],
+   ["Txt", [["String", "2"]]],
+   ["Txt", [["String", "0.5"]]],
+   ["Txt", [["String", "1000"]]],
+   ["Txt", [["String", "0.0015"]]],
+   ["Dbl", [["Double", "4340000000000000"]]],
+   ["Dbl", [["Double", "437b69b4ba630f35"]]],
+   ["Dbl", [["Double", "3fb999999999999a"]]],
+   ["Dbl", [["Double", "7fefffffffffffff"]]],
+   ["Dbl", [["Double", "0000000000000001"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "f4ab72c0546c4e35872b243ed37d00307b1538c131bfc7297a8a3373ffbd4efc",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-literal-types",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim i As Integer\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    i = 2\u000a    d = 32767 * i: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    RaiseEvent Lng(32768 * i)\u000a    RaiseEvent Lng(-32768 * i)\u000a    d = 2147483647 * i: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    RaiseEvent Dbl(2147483648 * i)\u000a    RaiseEvent Dbl(-2147483648 * i)\u000a    RaiseEvent Lng(&HFFFF * i)\u000a    RaiseEvent Lng(&H7FFF * i)\u000a    RaiseEvent Lng(&HFFFFFFFF * i)\u000a    RaiseEvent Lng(&H80000000 \\ i)\u000a    RaiseEvent Lng(&O177777 * i)\u000a    RaiseEvent Lng(&O37777777777 * i)\u000a    RaiseEvent Lng(&hff * i)\u000a    RaiseEvent Lng(&o7 * i)\u000a    d = &H40000000 * i: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    i = 1\u000a    RaiseEvent Txt(CStr(1.000000001 * i))\u000a    RaiseEvent Txt(CStr(2. * i))\u000a    RaiseEvent Txt(CStr(.5 * i))\u000a    RaiseEvent Txt(CStr(1E3 * i))\u000a    RaiseEvent Txt(CStr(1.5E-3 * i))\u000a    RaiseEvent Dbl(9007199254740993 * i)\u000a    RaiseEvent Dbl(123456789012345678 * i)\u000a    RaiseEvent Dbl(0.1 * i)\u000a    RaiseEvent Dbl(1.7976931348623157E+308 * i)\u000a    RaiseEvent Dbl(4.9406564584124654E-324 * i)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §4.2", "CS §6.3"],
+ "title": "Literal types: decimal Integer up to 32767, then Long, then Double; &H and &O are always Long (D-15); floating literals are Double"
+}

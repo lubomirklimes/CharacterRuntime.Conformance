@@ -1,0 +1,29 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 5, "statement": 7}, {"handled": true, "number": 5, "statement": 10}],
+  "raised": [
+   ["Dbl", [["Double", "4000000000000000"]]],
+   ["Dbl", [["Double", "3ff6a09e667f3bcd"]]],
+   ["Dbl", [["Double", "3ff6a09e667f3bcd"]]],
+   ["Dbl", [["Double", "8000000000000000"]]],
+   ["Dbl", [["Double", "40e6a09e66689b2e"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Dbl", [["Double", "1e60000000000000"]]],
+   ["Dbl", [["Double", "5fefffffffffffff"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "46154c0a442d9aa8ac42a61c1b1b50dbc9ec75f25841aa3c07c49a4fbbc70416",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-sqr-types",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Double\u000a    On Error Resume Next\u000a    RaiseEvent Dbl(Sqr(CByte(4)))\u000a    RaiseEvent Dbl(Sqr(CInt(2)))\u000a    RaiseEvent Dbl(Sqr(CSng(2)))\u000a    RaiseEvent Dbl(Sqr(-0.0))\u000a    RaiseEvent Dbl(Sqr(2147483647))\u000a    x = Sqr(-5E-324): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    x = Sqr(CLng(-1)): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    RaiseEvent Dbl(Sqr(5E-324))\u000a    RaiseEvent Dbl(Sqr(1.7976931348623157E+308))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4"],
+ "title": "Sqr of every numeric type, -0 and the smallest negatives"
+}

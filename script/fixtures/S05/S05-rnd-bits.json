@@ -1,0 +1,29 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Lng", [["Long", 6621505]]],
+   ["Lng", [["Long", 5559043]]],
+   ["Lng", [["Long", 2478835]]],
+   ["Lng", [["Long", 4172764]]],
+   ["Lng", [["Long", 2799840]]],
+   ["Lng", [["Long", 16353536]]],
+   ["Lng", [["Long", 14756618]]],
+   ["Lng", [["Long", 10589144]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "4516c10094ed266d08a977905679ead10fce4b607093eb021d73a7a30e10a042",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-rnd-bits",
+ "input": {
+  "seed": 1,
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Lng(CLng(Rnd * 16777216))\u000a    RaiseEvent Lng(CLng(Rnd * 16777216))\u000a    RaiseEvent Lng(CLng(Rnd * 16777216))\u000a    RaiseEvent Lng(CLng(Rnd * 16777216))\u000a    RaiseEvent Lng(CLng(Rnd * 16777216))\u000a    RaiseEvent Lng(CLng(Rnd * 16777216))\u000a    RaiseEvent Lng(CLng(Rnd * 16777216))\u000a    RaiseEvent Lng(CLng(Rnd * 16777216))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.5", "RT §3"],
+ "title": "Rnd * 2^24 is the generator's NextUInt32 >> 8 exactly (Single times Long is Double)"
+}

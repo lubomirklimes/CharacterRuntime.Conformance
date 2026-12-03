@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-mpeg-without-duration",
+ "input": {"archive": "pack-mpeg-without-duration", "archiveSha256": "feb5c5cc11dad62f58ff1f00f805d294f8efba885a43f8dca3a15f472ac3c4d8"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.5", "CP §8.1"],
+ "title": "An audio/mpeg resource without durationMs"
+}

@@ -1,0 +1,56 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 500000,
+  "events": [],
+  "executions": [
+   {"entry": "Main", "error": null, "execution": 1, "status": "completed"},
+   {"entry": "A_Click", "error": null, "execution": 2, "status": "completed"},
+   {"entry": "A_Click", "error": null, "execution": 3, "status": "completed"}
+  ],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 50000, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [], "event": "Click", "source": "a", "t": 50000, "type": "script-event-queued"},
+   {"arguments": [], "event": "Click", "source": "a", "t": 50000, "type": "script-event-queued"},
+   {"arguments": [["String", "before"]], "event": "Got", "execution": 1, "t": 100000, "type": "script-raised"},
+   {"arguments": [], "by": "handler", "event": "Click", "execution": 2, "source": "a", "t": 100000, "type": "script-event-taken"},
+   {"arguments": [], "entry": "A_Click", "execution": 2, "t": 100000, "type": "script-started"},
+   {"arguments": [["String", "click"]], "event": "Got", "execution": 2, "t": 100000, "type": "script-raised"},
+   {"error": null, "execution": 2, "status": "completed", "t": 100000, "type": "script-ended"},
+   {"arguments": [], "by": "handler", "event": "Click", "execution": 3, "source": "a", "t": 100000, "type": "script-event-taken"},
+   {"arguments": [], "entry": "A_Click", "execution": 3, "t": 100000, "type": "script-started"},
+   {"arguments": [["String", "click"]], "event": "Got", "execution": 3, "t": 100000, "type": "script-raised"},
+   {"error": null, "execution": 3, "status": "completed", "t": 100000, "type": "script-ended"},
+   {"arguments": [["String", "after"]], "event": "Got", "execution": 1, "t": 100000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 100000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "b6b679fb6200509c9691f9ffb36fe6b7d810599b2cd95fca3fe4c80c4fafd284",
+ "format": "characterscript-conformance/1",
+ "group": "S12",
+ "id": "S12-doevents",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim WithEvents A As Character\u000aEvent Got(ByVal S As String)\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    Sleep 100\u000a    RaiseEvent Got(\"before\")\u000a    DoEvents\u000a    RaiseEvent Got(\"after\")\u000aEnd Sub\u000aPrivate Sub A_Click()\u000a    RaiseEvent Got(\"click\")\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 50},
+   {"agent": "a", "op": "reportClick"},
+   {"agent": "a", "op": "reportClick"},
+   {"op": "advance", "target": 500}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.5"],
+ "title": "DoEvents runs the queued handlers as executions of their own, in queue order, then continues"
+}

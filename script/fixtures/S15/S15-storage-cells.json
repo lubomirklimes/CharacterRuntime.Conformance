@@ -1,0 +1,28 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 7, "statement": 3}, {"handled": true, "number": 7, "statement": 10}, {"handled": true, "number": 7, "statement": 13}],
+  "raised": [
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 999999]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 999999]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 0]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "ca102d45e29a3d923aea2d809afbe7c4c0d3f82116d2f64a14bb5154fd4234fa",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-storage-cells",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    Dim a() As Byte\u000a    On Error Resume Next\u000a    ReDim a(1 To 1000000): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    ReDim a(1 To 999999): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    RaiseEvent Lng(UBound(a))\u000a    P 1: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    ReDim Preserve a(1 To 1000000): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    RaiseEvent Lng(UBound(a))\u000a    Erase a\u000a    P 1: RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000aEnd Sub\u000a\u000aPrivate Sub P(ByVal Y As Long)\u000a    RaiseEvent Lng(Y)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "decision B.6"],
+ "title": "Exactly 1,000,000 storage cells fit; one more cell (an element, a frame) is error 7 and changes nothing"
+}

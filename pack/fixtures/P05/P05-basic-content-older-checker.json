@@ -1,0 +1,23 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "script-unchecked", "path": "scripts/cs/intro.charscript", "severity": "warning"},
+   {"code": "script-unchecked", "path": "scripts/en/intro.charscript", "severity": "warning"}
+  ],
+  "result": "valid-unchecked"
+ },
+ "expectedSha256": "1e01b4bb17fbd9af05384425595bd1e3e1ec1565e2d3557e65ba5a3a5b23fdbe",
+ "format": "characterpack-conformance/1",
+ "group": "P05",
+ "id": "P05-basic-content-older-checker",
+ "input": {
+  "archive": "pack-basic",
+  "archiveSha256": "8133466483e1761699c1a7160fc293e570dcb58a4f208598e9c3214c5408ab01",
+  "level": "content",
+  "scriptChecker": {"supportedVersion": "0.9"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §12.1", "CP §12.2"],
+ "title": "a checker whose supportedVersion (0.9) is lower than requires.characterScript (1.0)"
+}

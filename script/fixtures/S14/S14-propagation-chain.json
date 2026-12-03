@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 1234, "statement": 15}],
+  "raised": [["Txt", [["String", "a"]]], ["Txt", [["String", "b"]]], ["Txt", [["String", "c"]]], ["Lng", [["Long", 1234]]], ["Txt", [["String", "after A"]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "a2886d56bebbebb4a4563543bfdef8e9c4690b96628b04a8d1642315728c1d45",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-propagation-chain",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    On Error GoTo H\u000a    A\u000a    RaiseEvent Txt(\"after A\")\u000a    Exit Sub\u000a    H:\u000a    RaiseEvent Lng(Err.Number)\u000a    Resume Next\u000aEnd Sub\u000a\u000aPrivate Sub A()\u000a    RaiseEvent Txt(\"a\")\u000a    B\u000a    RaiseEvent Txt(\"not after B\")\u000aEnd Sub\u000a\u000aPrivate Sub B()\u000a    On Error Resume Next\u000a    On Error GoTo 0\u000a    RaiseEvent Txt(\"b\")\u000a    C\u000a    RaiseEvent Txt(\"not after C\")\u000aEnd Sub\u000a\u000aPrivate Sub C()\u000a    RaiseEvent Txt(\"c\")\u000a    Err.Raise 1234 '@x\u000a    RaiseEvent Txt(\"not after raise\")\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "An error passes through procedures without handlers (and one whose handler was disabled) to the first enabled handler; Resume Next continues after the call in the catching procedure"
+}

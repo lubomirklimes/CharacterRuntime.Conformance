@@ -1,0 +1,192 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "access": "Public",
+     "body": [
+      {
+       "arguments": [
+        {
+         "column": 14,
+         "kind": "Argument",
+         "line": 4,
+         "name": null,
+         "value": {"column": 14, "expression": {"column": 15, "kind": "LiteralExpression", "line": 4, "type": "String", "value": "Wave"}, "kind": "ParenthesizedExpression", "line": 4}
+        }
+       ],
+       "call": false,
+       "callee": {"column": 5, "kind": "MemberAccess", "line": 4, "member": "Play", "target": {"column": 5, "kind": "NameExpression", "line": 4, "name": "Owl"}},
+       "column": 5,
+       "id": 0,
+       "kind": "CallStatement",
+       "line": 4
+      },
+      {
+       "arguments": [{"column": 19, "kind": "Argument", "line": 5, "name": null, "value": {"column": 19, "kind": "LiteralExpression", "line": 5, "type": "String", "value": "Wave"}}],
+       "call": true,
+       "callee": {"column": 10, "kind": "MemberAccess", "line": 5, "member": "Play", "target": {"column": 10, "kind": "NameExpression", "line": 5, "name": "Owl"}},
+       "column": 5,
+       "id": 1,
+       "kind": "CallStatement",
+       "line": 5
+      },
+      {
+       "arguments": [
+        {
+         "column": 10,
+         "kind": "Argument",
+         "line": 6,
+         "name": null,
+         "value": {"column": 10, "expression": {"column": 11, "kind": "NameExpression", "line": 6, "name": "X"}, "kind": "ParenthesizedExpression", "line": 6}
+        },
+        {"column": 15, "kind": "Argument", "line": 6, "name": null, "value": {"column": 15, "kind": "NameExpression", "line": 6, "name": "Y"}}
+       ],
+       "call": false,
+       "callee": {"column": 5, "kind": "NameExpression", "line": 6, "name": "Swap"},
+       "column": 5,
+       "id": 2,
+       "kind": "CallStatement",
+       "line": 6
+      },
+      {
+       "arguments": [
+        {"column": 15, "kind": "Argument", "line": 7, "name": null, "value": {"column": 15, "kind": "NameExpression", "line": 7, "name": "X"}},
+        {
+         "column": 18,
+         "kind": "Argument",
+         "line": 7,
+         "name": null,
+         "value": {"column": 18, "expression": {"column": 19, "kind": "NameExpression", "line": 7, "name": "Y"}, "kind": "ParenthesizedExpression", "line": 7}
+        }
+       ],
+       "call": true,
+       "callee": {"column": 10, "kind": "NameExpression", "line": 7, "name": "Swap"},
+       "column": 5,
+       "id": 3,
+       "kind": "CallStatement",
+       "line": 7
+      },
+      {
+       "arguments": [
+        {
+         "column": 15,
+         "kind": "Argument",
+         "line": 8,
+         "name": null,
+         "value": {
+          "column": 15,
+          "kind": "BinaryExpression",
+          "left": {"column": 15, "expression": {"column": 16, "kind": "LiteralExpression", "line": 8, "type": "String", "value": "Hi"}, "kind": "ParenthesizedExpression", "line": 8},
+          "line": 8,
+          "operator": "&",
+          "right": {"column": 24, "kind": "LiteralExpression", "line": 8, "type": "String", "value": "!"}
+         }
+        }
+       ],
+       "call": false,
+       "callee": {"column": 5, "kind": "MemberAccess", "line": 8, "member": "Speak", "target": {"column": 5, "kind": "NameExpression", "line": 8, "name": "Owl"}},
+       "column": 5,
+       "id": 4,
+       "kind": "CallStatement",
+       "line": 8
+      },
+      {"arguments": [], "call": false, "callee": {"column": 5, "kind": "NameExpression", "line": 9, "name": "Hello"}, "column": 5, "id": 5, "kind": "CallStatement", "line": 9},
+      {
+       "arguments": [],
+       "call": false,
+       "callee": {"column": 5, "kind": "NameExpression", "line": 10, "name": "Hello"},
+       "column": 5,
+       "id": 6,
+       "kind": "CallStatement",
+       "line": 10
+      },
+      {
+       "arguments": [],
+       "call": true,
+       "callee": {"column": 10, "kind": "NameExpression", "line": 11, "name": "Hello"},
+       "column": 5,
+       "id": 7,
+       "kind": "CallStatement",
+       "line": 11
+      },
+      {
+       "arguments": [
+        {"column": 9, "kind": "Argument", "line": 12, "name": null, "value": {"column": 9, "kind": "LiteralExpression", "line": 12, "type": "String", "value": "a"}},
+        {"column": 14, "kind": "Argument", "line": 12, "name": null, "value": {"column": 14, "kind": "LiteralExpression", "line": 12, "type": "Integer", "value": 1}}
+       ],
+       "call": false,
+       "callee": {"column": 5, "kind": "NameExpression", "line": 12, "name": "Say"},
+       "column": 5,
+       "id": 8,
+       "kind": "CallStatement",
+       "line": 12
+      },
+      {
+       "arguments": [
+        {"column": 14, "kind": "Argument", "line": 13, "name": null, "value": {"column": 14, "kind": "LiteralExpression", "line": 13, "type": "String", "value": "Wave"}},
+        {"column": 22, "kind": "Argument", "line": 13, "name": "Loops", "value": {"column": 29, "kind": "LiteralExpression", "line": 13, "type": "Integer", "value": 2}}
+       ],
+       "call": false,
+       "callee": {"column": 5, "kind": "MemberAccess", "line": 13, "member": "Play", "target": {"column": 5, "kind": "NameExpression", "line": 13, "name": "Owl"}},
+       "column": 5,
+       "id": 9,
+       "kind": "CallStatement",
+       "line": 13
+      },
+      {
+       "arguments": [],
+       "call": false,
+       "callee": {
+        "column": 5,
+        "kind": "MemberAccess",
+        "line": 14,
+        "member": "Fill",
+        "target": {
+         "arguments": [{"column": 10, "kind": "Argument", "line": 14, "name": null, "value": {"column": 10, "kind": "LiteralExpression", "line": 14, "type": "Integer", "value": 1}}],
+         "column": 5,
+         "kind": "InvocationExpression",
+         "line": 14,
+         "target": {"column": 5, "kind": "NameExpression", "line": 14, "name": "Grid"}
+        }
+       },
+       "column": 5,
+       "id": 10,
+       "kind": "CallStatement",
+       "line": 14
+      },
+      {
+       "arguments": [],
+       "call": false,
+       "callee": {"column": 5, "kind": "MemberAccess", "line": 15, "member": "Wait", "target": {"column": 5, "kind": "NameExpression", "line": 15, "name": "Owl"}},
+       "column": 5,
+       "id": 11,
+       "kind": "CallStatement",
+       "line": 15
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 3,
+     "name": "Main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "73a51f9b9ed327ff3d31afd33fd1de38403f8a7c148a23c4d4051ce27ce34cd0",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-call-forms",
+ "input": {
+  "source": "Version 1.0\u000a\u000aPublic Sub Main()\u000a    Owl.Play (\"Wave\")\u000a    Call Owl.Play(\"Wave\")\u000a    Swap (X), Y\u000a    Call Swap(X, (Y))\u000a    Owl.Speak (\"Hi\") & \"!\"\u000a    Hello\u000a    Hello()\u000a    Call Hello\u000a    Say \"a\", 1\u000a    Owl.Play \"Wave\", Loops:=2\u000a    Grid(1).Fill\u000a    Owl.Wait\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.5", "CS §7.4"],
+ "title": "The parentheses rule: without Call the callee is the designator without a final parenthesized group and (x) is a ParenthesizedExpression argument; with Call the group is the argument list; F and F() have no arguments; keywords as member names"
+}

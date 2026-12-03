@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-localized-text-without-first-language",
+ "input": {"archive": "pack-localized-text-without-first-language", "archiveSha256": "a642cbce53385301f2eef6213c18670184039fd5ce4f09da87741c36f1ed487e"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.1"],
+ "title": "A localized name without the first language of languages"
+}

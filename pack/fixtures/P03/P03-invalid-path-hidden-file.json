@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "invalid-path"},
+ "expectedSha256": "1692120023c37d7b5f2143ecd1b3f6c301090caedb2d2ee28c8d736c24abfd60",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-invalid-path-hidden-file",
+ "input": {"archive": "pack-name-hidden-file", "archiveSha256": "6fd0161cb51a88aca27e08e4f94d1f32c842ea941d1d024bf74c7221514f408d"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1", "CP §10.1"],
+ "title": "A segment starting with . (invalid-path)"
+}

@@ -1,0 +1,37 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 7, "statement": 5},
+   {"handled": true, "number": 7, "statement": 8},
+   {"handled": true, "number": 7, "statement": 11},
+   {"handled": true, "number": 7, "statement": 14},
+   {"handled": true, "number": 7, "statement": 17},
+   {"handled": true, "number": 7, "statement": 20}
+  ],
+  "raised": [
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 4]]],
+   ["Byt", [["Byte", 9]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 1000]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "54edb33d6d8645e29eb6136e922237fd34d8f33ebf339c132e730b3eb97e94df",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-allocation-limits",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d() As Byte\u000a    Dim x As Long\u000a    ReDim d(4)\u000a    d(4) = 9\u000a    On Error Resume Next\u000a    ReDim d(1 To 65536, 1 To 65537): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    ReDim d(1 To 1000, 1 To 1001): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    ReDim d(1000000): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    ReDim d(-2147483648 To 2147483647): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    ReDim d(1 To 65536, 1 To 65536, 1 To 65536, 1 To 65536): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    ReDim Preserve d(1000000): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    RaiseEvent Lng(UBound(d))\u000a    RaiseEvent Byt(d(4))\u000a    ReDim d(1 To 999, 1 To 1000): RaiseEvent Lng(Err.Number): Err.Clear '@e7\u000a    RaiseEvent Lng(UBound(d, 2))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2", "CS §17"],
+ "title": "Element counts are computed exactly: above the limit (including products that wrap in 32 bits) is error 7 and the array is unchanged"
+}

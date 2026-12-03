@@ -1,0 +1,66 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 10000,
+  "events": [],
+  "executions": [
+   {"entry": "Main", "error": null, "execution": 1, "instance": "i1", "status": "completed"},
+   {"entry": "Main", "error": null, "execution": 2, "instance": "i2", "status": "completed"},
+   {"entry": "B_Rang", "error": null, "execution": 3, "instance": "i1", "status": "completed"},
+   {"entry": "B_Rang", "error": null, "execution": 4, "instance": "i2", "status": "completed"}
+  ],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "instance": "i1", "t": 0, "type": "script-started"},
+   {"error": null, "execution": 1, "instance": "i1", "status": "completed", "t": 0, "type": "script-ended"},
+   {"arguments": [], "entry": "Main", "execution": 2, "instance": "i2", "t": 0, "type": "script-started"},
+   {"error": null, "execution": 2, "instance": "i2", "status": "completed", "t": 0, "type": "script-ended"},
+   {"arguments": [["Long", 7]], "event": "Rang", "instance": "i1", "source": "bell", "t": 0, "type": "script-event-queued"},
+   {"arguments": [["Long", 7]], "event": "Rang", "instance": "i2", "source": "bell", "t": 0, "type": "script-event-queued"},
+   {"arguments": [["Long", 7]], "by": "handler", "event": "Rang", "execution": 3, "instance": "i1", "source": "bell", "t": 0, "type": "script-event-taken"},
+   {"arguments": [["Long", 7]], "entry": "B_Rang", "execution": 3, "instance": "i1", "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 7]], "event": "Got", "execution": 3, "instance": "i1", "t": 0, "type": "script-raised"},
+   {"error": null, "execution": 3, "instance": "i1", "status": "completed", "t": 0, "type": "script-ended"},
+   {"arguments": [["Long", 7]], "by": "handler", "event": "Rang", "execution": 4, "instance": "i2", "source": "bell", "t": 0, "type": "script-event-taken"},
+   {"arguments": [["Long", 7]], "entry": "B_Rang", "execution": 4, "instance": "i2", "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 7]], "event": "Got", "execution": 4, "instance": "i2", "t": 0, "type": "script-raised"},
+   {"error": null, "execution": 4, "instance": "i2", "status": "completed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "89d245830f06d53b122b6e18cfcda9b20e77980eca88004d3e02d5bb61b71ee3",
+ "format": "characterscript-conformance/1",
+ "group": "S12",
+ "id": "S12-two-instances",
+ "input": {
+  "agents": [],
+  "bindings": {
+   "characters": {},
+   "hostObjects": [
+    {
+     "behavior": {"Ring": {"result": null}},
+     "interface": {"events": [{"name": "Rang", "parameters": [{"name": "N", "type": "Long"}]}], "interface": "Bell", "members": [{"kind": "sub", "name": "Ring", "parameters": []}]},
+     "name": "bell",
+     "properties": {}
+    }
+   ]
+  },
+  "source": "Version 1.0\u000aDim WithEvents B As Bell\u000aEvent Got(ByVal N As Long)\u000aPublic Sub Main()\u000a    Set B = HostObject(\"bell\")\u000aEnd Sub\u000aPrivate Sub B_Rang(ByVal N As Long)\u000a    RaiseEvent Got(N)\u000aEnd Sub\u000a",
+  "steps": [
+   {"instance": "i1", "op": "scriptCreate", "seed": 0},
+   {"instance": "i2", "op": "scriptCreate", "seed": 0},
+   {"instance": "i1", "op": "scriptRun"},
+   {"instance": "i2", "op": "scriptRun"},
+   {"op": "advance", "target": 0},
+   {"arguments": [["Long", 7]], "event": "Rang", "object": "bell", "op": "hostEvent"},
+   {"op": "advance", "target": 10}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.5", "CF §13.5"],
+ "title": "A host object bound to two instances delivers each event to both; executions are numbered per script host"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "invalid-path"},
+ "expectedSha256": "1692120023c37d7b5f2143ecd1b3f6c301090caedb2d2ee28c8d736c24abfd60",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-invalid-path-path-201-bytes",
+ "input": {"archive": "pack-name-path-201-bytes", "archiveSha256": "68139770969249e9e93bce7e5a19f89a13ef8b5ddbb08977e46e75ef40d85899"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1", "CP §10.1"],
+ "title": "A path of 201 bytes (invalid-path)"
+}

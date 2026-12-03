@@ -1,0 +1,44 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [],
+  "executions": [{"entry": "Main", "error": {"number": 5, "statement": 1}, "execution": 1, "status": "failed"}],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Main", "statement": 1}],
+    "execution": 1,
+    "handled": false,
+    "number": 5,
+    "source": "a",
+    "statement": 1,
+    "t": 0,
+    "type": "script-error"
+   },
+   {"error": {"number": 5, "statement": 1}, "execution": 1, "status": "failed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "f3624dde9a3da2bd445bf78334b6a1d57718cd255df7069e972944c66914d462",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-unload-host-character-5",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim A As Character\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    Unload A\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 0}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §8.2"],
+ "title": "Unload of a host-bound character is error 5"
+}

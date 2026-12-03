@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", " 5"]]],
+   ["Txt", [["String", "-32768"]]],
+   ["Txt", [["String", " 0"]]],
+   ["Txt", [["String", " 2147483647"]]],
+   ["Txt", [["String", "-0.1"]]],
+   ["Txt", [["String", " 1.677722E+07"]]],
+   ["Txt", [["String", " 1E+15"]]],
+   ["Txt", [["String", "-1E-07"]]],
+   ["Txt", [["String", " 0.5"]]],
+   ["Txt", [["String", "-1"]]],
+   ["Txt", [["String", " 0"]]],
+   ["Txt", [["String", " 4.94065645841247E-324"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "34413112f0a9242d7b978e17e0fce6800a233b36cb8a3a13f09b9f09b940791b",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-str",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim n As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Txt(Str$(CByte(5)))\u000a    RaiseEvent Txt(Str$(-32768))\u000a    RaiseEvent Txt(Str$(CInt(0)))\u000a    RaiseEvent Txt(Str$(2147483647))\u000a    RaiseEvent Txt(Str$(CSng(-0.1)))\u000a    RaiseEvent Txt(Str$(CSng(16777216)))\u000a    RaiseEvent Txt(Str$(1E+15))\u000a    RaiseEvent Txt(Str$(-1E-07))\u000a    RaiseEvent Txt(Str(0.5))\u000a    RaiseEvent Txt(Str$(CInt(True)))\u000a    RaiseEvent Txt(Str$(-0.0))\u000a    RaiseEvent Txt(Str$(5E-324))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.2"],
+ "title": "Str$ puts a space before non-negative numbers of every type, including -0 and Booleans converted first"
+}

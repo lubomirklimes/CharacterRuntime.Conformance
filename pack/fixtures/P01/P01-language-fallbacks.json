@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "reads": [
+   {"id": "farewell", "language": null, "sha256": "128901223aac8df3b89cd75d7ec644f9924ed9dcd01e0c65ae99334a3cf9273a", "type": "text/plain"},
+   {"id": "farewell", "language": null, "sha256": "128901223aac8df3b89cd75d7ec644f9924ed9dcd01e0c65ae99334a3cf9273a", "type": "text/plain"},
+   {"id": "greeting", "language": "en", "sha256": "185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969", "type": "text/plain"},
+   {"id": "greeting", "language": "en", "sha256": "185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969", "type": "text/plain"},
+   {"id": "only-cs", "language": "cs", "sha256": "23844200a5fa497956b680ba8e7586da33caf7d315b0e4bc195b05b5da01b38f", "type": "text/plain"},
+   {"error": "unknown-id"}
+  ]
+ },
+ "expectedSha256": "71a2647612b277b7213d119f3767a26bbf20da8bf755d500ba275cdba5d1c009",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-language-fallbacks",
+ "input": {
+  "archive": "pack-languages",
+  "archiveSha256": "80af3144e5242a729eea860b4b1176945422aaf4896520852d6dcc1a4ec0ebd8",
+  "reads": [
+   {"id": "farewell", "kind": "resource", "languages": ["en"]},
+   {"id": "farewell", "kind": "resource", "languages": ["de"]},
+   {"id": "greeting", "kind": "resource", "languages": ["fr"]},
+   {"id": "greeting", "kind": "resource", "languages": ["zh-Hant-TW"]},
+   {"id": "only-cs", "kind": "resource", "languages": ["en"]},
+   {"id": "nothing", "kind": "resource", "languages": ["en"]}
+  ]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §9", "CP §12"],
+ "title": "Neutral variant, then the first variant in the package's languages"
+}

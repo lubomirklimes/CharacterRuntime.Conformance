@@ -1,0 +1,67 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 30000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}, {"entry": "A_Click", "error": null, "execution": 2, "status": "completed"}],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 10000, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 1], ["Long", 2]], "call": 1, "execution": 1, "member": "Add", "object": "calc", "statement": 2, "t": 0, "type": "script-host-call"},
+   {"arguments": [], "event": "Click", "source": "a", "t": 10000, "type": "script-event-queued"},
+   {"call": 1, "result": ["Long", 3], "t": 20000, "type": "script-host-result"},
+   {"arguments": [["String", "3"]], "event": "Got", "execution": 1, "t": 20000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 20000, "type": "script-ended"},
+   {"arguments": [], "by": "handler", "event": "Click", "execution": 2, "source": "a", "t": 20000, "type": "script-event-taken"},
+   {"arguments": [], "entry": "A_Click", "execution": 2, "t": 20000, "type": "script-started"},
+   {"arguments": [["String", "click"]], "event": "Got", "execution": 2, "t": 20000, "type": "script-raised"},
+   {"error": null, "execution": 2, "status": "completed", "t": 20000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "f03a61cc0005a5b2dc671a4e8b7c6289d430dc8967bda5d129305c56c7a0042e",
+ "format": "characterscript-conformance/1",
+ "group": "S12",
+ "id": "S12-event-during-host-call",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {
+   "characters": {"a": "a"},
+   "hostObjects": [
+    {
+     "behavior": {"Add": {"defer": true}},
+     "interface": {
+      "events": [],
+      "interface": "Calc",
+      "members": [
+       {"kind": "function", "name": "Add", "parameters": [{"name": "A", "type": "Long"}, {"name": "B", "type": "Long"}], "returns": "Long"},
+       {"kind": "sub", "name": "Hint", "optional": true, "parameters": []},
+       {"access": "readwrite", "kind": "property", "name": "Count", "type": "Long"}
+      ]
+     },
+     "name": "calc",
+     "properties": {"Count": ["Long", 0]}
+    }
+   ]
+  },
+  "source": "Version 1.0\u000aDim WithEvents A As Character\u000aDim C As Calc\u000aEvent Got(ByVal S As String)\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    Set C = HostObject(\"calc\")\u000a    RaiseEvent Got(CStr(C.Add(1, 2)))\u000aEnd Sub\u000aPrivate Sub A_Click()\u000a    RaiseEvent Got(\"click\")\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 10},
+   {"agent": "a", "op": "reportClick"},
+   {"op": "advance", "target": 20},
+   {"call": 1, "op": "hostCallComplete", "result": ["Long", 3]},
+   {"op": "advance", "target": 30}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.5", "CS §10.2"],
+ "title": "An event during a pending host call is queued; its handler runs after the execution ends"
+}

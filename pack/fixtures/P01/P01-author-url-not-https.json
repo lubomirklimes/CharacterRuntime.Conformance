@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-author-url-not-https",
+ "input": {"archive": "pack-author-url-not-https", "archiveSha256": "28caa48b23673c44e0f9b6cfb6888e26dc10287d0461236de5cb622b99fed5de"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.2", "CP §16"],
+ "title": "An author URL that is not https"
+}

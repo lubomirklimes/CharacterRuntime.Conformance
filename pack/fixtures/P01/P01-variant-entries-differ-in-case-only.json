@@ -1,0 +1,18 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "fab0ce3a9f936d74c9adfb8e6adfef21a81da3fba8130fc2116a7ecead48d32e",
+  "resources": [],
+  "scripts": [{"entries": ["Main"], "id": "main", "language": "en"}, {"entries": ["MAIN"], "id": "main", "language": "cs"}],
+  "warnings": []
+ },
+ "expectedSha256": "931ae83994426d7b3b277520f39ddc642a495bb8a702cd2be9d17e416bb70d39",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-variant-entries-differ-in-case-only",
+ "input": {"archive": "pack-variant-entries-case", "archiveSha256": "970e11bb4b44419fd476d3ff7eddcc78fd3f83c6d6e3076718b311a2f73207e0"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.4"],
+ "title": "Variant entries are compared ignoring case (Main / MAIN): the package opens"
+}

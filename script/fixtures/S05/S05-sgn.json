@@ -1,0 +1,29 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Intg", [["Integer", 0]]],
+   ["Intg", [["Integer", 1]]],
+   ["Intg", [["Integer", -1]]],
+   ["Intg", [["Integer", -1]]],
+   ["Intg", [["Integer", -1]]],
+   ["Intg", [["Integer", 1]]],
+   ["Intg", [["Integer", 0]]],
+   ["Intg", [["Integer", -1]]],
+   ["Lng", [["Long", 40000]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "6904e0b25f6126e2eca7adf8899c2c9e38ef04f64de340b11404cc878979ae96",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-sgn",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    d = 0\u000a    d = -d\u000a    RaiseEvent Intg(Sgn(CByte(0)))\u000a    RaiseEvent Intg(Sgn(CByte(200)))\u000a    RaiseEvent Intg(Sgn(CInt(-5)))\u000a    RaiseEvent Intg(Sgn(-2147483647 - 1))\u000a    RaiseEvent Intg(Sgn(CSng(-1E-45)))\u000a    RaiseEvent Intg(Sgn(5E-324))\u000a    RaiseEvent Intg(Sgn(d))\u000a    RaiseEvent Intg(Sgn(-1E+308))\u000a    RaiseEvent Lng(Sgn(1E+308) * 40000)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4"],
+ "title": "Sgn returns an Integer -1, 0 or 1 for every numeric type, including subnormals and -0"
+}

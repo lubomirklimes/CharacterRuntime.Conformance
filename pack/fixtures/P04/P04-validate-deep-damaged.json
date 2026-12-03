@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "character-invalid", "path": "characters/broken.acs", "severity": "error"},
+   {"code": "character-mismatch", "path": "characters/impostor.acs", "severity": "error"},
+   {"code": "decompression", "path": "docs/badstored.txt", "severity": "error"},
+   {"code": "decompression", "path": "docs/bomb.txt", "severity": "error"},
+   {"code": "decompression", "path": "docs/crc.txt", "severity": "error"},
+   {"code": "integrity", "path": "docs/hash.txt", "severity": "error"},
+   {"code": "decompression", "path": "docs/malformed.txt", "severity": "error"},
+   {"code": "decompression", "path": "docs/short.txt", "severity": "error"},
+   {"code": "decompression", "path": "docs/trailing.txt", "severity": "error"},
+   {"code": "decompression", "path": "docs/truncated.txt", "severity": "error"},
+   {"code": "content-type-mismatch", "path": "images/notpng.png", "severity": "error"}
+  ],
+  "result": "invalid"
+ },
+ "expectedSha256": "11341342081f8720d14582730b0c68937d6991c754160c45ea084fd73d4229c9",
+ "format": "characterpack-conformance/1",
+ "group": "P04",
+ "id": "P04-validate-deep-damaged",
+ "input": {
+  "archive": "pack-damaged",
+  "archiveSha256": "19468248c0fcba47e931c6748c914f2735c60c0cbc57e3f5b3cd23b18fadcf62",
+  "level": "deep",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §12.1"],
+ "title": "deep validation reports the same entries (an entry that fails its read is not checked further)"
+}

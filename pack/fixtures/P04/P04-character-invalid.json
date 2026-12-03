@@ -1,0 +1,22 @@
+{
+ "expected": {
+  "reads": [
+   {"error": "character-invalid"},
+   {"id": "guide", "language": null, "sha256": "bcb636f5a95feffd00ad580a76722b3f120156592e60eff303ec37d681b4d43b", "type": "acs2"},
+   {"id": "fine", "language": null, "sha256": "adaa2dd798387d885877c688fd166b4050f60210ec9c9efc785156ef98190272", "type": "text/plain"}
+  ]
+ },
+ "expectedSha256": "fcf1fbc103a40b9988d7847aa5191d1cfb99773b8c30a659683792715b6988ca",
+ "format": "characterpack-conformance/1",
+ "group": "P04",
+ "id": "P04-character-invalid",
+ "input": {
+  "archive": "pack-damaged",
+  "archiveSha256": "19468248c0fcba47e931c6748c914f2735c60c0cbc57e3f5b3cd23b18fadcf62",
+  "reads": [{"id": "broken", "kind": "character"}, {"id": "guide", "kind": "character"}, {"id": "fine", "kind": "resource"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §7", "CP §10.2", "CP §12"],
+ "title": "A character the ACS reader rejects (duplicate states) is unavailable alone"
+}

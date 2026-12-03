@@ -1,0 +1,43 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 9, "statement": 17},
+   {"handled": true, "number": 9, "statement": 20},
+   {"handled": true, "number": 9, "statement": 23},
+   {"handled": true, "number": 9, "statement": 26},
+   {"handled": true, "number": 9, "statement": 29},
+   {"handled": true, "number": 9, "statement": 32},
+   {"handled": true, "number": 9, "statement": 35}
+  ],
+  "raised": [
+   ["Lng", [["Long", 23]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 22]]],
+   ["Lng", [["Long", 11]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 222]]],
+   ["Txt", [["String", "z"]]],
+   ["Bool", [["Boolean", true]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "829dd19c83145c5923f02af7a862747b16eb81fb957265a2e9f95ff66b988c0c",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-preserve-dimensions",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim m() As Long\u000a    Dim e() As String\u000a    Dim r As Long\u000a    Dim c As Long\u000a    Dim x As Long\u000a    ReDim m(1 To 2, 1 To 3)\u000a    For r = 1 To 2\u000a        For c = 1 To 3\u000a            m(r, c) = 10 * r + c\u000a        Next\u000a    Next\u000a    ReDim Preserve m(1 To 2, 1 To 4)\u000a    RaiseEvent Lng(m(2, 3))\u000a    RaiseEvent Lng(m(1, 4))\u000a    RaiseEvent Lng(UBound(m, 2))\u000a    ReDim Preserve m(1 To 2, 1 To 2)\u000a    RaiseEvent Lng(m(2, 2))\u000a    RaiseEvent Lng(m(1, 1))\u000a    On Error Resume Next\u000a    x = m(2, 3): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    ReDim Preserve m(1 To 3, 1 To 2): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    ReDim Preserve m(0 To 2, 1 To 2): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    ReDim Preserve m(1 To 2, 0 To 2): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    ReDim Preserve m(1 To 2): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    ReDim Preserve m(1 To 2, 1 To 2, 1 To 2): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    ReDim Preserve m(1 To 2, 3 To 2): RaiseEvent Lng(Err.Number): Err.Clear '@e7\u000a    RaiseEvent Lng(UBound(m, 2) * 100 + m(2, 2))\u000a    ReDim Preserve e(2 To 3)\u000a    e(3) = \"z\"\u000a    ReDim Preserve e(2 To 5)\u000a    RaiseEvent Txt(e(3))\u000a    RaiseEvent Bool(e(5) = \"\")\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "ReDim Preserve in two dimensions: only the last upper bound may change; growing and shrinking it keeps the common index tuples"
+}

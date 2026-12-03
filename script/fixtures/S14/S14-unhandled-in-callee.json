@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": {"number": 20001, "statement": 4},
+  "errors": [{"handled": false, "number": 20001, "statement": 4}],
+  "raised": [["Txt", [["String", "one"]]]],
+  "status": "failed"
+ },
+ "expectedSha256": "1a4e100027fcec19b2bdecdb378c253a0026db56e7a4db8446d07086353fba2d",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-unhandled-in-callee",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(\"one\")\u000a    Outer\u000a    RaiseEvent Txt(\"two\")\u000aEnd Sub\u000a\u000aPrivate Sub Outer()\u000a    Inner\u000aEnd Sub\u000a\u000aPrivate Sub Inner()\u000a    Err.Raise 20001 '@x\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "An error not handled anywhere fails the execution with the statement where it occurred"
+}

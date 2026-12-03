@@ -1,0 +1,16 @@
+{
+ "expected": {
+  "diagnostics": [{"code": "invalid-doevents", "column": 5, "line": 10, "severity": "error"}, {"code": "invalid-doevents", "column": 5, "line": 11, "severity": "error"}]
+ },
+ "expectedSha256": "ffc103f6627b2d96f4e21e75af95227ee4c7d4a781f5bf11ac47e5f3db963959",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-invalid-doevents",
+ "input": {
+  "source": "Version 1.0\u000aDim WithEvents Owl As Character\u000a\u000aPublic Sub Main()\u000a    Set Owl = LoadCharacter(\"owl\")\u000a    DoEvents\u000aEnd Sub\u000a\u000aPrivate Sub Owl_Click()\u000a    DoEvents\u000a    Pump\u000aEnd Sub\u000a\u000aPrivate Sub Pump()\u000a    DoEvents\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §9.5"],
+ "title": "DoEvents inside an event handler or a procedure it calls"
+}

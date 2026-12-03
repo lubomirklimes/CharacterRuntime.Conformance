@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-requires-missing-with-scripts",
+ "input": {"archive": "pack-requires-missing-with-scripts", "archiveSha256": "b60921ae5196c3d5e882e5d1548f00350749cd11cd86eb99deae128578ad808b"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.2"],
+ "title": "scripts without requires.characterScript"
+}

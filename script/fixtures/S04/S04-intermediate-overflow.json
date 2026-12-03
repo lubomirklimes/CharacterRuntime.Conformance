@@ -1,0 +1,56 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 6, "statement": 13},
+   {"handled": true, "number": 6, "statement": 16},
+   {"handled": true, "number": 6, "statement": 25},
+   {"handled": true, "number": 6, "statement": 28},
+   {"handled": true, "number": 6, "statement": 37},
+   {"handled": true, "number": 6, "statement": 40},
+   {"handled": true, "number": 6, "statement": 49},
+   {"handled": true, "number": 6, "statement": 58},
+   {"handled": true, "number": 6, "statement": 63},
+   {"handled": true, "number": 6, "statement": 72},
+   {"handled": true, "number": 6, "statement": 75}
+  ],
+  "raised": [
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 200]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Intg", [["Integer", 200]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Dbl", [["Double", "41d0000000000000"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Intg", [["Integer", 32767]]],
+   ["Lng", [["Long", 6]]],
+   ["Dbl", [["Double", "7fe1ccf385ebc8a0"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Dbl", [["Double", "46293e5940000000"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 60000]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "ac693194183bb45bd466cccbbba40d525adb3d700c9111c50cdcbc57873a632c",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-intermediate-overflow",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b1 As Byte\u000a    Dim b2 As Byte\u000a    Dim i1 As Integer\u000a    Dim i2 As Integer\u000a    Dim l1 As Long\u000a    Dim l2 As Long\u000a    Dim s1 As Single\u000a    Dim s2 As Single\u000a    Dim d1 As Double\u000a    Dim d2 As Double\u000a    On Error Resume Next\u000a    i1 = 200: i2 = 200\u000a    i1 = i1 * i2 \\ i2: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    l1 = i1 * i2 \\ i2: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    l1 = CLng(i1) * i2 \\ i2: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    RaiseEvent Lng(l1)\u000a    b1 = 200: b2 = 100\u000a    b1 = b1 + b2 - b2: RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    i1 = b1 + b2 - b2: RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    i1 = CInt(b1) + b2 - b2: RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    RaiseEvent Intg(i1)\u000a    l1 = 1073741824: l2 = 2\u000a    l1 = l1 * l2 \\ l2: RaiseEvent Lng(Err.Number): Err.Clear '@e7\u000a    d1 = l1 * l2 / l2: RaiseEvent Lng(Err.Number): Err.Clear '@e8\u000a    d1 = CDbl(l1) * l2 / l2: RaiseEvent Lng(Err.Number): Err.Clear '@e9\u000a    RaiseEvent Dbl(d1)\u000a    i1 = 32767: i2 = 1\u000a    i1 = i1 + i2 - i2: RaiseEvent Lng(Err.Number): Err.Clear '@e10\u000a    i1 = i1 - i2 + i2: RaiseEvent Lng(Err.Number): Err.Clear '@e11\u000a    RaiseEvent Intg(i1)\u000a    d1 = 1E+308: d2 = 10\u000a    d1 = d1 * d2 / d2: RaiseEvent Lng(Err.Number): Err.Clear '@e12\u000a    RaiseEvent Dbl(d1)\u000a    s1 = 1E+30\u000a    s2 = s1 * s1 / s1: RaiseEvent Lng(Err.Number): Err.Clear '@e13\u000a    d2 = CDbl(s1) * s1 / s1: RaiseEvent Lng(Err.Number): Err.Clear '@e14\u000a    RaiseEvent Dbl(d2)\u000a    i1 = 300: b2 = 200\u000a    i1 = b2 * i1: RaiseEvent Lng(Err.Number): Err.Clear '@e15\u000a    l1 = b2 * i1: RaiseEvent Lng(Err.Number): Err.Clear '@e16\u000a    l1 = b2 * CLng(i1): RaiseEvent Lng(Err.Number): Err.Clear '@e17\u000a    RaiseEvent Lng(l1)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.3"],
+ "title": "Every intermediate integer result is range-checked in its own type, even when the final value would fit"
+}

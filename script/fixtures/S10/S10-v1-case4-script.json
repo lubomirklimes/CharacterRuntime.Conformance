@@ -1,0 +1,70 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1500000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 31, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 31, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 31, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 31, "frame": 1, "request": 1, "resting": false, "return": false, "t": 300000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 400000, "type": "request-completed"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 400000, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 2, "t": 400000, "type": "request-started"},
+   {"agent": "a", "animation": 32, "cause": "named-return", "frame": 0, "request": 2, "t": 400000, "type": "animation-started"},
+   {"agent": "a", "animation": 32, "frame": 0, "request": 2, "resting": false, "return": true, "t": 400000, "type": "frame"},
+   {"agent": "a", "animation": 32, "frame": 1, "request": 2, "resting": false, "return": true, "t": 500000, "type": "frame"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 2, "t": 600000, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 2, "resting": false, "return": false, "t": 600000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 2, "resting": false, "return": false, "t": 700000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 2, "t": 800000, "type": "request-completed"}
+  ],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {"a": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 1, "idleLevel": 0, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 31, "blank": false, "frame": 0, "image": "31/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 31, "blank": false, "frame": 1, "image": "31/1", "mouth": null, "t": 300000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 32, "blank": false, "frame": 0, "image": "32/0", "mouth": null, "t": 400000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 32, "blank": false, "frame": 1, "image": "32/1", "mouth": null, "t": 500000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 600000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 700000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/0": "3fb4f488e05782098d9481e0d6d9325aa152afcd5eeb2037d68ad38b55b38170",
+    "0/1": "a0ff2a68314b475b7432503fac4b59444a9c45abd8d5f32ad2c3c3eeb4a7435b",
+    "31/0": "3fb4f488e05782098d9481e0d6d9325aa152afcd5eeb2037d68ad38b55b38170",
+    "31/1": "a0ff2a68314b475b7432503fac4b59444a9c45abd8d5f32ad2c3c3eeb4a7435b",
+    "32/0": "28b5a9231634e20a90790a2d90dad0151b0b8e4aafb0d5a4bc643104f2eb94a0",
+    "32/1": "16e6f74f054a5920a102d03c3ab85c51ac31d23ebe38a5af0b4d99744b767c82"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 400000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 800000, "id": 2, "kind": "play", "reason": "completed", "started": 400000, "status": "completed"}
+  ],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"agent": "a", "execution": 1, "request": 1, "statement": 1, "t": 0, "type": "script-submitted"},
+   {"agent": "a", "code": null, "execution": 1, "request": 1, "status": "completed", "t": 400000, "type": "script-request-ended"},
+   {"agent": "a", "execution": 1, "request": 2, "statement": 2, "t": 400000, "type": "script-submitted"},
+   {"agent": "a", "code": null, "execution": 1, "request": 2, "status": "completed", "t": 800000, "type": "script-request-ended"},
+   {"error": null, "execution": 1, "status": "completed", "t": 800000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "7c9e87e3f6b577421e2c5cea926bc214eebcdba72de11179cb602b28b6ed4a91",
+ "format": "characterscript-conformance/1",
+ "group": "S10",
+ "id": "S10-v1-case4-script",
+ "input": {
+  "agents": [{"character": "behavior", "characterSha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim A As Character\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    A.Play \"Ret0\"\u000a    A.Play \"RG\"\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 1500}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.1", "RT §6"],
+ "title": "V-1 case 4, script twin: the named return stored at Ret0's end plays inside the RG the script submits then"
+}

@@ -1,0 +1,40 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 25}, {"handled": true, "number": 6, "statement": 29}],
+  "raised": [
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "4005bf0a8b14576a"]]],
+   ["Dbl", [["Double", "3fd78b56362cef38"]]],
+   ["Dbl", [["Double", "3ffa61298e1e069c"]]],
+   ["Dbl", [["Double", "401d8e64b8d4ddae"]]],
+   ["Dbl", [["Double", "40d5829dcf950560"]]],
+   ["Dbl", [["Double", "48f3494a9b171bf5"]]],
+   ["Dbl", [["Double", "7fdd422d2be5dc9b"]]],
+   ["Dbl", [["Double", "7fefffffffffff2a"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Dbl", [["Double", "00d14f2b0fb9307f"]]],
+   ["Dbl", [["Double", "000ff15b469edf89"]]],
+   ["Dbl", [["Double", "00000000001c7ea3"]]],
+   ["Dbl", [["Double", "0000000000000001"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "aeddde925c2181e3bcfcb806868991046209e3eabd18bf1dc21f0825a0b92e0b",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-exp",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Double\u000a    On Error Resume Next\u000a    x = 0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -0.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 1e-300\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 1.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -1.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 0.5\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 2.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 10.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 100.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 709.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 709.782712893384\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 709.79\u000a    x = Exp(x): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    x = 710.0\u000a    x = Exp(x): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    x = -700.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -708.4\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -730.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -745.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -745.2\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -746.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -1000.0\u000a    RaiseEvent Dbl(Exp(x))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4", "CS §6.9"],
+ "title": "Exp bit-exact (fdlibm 5.3); overflow is error 6, underflow gives subnormals and zero"
+}

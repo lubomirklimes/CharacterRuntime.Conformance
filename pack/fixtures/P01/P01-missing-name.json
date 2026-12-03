@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-missing-name",
+ "input": {"archive": "pack-missing-name", "archiveSha256": "98790d7310116c47700373466731441c1188bc1e7c3b709098e08dca9ad81391"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5", "CP §10.3"],
+ "title": "The name is missing"
+}

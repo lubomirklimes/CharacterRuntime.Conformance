@@ -1,0 +1,15 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Txt", [["String", "0.4739692|0.7341349|0.6818399"]]]], "status": "completed"},
+ "expectedSha256": "d590f1122ebb58545c8619c71a0b29af662a3328fadcb0c524a0a4b585771ebf",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-rnd-evaluation-order",
+ "input": {
+  "seed": 3,
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(CStr(Rnd) & \"|\" & CStr(Rnd) & \"|\" & CStr(Rnd))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.5", "RT §3"],
+ "title": "Draws happen left to right inside one expression"
+}

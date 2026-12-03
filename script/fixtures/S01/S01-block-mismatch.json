@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "block-mismatch", "column": 5, "line": 6}]},
+ "expectedSha256": "85324d1dc0db19cd3c08cbd2284b78c607bb9cc1cb901ed30f4a5dcc1840576e",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-block-mismatch",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim i As Long\u000a    For i = 1 To 2\u000a        RaiseEvent Out(i)\u000a    Loop\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §15.3"],
+ "title": "A block closed by the wrong end"
+}

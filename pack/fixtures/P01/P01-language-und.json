@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-language-und",
+ "input": {"archive": "pack-language-und", "archiveSha256": "058bec488591bffe4cab585028c81ecacf7a1d3344fa40217fa6844185620663"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.2"],
+ "title": "A variant tagged und"
+}

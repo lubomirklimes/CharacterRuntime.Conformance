@@ -1,0 +1,26 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Sngl", [["Single", "3f5ec904"]]],
+   ["Sngl", [["Single", "3f1a089d"]]],
+   ["Sngl", [["Single", "3f2b77d3"]]],
+   ["Sngl", [["Single", "3f43e164"]]],
+   ["Sngl", [["Single", "3eb92b50"]]],
+   ["Sngl", [["Single", "3ec1bd40"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "4157ddc9ee96cf5c48b3134ec3ef5bb05a226e98dbfe1661ee362285e5a31753",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-rnd-default-seed",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Sngl(Rnd)\u000a    RaiseEvent Sngl(Rnd)\u000a    RaiseEvent Sngl(Rnd)\u000a    RaiseEvent Sngl(Rnd())\u000a    RaiseEvent Sngl(Rnd())\u000a    RaiseEvent Sngl(Rnd())\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.5", "RT §3"],
+ "title": "Rnd draws (u >> 8) / 2^24 from the instance generator seeded with the default seed 0"
+}

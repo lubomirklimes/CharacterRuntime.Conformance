@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [["Bool", [["Boolean", true]]], ["Bool", [["Boolean", false]]], ["Lng", [["Long", 9]]], ["Lng", [["Long", 29]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "226d4e80486572b5aeb86e95ec58965f0746d6079ec10c5420ac797effd20af9",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-mutual-recursion",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Bool(IsEven(10))\u000a    RaiseEvent Bool(IsEven(7))\u000a    RaiseEvent Lng(Ack(2, 3))\u000a    RaiseEvent Lng(Ack(3, 2))\u000aEnd Sub\u000a\u000aPrivate Function IsEven(ByVal N As Long) As Boolean\u000a    If N = 0 Then IsEven = True Else IsEven = IsOdd(N - 1)\u000aEnd Function\u000a\u000aPrivate Function IsOdd(ByVal N As Long) As Boolean\u000a    If N = 0 Then IsOdd = False Else IsOdd = IsEven(N - 1)\u000aEnd Function\u000a\u000aPrivate Function Ack(ByVal M As Long, ByVal N As Long) As Long\u000a    If M = 0 Then\u000a        Ack = N + 1\u000a    ElseIf N = 0 Then\u000a        Ack = Ack(M - 1, 1)\u000a    Else\u000a        Ack = Ack(M - 1, Ack(M, N - 1))\u000a    End If\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4"],
+ "title": "Procedures may call each other before their definition; mutual recursion; Ackermann with deep nesting"
+}

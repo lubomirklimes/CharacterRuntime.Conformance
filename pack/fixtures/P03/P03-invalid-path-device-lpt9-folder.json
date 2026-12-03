@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "invalid-path"},
+ "expectedSha256": "1692120023c37d7b5f2143ecd1b3f6c301090caedb2d2ee28c8d736c24abfd60",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-invalid-path-device-lpt9-folder",
+ "input": {"archive": "pack-name-device-lpt9-folder", "archiveSha256": "053700632fe731f02440c3a5459358d20dd0d4a764b941d2eac2139f9e647859"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1", "CP §10.1"],
+ "title": "The device name lpt9 as a folder (invalid-path)"
+}

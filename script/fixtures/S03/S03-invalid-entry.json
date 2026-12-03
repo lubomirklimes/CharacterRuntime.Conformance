@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "invalid-entry", "column": 1, "line": 6, "severity": "error"}]},
+ "expectedSha256": "04c9689f76f4539daa9152f36d586f99b3da3d953aa511c438bbbdb59a753695",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-invalid-entry",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Out(Answer())\u000aEnd Sub\u000a\u000aPublic Function Answer() As Long\u000a    Answer = 42\u000aEnd Function\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §3.2"],
+ "title": "Public Function is not an entry point"
+}

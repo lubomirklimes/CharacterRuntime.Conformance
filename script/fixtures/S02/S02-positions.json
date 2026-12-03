@@ -1,0 +1,107 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 4,
+   "members": [
+    {
+     "access": "Public",
+     "body": [
+      {
+       "column": 2,
+       "id": 0,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 6,
+       "target": {"column": 2, "kind": "NameExpression", "line": 6, "name": "x"},
+       "value": {"column": 6, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 1}
+      },
+      {
+       "column": 5,
+       "id": 1,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 7,
+       "target": {"column": 5, "kind": "NameExpression", "line": 7, "name": "s"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 7, "type": "String", "value": "😀😀"}
+      },
+      {
+       "column": 17,
+       "id": 2,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 7,
+       "target": {"column": 17, "kind": "NameExpression", "line": 7, "name": "t"},
+       "value": {
+        "column": 21,
+        "kind": "BinaryExpression",
+        "left": {"column": 21, "kind": "NameExpression", "line": 7, "name": "s"},
+        "line": 7,
+        "operator": "&",
+        "right": {"column": 9, "kind": "LiteralExpression", "line": 8, "type": "String", "value": "end"}
+       }
+      },
+      {
+       "column": 5,
+       "condition": {"column": 8, "kind": "NameExpression", "line": 9, "name": "x"},
+       "else": null,
+       "id": 3,
+       "kind": "SingleLineIf",
+       "line": 9,
+       "then": [
+        {
+         "column": 9,
+         "id": 4,
+         "kind": "AssignmentStatement",
+         "let": false,
+         "line": 10,
+         "target": {"column": 9, "kind": "NameExpression", "line": 10, "name": "y"},
+         "value": {"column": 13, "kind": "LiteralExpression", "line": 10, "type": "Integer", "value": 2}
+        }
+       ]
+      },
+      {
+       "column": 5,
+       "id": 5,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 11,
+       "target": {"column": 5, "kind": "NameExpression", "line": 11, "name": "u"},
+       "value": {
+        "column": 9,
+        "expression": {
+         "column": 10,
+         "kind": "BinaryExpression",
+         "left": {"column": 10, "kind": "LiteralExpression", "line": 11, "type": "Integer", "value": 1},
+         "line": 11,
+         "operator": "+",
+         "right": {"column": 1, "kind": "LiteralExpression", "line": 12, "type": "Integer", "value": 2}
+        },
+        "kind": "ParenthesizedExpression",
+        "line": 11
+       }
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 5,
+     "name": "Main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 4, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "fa3cda8a13c42be44fa55a6db7123b4f0e98b8a6042db0706235eb4b07a59c6b",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-positions",
+ "input": {
+  "source": "' a comment before the version line\u000a\u000a\u000aVersion 1.0\u000aPublic Sub Main()\u000a\u0009x = 1\u000a    s = \"😀😀\": t = s & _\u000a        \"end\"\u000a    If x Then _\u000a        y = 2\u000a    u = (1 + _\u000a2) ' comment\u000a    Rem a remark\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §4.1", "CS §3.1"],
+ "title": "Node positions: a version line after a comment and blank lines, a tab counts one column, columns in UTF-16 units after non-BMP characters, tokens after continuations keep their physical line and column; comments and Rem leave no node"
+}

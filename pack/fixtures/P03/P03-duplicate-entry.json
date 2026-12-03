@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "duplicate-entry"},
+ "expectedSha256": "e4965a48e8ea373f63e3d9ba5826d42d006d9c93c21a908332e168ce8258f267",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-duplicate-entry",
+ "input": {"archive": "pack-duplicate-entry", "archiveSha256": "ab6627ebac384fab362fb09d9e6695b80d6f37fb67dc62491e923580b3e7ee13"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "Two central records with the same name"
+}

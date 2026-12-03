@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "overlapping-entries"},
+ "expectedSha256": "8cbfbed5c1057c1da48d6520f31d35f06deb5e0b1d16b217b9527c107384d5ce",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-entry-overlaps-central-directory",
+ "input": {
+  "archive": "pack-basic",
+  "archiveSha256": "8133466483e1761699c1a7160fc293e570dcb58a4f208598e9c3214c5408ab01",
+  "mutations": [{"offset": 7209, "op": "u32", "value": 74}, {"offset": 6331, "op": "u32", "value": 74}]
+ },
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "The last entry's compressed size reaches 10 bytes into the central directory"
+}

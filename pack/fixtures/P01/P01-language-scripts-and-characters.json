@@ -1,0 +1,30 @@
+{
+ "expected": {
+  "reads": [
+   {"id": "lesson", "language": "cs", "sha256": "84554519249da4cabdc912052709c144c862f6ed500b16f69b775853465baefb", "type": "text/x-charscript"},
+   {"id": "lesson", "language": "en", "sha256": "ef259cf52127e2c09a03977552e7f9c904050be285d85321dffc300a9d9e069a", "type": "text/x-charscript"},
+   {"id": "guide", "language": null, "sha256": "bcb636f5a95feffd00ad580a76722b3f120156592e60eff303ec37d681b4d43b", "type": "acs2"},
+   {"error": "unknown-id"},
+   {"error": "unknown-id"}
+  ]
+ },
+ "expectedSha256": "c5a4d50b36b448982db4c82d6d5a444b1776bcff5e99b0f589fedef11ff905e9",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-language-scripts-and-characters",
+ "input": {
+  "archive": "pack-languages",
+  "archiveSha256": "80af3144e5242a729eea860b4b1176945422aaf4896520852d6dcc1a4ec0ebd8",
+  "reads": [
+   {"id": "lesson", "kind": "script", "languages": ["cs"]},
+   {"id": "lesson", "kind": "script", "languages": ["de"]},
+   {"id": "guide", "kind": "character"},
+   {"id": "nobody", "kind": "character"},
+   {"id": "greeting", "kind": "script", "languages": ["en"]}
+  ]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §9", "CP §12"],
+ "title": "Script variants follow the same selection; characters have no language"
+}

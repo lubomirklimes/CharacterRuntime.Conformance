@@ -1,0 +1,40 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 9, "statement": 21},
+   {"handled": true, "number": 9, "statement": 24},
+   {"handled": true, "number": 9, "statement": 27},
+   {"handled": true, "number": 9, "statement": 30},
+   {"handled": true, "number": 9, "statement": 33},
+   {"handled": true, "number": 9, "statement": 39}
+  ],
+  "raised": [
+   ["Lng", [["Long", 23]]],
+   ["Lng", [["Long", 22]]],
+   ["Lng", [["Long", 33]]],
+   ["Lng", [["Long", 102]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 9]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "6fbf7bb7274fafce0d47ccb06cf8d09a8f914ad145b2f1e6628d75e0cd578633",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-multidimensional",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim m(1 To 2, 1 To 3) As Long\u000a    Dim d() As Long\u000a    Dim r As Long\u000a    Dim c As Long\u000a    Dim x As Long\u000a    For r = 1 To 2\u000a        For c = 1 To 3\u000a            m(r, c) = 10 * r + c\u000a        Next\u000a    Next\u000a    RaiseEvent Lng(m(2, 3))\u000a    RaiseEvent Lng(m(1.5, 2.5))\u000a    RaiseEvent Lng(m(2, 1) + m(1, 2))\u000a    x = 0\u000a    For r = LBound(m, 1) To UBound(m, 1)\u000a        For c = LBound(m, 2) To UBound(m, 2)\u000a            x = x + m(r, c)\u000a        Next\u000a    Next\u000a    RaiseEvent Lng(x)\u000a    ReDim d(0 To 1, 0 To 1, 0 To 1)\u000a    d(1, 0, 1) = 5\u000a    RaiseEvent Lng(d(1, 0, 1))\u000a    RaiseEvent Lng(d(0, 0, 1))\u000a    On Error Resume Next\u000a    x = d(1, 0): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    x = d(1, 0, 1, 0): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    x = d(1, 2, 0): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    x = m(0, 1): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    x = m(2, 3.5): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    x = m(2.5, 1): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    x = m(2.6, 1): RaiseEvent Lng(Err.Number): Err.Clear '@e7\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "Elements of a multidimensional array are addressed by index tuples; every index converts with Banker's rounding; rank errors on dynamic arrays"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "size-limit"},
+ "expectedSha256": "b9401d6c1fdea4be2dd645a6a4bcb3e52403b3b73372050cebf815fcc264f167",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-total-size-limit",
+ "input": {"archive": "pack-total-size", "archiveSha256": "26a3bac97e033c9f752175c63b8d0684fb3287e08798fdcc4d6c67b065544fe1"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1", "CP §13"],
+ "title": "Nine entries declaring 128 MiB each (1,152 MiB above the 1 GiB total)"
+}

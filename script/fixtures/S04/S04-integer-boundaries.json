@@ -1,0 +1,29 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Byt", [["Byte", 255]]],
+   ["Byt", [["Byte", 0]]],
+   ["Intg", [["Integer", 32767]]],
+   ["Intg", [["Integer", -32768]]],
+   ["Lng", [["Long", 2147483647]]],
+   ["Lng", [["Long", -2147483648]]],
+   ["Lng", [["Long", -2147483648]]],
+   ["Dbl", [["Double", "c1e0000000000000"]]],
+   ["Txt", [["String", "-32768"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "f29a6959be6c42a673546199ef4755969143b954c321b2dd6ac382aea925b539",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-integer-boundaries",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b As Byte\u000a    Dim i As Integer\u000a    Dim l As Long\u000a    Dim d As Double\u000a    b = 255\u000a    RaiseEvent Byt(b)\u000a    b = 0\u000a    RaiseEvent Byt(b)\u000a    i = 32767\u000a    RaiseEvent Intg(i)\u000a    i = -32768\u000a    RaiseEvent Intg(i)\u000a    l = 2147483647\u000a    RaiseEvent Lng(l)\u000a    l = -2147483648\u000a    RaiseEvent Lng(l)\u000a    l = -2147483647 - 1\u000a    RaiseEvent Lng(l)\u000a    d = -2147483648\u000a    RaiseEvent Dbl(d)\u000a    RaiseEvent Txt(CStr(-32768))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.1", "CS §4.2"],
+ "title": "Byte, Integer and Long hold their boundary values; -32768 and -2147483648 are negated literals"
+}

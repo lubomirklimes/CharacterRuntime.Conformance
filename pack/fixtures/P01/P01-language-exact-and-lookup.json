@@ -1,0 +1,30 @@
+{
+ "expected": {
+  "reads": [
+   {"id": "greeting", "language": "de-AT", "sha256": "510e4f3dafa2568c59d94787030292f81a37e5a4baf6a727cd5274db79d0b17d", "type": "text/plain"},
+   {"id": "greeting", "language": "de", "sha256": "753692ec36adb4c794c973945eb2a99c1649703ea6f76bf259abb4fb838e013e", "type": "text/plain"},
+   {"id": "greeting", "language": "de-AT", "sha256": "510e4f3dafa2568c59d94787030292f81a37e5a4baf6a727cd5274db79d0b17d", "type": "text/plain"},
+   {"id": "greeting", "language": "de", "sha256": "753692ec36adb4c794c973945eb2a99c1649703ea6f76bf259abb4fb838e013e", "type": "text/plain"},
+   {"id": "farewell", "language": "cs", "sha256": "f9e8713f0adc8bcc07019104711b142c3c984944fe305e1a4d1f775208dacdf8", "type": "text/plain"}
+  ]
+ },
+ "expectedSha256": "957175c2b7e47ded0611c8f8a24529f624be8b4f8006ae87294ac858b6be1438",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-language-exact-and-lookup",
+ "input": {
+  "archive": "pack-languages",
+  "archiveSha256": "80af3144e5242a729eea860b4b1176945422aaf4896520852d6dcc1a4ec0ebd8",
+  "reads": [
+   {"id": "greeting", "kind": "resource", "languages": ["de-AT-x-vienna"]},
+   {"id": "greeting", "kind": "resource", "languages": ["de-CH"]},
+   {"id": "greeting", "kind": "resource", "languages": ["DE-at"]},
+   {"id": "greeting", "kind": "resource", "languages": ["fr", "de"]},
+   {"id": "farewell", "kind": "resource", "languages": ["cs-CZ"]}
+  ]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §9", "CP §12"],
+ "title": "Exact tags, lookup by removing subtags, and case-insensitive comparison"
+}

@@ -1,0 +1,96 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "nextDue", "result": 255000, "step": 2}, {"op": "runDue", "result": [255000, 1200000, 2700000, 4000000], "step": 3}, {"op": "nextDue", "result": null, "step": 4}],
+  "end": 4000000,
+  "events": [
+   {"agent": "a", "kind": "think", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": -1, "kind": "think", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "duration": 1200000, "lipSync": "none", "request": 1, "t": 0, "text": "One two", "type": "speech-started", "voice": null},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 1,
+    "revealed": 0,
+    "t": 0,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two"]
+   },
+   {"agent": "a", "length": 3, "request": 1, "start": 0, "t": 0, "type": "speech-word", "word": 0},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 1,
+    "revealed": 3,
+    "t": 0,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two"]
+   },
+   {"agent": "a", "length": 3, "request": 1, "start": 4, "t": 255000, "type": "speech-word", "word": 1},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "thought",
+    "lines": 1,
+    "request": 1,
+    "revealed": 7,
+    "t": 255000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two"]
+   },
+   {"agent": "a", "completed": true, "request": 1, "t": 1200000, "type": "speech-ended"},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": true,
+    "kind": "thought",
+    "lines": 1,
+    "request": 1,
+    "revealed": 7,
+    "t": 1200000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["One two"]
+   },
+   {"agent": "a", "kind": "think", "request": 1, "t": 1200000, "type": "request-completed"},
+   {"agent": "a", "t": 2700000, "type": "balloon", "visible": false}
+  ],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [{"agent": "a", "code": null, "ended": 1200000, "id": 1, "kind": "think", "reason": "completed", "started": 0, "status": "completed"}]
+ },
+ "expectedSha256": "69705219039eafd8a575b83b5b6b5b5030d251739589ff59b6a9180fa58078c3",
+ "format": "characterruntime-conformance/1",
+ "group": "C16",
+ "id": "C16-next-due-think-and-hide-timer",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [{"op": "think", "text": "One two"}, {"ms": 0, "op": "advance"}, {"op": "nextDue"}, {"ms": 4000, "op": "runDue"}, {"op": "nextDue"}]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §4.7", "RT §14.4"],
+ "title": "Thinking is due at each word, at its end and at the balloon's hide time"
+}

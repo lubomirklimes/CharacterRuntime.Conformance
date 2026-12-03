@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": {"number": 11, "statement": 5},
+  "errors": [{"handled": true, "number": 11, "statement": 2}, {"handled": false, "number": 11, "statement": 5}],
+  "raised": [["Txt", [["String", "continued"]]]],
+  "status": "failed"
+ },
+ "expectedSha256": "41c2adb591c57368bd524c58600b96ceb15896e0084936b0ac866e60dc9ae052",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-on-error-goto-0",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    d = 1 / d '@a\u000a    RaiseEvent Txt(\"continued\")\u000a    On Error GoTo 0\u000a    d = 1 / d '@b\u000a    RaiseEvent Txt(\"never\")\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2", "CS §12.1"],
+ "title": "On Error GoTo 0 disables the handler: the next error fails the execution"
+}

@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-unknown-member-same-minor",
+ "input": {"archive": "pack-unknown-member-10", "archiveSha256": "0a79949be75839ea8bcfaf690917191a95568e3494bf9fc3d89a3ae37c5777f7"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §14"],
+ "title": "An unknown member in a 1.0 manifest is an error (a typo, not an extension)"
+}

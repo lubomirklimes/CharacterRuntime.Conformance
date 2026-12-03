@@ -1,0 +1,137 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "access": "Public",
+     "body": [
+      {
+       "column": 5,
+       "condition": {"column": 8, "kind": "NameExpression", "line": 4, "name": "a"},
+       "else": null,
+       "id": 0,
+       "kind": "SingleLineIf",
+       "line": 4,
+       "then": [
+        {
+         "column": 15,
+         "id": 1,
+         "kind": "AssignmentStatement",
+         "let": false,
+         "line": 4,
+         "target": {"column": 15, "kind": "NameExpression", "line": 4, "name": "b"},
+         "value": {"column": 19, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 1}
+        }
+       ]
+      },
+      {
+       "column": 5,
+       "condition": {
+        "column": 8,
+        "kind": "BinaryExpression",
+        "left": {"column": 8, "kind": "NameExpression", "line": 5, "name": "a"},
+        "line": 5,
+        "operator": ">",
+        "right": {"column": 12, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 1}
+       },
+       "else": [
+        {
+         "column": 37,
+         "id": 5,
+         "kind": "AssignmentStatement",
+         "let": false,
+         "line": 5,
+         "target": {"column": 37, "kind": "NameExpression", "line": 5, "name": "b"},
+         "value": {"column": 41, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 3}
+        },
+        {"column": 44, "id": 6, "kind": "ExitStatement", "line": 5, "target": "Sub"}
+       ],
+       "id": 2,
+       "kind": "SingleLineIf",
+       "line": 5,
+       "then": [
+        {
+         "column": 19,
+         "id": 3,
+         "kind": "AssignmentStatement",
+         "let": false,
+         "line": 5,
+         "target": {"column": 19, "kind": "NameExpression", "line": 5, "name": "b"},
+         "value": {"column": 23, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 1}
+        },
+        {
+         "column": 26,
+         "id": 4,
+         "kind": "AssignmentStatement",
+         "let": false,
+         "line": 5,
+         "target": {"column": 26, "kind": "NameExpression", "line": 5, "name": "c"},
+         "value": {"column": 30, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 2}
+        }
+       ]
+      },
+      {
+       "column": 5,
+       "id": 7,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 6,
+       "target": {"column": 5, "kind": "NameExpression", "line": 6, "name": "x"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 6, "type": "Integer", "value": 0}
+      },
+      {
+       "column": 12,
+       "condition": {"column": 15, "kind": "NameExpression", "line": 6, "name": "x"},
+       "else": [
+        {
+         "arguments": [],
+         "call": false,
+         "callee": {"column": 38, "kind": "NameExpression", "line": 6, "name": "Hello"},
+         "column": 38,
+         "id": 10,
+         "kind": "CallStatement",
+         "line": 6
+        }
+       ],
+       "id": 8,
+       "kind": "SingleLineIf",
+       "line": 6,
+       "then": [
+        {"arguments": [], "call": true, "callee": {"column": 27, "kind": "NameExpression", "line": 6, "name": "Hello"}, "column": 22, "id": 9, "kind": "CallStatement", "line": 6}
+       ]
+      },
+      {
+       "column": 5,
+       "condition": {"column": 8, "kind": "UnaryExpression", "line": 7, "operand": {"column": 12, "kind": "NameExpression", "line": 7, "name": "a"}, "operator": "Not"},
+       "else": null,
+       "id": 11,
+       "kind": "SingleLineIf",
+       "line": 7,
+       "then": [{"column": 19, "id": 12, "kind": "ExitStatement", "line": 7, "target": "Sub"}]
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 3,
+     "name": "Main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "b84dfa4cf0807a1952677705e7588ee4f1dc46836d97028521e898547bbac6b6",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-single-line-if",
+ "input": {
+  "source": "Version 1.0\u000a\u000aPublic Sub Main()\u000a    If a Then b = 1\u000a    If a > 1 Then b = 1: c = 2 Else b = 3: Exit Sub\u000a    x = 0: If x Then Call Hello Else Hello\u000a    If Not a Then Exit Sub\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.3", "CS §15.5", "decision G.1"],
+ "title": "Single-line If: then and else statement lists (else null when absent), statements before the If on its line, ids for the If and then for each statement inside it"
+}

@@ -1,4 +1,12 @@
 {
+ "baselines": [
+  {
+   "fixtures": 371,
+   "groups": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "C14"],
+   "name": "runtime-1.0",
+   "suiteSha256": "a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510"
+  }
+ ],
  "fixtures": [
   {
    "file": "fixtures/C01/C01-parse-acs15-130.json",
@@ -1526,7 +1534,221 @@
    "id": "C14-return-type-above-2",
    "sha256": "107f2624ca0a7fc543d002bb6a9f8f9ddc9b79424f54ccbf234508f453264dbf"
   },
-  {"file": "fixtures/C14/C14-update-limit.json", "id": "C14-update-limit", "sha256": "2e2fa80b5cb018fc909301d785802f4eb8299431ebe07e7ab8b0e501508ec647"}
+  {"file": "fixtures/C14/C14-update-limit.json", "id": "C14-update-limit", "sha256": "2e2fa80b5cb018fc909301d785802f4eb8299431ebe07e7ab8b0e501508ec647"},
+  {
+   "file": "fixtures/C15/C15-timed-wait-after-request.json",
+   "id": "C15-timed-wait-after-request",
+   "sha256": "26e18d6c9450c06ceb76e491a22c6f04ad68caf9b4e9e00166b716579a5790e4"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-alone.json",
+   "id": "C15-timed-wait-alone",
+   "sha256": "0e78b2e3d973490d5549bdc5c0d7d66c6b20859a34afa49c5a71a02c47dfcae6"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-cancel.json",
+   "id": "C15-timed-wait-cancel",
+   "sha256": "54a5c2bdf71d6f2d96b7ffee59704f1ea5a593cb4b410f79face6515355ffb0f"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-hidden.json",
+   "id": "C15-timed-wait-hidden",
+   "sha256": "04523e7cbecdda12e3842a64c055175b5efc5da72cc8bc0e40dcf0958917a02e"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-interrupt.json",
+   "id": "C15-timed-wait-interrupt",
+   "sha256": "e68b409f657a4185568cf5fa11c73ae0702d80e65adfbdd4f790e33cc27bd20b"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-interrupted.json",
+   "id": "C15-timed-wait-interrupted",
+   "sha256": "62688e3ac0ebddb1f003983ed66744f1e4a098550a662c0e66c723ae4a838c99"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-pause.json",
+   "id": "C15-timed-wait-pause",
+   "sha256": "bc94d976ab061d08f8ade8f1d08e8f25040fd933726246ae1a3a99ba59cc3e17"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-queue-limit.json",
+   "id": "C15-timed-wait-queue-limit",
+   "sha256": "7e7567be6af09693cb9d024509f38f643b2f7459cf1eea6493d7f9843865f394"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-range.json",
+   "id": "C15-timed-wait-range",
+   "sha256": "ddbd67993ea579514bcb718d1a92c23d3d71ab5992a3c7db8f96ecb55811c7de"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-reset.json",
+   "id": "C15-timed-wait-reset",
+   "sha256": "247b64cf10db9768893037e340e1b375aa2a65cfe988c07f9da3f5858cf2e921"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-stop-all-default.json",
+   "id": "C15-timed-wait-stop-all-default",
+   "sha256": "d03b209ac6f986b455270909ee7bf4fc812cc186f1bd4bae29719ac76ae372b4"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-stop-all-mask.json",
+   "id": "C15-timed-wait-stop-all-mask",
+   "sha256": "00315e5d52184e9721c7cf9bc044e8a038be7be0cb2c123e53e141b8651d9022"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-submitted-while-paused.json",
+   "id": "C15-timed-wait-submitted-while-paused",
+   "sha256": "301c59831db0d59baa76fee732dcbdc8fb1b8a0f928103507e5d35ba3d7d6e57"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-suppresses-idle.json",
+   "id": "C15-timed-wait-suppresses-idle",
+   "sha256": "3339df63294954c2993b25c2af58bf3fbd3eb103c04ec14ef2b5593dda41f658"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-tick-0010.json",
+   "id": "C15-timed-wait-tick-0010",
+   "sha256": "4f1d7ff829db6b8e48e07d2698fa12b90d2864d99220e7363d03d3687615e6ea"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-tick-0333.json",
+   "id": "C15-timed-wait-tick-0333",
+   "sha256": "a7be1d9d236c9dd5bc674209c006e95a5214ecd3c0799dc6b79adba39201e0b8"
+  },
+  {
+   "file": "fixtures/C15/C15-timed-wait-zero-inside-call.json",
+   "id": "C15-timed-wait-zero-inside-call",
+   "sha256": "36c5740a2e128aeab9cff1da2c2da71143e5abf563266512aa5a80d80f733ccf"
+  },
+  {
+   "file": "fixtures/C16/C16-next-due-asynchronous-synthesis.json",
+   "id": "C16-next-due-asynchronous-synthesis",
+   "sha256": "1a1e6f761468bd2ca1faf73f92e16a9242c74d81b7980176cb34db66f2765fb8"
+  },
+  {
+   "file": "fixtures/C16/C16-next-due-cancel-starts-next.json",
+   "id": "C16-next-due-cancel-starts-next",
+   "sha256": "f60fa295f01f7b8fd95be85bab1fa4a34069f8ba671b485f227ce85987c4c46d"
+  },
+  {
+   "file": "fixtures/C16/C16-next-due-cross-agent-wait.json",
+   "id": "C16-next-due-cross-agent-wait",
+   "sha256": "8cb8754872cdf147e38e7fffb0f6e6d858a8ef6d38223db28cb0ba6eff6ad3d3"
+  },
+  {
+   "file": "fixtures/C16/C16-next-due-frames-and-clip.json",
+   "id": "C16-next-due-frames-and-clip",
+   "sha256": "ce741be57875cde99617f23ee1f29d26534dda4a100e71a8e3037f1dcb9f00b2"
+  },
+  {
+   "file": "fixtures/C16/C16-next-due-hidden-no-idle.json",
+   "id": "C16-next-due-hidden-no-idle",
+   "sha256": "d8e0d28000be2c4761949d792cb55e96d3e0e3230d7969d299d2e7ca38ac9ecc"
+  },
+  {"file": "fixtures/C16/C16-next-due-idle.json", "id": "C16-next-due-idle", "sha256": "f46cb68808640bf6fb1ef9423feeb53f4431705604bba36ed7aa50f97d12bfef"},
+  {"file": "fixtures/C16/C16-next-due-move.json", "id": "C16-next-due-move", "sha256": "b324ff5118bf408a4597d80740e1b436a4cdfbddecd8284f76bdf0caff878053"},
+  {
+   "file": "fixtures/C16/C16-next-due-paused.json",
+   "id": "C16-next-due-paused",
+   "sha256": "d2d25b0e7be943505c4972a10f2f09dee2f7e685f511fe26ce6af9b367f6c8dc"
+  },
+  {
+   "file": "fixtures/C16/C16-next-due-per-agent.json",
+   "id": "C16-next-due-per-agent",
+   "sha256": "88a6fad1e5382fce687da53061eb0b97721fb14213ae45ef8538953783309cf6"
+  },
+  {
+   "file": "fixtures/C16/C16-next-due-think-and-hide-timer.json",
+   "id": "C16-next-due-think-and-hide-timer",
+   "sha256": "69705219039eafd8a575b83b5b6b5b5030d251739589ff59b6a9180fa58078c3"
+  },
+  {
+   "file": "fixtures/C16/C16-next-due-timed-wait.json",
+   "id": "C16-next-due-timed-wait",
+   "sha256": "91c3c40bc697b66f95f59307d42408ee76b9fd49951236d8c099ec2c4bb0b55e"
+  },
+  {
+   "file": "fixtures/C16/C16-next-due-undelivered-events.json",
+   "id": "C16-next-due-undelivered-events",
+   "sha256": "a5c19a9bfd13c7069806f1dca98adc5affa8a45739c8ce90a782e87ba4260566"
+  },
+  {
+   "file": "fixtures/C16/C16-run-due-exit-and-return.json",
+   "id": "C16-run-due-exit-and-return",
+   "sha256": "b71450b9df9b335a955429362397a3399454c29bca60c3002f3d83874516be4f"
+  },
+  {"file": "fixtures/C16/C16-run-due-idle.json", "id": "C16-run-due-idle", "sha256": "11fbbe2a258d40eaac38547f17155af3ed639b6e7956294686d0e7567deea666"},
+  {"file": "fixtures/C16/C16-run-due-mixed.json", "id": "C16-run-due-mixed", "sha256": "784e4120a11bdecfee8823660408be37b71d4ff4e00ea0440bf4c2cdda0bba9a"},
+  {"file": "fixtures/C16/C16-run-due-speech.json", "id": "C16-run-due-speech", "sha256": "5611b80eb06f6837968f10539fe8dc22b869b9404c03595aa73260c40353642a"},
+  {
+   "file": "fixtures/C16/C16-run-due-two-agents.json",
+   "id": "C16-run-due-two-agents",
+   "sha256": "f83d87d335c521d823535c25da72d3e7416a79cf37746b88d866607f12f11c45"
+  },
+  {"file": "fixtures/C17/C17-encoded-cancel.json", "id": "C17-encoded-cancel", "sha256": "66ae12fc2cc6407b84a71b25d5233243791576b1ff4729e2903f31926aa24e0e"},
+  {
+   "file": "fixtures/C17/C17-encoded-decoded-longer.json",
+   "id": "C17-encoded-decoded-longer",
+   "sha256": "60747c83fd88774ab841cc754b41fbc785af9b7a25264ca8aacaa1096f7c759a"
+  },
+  {
+   "file": "fixtures/C17/C17-encoded-decoded-shorter.json",
+   "id": "C17-encoded-decoded-shorter",
+   "sha256": "dfd0ffe47a81e051bf1e697c6b7ab27c00ed102d9a50c010e1529323b0f2b854"
+  },
+  {
+   "file": "fixtures/C17/C17-encoded-decoder-error-once.json",
+   "id": "C17-encoded-decoder-error-once",
+   "sha256": "67c794b63cb9bb930f872eb8f1cd33cc3d307515de47dfba16fe345e3f35862f"
+  },
+  {"file": "fixtures/C17/C17-encoded-hidden.json", "id": "C17-encoded-hidden", "sha256": "65e979538e71bff0cdf59d22afd484ef02f106009d6005c06a56a2454f7e008f"},
+  {
+   "file": "fixtures/C17/C17-encoded-interrupt.json",
+   "id": "C17-encoded-interrupt",
+   "sha256": "f2781adc218b43a93661e2e44cd5d2f95c44be2022508e4797764317e5204543"
+  },
+  {
+   "file": "fixtures/C17/C17-encoded-late-start.json",
+   "id": "C17-encoded-late-start",
+   "sha256": "5118257c9c99d484735cf61a6d8f51b01d9b67da0a7df5f192a5f1ccdfcee629"
+  },
+  {
+   "file": "fixtures/C17/C17-encoded-late-start-skipped.json",
+   "id": "C17-encoded-late-start-skipped",
+   "sha256": "3221516ef19553b7ef7ffb9f3de2bdcee095f1d34d85de769e8b37de0a2386a9"
+  },
+  {"file": "fixtures/C17/C17-encoded-misuse.json", "id": "C17-encoded-misuse", "sha256": "f5718f63df5f137ddf0e524fa08f4bf0e14ccd250d31afdc35e3108c50c16977"},
+  {
+   "file": "fixtures/C17/C17-encoded-pause-resume.json",
+   "id": "C17-encoded-pause-resume",
+   "sha256": "8143700bd1448bd24e88fe8709dad0330f08bc27fdecfca7b43a43765c45dbc9"
+  },
+  {
+   "file": "fixtures/C17/C17-encoded-playback-error.json",
+   "id": "C17-encoded-playback-error",
+   "sha256": "700e65d708405a5e30b194fad3f3e2f00f39e2999ffc17865e188e1db48c8cd3"
+  },
+  {
+   "file": "fixtures/C17/C17-encoded-run-due.json",
+   "id": "C17-encoded-run-due",
+   "sha256": "4adafd03d41d9ab706661ab05a2073426d0b6c5d59ac634beab4411cc151dd78"
+  },
+  {
+   "file": "fixtures/C17/C17-encoded-speaking-state.json",
+   "id": "C17-encoded-speaking-state",
+   "sha256": "e4e6eafb58d40b6dd44ff4827379618e528bb1ce9441b1c5d000377905bcdf65"
+  },
+  {"file": "fixtures/C17/C17-encoded-speech.json", "id": "C17-encoded-speech", "sha256": "a991b1a3ff33095dd7344bf62fe395dd47fc5c1df22009253aa442ba206c7b13"},
+  {
+   "file": "fixtures/C17/C17-encoded-unsupported.json",
+   "id": "C17-encoded-unsupported",
+   "sha256": "225801e476ed5629b4be8dd961f4e0730dd54e9974d8c56afbf69af977c4ff76"
+  },
+  {
+   "file": "fixtures/C17/C17-encoded-zero-duration.json",
+   "id": "C17-encoded-zero-duration",
+   "sha256": "78cfe055b14ecc3cd65458ebbe48e1cc24c9fcb23bf51c60de9a7ac14edb3bcc"
+  }
  ],
  "format": "characterruntime-conformance/1",
  "inputs": [
@@ -1582,5 +1804,5 @@
   {"file": "inputs/show-missing.b64", "length": 482, "name": "show-missing", "sha256": "91d176b0187cb296fdec7a96463ec3bc9b436c19d0401ee72652315e465c887b"},
   {"file": "inputs/state-case.b64", "length": 400, "name": "state-case", "sha256": "bcb636f5a95feffd00ad580a76722b3f120156592e60eff303ec37d681b4d43b"}
  ],
- "suiteSha256": "a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510"
+ "suiteSha256": "5636ecf778c25369984c8a761078edd9b51a25c94b88fef5182d8a28133ef217"
 }

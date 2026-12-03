@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-language-not-listed",
+ "input": {"archive": "pack-language-not-listed", "archiveSha256": "34fc408ccbc6fe972de1712fcf5e688558c46408a9f8e4e394fdee5bbb60476d"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.2"],
+ "title": "A variant language missing from languages"
+}

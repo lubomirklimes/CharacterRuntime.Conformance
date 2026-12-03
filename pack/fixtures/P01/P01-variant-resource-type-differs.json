@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-variant-resource-type-differs",
+ "input": {"archive": "pack-variant-resource-type-differs", "archiveSha256": "617788b9ec11b489f1a6cdf2a14d3a43128eb4398eeb0bdc070e69d8be70ea6f"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.5"],
+ "title": "Two variants of a resource with different types"
+}

@@ -1,0 +1,23 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "type-mismatch", "column": 9, "line": 12, "severity": "error"},
+   {"code": "type-mismatch", "column": 9, "line": 13, "severity": "error"},
+   {"code": "type-mismatch", "column": 9, "line": 14, "severity": "error"},
+   {"code": "type-mismatch", "column": 8, "line": 15, "severity": "error"},
+   {"code": "type-mismatch", "column": 8, "line": 16, "severity": "error"},
+   {"code": "type-mismatch", "column": 9, "line": 17, "severity": "error"}
+  ]
+ },
+ "expectedSha256": "ae2341fc881c28adbf08bb1fb16e4befed830fb3ad1de220a9552a45ae8e3f5c",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-type-mismatch",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Double\u000aEnd Type\u000a\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    Dim s As String\u000a    Dim t As Boolean\u000a    Dim p As Point\u000a    Dim q As Point\u000a    x = \"1\"\u000a    s = \"a\" + 1\u000a    t = True + 1\u000a    If x Then RaiseEvent Out(1)\u000a    If p = q Then RaiseEvent Out(2)\u000a    s = x\u000a    RaiseEvent Out(x)\u000a    RaiseEvent Say(s)\u000a    If t Then RaiseEvent Out(3)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §6.2", "CS §6.5", "CS §6.6", "CS §5.3"],
+ "title": "No implicit conversion between String, Boolean and numbers; conditions must be Boolean; records do not compare"
+}

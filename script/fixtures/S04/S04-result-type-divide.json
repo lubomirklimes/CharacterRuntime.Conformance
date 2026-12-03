@@ -1,0 +1,47 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 88}],
+  "raised": [
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.3333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.3333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.3333333"]]],
+   ["Txt", [["String", "0.3333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.3333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Lng", [["Long", 6]]],
+   ["Txt", [["String", "2.99999996079427E+39"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "df1aeb86038678f40007252759830d5024be021b063838b57fbec4c411bd8b0f",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-result-type-divide",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b1 As Byte\u000a    Dim b2 As Byte\u000a    Dim i1 As Integer\u000a    Dim i2 As Integer\u000a    Dim l1 As Long\u000a    Dim l2 As Long\u000a    Dim s1 As Single\u000a    Dim s2 As Single\u000a    Dim d1 As Double\u000a    Dim d2 As Double\u000a    b1 = 1: b2 = 3\u000a    RaiseEvent Txt(CStr(b1 / b2))\u000a    b1 = 1: i2 = 3\u000a    RaiseEvent Txt(CStr(b1 / i2))\u000a    b1 = 1: l2 = 3\u000a    RaiseEvent Txt(CStr(b1 / l2))\u000a    b1 = 1: s2 = 3\u000a    RaiseEvent Txt(CStr(b1 / s2))\u000a    b1 = 1: d2 = 3\u000a    RaiseEvent Txt(CStr(b1 / d2))\u000a    i1 = 1: b2 = 3\u000a    RaiseEvent Txt(CStr(i1 / b2))\u000a    i1 = 1: i2 = 3\u000a    RaiseEvent Txt(CStr(i1 / i2))\u000a    i1 = 1: l2 = 3\u000a    RaiseEvent Txt(CStr(i1 / l2))\u000a    i1 = 1: s2 = 3\u000a    RaiseEvent Txt(CStr(i1 / s2))\u000a    i1 = 1: d2 = 3\u000a    RaiseEvent Txt(CStr(i1 / d2))\u000a    l1 = 1: b2 = 3\u000a    RaiseEvent Txt(CStr(l1 / b2))\u000a    l1 = 1: i2 = 3\u000a    RaiseEvent Txt(CStr(l1 / i2))\u000a    l1 = 1: l2 = 3\u000a    RaiseEvent Txt(CStr(l1 / l2))\u000a    l1 = 1: s2 = 3\u000a    RaiseEvent Txt(CStr(l1 / s2))\u000a    l1 = 1: d2 = 3\u000a    RaiseEvent Txt(CStr(l1 / d2))\u000a    s1 = 1: b2 = 3\u000a    RaiseEvent Txt(CStr(s1 / b2))\u000a    s1 = 1: i2 = 3\u000a    RaiseEvent Txt(CStr(s1 / i2))\u000a    s1 = 1: l2 = 3\u000a    RaiseEvent Txt(CStr(s1 / l2))\u000a    s1 = 1: s2 = 3\u000a    RaiseEvent Txt(CStr(s1 / s2))\u000a    s1 = 1: d2 = 3\u000a    RaiseEvent Txt(CStr(s1 / d2))\u000a    d1 = 1: b2 = 3\u000a    RaiseEvent Txt(CStr(d1 / b2))\u000a    d1 = 1: i2 = 3\u000a    RaiseEvent Txt(CStr(d1 / i2))\u000a    d1 = 1: l2 = 3\u000a    RaiseEvent Txt(CStr(d1 / l2))\u000a    d1 = 1: s2 = 3\u000a    RaiseEvent Txt(CStr(d1 / s2))\u000a    d1 = 1: d2 = 3\u000a    RaiseEvent Txt(CStr(d1 / d2))\u000a    On Error Resume Next\u000a    s1 = 3E+38: s2 = 0.1\u000a    d1 = s1 / s2: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    d1 = s1\u000a    RaiseEvent Txt(CStr(d1 / s2))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.3"],
+ "title": "Result type of / for every pair (Single only with Byte, Integer or Single; otherwise Double)"
+}

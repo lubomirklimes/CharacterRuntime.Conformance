@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Lng", [["Long", 15]]], ["Lng", [["Long", 479001600]]], ["Lng", [["Long", 610]]]], "status": "completed"},
+ "expectedSha256": "e5a4c28a7b4114b4fb717d12f2b542fb25764ab869f9447a51faf4bcced0cc7b",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-recursion",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim total As Long\u000a    Down 5, total\u000a    RaiseEvent Lng(total)\u000a    RaiseEvent Lng(Fact(12))\u000a    RaiseEvent Lng(Fib(15))\u000aEnd Sub\u000a\u000aPrivate Sub Down(ByVal N As Long, Total As Long)\u000a    If N > 0 Then\u000a        Total = Total + N\u000a        Down N - 1, Total\u000a    End If\u000aEnd Sub\u000a\u000aPrivate Function Fact(ByVal N As Long) As Long\u000a    If N <= 1 Then Fact = 1 Else Fact = N * Fact(N - 1)\u000aEnd Function\u000a\u000aPrivate Function Fib(ByVal N As Long) As Long\u000a    If N < 2 Then\u000a        Fib = N\u000a    Else\u000a        Fib = Fib(N - 1) + Fib(N - 2)\u000a    End If\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4"],
+ "title": "Recursion with own frames and ByRef parameters reaching outer frames"
+}

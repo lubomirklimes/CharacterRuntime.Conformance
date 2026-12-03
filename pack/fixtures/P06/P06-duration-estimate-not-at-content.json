@@ -1,0 +1,17 @@
+{
+ "expected": {"diagnostics": [], "result": "valid"},
+ "expectedSha256": "30e308b718a5605e646419a2513b9e9856479fe51d237b3e681e2ddc9a1e9ffd",
+ "format": "characterpack-conformance/1",
+ "group": "P06",
+ "id": "P06-duration-estimate-not-at-content",
+ "input": {
+  "archive": "pack-durations",
+  "archiveSha256": "411a86d822699948dd67222115998135b81e5c101e3b0d36035a5afd64573080",
+  "level": "content",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §8", "CP §8.1"],
+ "title": "The duration estimate is a deep check"
+}

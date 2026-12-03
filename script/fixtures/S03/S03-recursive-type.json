@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "recursive-type", "column": 5, "line": 4, "severity": "error"}]},
+ "expectedSha256": "ca6db075a6a2543c910e2c2b8b6c9218e548aad6217ab021ea7d0a6a08269455",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-recursive-type",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Type Node\u000a    Value As Long\u000a    Child As Node\u000aEnd Type\u000a\u000aPublic Sub Main()\u000a    Dim n As Node\u000a    n.Value = 1\u000a    RaiseEvent Out(n.Value)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.3"],
+ "title": "A record type that contains itself"
+}

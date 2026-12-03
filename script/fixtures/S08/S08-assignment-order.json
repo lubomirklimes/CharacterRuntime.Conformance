@@ -1,0 +1,29 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 9, "statement": 3}, {"handled": true, "number": 11, "statement": 6}],
+  "raised": [
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 11]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 7]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "76aaf40955a1f7dd23b1566de00821acbdf82f5c65d36f04c22f67ecb3e99527",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-assignment-order",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a(2) As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    a(Side(5)) = Side(1) '@x1\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Clear\u000a    a(Side(9)) = Side(2) / d '@x2\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Clear\u000a    a(Side(1)) = Side(7) '@x3\u000a    RaiseEvent Lng(a(1))\u000aEnd Sub\u000a\u000aPrivate Function Side(ByVal N As Long) As Long\u000a    RaiseEvent Lng(N)\u000a    Side = N\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2", "CS §6.8", "CS §12.2", "decision F.4"],
+ "title": "An element assignment evaluates the target's indexes, then the right-hand side, then checks the bounds: errors of the right-hand side come first; nothing is written"
+}

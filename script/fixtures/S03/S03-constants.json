@@ -1,0 +1,22 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "constant-error", "column": 24, "line": 2, "severity": "error"},
+   {"code": "constant-error", "column": 26, "line": 3, "severity": "error"},
+   {"code": "constant-error", "column": 25, "line": 4, "severity": "error"},
+   {"code": "constant-required", "column": 11, "line": 10, "severity": "error"},
+   {"code": "constant-required", "column": 26, "line": 11, "severity": "error"}
+  ]
+ },
+ "expectedSha256": "93fa64a07010cc2b7713f5a2b9c1d7e653a8445ba3ce4d47f851e0a6c70f7d32",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-constants",
+ "input": {
+  "source": "Version 1.0\u000aConst Big As Integer = 40000\u000aConst Twice As Integer = 32767 * 2\u000aConst Ratio As Double = 1 / 0\u000aConst Code As String = Chr$(65) & \"B\"\u000aConst Small As Byte = CByte(255.4)\u000a\u000aPublic Sub Main()\u000a    Dim n As Long\u000a    Dim a(n) As Long\u000a    Const Copy As Long = n\u000a    RaiseEvent Out(a(0) + Copy + Big + Twice + CLng(Ratio) + Small)\u000a    RaiseEvent Say(Code)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.1", "CS §6.3"],
+ "title": "Constant expressions: non-constant operands and run-time errors during constant evaluation"
+}

@@ -1,0 +1,45 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 5, "statement": 24}, {"handled": true, "number": 5, "statement": 27}],
+  "raised": [
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "4000000000000000"]]],
+   ["Dbl", [["Double", "4000000000000000"]]],
+   ["Dbl", [["Double", "c000000000000000"]]],
+   ["Dbl", [["Double", "c000000000000000"]]],
+   ["Dbl", [["Double", "3fb999999999999a"]]],
+   ["Dbl", [["Double", "3fc999999999999a"]]],
+   ["Dbl", [["Double", "3fd3333333333333"]]],
+   ["Dbl", [["Double", "3fe0000000000000"]]],
+   ["Dbl", [["Double", "c0055c28f5c28f5c"]]],
+   ["Dbl", [["Double", "40934a47ae147ae1"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "8000000000000000"]]],
+   ["Dbl", [["Double", "3fbf9add3746f676"]]],
+   ["Dbl", [["Double", "3ee4f8b588e368f1"]]],
+   ["Dbl", [["Double", "3ee4f8b588e368f1"]]],
+   ["Dbl", [["Double", "4330000000000000"]]],
+   ["Dbl", [["Double", "7fefffffffffffff"]]],
+   ["Dbl", [["Double", "7fefffffffffffff"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "40c81d0000000000"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Dbl", [["Double", "4004000000000000"]]],
+   ["Dbl", [["Double", "3fbeb851eb851eb8"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "7bcf9aaf33395316d57225ffffc9d7010ec757e3edad3715bf3d357fa73b6648",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-round-double",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    d = 1\u000a    On Error Resume Next\u000a    RaiseEvent Dbl(Round(0.5, 0))\u000a    RaiseEvent Dbl(Round(1.5, 0))\u000a    RaiseEvent Dbl(Round(2.5, 0))\u000a    RaiseEvent Dbl(Round(-1.5, 0))\u000a    RaiseEvent Dbl(Round(-2.5, 0))\u000a    RaiseEvent Dbl(Round(0.15, 1))\u000a    RaiseEvent Dbl(Round(0.25, 1))\u000a    RaiseEvent Dbl(Round(0.35, 1))\u000a    RaiseEvent Dbl(Round(0.45, 1))\u000a    RaiseEvent Dbl(Round(-2.675, 2))\u000a    RaiseEvent Dbl(Round(1234.5678, 2))\u000a    RaiseEvent Dbl(Round(1E-20, 15))\u000a    RaiseEvent Dbl(Round(-1E-20, 15))\u000a    RaiseEvent Dbl(Round(0.12345678901234568, 15))\u000a    RaiseEvent Dbl(Round(5E-06, 5))\u000a    RaiseEvent Dbl(Round(5E-06, 5))\u000a    RaiseEvent Dbl(Round(4503599627370495.5, 0))\u000a    RaiseEvent Dbl(Round(1.7976931348623157E+308, 0))\u000a    RaiseEvent Dbl(Round(1.7976931348623157E+308, 15))\u000a    RaiseEvent Dbl(Round(5E-324, 15))\u000a    RaiseEvent Dbl(Round(12345.6789, 0))\u000a    d = Round(d, 16): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    d = Round(d, -1): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    RaiseEvent Dbl(Round(2.5, 1.5))\u000a    RaiseEvent Dbl(Round(0.125, 2.5))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4"],
+ "title": "Round of Doubles: the exact binary value times 10^digits rounded half to even, then the nearest Double"
+}

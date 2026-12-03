@@ -1,0 +1,16 @@
+{
+ "expected": {"reads": [{"id": "odd", "language": null, "sha256": "1506eb89946b6711994520e575afd8bf6848d8e334b2300d9c129c0ffdab9f2b", "type": "image/png"}]},
+ "expectedSha256": "b6ce442182201cc3b7777143336474a64b72bdf92b10cea4d666dc78544bc440",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-descriptor-12-with-crc-equal-to-signature",
+ "input": {
+  "archive": "pack-descriptor-crc-signature",
+  "archiveSha256": "8ec5054ac27e2bc0491c3d42502f216a49133faa18d7149619dfd7c2e04b3cbd",
+  "reads": [{"id": "odd", "kind": "resource"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §10.1", "CP §17 C-7"],
+ "title": "A 12-byte descriptor whose CRC-32 is 0x08074B50: the 12-byte form is the one that matches and tiles"
+}

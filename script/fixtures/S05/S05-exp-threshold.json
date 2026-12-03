@@ -1,0 +1,28 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 5}],
+  "raised": [
+   ["Dbl", [["Double", "7fefffffffffff2a"]]],
+   ["Lng", [["Long", 6]]],
+   ["Dbl", [["Double", "7feffffffffffb2a"]]],
+   ["Dbl", [["Double", "0000000000000001"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "0000000000000001"]]],
+   ["Dbl", [["Double", "4005bf0a8b14576a"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "2ecb57833cb9e46866c23226bfe2451bf9ba85450722e4a59bd7ab3bf033e290",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-exp-threshold",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Double\u000a    On Error Resume Next\u000a    x = 709.782712893384\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 709.7827128933841\u000a    x = Exp(x): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    x = 709.7827128933839\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -745.1332191019411\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -745.1332191019412\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -744.4400719213812\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = 1.0\u000a    RaiseEvent Dbl(Exp(x))\u000a    x = -0.0\u000a    RaiseEvent Dbl(Exp(x))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4"],
+ "title": "Exp at the overflow threshold of CS §11.4 (bits 40862E42FEFA39EF) and one ulp above; the subnormal end"
+}

@@ -1,0 +1,23 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "missing-argument", "column": 5, "line": 3, "severity": "error"},
+   {"code": "missing-argument", "column": 5, "line": 4, "severity": "error"},
+   {"code": "unknown-argument", "column": 12, "line": 4, "severity": "error"},
+   {"code": "missing-argument", "column": 5, "line": 5, "severity": "error"},
+   {"code": "duplicate-argument", "column": 12, "line": 5, "severity": "error"},
+   {"code": "too-many-arguments", "column": 15, "line": 6, "severity": "error"}
+  ]
+ },
+ "expectedSha256": "d560037144099dd093fb98ee708972f32dcffe674ac36f232175e3098c8b1c36",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-arguments",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Two 1\u000a    Two 1, C:=2\u000a    Two 1, A:=2\u000a    Two 1, 2, 3\u000a    Two B:=1, A:=2\u000aEnd Sub\u000a\u000aPrivate Sub Two(ByVal A As Long, ByVal B As Long)\u000a    RaiseEvent Out(A + B)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "decision I.4"],
+ "title": "Missing, unknown, duplicate and surplus arguments of script procedures; missing-argument is reported independently of unknown and duplicate ones"
+}

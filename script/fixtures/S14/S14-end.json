@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Txt", [["String", "one"]]], ["Txt", [["String", "two"]]]], "status": "ended"},
+ "expectedSha256": "b88175f2e960c53091a954b211913a469b669364aebbaf3b1f36265821374b5e",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-end",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(\"one\")\u000a    Finish\u000a    RaiseEvent Txt(\"never\")\u000aEnd Sub\u000a\u000aPrivate Sub Finish()\u000a    RaiseEvent Txt(\"two\")\u000a    End\u000a    RaiseEvent Txt(\"never\")\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2", "CS §7.2", "CS §9.7"],
+ "title": "End stops the instance at once: status ended, later statements and callers do not run"
+}

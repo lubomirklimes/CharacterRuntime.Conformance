@@ -1,0 +1,14 @@
+{
+ "expected": {"error": {"number": 9, "statement": 2}, "errors": [{"handled": false, "number": 9, "statement": 2}], "raised": [["Txt", [["String", "one"]]]], "status": "failed"},
+ "expectedSha256": "5050c49124efb6cebf91f196fc4fdccaa0f2cd62c78b4bba365bece0208b8d0f",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-fail-fast",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a(1) As Long\u000a    RaiseEvent Txt(\"one\")\u000a    a(2) = 1 '@x\u000a    RaiseEvent Txt(\"two\")\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2", "CS §12.1"],
+ "title": "An unhandled error ends the execution at once; the error is the failing statement's"
+}

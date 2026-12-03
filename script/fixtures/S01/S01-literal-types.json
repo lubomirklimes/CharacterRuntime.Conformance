@@ -1,0 +1,39 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "10922.33"]]],
+   ["Txt", [["String", "10922.6666666667"]]],
+   ["Txt", [["String", "1073741824"]]],
+   ["Txt", [["String", "715827882.333333"]]],
+   ["Txt", [["String", "4.61168601842739E+18"]]],
+   ["Lng", [["Long", 65535]]],
+   ["Lng", [["Long", -1]]],
+   ["Lng", [["Long", 2147483647]]],
+   ["Lng", [["Long", 31]]],
+   ["Lng", [["Long", 15]]],
+   ["Lng", [["Long", -1]]],
+   ["Txt", [["String", "1000"]]],
+   ["Txt", [["String", "0.0015"]]],
+   ["Txt", [["String", "0.5"]]],
+   ["Txt", [["String", "2"]]],
+   ["Txt", [["String", "100"]]],
+   ["Dbl", [["Double", "3fb999999999999a"]]],
+   ["Dbl", [["Double", "4340000000000000"]]],
+   ["Txt", [["String", "-32768"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "23769daa0c725524cb085aadb71ab7a4a65e7f6dc30e61716ec8f40893d7a7df",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-literal-types",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(CStr(32767 / CSng(3)))\u000a    RaiseEvent Txt(CStr(32768 / CSng(3)))\u000a    RaiseEvent Txt(CStr(32768 * 32768))\u000a    RaiseEvent Txt(CStr(2147483647 / CSng(3)))\u000a    RaiseEvent Txt(CStr(2147483648 * 2147483648))\u000a    RaiseEvent Lng(&HFFFF)\u000a    RaiseEvent Lng(&HFFFFFFFF)\u000a    RaiseEvent Lng(&H7FFFFFFF)\u000a    RaiseEvent Lng(&h1f)\u000a    RaiseEvent Lng(&O17)\u000a    RaiseEvent Lng(&O37777777777)\u000a    RaiseEvent Txt(CStr(1E3))\u000a    RaiseEvent Txt(CStr(1.5E-3))\u000a    RaiseEvent Txt(CStr(.5))\u000a    RaiseEvent Txt(CStr(2.))\u000a    RaiseEvent Txt(CStr(1e+2))\u000a    RaiseEvent Dbl(0.1)\u000a    RaiseEvent Dbl(9007199254740993)\u000a    RaiseEvent Txt(CStr(-32768))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §4.2", "decision D-15"],
+ "title": "Literal types: 32767 Integer, 32768 Long, 2147483648 Double; &H and &O are 32-bit Long"
+}

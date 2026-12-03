@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "invalid-encoding", "column": 23, "line": 3}]},
+ "expectedSha256": "a59245021d9e24ed891d48af81d2bcadb41f14a80b7a3db9f05c4fb802190f84",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-invalid-encoding",
+ "input": {
+  "sourceBase64": "VmVyc2lvbiAxLjAKUHVibGljIFN1YiBNYWluKCkKICAgIFJhaXNlRXZlbnQgU2F5KCJhYsMoIikKRW5kIFN1YgoKRXZlbnQgT3V0KEJ5VmFsIFYgQXMgTG9uZykKRXZlbnQgU2F5KEJ5VmFsIFYgQXMgU3RyaW5nKQ=="
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §4.1"],
+ "title": "Invalid UTF-8 is invalid-encoding (reported where the invalid sequence starts)"
+}

@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "shadowed-name", "column": 9, "line": 5, "severity": "error"}]},
+ "expectedSha256": "1a2bc44ce7cada5d3729a89cb15b4eedef5bc9e2b3cf933b45aee333cd88df7a",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-shadowed-name",
+ "input": {
+  "source": "Version 1.0\u000aDim Count As Long\u000a\u000aPublic Sub Main()\u000a    Dim count As Long\u000a    count = 1\u000a    RaiseEvent Out(count)\u000aEnd Sub\u000a\u000aPrivate Sub Other()\u000a    Count = Count + 1\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.1"],
+ "title": "A procedure-level name may not repeat a module-level name"
+}

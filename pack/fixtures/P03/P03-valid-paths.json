@@ -1,0 +1,28 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "a47ea588379e29b43b5c4549faf7016c60477b60450e51c6d34ed76088f64d3c",
+  "resources": [
+   {"durationMs": null, "id": "r0", "language": null, "size": 71, "type": "text/plain"},
+   {"durationMs": null, "id": "r1", "language": null, "size": 71, "type": "text/plain"},
+   {"durationMs": null, "id": "r2", "language": null, "size": 71, "type": "text/plain"},
+   {"durationMs": null, "id": "r3", "language": null, "size": 71, "type": "text/plain"},
+   {"durationMs": null, "id": "r4", "language": null, "size": 71, "type": "text/plain"},
+   {"durationMs": null, "id": "r5", "language": null, "size": 71, "type": "text/plain"},
+   {"durationMs": null, "id": "r6", "language": null, "size": 71, "type": "text/plain"},
+   {"durationMs": null, "id": "r7", "language": null, "size": 71, "type": "text/plain"},
+   {"durationMs": null, "id": "r8", "language": null, "size": 71, "type": "text/plain"}
+  ],
+  "scripts": [],
+  "warnings": []
+ },
+ "expectedSha256": "30c8ea0716fac71d2f95b721c762efb04488820ae7e10acb88081f95cb492da8",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-valid-paths",
+ "input": {"archive": "pack-names-valid", "archiveSha256": "890bce031ac48d76dbb8f59f3d9b7445405e3bcf41d65451d35dc1272160da7f"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1", "CP §10.1"],
+ "title": "Valid paths: device-like names that are not device names, .. inside a segment, 64-character segments, 8 segments, 200 bytes, a directory entry"
+}

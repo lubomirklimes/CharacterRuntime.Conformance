@@ -1,0 +1,111 @@
+{
+ "expected": {
+  "audio": [
+   {
+    "agent": "a",
+    "channel": "speech",
+    "duration": 1300000,
+    "encoded": "4ed8c63bcd89d4d0ad394413ef0255f48fc9264d215e6481f301e02cdd1401c9",
+    "offset": 0,
+    "op": "play",
+    "t": 100000,
+    "type": "audio/mpeg"
+   },
+   {"agent": "a", "channel": "speech", "op": "stop", "t": 600000}
+  ],
+  "calls": [],
+  "end": 800000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 17, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 17, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 17, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "speak", "request": 2, "t": 0, "type": "request-queued"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 100000, "type": "request-completed"},
+   {"agent": "a", "animation": -1, "kind": "speak", "request": 2, "t": 100000, "type": "request-started"},
+   {"agent": "a", "duration": 1300000, "lipSync": "approximate", "request": 2, "t": 100000, "text": "Mama papa world", "type": "speech-started", "voice": null},
+   {
+    "agent": "a",
+    "anchor": [12000, 0],
+    "complete": false,
+    "kind": "speech",
+    "lines": 1,
+    "request": 2,
+    "revealed": 0,
+    "t": 100000,
+    "type": "balloon",
+    "visible": true,
+    "visibleLines": ["Mama papa world"]
+   },
+   {"agent": "a", "request": 2, "shape": 0, "t": 100000, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": 4, "t": 284167, "type": "mouth"},
+   {"agent": "a", "request": 2, "shape": null, "t": 468333, "type": "mouth"},
+   {"agent": "a", "completed": false, "request": 2, "t": 600000, "type": "speech-ended"},
+   {"agent": "a", "t": 600000, "type": "balloon", "visible": false},
+   {"agent": "a", "kind": "speak", "reason": "interrupted", "request": 2, "t": 600000, "type": "request-cancelled"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 600000, "type": "request-queued"},
+   {"agent": "a", "animation": 1, "kind": "play", "request": 3, "t": 600000, "type": "request-started"},
+   {"agent": "a", "animation": 1, "cause": "animation", "frame": 0, "request": 3, "t": 600000, "type": "animation-started"},
+   {"agent": "a", "animation": 1, "frame": 0, "request": 3, "resting": false, "return": false, "t": 600000, "type": "frame"},
+   {"agent": "a", "animation": 1, "frame": 1, "request": 3, "resting": false, "return": false, "t": 700000, "type": "frame"},
+   {"agent": "a", "kind": "play", "request": 3, "t": 800000, "type": "request-completed"}
+  ],
+  "final": {"a": {"active": null, "animation": 1, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}},
+  "frames": [
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 50000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/0", "mouth": 0, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/4", "mouth": 4, "t": 200000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/0", "mouth": 0, "t": 300000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/4", "mouth": 4, "t": 400000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0", "mouth": null, "t": 500000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 17, "blank": false, "frame": 0, "image": "17/0/0", "mouth": 0, "t": 550000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 1, "blank": false, "frame": 0, "image": "1/0", "mouth": null, "t": 600000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 1, "blank": false, "frame": 1, "image": "1/1", "mouth": null, "t": 700000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "1/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "1/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "17/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "17/0/0": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a",
+    "17/0/4": "1a000ed0c7c5d54605685065de252ebcfdab69a4b2b8bfccc5da77286070f68a"
+   }
+  },
+  "requests": [
+   {"agent": "a", "code": null, "ended": 100000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "a", "code": null, "ended": 600000, "id": 2, "kind": "speak", "reason": "interrupted", "started": 100000, "status": "cancelled"},
+   {"agent": "a", "code": null, "ended": 800000, "id": 3, "kind": "play", "reason": "completed", "started": 600000, "status": "completed"}
+  ]
+ },
+ "expectedSha256": "f2781adc218b43a93661e2e44cd5d2f95c44be2022508e4797764317e5204543",
+ "format": "characterruntime-conformance/1",
+ "group": "C17",
+ "id": "C17-encoded-interrupt",
+ "input": {
+  "agents": [
+   {
+    "balloon": true,
+    "character": "runtime",
+    "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908",
+    "id": "a",
+    "seed": 0,
+    "visible": true
+   }
+  ],
+  "steps": [
+   {"animation": "RestPose", "op": "play"},
+   {
+    "encoded": {"data": "//MYxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MYxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "durationMs": 1300, "type": "audio/mpeg"},
+    "op": "speak",
+    "text": "Mama papa world"
+   },
+   {"ms": 600, "op": "run", "step": 50},
+   {"animation": "Wave", "interrupt": true, "op": "play"},
+   {"maxMs": 30000, "op": "runUntilIdle", "step": 50}
+  ]
+ },
+ "kind": "script",
+ "label": "characterruntime",
+ "rules": ["RT §16.5", "RT §4.2"],
+ "title": "An interrupting request ends encoded speech and stops its audio"
+}

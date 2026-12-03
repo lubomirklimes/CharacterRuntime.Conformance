@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "call-parentheses", "column": 8, "line": 5}]},
+ "expectedSha256": "76b810cbb7ef8bf81d0bf37afad7f3fee8ea8ae2db843e21b56cf6454bd34d55",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-call-parentheses",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    One (1)\u000a    None()\u000a    Two(1, 2)\u000a    Call Two(1, 2)\u000aEnd Sub\u000a\u000aPrivate Sub One(ByVal A As Long)\u000a    RaiseEvent Out(A)\u000aEnd Sub\u000a\u000aPrivate Sub None()\u000a    RaiseEvent Out(0)\u000aEnd Sub\u000a\u000aPrivate Sub Two(ByVal A As Long, ByVal B As Long)\u000a    RaiseEvent Out(A + B)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §15.5", "decision I.3"],
+ "title": "Name(a, b) as a statement is call-parentheses (at the parenthesis); Name (a) and Name() are accepted"
+}

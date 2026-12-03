@@ -1,0 +1,43 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 5, "statement": 31},
+   {"handled": true, "number": 5, "statement": 35},
+   {"handled": true, "number": 5, "statement": 39},
+   {"handled": true, "number": 5, "statement": 43}
+  ],
+  "raised": [
+   ["Dbl", [["Double", "c0874385446d71c3"]]],
+   ["Dbl", [["Double", "c0864e69394d9508"]]],
+   ["Dbl", [["Double", "c086232bdd7abcd2"]]],
+   ["Dbl", [["Double", "c085963447f87fb5"]]],
+   ["Dbl", [["Double", "bfe62e42fefa39ef"]]],
+   ["Dbl", [["Double", "bca0000000000000"]]],
+   ["Dbl", [["Double", "0000000000000000"]]],
+   ["Dbl", [["Double", "3cafffffffffffff"]]],
+   ["Dbl", [["Double", "3e7ad7f2847b6492"]]],
+   ["Dbl", [["Double", "3fe62e42fefa39ef"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "40026bb1bbb55516"]]],
+   ["Dbl", [["Double", "4037069e2aa2aa5b"]]],
+   ["Dbl", [["Double", "40862e42fefa39ef"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "c67c6b0db907705d2b38ae2ba4a89ed5b84b870e2dcd960387e2990e6d7e3e57",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-log",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Double\u000a    On Error Resume Next\u000a    x = 5e-324\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 1e-310\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 2.2250738585072014e-308\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 1e-300\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 0.5\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 0.9999999999999999\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 1.0\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 1.0000000000000002\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 1.0000001\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 2.0\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 2.718281828459045\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 10.0\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 10000000000.0\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 1.7976931348623157e+308\u000a    RaiseEvent Dbl(Log(x))\u000a    x = 0\u000a    x = Log(x): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    x = -0.0\u000a    x = Log(x): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    x = -1.0\u000a    x = Log(x): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    x = -5e-324\u000a    x = Log(x): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4", "CS §6.9"],
+ "title": "Log bit-exact (fdlibm 5.3) of subnormals, numbers near 1 and the largest Double; error 5 for x <= 0"
+}

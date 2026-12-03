@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "set-required", "column": 5, "line": 5, "severity": "error"}, {"code": "set-not-allowed", "column": 5, "line": 6, "severity": "error"}]},
+ "expectedSha256": "0f535e19ecb07819142c029e12be0a2e29190751a2303197f1de959479c8967b",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-set-rules",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim c As Character\u000a    Dim x As Long\u000a    c = Nothing\u000a    Set x = 5\u000a    If c Is Nothing Then RaiseEvent Out(x)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §7.1"],
+ "title": "Set is required for object types and not allowed for others"
+}

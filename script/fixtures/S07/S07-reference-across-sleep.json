@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Lng", [["Long", 2]]]], "status": "completed"},
+ "expectedSha256": "b0d3a48679de5d314e82db1d573cc534440940950b9387bd0b20a7026c7d4ae6",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-reference-across-sleep",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    x = 1\u000a    Slow x\u000a    RaiseEvent Lng(x)\u000aEnd Sub\u000a\u000aPrivate Sub Slow(N As Long)\u000a    Sleep 10\u000a    N = N + 1\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4", "CS §9.2"],
+ "title": "A ByRef reference survives a blocking point inside the callee"
+}

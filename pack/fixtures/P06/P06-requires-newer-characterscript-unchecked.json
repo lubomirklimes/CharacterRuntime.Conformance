@@ -1,0 +1,17 @@
+{
+ "expected": {"diagnostics": [{"code": "script-unchecked", "path": "scripts/main.charscript", "severity": "warning"}], "result": "valid-unchecked"},
+ "expectedSha256": "a18108034410ec1c98aea9396fdf90161c0834b4f36e4bef381c24892ea4575b",
+ "format": "characterpack-conformance/1",
+ "group": "P06",
+ "id": "P06-requires-newer-characterscript-unchecked",
+ "input": {
+  "archive": "pack-newer-script",
+  "archiveSha256": "c19e05d63f951b999d9fc3000130f80a30075b74065492337f25597aea627bb5",
+  "level": "content",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §12.1", "CP §14"],
+ "title": "A 1.0 checker cannot check a package requiring 1.1: script-unchecked"
+}

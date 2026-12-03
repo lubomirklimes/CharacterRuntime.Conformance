@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "STRAßE"]]],
+   ["Txt", [["String", "É"]]],
+   ["Txt", [["String", "àb"]]],
+   ["Txt", [["String", "Ǆ"]]],
+   ["Txt", [["String", "ﬁ"]]],
+   ["Txt", [["String", "i"]]],
+   ["Txt", [["String", "𐐀"]]],
+   ["Txt", [["String", "Σ"]]],
+   ["Txt", [["String", "ŉ"]]],
+   ["Txt", [["String", "abc123"]]],
+   ["Txt", [["String", "I"]]],
+   ["Txt", [["String", "k"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "8ff271271935ad1d43ca7d85090498f4b8a058b67b76eecfe034b63c929f6a35",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-case-mapping",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Txt(UCase$(\"straße\"))\u000a    RaiseEvent Txt(UCase$(\"é\"))\u000a    RaiseEvent Txt(LCase$(\"ÀB\"))\u000a    RaiseEvent Txt(UCase$(\"ǆ\"))\u000a    RaiseEvent Txt(UCase$(\"ﬁ\"))\u000a    RaiseEvent Txt(LCase$(\"İ\"))\u000a    RaiseEvent Txt(UCase$(\"𐐨\"))\u000a    RaiseEvent Txt(UCase$(\"ς\"))\u000a    RaiseEvent Txt(UCase$(\"ŉ\"))\u000a    RaiseEvent Txt(LCase$(\"ABC123\"))\u000a    RaiseEvent Txt(UCase(\"ı\"))\u000a    RaiseEvent Txt(LCase(\"K\"))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "UCase$ and LCase$ use the simple case mapping of Unicode 15.1, independent of locale"
+}

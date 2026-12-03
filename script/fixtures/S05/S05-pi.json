@@ -1,0 +1,33 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Dbl", [["Double", "400921fb54442d18"]]],
+   ["Dbl", [["Double", "c00921fb54442d18"]]],
+   ["Dbl", [["Double", "3ff921fb54442d18"]]],
+   ["Dbl", [["Double", "401921fb54442d18"]]],
+   ["Sngl", [["Single", "40490fdb"]]],
+   ["Txt", [["String", "3.141593"]]],
+   ["Txt", [["String", "3.14159265358979"]]],
+   ["Dbl", [["Double", "3ca1a62633145c07"]]],
+   ["Dbl", [["Double", "bff0000000000000"]]],
+   ["Dbl", [["Double", "bca1a62633145c07"]]],
+   ["Dbl", [["Double", "434d02967c31cdb5"]]],
+   ["Dbl", [["Double", "400921fb54442d18"]]],
+   ["Dbl", [["Double", "4023bd3cc9be45de"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "c12285ed83b1a05c029d4f0f415fe592d723c0bb3009b6e49bcb22e8519a266d",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-pi",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Dbl(Pi)\u000a    RaiseEvent Dbl(-Pi)\u000a    RaiseEvent Dbl(Pi / 2)\u000a    RaiseEvent Dbl(Pi * 2)\u000a    RaiseEvent Sngl(CSng(Pi))\u000a    RaiseEvent Txt(CStr(CSng(Pi)))\u000a    RaiseEvent Txt(CStr(Pi))\u000a    RaiseEvent Dbl(Sin(Pi))\u000a    RaiseEvent Dbl(Cos(Pi))\u000a    RaiseEvent Dbl(Tan(Pi))\u000a    RaiseEvent Dbl(Tan(Pi / 2))\u000a    RaiseEvent Dbl(Atn(1) * 4)\u000a    RaiseEvent Dbl(Pi ^ 2)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4", "CS §6.9"],
+ "title": "Pi is the Double nearest pi; its Single conversion, formatting and use in the specified functions"
+}

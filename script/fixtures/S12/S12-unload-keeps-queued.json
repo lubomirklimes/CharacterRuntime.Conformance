@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 500000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}, {"entry": "O_Click", "error": null, "execution": 2, "status": "completed"}],
+  "final": {"owl": {"unloaded": true}},
+  "frames": [{"agent": "owl", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 50000, "visible": false, "x": 0, "y": 0}],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [], "event": "Click", "source": "owl", "t": 50000, "type": "script-event-queued"},
+   {"error": null, "execution": 1, "status": "completed", "t": 100000, "type": "script-ended"},
+   {"arguments": [], "by": "handler", "event": "Click", "execution": 2, "source": "owl", "t": 100000, "type": "script-event-taken"},
+   {"arguments": [], "entry": "O_Click", "execution": 2, "t": 100000, "type": "script-started"},
+   {"arguments": [], "event": "Got", "execution": 2, "t": 100000, "type": "script-raised"},
+   {"error": null, "execution": 2, "status": "completed", "t": 100000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "8b96d0e5856a208f6479c1e39fe473d56550fa5134bd678a7a4a7c51eff4aa54",
+ "format": "characterscript-conformance/1",
+ "group": "S12",
+ "id": "S12-unload-keeps-queued",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}, "loadable": {"owl": {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908"}}},
+  "source": "Version 1.0\u000aDim WithEvents O As Character\u000aEvent Got()\u000aPublic Sub Main()\u000a    Set O = LoadCharacter(\"owl\")\u000a    Sleep 100\u000a    Unload O\u000aEnd Sub\u000aPrivate Sub O_Click()\u000a    RaiseEvent Got()\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 50},
+   {"agent": "owl", "op": "reportClick"},
+   {"op": "advance", "target": 500}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §8.2", "CS §9.5"],
+ "title": "Unload keeps the variable's queued events: their handler still runs"
+}

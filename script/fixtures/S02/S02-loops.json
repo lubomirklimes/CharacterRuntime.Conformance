@@ -1,0 +1,176 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "access": "Public",
+     "body": [
+      {
+       "body": [
+        {
+         "column": 9,
+         "condition": {
+          "column": 12,
+          "kind": "BinaryExpression",
+          "left": {"column": 12, "kind": "NameExpression", "line": 5, "name": "i"},
+          "line": 5,
+          "operator": "=",
+          "right": {"column": 16, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 3}
+         },
+         "else": null,
+         "id": 1,
+         "kind": "SingleLineIf",
+         "line": 5,
+         "then": [{"column": 23, "id": 2, "kind": "ExitStatement", "line": 5, "target": "For"}]
+        }
+       ],
+       "column": 5,
+       "end": {"column": 18, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 10},
+       "id": 0,
+       "kind": "ForBlock",
+       "line": 4,
+       "next": "i",
+       "start": {"column": 13, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 1},
+       "step": {"column": 26, "kind": "UnaryExpression", "line": 4, "operand": {"column": 27, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 2}, "operator": "-"},
+       "variable": "i"
+      },
+      {
+       "body": [],
+       "column": 5,
+       "end": {"column": 21, "kind": "NameExpression", "line": 7, "name": "n"},
+       "id": 3,
+       "kind": "ForBlock",
+       "line": 7,
+       "next": null,
+       "start": {
+        "arguments": [{"column": 15, "kind": "Argument", "line": 7, "name": null, "value": {"column": 15, "kind": "LiteralExpression", "line": 7, "type": "Integer", "value": 1}}],
+        "column": 13,
+        "kind": "InvocationExpression",
+        "line": 7,
+        "target": {"column": 13, "kind": "NameExpression", "line": 7, "name": "a"}
+       },
+       "step": null,
+       "variable": "j"
+      },
+      {
+       "body": [
+        {
+         "column": 9,
+         "id": 5,
+         "kind": "AssignmentStatement",
+         "let": false,
+         "line": 10,
+         "target": {"column": 9, "kind": "NameExpression", "line": 10, "name": "x"},
+         "value": {
+          "column": 13,
+          "kind": "BinaryExpression",
+          "left": {"column": 13, "kind": "NameExpression", "line": 10, "name": "x"},
+          "line": 10,
+          "operator": "+",
+          "right": {"column": 17, "kind": "LiteralExpression", "line": 10, "type": "Integer", "value": 1}
+         }
+        }
+       ],
+       "column": 5,
+       "doCondition": {
+        "column": 8,
+        "condition": {
+         "column": 14,
+         "kind": "BinaryExpression",
+         "left": {"column": 14, "kind": "NameExpression", "line": 9, "name": "x"},
+         "line": 9,
+         "operator": "<",
+         "right": {"column": 18, "kind": "LiteralExpression", "line": 9, "type": "Integer", "value": 3}
+        },
+        "kind": "LoopCondition",
+        "line": 9,
+        "until": false
+       },
+       "id": 4,
+       "kind": "DoBlock",
+       "line": 9,
+       "loopCondition": null
+      },
+      {
+       "body": [{"column": 9, "id": 7, "kind": "ExitStatement", "line": 13, "target": "Do"}],
+       "column": 5,
+       "doCondition": null,
+       "id": 6,
+       "kind": "DoBlock",
+       "line": 12,
+       "loopCondition": {"column": 10, "condition": {"column": 16, "kind": "NameExpression", "line": 14, "name": "x"}, "kind": "LoopCondition", "line": 14, "until": true}
+      },
+      {
+       "body": [],
+       "column": 5,
+       "doCondition": {
+        "column": 8,
+        "condition": {"arguments": [], "column": 14, "kind": "InvocationExpression", "line": 15, "target": {"column": 14, "kind": "NameExpression", "line": 15, "name": "Done"}},
+        "kind": "LoopCondition",
+        "line": 15,
+        "until": true
+       },
+       "id": 8,
+       "kind": "DoBlock",
+       "line": 15,
+       "loopCondition": null
+      },
+      {"body": [], "column": 5, "doCondition": null, "id": 9, "kind": "DoBlock", "line": 17, "loopCondition": null},
+      {
+       "body": [
+        {
+         "column": 9,
+         "id": 11,
+         "kind": "AssignmentStatement",
+         "let": false,
+         "line": 20,
+         "target": {"column": 9, "kind": "NameExpression", "line": 20, "name": "x"},
+         "value": {
+          "column": 13,
+          "kind": "BinaryExpression",
+          "left": {"column": 13, "kind": "NameExpression", "line": 20, "name": "x"},
+          "line": 20,
+          "operator": "-",
+          "right": {"column": 17, "kind": "LiteralExpression", "line": 20, "type": "Integer", "value": 1}
+         }
+        }
+       ],
+       "column": 5,
+       "condition": {
+        "column": 11,
+        "kind": "BinaryExpression",
+        "left": {"column": 11, "kind": "NameExpression", "line": 19, "name": "x"},
+        "line": 19,
+        "operator": ">",
+        "right": {"column": 15, "kind": "LiteralExpression", "line": 19, "type": "Integer", "value": 0}
+       },
+       "id": 10,
+       "kind": "WhileBlock",
+       "line": 19
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 3,
+     "name": "Main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "e8e61dc13de07faa4c840e72a4a5b02bab4afc036b6ef38512bd0f7fbcd87739",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-loops",
+ "input": {
+  "source": "Version 1.0\u000a\u000aPublic Sub Main()\u000a    For i = 1 To 10 Step -2\u000a        If i = 3 Then Exit For\u000a    Next i\u000a    For j = a(1) To n\u000a    Next\u000a    Do While x < 3\u000a        x = x + 1\u000a    Loop\u000a    Do\u000a        Exit Do\u000a    Loop Until x\u000a    Do Until Done()\u000a    Loop\u000a    Do\u000a    Loop\u000a    While x > 0\u000a        x = x - 1\u000a    Wend\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.3", "decision G.1"],
+ "title": "For with and without Step and the name after Next; Do with a condition at the top, at the bottom or none; While … Wend; Exit For and Exit Do"
+}

@@ -1,0 +1,57 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 5, "statement": 11},
+   {"handled": true, "number": 5, "statement": 14},
+   {"handled": true, "number": 5, "statement": 17},
+   {"handled": true, "number": 5, "statement": 21},
+   {"handled": true, "number": 5, "statement": 24},
+   {"handled": true, "number": 5, "statement": 27}
+  ],
+  "raised": [
+   ["Dbl", [["Double", "3fc6c32c3d5d59f3"]]],
+   ["Dbl", [["Double", "bfef7d6d81d1c85d"]]],
+   ["Dbl", [["Double", "bfc7218e7465b38b"]]],
+   ["Dbl", [["Double", "bfc6c32c3d5d59f3"]]],
+   ["Dbl", [["Double", "bfef7d6d81d1c85d"]]],
+   ["Dbl", [["Double", "3fc7218e7465b38b"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Dbl", [["Double", "3fc6c32c3d7cd760"]]],
+   ["Dbl", [["Double", "bfef7d6d81d05c2b"]]],
+   ["Dbl", [["Double", "bfc7218e7486bf11"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "bc26d61b58c99c43"]]],
+   ["Dbl", [["Double", "c3b66b9ebc4850c6"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "bd00005b586d6326"]]],
+   ["Dbl", [["Double", "c2dfff49533821fb"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "3cffff494f2539b3"]]],
+   ["Dbl", [["Double", "42e0005b5a76ee8d"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "bd10002dac36b193"]]],
+   ["Dbl", [["Double", "c2cfffa4a89759d4"]]],
+   ["Dbl", [["Double", "3ff0000000000000"]]],
+   ["Dbl", [["Double", "3d0fffa4a7929cda"]]],
+   ["Dbl", [["Double", "42d0002dacb912f9"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "68968ba1b4722607b28d5083a986568c0f1e9a2e24caf803e60ca8e3c2c2b439",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-trig-limit",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Double\u000a    On Error Resume Next\u000a    x = 500000.0\u000a    RaiseEvent Dbl(Sin(x))\u000a    RaiseEvent Dbl(Cos(x))\u000a    RaiseEvent Dbl(Tan(x))\u000a    x = -500000.0\u000a    RaiseEvent Dbl(Sin(x))\u000a    RaiseEvent Dbl(Cos(x))\u000a    RaiseEvent Dbl(Tan(x))\u000a    x = 500000.00000000006\u000a    x = Sin(x): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    x = Cos(x): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    x = Tan(x): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    x = -500000.00000000006\u000a    x = Sin(x): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    x = Cos(x): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    x = Tan(x): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    x = 499999.99999999994\u000a    RaiseEvent Dbl(Sin(x))\u000a    RaiseEvent Dbl(Cos(x))\u000a    RaiseEvent Dbl(Tan(x))\u000a    x = 45.553093477052\u000a    RaiseEvent Dbl(Sin(x))\u000a    RaiseEvent Dbl(Cos(x))\u000a    RaiseEvent Dbl(Tan(x))\u000a    x = 45.55309347705201\u000a    RaiseEvent Dbl(Sin(x))\u000a    RaiseEvent Dbl(Cos(x))\u000a    RaiseEvent Dbl(Tan(x))\u000a    x = 45.553093477051995\u000a    RaiseEvent Dbl(Sin(x))\u000a    RaiseEvent Dbl(Cos(x))\u000a    RaiseEvent Dbl(Tan(x))\u000a    x = 45.553093477052016\u000a    RaiseEvent Dbl(Sin(x))\u000a    RaiseEvent Dbl(Cos(x))\u000a    RaiseEvent Dbl(Tan(x))\u000a    x = 45.55309347705199\u000a    RaiseEvent Dbl(Sin(x))\u000a    RaiseEvent Dbl(Cos(x))\u000a    RaiseEvent Dbl(Tan(x))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4", "CS §20.2"],
+ "title": "Sin, Cos and Tan accept |x| <= 500,000 exactly; the next Double beyond is error 5; Tan next to 29*pi/2"
+}

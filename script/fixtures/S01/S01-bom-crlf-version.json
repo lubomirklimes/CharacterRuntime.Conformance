@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Txt", [["String", "ok\u000d\u000a"]]]], "status": "completed"},
+ "expectedSha256": "3b240739d3b1ac400c46af82b98699d9747e4bc0b335f13fb0fb1187434be4ef",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-bom-crlf-version",
+ "input": {
+  "source": "﻿' leading comment\u000d\u000a\u000d\u000aVersion 01.00\u000d\u000aPublic Sub Main()\u000d\u000a    RaiseEvent Txt(\"ok\" & vbCrLf)\u000d\u000aEnd Sub\u000d\u000aEvent Txt(ByVal V As String)\u000d\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §4.1", "CS §3.1", "decision B.4"],
+ "title": "A leading byte-order mark, CR LF line ends, comments and blank lines before Version 01.00"
+}

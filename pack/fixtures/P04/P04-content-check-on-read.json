@@ -1,0 +1,21 @@
+{
+ "expected": {
+  "reads": [
+   {"error": "content-type-mismatch"},
+   {"id": "fine", "language": null, "sha256": "adaa2dd798387d885877c688fd166b4050f60210ec9c9efc785156ef98190272", "type": "text/plain"}
+  ]
+ },
+ "expectedSha256": "646c92b7f59ccff97a0beb67c1c7d51d917b02758ab5521a5433377ac0b68a51",
+ "format": "characterpack-conformance/1",
+ "group": "P04",
+ "id": "P04-content-check-on-read",
+ "input": {
+  "archive": "pack-damaged",
+  "archiveSha256": "19468248c0fcba47e931c6748c914f2735c60c0cbc57e3f5b3cd23b18fadcf62",
+  "reads": [{"id": "notpng", "kind": "resource"}, {"id": "fine", "kind": "resource"}]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §8", "CP §10.2"],
+ "title": "Every read runs the content check of the declared type: text declared as image/png"
+}

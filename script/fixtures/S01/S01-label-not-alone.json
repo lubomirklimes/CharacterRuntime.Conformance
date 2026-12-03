@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "label-not-alone", "column": 1, "line": 5}]},
+ "expectedSha256": "fb8c7a3d901b0e67718ef8ec427d964cc1ffdb4cf0e683960b6cf8cb702aa739",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-label-not-alone",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    On Error GoTo Handler\u000a    RaiseEvent Out(1)\u000aHandler: RaiseEvent Out(2)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §4.2", "CS §15.5"],
+ "title": "A label must be alone on its line"
+}

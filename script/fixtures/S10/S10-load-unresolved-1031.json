@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [],
+  "executions": [{"entry": "Main", "error": {"number": 1031, "statement": 0}, "execution": 1, "status": "failed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Main", "statement": 0}],
+    "execution": 1,
+    "handled": false,
+    "number": 1031,
+    "source": "nobody",
+    "statement": 0,
+    "t": 0,
+    "type": "script-error"
+   },
+   {"error": {"number": 1031, "statement": 0}, "execution": 1, "status": "failed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "e8ed9a5189d6dad1b80988f81ec9971485494982863b40b0c3f2016dc772d039",
+ "format": "characterscript-conformance/1",
+ "group": "S10",
+ "id": "S10-load-unresolved-1031",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}, "loadable": {"owl": {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908"}}},
+  "source": "Version 1.0\u000aDim O As Character\u000aPublic Sub Main()\u000a    Set O = LoadCharacter(\"nobody\")\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 0}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §8.1"],
+ "title": "An id the resolver does not have is error 1031"
+}

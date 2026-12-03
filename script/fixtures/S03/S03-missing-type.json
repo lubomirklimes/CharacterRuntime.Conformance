@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "missing-type", "column": 9, "line": 3, "severity": "error"}]},
+ "expectedSha256": "ae5b088d799bc5d659ab8716b5acd3b4a043ddefff0b947ac743c58a4f535193",
+ "format": "characterscript-conformance/1",
+ "group": "S03",
+ "id": "S03-missing-type",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a, b As Long\u000a    b = 1\u000a    RaiseEvent Out(b)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-validate",
+ "label": "characterscript",
+ "rules": ["CS §5.1", "CS §16.3"],
+ "title": "Every declaration needs an As clause: Dim a, b As Long is an error for a (missing-type suppresses unused-variable, CS §16.3)"
+}

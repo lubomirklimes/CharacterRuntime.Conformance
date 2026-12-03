@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 25}, {"handled": true, "number": 5, "statement": 32}],
+  "raised": [
+   ["Lng", [["Long", 3]]],
+   ["Intg", [["Integer", 5]]],
+   ["Lng", [["Long", 10]]],
+   ["Sngl", [["Single", "3f800001"]]],
+   ["Lng", [["Long", 11]]],
+   ["Dbl", [["Double", "3ff1999999999999"]]],
+   ["Lng", [["Long", 0]]],
+   ["Intg", [["Integer", 1]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 5]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "91aa5bd704c69b402a3f6e489a50651bc3e63eae5666a9d57c9846ac268a6e6d",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-for-numerics",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim i As Integer\u000a    Dim n As Long\u000a    Dim s As Single\u000a    Dim d As Double\u000a    For i = 1.5 To 3.5\u000a        n = n + 1\u000a    Next\u000a    RaiseEvent Lng(n)\u000a    RaiseEvent Intg(i)\u000a    n = 0\u000a    For s = 0 To 1 Step 0.1\u000a        n = n + 1\u000a    Next\u000a    RaiseEvent Lng(n)\u000a    RaiseEvent Sngl(s)\u000a    n = 0\u000a    For d = 0 To 1 Step 0.1\u000a        n = n + 1\u000a    Next\u000a    RaiseEvent Lng(n)\u000a    RaiseEvent Dbl(d)\u000a    n = 0\u000a    For i = 1 To 3 Step -1\u000a        n = n + 1\u000a    Next\u000a    RaiseEvent Lng(n)\u000a    RaiseEvent Intg(i)\u000a    On Error Resume Next\u000a    n = 0\u000a    For i = 32765 To 32767 '@loop\u000a        n = n + 1\u000a    Next\u000a    RaiseEvent Lng(n)\u000a    RaiseEvent Lng(Err.Number)\u000a    Err.Clear\u000a    n = 0\u000a    d = 0\u000a    For i = 1 To 3 Step d '@step\u000a        n = n + 1\u000a    Next\u000a    RaiseEvent Lng(n)\u000a    RaiseEvent Lng(Err.Number)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.2", "CS §6.3"],
+ "title": "For bounds convert to the loop variable's type; Single and Double steps accumulate exactly; an Integer loop to 32767 overflows"
+}

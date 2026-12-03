@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 5, "statement": 15},
+   {"handled": true, "number": 5, "statement": 18},
+   {"handled": true, "number": 5, "statement": 21},
+   {"handled": true, "number": 5, "statement": 24}
+  ],
+  "raised": [
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 0]]],
+   ["Txt", [["String", "a😀"]]],
+   ["Txt", [["String", "😀c"]]],
+   ["Txt", [["String", "a😀b😀c"]]],
+   ["Txt", [["String", "😀b"]]],
+   ["Txt", [["String", "😀c"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "b😀c"]]],
+   ["Txt", [["String", ""]]],
+   ["Txt", [["String", "a😀b😀c"]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Txt", [["String", "a😀b😀c"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "48f6dde6fbae60394cc83b293d94433393c9d04e01f01b9345e88643ea0c70eb",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-length-and-slices",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    s = \"a😀b😀c\"\u000a    RaiseEvent Lng(Len(s))\u000a    RaiseEvent Lng(Len(\"\"))\u000a    RaiseEvent Txt(Left$(s, 2))\u000a    RaiseEvent Txt(Right$(s, 2))\u000a    RaiseEvent Txt(Left(s, 10))\u000a    RaiseEvent Txt(Mid$(s, 2, 2))\u000a    RaiseEvent Txt(Mid$(s, 4))\u000a    RaiseEvent Txt(Mid$(s, 6))\u000a    RaiseEvent Txt(Mid$(s, 1, 0))\u000a    RaiseEvent Txt(Mid(s, 3, 100))\u000a    RaiseEvent Txt(Left$(s, 0))\u000a    RaiseEvent Txt(Right$(s, 7))\u000a    On Error Resume Next\u000a    s = Left$(s, -1): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    s = Right$(s, -1): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    s = Mid$(s, 0): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s = Mid$(s, 1, -1): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    RaiseEvent Txt(s)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "Len, Left$, Right$ and Mid$ count Unicode scalar values (a non-BMP scalar is one)"
+}

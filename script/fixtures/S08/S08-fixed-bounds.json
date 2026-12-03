@@ -1,0 +1,36 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 10]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 3]]],
+   ["Lng", [["Long", -2]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 0]]],
+   ["Sngl", [["Single", "00000000"]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Lng", [["Long", 1]]],
+   ["Byt", [["Byte", 200]]],
+   ["Sngl", [["Single", "3dcccccd"]]],
+   ["Lng", [["Long", 7]]],
+   ["Lng", [["Long", 8]]],
+   ["Byt", [["Byte", 0]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "54c7e781d559a9544057625d78f4ef4010cec108a68070d384acfdaa0940dd02",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-fixed-bounds",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a(10) As Long\u000a    Dim m(1 To 3, -2 To 4) As Single\u000a    Dim s(2) As String\u000a    Dim t(1) As Boolean\u000a    Dim e(1, 1, 1, 1, 1, 1, 1, 1) As Byte\u000a    RaiseEvent Lng(LBound(a))\u000a    RaiseEvent Lng(UBound(a))\u000a    RaiseEvent Lng(LBound(m))\u000a    RaiseEvent Lng(UBound(m, 1))\u000a    RaiseEvent Lng(LBound(m, 2))\u000a    RaiseEvent Lng(UBound(m, 2))\u000a    RaiseEvent Lng(a(10))\u000a    RaiseEvent Sngl(m(3, -2))\u000a    RaiseEvent Bool(s(2) = \"\")\u000a    RaiseEvent Bool(t(1))\u000a    RaiseEvent Lng(UBound(e, 8))\u000a    e(1, 0, 1, 0, 1, 0, 1, 1) = 200\u000a    m(2, -1) = 0.1\u000a    a(2.5) = 7\u000a    a(3.5) = 8\u000a    RaiseEvent Byt(e(1, 0, 1, 0, 1, 0, 1, 1))\u000a    RaiseEvent Sngl(m(2, -1))\u000a    RaiseEvent Lng(a(2))\u000a    RaiseEvent Lng(a(4))\u000a    RaiseEvent Byt(e(0, 0, 1, 0, 1, 0, 1, 1))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "Fixed-size arrays: default bounds, explicit and negative lower bounds, defaults, 8 dimensions"
+}

@@ -1,0 +1,23 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "undeclared-entry", "path": "extras/thing.bin", "severity": "warning"},
+   {"code": "undeclared-entry", "path": "signatures/pack.sig", "severity": "warning"}
+  ],
+  "result": "valid"
+ },
+ "expectedSha256": "9b97c78cfd1dda816c6856fdf42de9eacdcecd53da18de8dea0e0c396d28aa0a",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-newer-minor-undeclared-content",
+ "input": {
+  "archive": "pack-newer-undeclared",
+  "archiveSha256": "b817ad9413cdef57e1b8b2238a984888914adcb2289d49437aeacfa25656e15b",
+  "level": "content",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §14", "CP §12.1"],
+ "title": "content validation inflates undeclared entries of a newer minor version and checks their CRC-32"
+}

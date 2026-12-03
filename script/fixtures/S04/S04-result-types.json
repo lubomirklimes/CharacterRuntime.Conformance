@@ -1,0 +1,43 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 37}],
+  "raised": [
+   ["Txt", [["String", "3.5"]]],
+   ["Txt", [["String", "3.5"]]],
+   ["Txt", [["String", "0.3333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.3333333"]]],
+   ["Txt", [["String", "1"]]],
+   ["Txt", [["String", "0.333333333333333"]]],
+   ["Txt", [["String", "0.1"]]],
+   ["Txt", [["String", "0.100000001490116"]]],
+   ["Txt", [["String", "0.1"]]],
+   ["Txt", [["String", "0.100000001490116"]]],
+   ["Txt", [["String", "0.1"]]],
+   ["Txt", [["String", "0.100000001490116"]]],
+   ["Txt", [["String", "4"]]],
+   ["Txt", [["String", "1.4142135623731"]]],
+   ["Txt", [["String", "1"]]],
+   ["Txt", [["String", "-0.1"]]],
+   ["Lng", [["Long", 40000]]],
+   ["Lng", [["Long", 6]]],
+   ["Intg", [["Integer", 3]]],
+   ["Byt", [["Byte", 3]]],
+   ["Lng", [["Long", 3]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "26fc2a11a977eeba0832b665b4a799646330bd94946bc872f9e5b4fa51a2d9e1",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-result-types",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b As Byte\u000a    Dim i As Integer\u000a    Dim l As Long\u000a    Dim s As Single\u000a    Dim d As Double\u000a    i = 7\u000a    s = 1\u000a    RaiseEvent Txt(CStr(7 / 2))\u000a    RaiseEvent Txt(CStr(i / 2))\u000a    RaiseEvent Txt(CStr(s / 3))\u000a    RaiseEvent Txt(CStr(CDbl(s) / 3))\u000a    l = 3\u000a    RaiseEvent Txt(CStr(s / l))\u000a    b = 3\u000a    RaiseEvent Txt(CStr(s / b))\u000a    RaiseEvent Txt(CStr(s / s))\u000a    RaiseEvent Txt(CStr(s / 3.0))\u000a    s = 0.1\u000a    l = 0\u000a    i = 0\u000a    RaiseEvent Txt(CStr(s + i))\u000a    RaiseEvent Txt(CStr(s + l))\u000a    l = 1\u000a    i = 1\u000a    RaiseEvent Txt(CStr(s * i))\u000a    RaiseEvent Txt(CStr(s * l))\u000a    RaiseEvent Txt(CStr(s - 0))\u000a    RaiseEvent Txt(CStr(s - 0.0))\u000a    RaiseEvent Txt(CStr(CSng(2) ^ 2))\u000a    RaiseEvent Txt(CStr(2 ^ 0.5))\u000a    RaiseEvent Txt(CStr(CSng(1) ^ -1))\u000a    RaiseEvent Txt(CStr(-s))\u000a    i = 200\u000a    l = 200\u000a    RaiseEvent Lng(i * l)\u000a    On Error Resume Next\u000a    b = 200\u000a    i = b * i: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    RaiseEvent Intg(7 \\ 2)\u000a    RaiseEvent Byt(CByte(7) \\ CByte(2))\u000a    RaiseEvent Lng(CLng(7) Mod 4)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.3", "CS §11.3"],
+ "title": "Result types of the arithmetic operators, observed through formatting and overflow"
+}

@@ -1,0 +1,24 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "script-entries", "path": "scripts/entries.charscript", "severity": "error"},
+   {"code": "script-invalid", "path": "scripts/parse.charscript", "scriptCode": "unexpected-token", "severity": "error"},
+   {"code": "script-invalid", "path": "scripts/version.charscript", "scriptCode": "unsupported-version", "severity": "error"}
+  ],
+  "result": "invalid"
+ },
+ "expectedSha256": "f0068cd4df518c848c4c59323a092ec7186c4e07f225b28bc0a73595aead03e3",
+ "format": "characterpack-conformance/1",
+ "group": "P05",
+ "id": "P05-checks-content",
+ "input": {
+  "archive": "pack-checks",
+  "archiveSha256": "f669e64b305c76dc48b88fb84a9adafc53cdf4e1d479c2e38b66ff36b710a3c1",
+  "level": "content",
+  "scriptChecker": {"supportedVersion": "1.0"}
+ },
+ "kind": "pack-validate",
+ "label": "characterpack",
+ "rules": ["CP §5.2", "CP §5.4", "CP §12.1", "CP §12.2", "decision I.9"],
+ "title": "content level: script-entries (a declared entry missing, case-insensitive comparison), a script the parser refuses with unsupported-version (Version 0.9) is script-invalid (decision I.9), parse errors"
+}

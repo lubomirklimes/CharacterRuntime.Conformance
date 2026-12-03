@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unsupported-media-type"},
+ "expectedSha256": "b1eacc9036caaf9445288973be60f52b109b2de481c903bad5ce1d986464ec61",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-unsupported-media-type",
+ "input": {"archive": "pack-unsupported-media-type", "archiveSha256": "773a749e9e214be986857b08470a9503d774e273d7a694e076d78de681228edc"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §8"],
+ "title": "A resource of type audio/ogg in a 1.0 package"
+}

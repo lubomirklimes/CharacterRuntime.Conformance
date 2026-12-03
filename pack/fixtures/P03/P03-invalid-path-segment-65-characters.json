@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "invalid-path"},
+ "expectedSha256": "1692120023c37d7b5f2143ecd1b3f6c301090caedb2d2ee28c8d736c24abfd60",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-invalid-path-segment-65-characters",
+ "input": {"archive": "pack-name-segment-65-characters", "archiveSha256": "d34e4f3483a57fcf537f9aeace2e21a048e659a06702b13fce46ad6a7695c969"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1", "CP §10.1"],
+ "title": "A segment of 65 characters (invalid-path)"
+}

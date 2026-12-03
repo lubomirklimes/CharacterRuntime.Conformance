@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [["Txt", [["String", "x"]]], ["Lng", [["Long", 11]]], ["Txt", [["String", "x"]]], ["Lng", [["Long", 2]]], ["Txt", [["String", "z"]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "2d44f42cbad615c87b90760b99b8bec72910c5ddcebc7f0fb1e7ce6c99779991",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-assignment-copies",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim f(1 To 2, 0 To 1) As String\u000a    Dim a() As String\u000a    Dim b() As String\u000a    f(2, 1) = \"x\"\u000a    a = f\u000a    f(2, 1) = \"y\"\u000a    RaiseEvent Txt(a(2, 1))\u000a    RaiseEvent Lng(LBound(a, 1) * 10 + UBound(a, 2))\u000a    b = a\u000a    ReDim a(0)\u000a    a(0) = \"z\"\u000a    RaiseEvent Txt(b(2, 1))\u000a    RaiseEvent Lng(UBound(b, 1))\u000a    RaiseEvent Txt(a(0))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "Array assignment copies bounds and elements (Strings included) from a fixed or dynamic array; later changes do not affect the copy"
+}

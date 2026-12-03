@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Txt", [["String", "0"]]],
+   ["Txt", [["String", " 0"]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "9d0aa14302f9cebfb1060228d3e6792e3034263665348aa761c75d10ddbb46b3",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-comparison",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    d = 0\u000a    d = -d\u000a    RaiseEvent Bool(1 = 1.0)\u000a    RaiseEvent Bool(CSng(0.1) = 0.1)\u000a    RaiseEvent Bool(CSng(0.1) < 0.1)\u000a    RaiseEvent Bool(CSng(0.1) > 0.1)\u000a    RaiseEvent Bool(CByte(3) < -1)\u000a    RaiseEvent Bool(2147483647 < 2147483648)\u000a    RaiseEvent Bool(16777217 = CSng(16777217))\u000a    RaiseEvent Bool(d = 0)\u000a    RaiseEvent Txt(CStr(d))\u000a    RaiseEvent Txt(Str$(d))\u000a    RaiseEvent Bool(d < 0)\u000a    RaiseEvent Bool(\"a\" < \"b\")\u000a    RaiseEvent Bool(\"ab\" > \"a\")\u000a    RaiseEvent Bool(\"B\" < \"a\")\u000a    RaiseEvent Bool(\"\" < \"a\")\u000a    RaiseEvent Bool(\"é\" > \"z\")\u000a    RaiseEvent Bool(Chr$(&H1F600) > Chr$(&HFFFD))\u000a    RaiseEvent Bool(\"😀\" > \"｡\")\u000a    RaiseEvent Bool(\"a\" = \"A\")\u000a    RaiseEvent Bool(True = True)\u000a    RaiseEvent Bool(True <> False)\u000a    RaiseEvent Bool(\"1\" & \"2\" = \"12\")\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.5"],
+ "title": "Comparisons widen to Double and compare exactly; strings compare by scalar value"
+}

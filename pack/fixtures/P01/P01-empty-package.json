@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "empty-package"},
+ "expectedSha256": "2fd3169194a59d2739fd2dcbdfd40f5b54ba384ad395bb7805f77757535906be",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-empty-package",
+ "input": {"archive": "pack-empty-package", "archiveSha256": "e319c003c4d0d2ace271272947dc689f236496ffd06026522cd98b7910b63741"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.2"],
+ "title": "A package with no character and no script"
+}

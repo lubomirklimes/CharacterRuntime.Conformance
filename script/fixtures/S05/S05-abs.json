@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 6, "statement": 13}, {"handled": true, "number": 6, "statement": 16}, {"handled": true, "number": 6, "statement": 19}],
+  "raised": [
+   ["Byt", [["Byte", 200]]],
+   ["Intg", [["Integer", 32767]]],
+   ["Lng", [["Long", 32768]]],
+   ["Sngl", [["Single", "3fc00000"]]],
+   ["Dbl", [["Double", "7fe1ccf385ebc8a0"]]],
+   ["Dbl", [["Double", "0000000000000001"]]],
+   ["Sngl", [["Single", "00000001"]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Dbl", [["Double", "40e0000000000000"]]],
+   ["Lng", [["Long", 2147483647]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "6edb6fbea132a88caf1f5846f7b41a1ae4827ef24de182dfeee2107bc98796f9",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-abs",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim i As Integer\u000a    Dim l As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    i = -32768: l = -2147483647 - 1\u000a    RaiseEvent Byt(Abs(CByte(200)))\u000a    RaiseEvent Intg(Abs(CInt(-32767)))\u000a    RaiseEvent Lng(Abs(CLng(-32768)))\u000a    RaiseEvent Sngl(Abs(CSng(-1.5)))\u000a    RaiseEvent Dbl(Abs(-1E+308))\u000a    RaiseEvent Dbl(Abs(-5E-324))\u000a    RaiseEvent Sngl(Abs(CSng(-1E-45)))\u000a    i = Abs(i): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    l = Abs(l): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    d = Abs(i): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    RaiseEvent Dbl(Abs(CDbl(i)))\u000a    RaiseEvent Lng(Abs(l + 1))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.4"],
+ "title": "Abs keeps the argument's type; the minimum Integer and Long overflow; Single and Double clear the sign"
+}

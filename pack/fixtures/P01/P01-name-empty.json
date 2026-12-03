@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-invalid"},
+ "expectedSha256": "a9eefeff240a88e740f7bc9b2c01709f14487a4bdba473fc84a5cdb77c5c3673",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-name-empty",
+ "input": {"archive": "pack-name-empty", "archiveSha256": "b9d608ed64eea1deab058d5b63932547a3215a0fb137c92c524938c4512ebd52"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.2", "CP §16"],
+ "title": "An empty display name"
+}

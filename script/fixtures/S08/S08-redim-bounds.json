@@ -1,0 +1,39 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 9, "statement": 11},
+   {"handled": true, "number": 9, "statement": 14},
+   {"handled": true, "number": 6, "statement": 17},
+   {"handled": true, "number": 6, "statement": 20},
+   {"handled": true, "number": 9, "statement": 23},
+   {"handled": true, "number": 9, "statement": 27}
+  ],
+  "raised": [
+   ["Lng", [["Long", 2]]],
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 9]]],
+   ["Lng", [["Long", 51]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 5]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "9d01f7f820e6119ff08cdf7f8f67156a5dd246c57e874cc185dfb3f3f626c8ab",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-redim-bounds",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a() As Long\u000a    Dim d As Double\u000a    ReDim a(2.5)\u000a    RaiseEvent Lng(UBound(a))\u000a    ReDim a(3.5)\u000a    RaiseEvent Lng(UBound(a))\u000a    ReDim a(5 To 5)\u000a    a(5) = 1\u000a    RaiseEvent Lng(a(5))\u000a    On Error Resume Next\u000a    d = 3E+09\u000a    ReDim a(-1): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    ReDim a(1 To 0): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    ReDim a(d): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    ReDim a(-d To 1): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    ReDim a(1 To 2, 2 To 1): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    RaiseEvent Lng(LBound(a) * 10 + a(5))\u000a    ReDim a(Side(1) To Side(0)) '@order\u000a    RaiseEvent Lng(UBound(a))\u000aEnd Sub\u000a\u000aPrivate Function Side(ByVal N As Long) As Long\u000a    RaiseEvent Lng(N)\u000a    Side = N\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "ReDim bounds: conversion with Banker's rounding, one-element arrays, upper below lower, overflow; a failing ReDim leaves the array unchanged"
+}

@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "missing-version", "column": 1, "line": 2}]},
+ "expectedSha256": "bec3c48ea642d19c16d6bb352616a70cab03ec9d7a7aba881ebee8fe58680bbc",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-missing-version",
+ "input": {
+  "source": "' a comment\u000aPublic Sub Main()\u000a    RaiseEvent Out(1)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §3.1", "CS §15.2"],
+ "title": "The first logical line that is not blank or a comment must be Version"
+}

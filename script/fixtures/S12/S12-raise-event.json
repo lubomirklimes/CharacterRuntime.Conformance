@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 0,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["Long", 7], ["String", "x"]], "event": "Done", "execution": 1, "t": 0, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "4886a12ba16ad5cf5624fd2c3bc9aaaa2856e1d7314f91eb90adefaabf99771c",
+ "format": "characterscript-conformance/1",
+ "group": "S12",
+ "id": "S12-raise-event",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aEvent Done(ByVal N As Long, ByVal Text As String)\u000aPublic Sub Main()\u000a    RaiseEvent Done(7, \"x\")\u000aEnd Sub\u000a",
+  "steps": [{"op": "scriptCreate", "seed": 0}, {"entry": "Main", "op": "scriptRun"}, {"op": "advance", "target": 0}]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §9.5"],
+ "title": "RaiseEvent reports scalar arguments converted to the declared types"
+}

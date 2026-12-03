@@ -1,0 +1,50 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 11, "statement": 16},
+   {"handled": true, "number": 11, "statement": 19},
+   {"handled": true, "number": 11, "statement": 23},
+   {"handled": true, "number": 6, "statement": 27},
+   {"handled": true, "number": 11, "statement": 31},
+   {"handled": true, "number": 6, "statement": 35},
+   {"handled": true, "number": 6, "statement": 38},
+   {"handled": true, "number": 11, "statement": 41},
+   {"handled": true, "number": 11, "statement": 45}
+  ],
+  "raised": [
+   ["Lng", [["Long", 4]]],
+   ["Lng", [["Long", 5]]],
+   ["Intg", [["Integer", -1]]],
+   ["Intg", [["Integer", 1]]],
+   ["Intg", [["Integer", -3]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 0]]],
+   ["Byt", [["Byte", 1]]],
+   ["Lng", [["Long", -1073741823]]],
+   ["Dbl", [["Double", "400c000000000000"]]],
+   ["Dbl", [["Double", "c00c000000000000"]]],
+   ["Lng", [["Long", 11]]],
+   ["Lng", [["Long", 11]]],
+   ["Lng", [["Long", 11]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 11]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 6]]],
+   ["Lng", [["Long", 11]]],
+   ["Lng", [["Long", 11]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "edda5a6ad24d536074298c428bb46e9983215948614148df26cc936e590a1ade",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-integer-division",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim i As Integer\u000a    Dim l As Long\u000a    Dim d As Double\u000a    RaiseEvent Lng(7.5 \\ 2)\u000a    RaiseEvent Lng(19 Mod 6.7)\u000a    RaiseEvent Intg(-7 Mod 3)\u000a    RaiseEvent Intg(7 Mod -3)\u000a    RaiseEvent Intg(-7 \\ 2)\u000a    RaiseEvent Lng(6.5 \\ 1)\u000a    RaiseEvent Lng(2.5 Mod 2)\u000a    RaiseEvent Byt(CByte(7) Mod CByte(3))\u000a    RaiseEvent Lng(-2147483647 \\ 2)\u000a    RaiseEvent Dbl(7 / 2)\u000a    RaiseEvent Dbl(-7 / 2)\u000a    On Error Resume Next\u000a    i = 0\u000a    l = 5 \\ i: RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    l = 5 Mod i: RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    d = 0.4\u000a    l = 5 \\ d: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    d = 3E+9\u000a    l = d \\ 2: RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    d = 0\u000a    d = 1 / d: RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    d = 0\u000a    d = d / d: RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    d = i / i: RaiseEvent Lng(Err.Number): Err.Clear '@e7\u000a    d = -1 / i: RaiseEvent Lng(Err.Number): Err.Clear '@e8\u000a    l = 1\u000a    d = l / CSng(0): RaiseEvent Lng(Err.Number): Err.Clear '@e9\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.3"],
+ "title": "\\ and Mod round their operands first; the remainder takes the dividend's sign; zero divisors"
+}

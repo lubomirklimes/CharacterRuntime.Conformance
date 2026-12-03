@@ -1,0 +1,18 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "53753cc44b699c10430810ddde35bb792cf970eaf143657c365a9ba87b634244",
+  "resources": [],
+  "scripts": [],
+  "warnings": [{"code": "unknown-member", "path": "/characters/0/pose"}, {"code": "unknown-member", "path": "/signing"}]
+ },
+ "expectedSha256": "9e4d6529969b52e286a8dafe6af5de0173091cb704d77325daf01872aa051e59",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-unknown-member-newer-minor",
+ "input": {"archive": "pack-unknown-member-11", "archiveSha256": "38b897df0bc84f8dfd57835860885c6edc1efcd5fe2dcb080a0913df72e3d005"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §14"],
+ "title": "Unknown members of a 1.1 manifest are warnings (at the root and in an entry)"
+}

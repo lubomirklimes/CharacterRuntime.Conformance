@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [["Lng", [["Long", 1]]], ["Lng", [["Long", 1]]], ["Lng", [["Long", 5]]], ["Lng", [["Long", 7]]], ["Lng", [["Long", 5]]], ["Lng", [["Long", 6]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "5dc2875feb1c1da6102f2141bff9f51b80078c237d92e7defb5857d732957e17",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-array-assignment",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a(1 To 2, 0 To 1) As Long\u000a    Dim d() As Long\u000a    Dim c() As Long\u000a    a(2, 1) = 5\u000a    d = a\u000a    RaiseEvent Lng(LBound(d, 1))\u000a    RaiseEvent Lng(UBound(d, 2))\u000a    RaiseEvent Lng(d(2, 1))\u000a    a(2, 1) = 6\u000a    c = d\u000a    d(2, 1) = 7\u000a    RaiseEvent Lng(d(2, 1))\u000a    RaiseEvent Lng(c(2, 1))\u000a    RaiseEvent Lng(a(2, 1))\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "Assigning an array to a dynamic array copies bounds and elements"
+}

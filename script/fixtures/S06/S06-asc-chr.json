@@ -1,0 +1,45 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [
+   {"handled": true, "number": 5, "statement": 14},
+   {"handled": true, "number": 5, "statement": 17},
+   {"handled": true, "number": 5, "statement": 20},
+   {"handled": true, "number": 5, "statement": 23},
+   {"handled": true, "number": 5, "statement": 26},
+   {"handled": true, "number": 5, "statement": 29},
+   {"handled": true, "number": 6, "statement": 32}
+  ],
+  "raised": [
+   ["Lng", [["Long", 97]]],
+   ["Lng", [["Long", 66376]]],
+   ["Lng", [["Long", 0]]],
+   ["Lng", [["Long", 1114111]]],
+   ["Lng", [["Long", 55295]]],
+   ["Lng", [["Long", 57344]]],
+   ["Txt", [["String", "\u0002"]]],
+   ["Txt", [["String", "A"]]],
+   ["Txt", [["String", "𐍈"]]],
+   ["Lng", [["Long", 1]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 5]]],
+   ["Lng", [["Long", 6]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "e35bfc8bdddd4e40271f16622d6ec136dc095a30aceee134db1180ea0666039b",
+ "format": "characterscript-conformance/1",
+ "group": "S06",
+ "id": "S06-asc-chr",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim s As String\u000a    Dim n As Long\u000a    Dim d As Double\u000a    On Error Resume Next\u000a    RaiseEvent Lng(Asc(\"abc\"))\u000a    RaiseEvent Lng(Asc(\"𐍈a\"))\u000a    RaiseEvent Lng(Asc(Chr$(0)))\u000a    RaiseEvent Lng(Asc(Chr$(&H10FFFF)))\u000a    RaiseEvent Lng(Asc(Chr$(&HD7FF)))\u000a    RaiseEvent Lng(Asc(Chr$(&HE000)))\u000a    RaiseEvent Txt(Chr$(1.5))\u000a    RaiseEvent Txt(Chr(CByte(65)))\u000a    RaiseEvent Txt(Chr$(&H10348))\u000a    RaiseEvent Lng(Len(Chr$(&H10348)))\u000a    n = Asc(\"\"): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    s = Chr$(&HD800): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    s = Chr$(&HDBFF): RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000a    s = Chr$(&HDC00): RaiseEvent Lng(Err.Number): Err.Clear '@e4\u000a    s = Chr$(&H110000): RaiseEvent Lng(Err.Number): Err.Clear '@e5\u000a    s = Chr$(-1): RaiseEvent Lng(Err.Number): Err.Clear '@e6\u000a    s = Chr$(3E+09): RaiseEvent Lng(Err.Number): Err.Clear '@e7\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.1"],
+ "title": "Asc returns the first scalar's code point; Chr$ accepts every scalar value from 0 to &H10FFFF except surrogates"
+}

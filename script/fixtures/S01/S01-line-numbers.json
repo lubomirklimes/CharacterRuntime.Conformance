@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "unexpected-token", "column": 1, "line": 3}]},
+ "expectedSha256": "e543ce2b897115b46a75cc331a0cbd500bae2c907c0c401f1d24bed4020def18",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-line-numbers",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a10 RaiseEvent Out(1)\u000a    RaiseEvent Out(2)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §4.1", "CS §4.2", "CS §16.3"],
+ "title": "A number at the start of a line is unexpected-token (there are no line numbers)"
+}

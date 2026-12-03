@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [{"handled": true, "number": 1001, "statement": 4}], "raised": [["Lng", [["Long", 1001]]], ["Lng", [["Long", 0]]]], "status": "completed"},
+ "expectedSha256": "c00b8db9032d39bbd90a392d92c828a85ce1187b625eebb20c366097ef7364be",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-exit-clears-err",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    On Error Resume Next\u000a    Handled\u000a    RaiseEvent Lng(Err.Number)\u000aEnd Sub\u000a\u000aPrivate Sub Handled()\u000a    On Error GoTo H\u000a    Err.Raise 1001 '@r\u000a    Exit Sub\u000aH:\u000a    RaiseEvent Lng(Err.Number)\u000a    Exit Sub\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "Exit Sub from an active handler clears Err"
+}

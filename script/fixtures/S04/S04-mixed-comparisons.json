@@ -1,0 +1,49 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", false]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]],
+   ["Bool", [["Boolean", true]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "a90a08638de25d88ca6acf0b16e7fdfcd834eb0250df1c1cc153b3a62b201bc2",
+ "format": "characterscript-conformance/1",
+ "group": "S04",
+ "id": "S04-mixed-comparisons",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim b1 As Byte\u000a    Dim b2 As Byte\u000a    Dim i1 As Integer\u000a    Dim i2 As Integer\u000a    Dim l1 As Long\u000a    Dim l2 As Long\u000a    Dim s1 As Single\u000a    Dim s2 As Single\u000a    Dim d1 As Double\u000a    Dim d2 As Double\u000a    b1 = 255: i1 = 255: l1 = 255: s1 = 255: d1 = 255\u000a    RaiseEvent Bool(b1 = i1)\u000a    RaiseEvent Bool(b1 = l1)\u000a    RaiseEvent Bool(b1 = s1)\u000a    RaiseEvent Bool(b1 = d1)\u000a    RaiseEvent Bool(i1 = l1)\u000a    RaiseEvent Bool(i1 = s1)\u000a    RaiseEvent Bool(l1 = s1)\u000a    RaiseEvent Bool(d1 = i1)\u000a    RaiseEvent Bool(d1 = l1)\u000a    RaiseEvent Bool(d1 = s1)\u000a    l1 = 16777217: s1 = l1: d1 = l1\u000a    RaiseEvent Bool(l1 = s1)\u000a    RaiseEvent Bool(l1 > s1)\u000a    RaiseEvent Bool(d1 = l1)\u000a    RaiseEvent Bool(s1 = 16777216)\u000a    RaiseEvent Bool(s1 < d1)\u000a    s1 = CSng(0.1): d1 = 0.1\u000a    RaiseEvent Bool(s1 = d1)\u000a    RaiseEvent Bool(s1 > d1)\u000a    RaiseEvent Bool(s1 >= d1)\u000a    RaiseEvent Bool(s1 <= d1)\u000a    RaiseEvent Bool(s1 <> d1)\u000a    RaiseEvent Bool(CDbl(s1) = s1)\u000a    i1 = -1: b1 = 0\u000a    RaiseEvent Bool(i1 < b1)\u000a    RaiseEvent Bool(b1 > i1)\u000a    d1 = 0: d1 = -d1: s1 = 0\u000a    RaiseEvent Bool(d1 = s1)\u000a    RaiseEvent Bool(d1 >= s1)\u000a    RaiseEvent Bool(d1 < s1)\u000a    d1 = 2147483647.5: l1 = 2147483647\u000a    RaiseEvent Bool(d1 > l1)\u000a    RaiseEvent Bool(CDbl(l1) + 0.5 = d1)\u000a    d1 = 9007199254740993: l1 = 1\u000a    RaiseEvent Bool(d1 = 9007199254740992)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §6.5"],
+ "title": "Comparisons of every type pair widen exactly to Double; -0 = 0; a Long beyond 2^24 against a Single"
+}

@@ -1,0 +1,16 @@
+{
+ "expected": {"refused": ["argument-unknown"]},
+ "expectedSha256": "e41e8112eeb1ad88c6d2cbedb816b17aa91fac27d13df1f5341c3a2512ec5a2f",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-entry-refused-unknown-argument",
+ "input": {
+  "arguments": {"A": ["Long", 1], "Z": ["Long", 1]},
+  "entry": "Run",
+  "source": "Version 1.0\u000aPublic Sub Run(ByVal A As Long, Optional ByVal B As Long = 5, Optional ByVal C As String = \"c\")\u000a    RaiseEvent Txt(A & \",\" & B & \",\" & C)\u000aEnd Sub\u000a\u000aPublic Sub Small(ByVal X As Integer, Y As Byte)\u000a    Y = Y + 1\u000a    RaiseEvent Txt(X & \",\" & Y)\u000aEnd Sub\u000a\u000aPrivate Sub Hidden()\u000aEnd Sub\u000a\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §3.2", "CS §10.1", "CF §13.4"],
+ "title": "An entry argument naming no parameter refuses the start (argument-unknown)"
+}

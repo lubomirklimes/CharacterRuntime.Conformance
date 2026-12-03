@@ -1,0 +1,1285 @@
+{
+ "fixtures": [
+  {
+   "file": "script/fixtures/S01/S01-block-mismatch.json",
+   "id": "S01-block-mismatch",
+   "sha256": "85324d1dc0db19cd3c08cbd2284b78c607bb9cc1cb901ed30f4a5dcc1840576e"
+  },
+  {
+   "file": "script/fixtures/S01/S01-bom-crlf-version.json",
+   "id": "S01-bom-crlf-version",
+   "sha256": "3b240739d3b1ac400c46af82b98699d9747e4bc0b335f13fb0fb1187434be4ef"
+  },
+  {
+   "file": "script/fixtures/S01/S01-call-parentheses.json",
+   "id": "S01-call-parentheses",
+   "sha256": "76b810cbb7ef8bf81d0bf37afad7f3fee8ea8ae2db843e21b56cf6454bd34d55"
+  },
+  {
+   "file": "script/fixtures/S01/S01-case-insensitive.json",
+   "id": "S01-case-insensitive",
+   "sha256": "fcf45e6fc86ae918b821f0e2fee724800148cd7dff3a73a957713151baf3cbf4"
+  },
+  {
+   "file": "script/fixtures/S01/S01-case-is-operators.json",
+   "id": "S01-case-is-operators",
+   "sha256": "139219cbffde7cae5528a567f18334df1d92f71fcbd6aa6f4c9736b67250b336"
+  },
+  {
+   "file": "script/fixtures/S01/S01-continuation-and-comments.json",
+   "id": "S01-continuation-and-comments",
+   "sha256": "4b28e4e1b70bdd92684d76cd220951570700d2d1d5ef23a3e763e16097c8ded2"
+  },
+  {
+   "file": "script/fixtures/S01/S01-identifier-length.json",
+   "id": "S01-identifier-length",
+   "sha256": "b06e7a8ad60d93063c6111ededa9a3ed8cc6005a673495c769dcf8d69c785e59"
+  },
+  {
+   "file": "script/fixtures/S01/S01-invalid-character.json",
+   "id": "S01-invalid-character",
+   "sha256": "ccb351b254ea6db13689602b728fe22ff88d7c355dcd700f38209bec60a5f4e6"
+  },
+  {
+   "file": "script/fixtures/S01/S01-invalid-encoding.json",
+   "id": "S01-invalid-encoding",
+   "sha256": "a59245021d9e24ed891d48af81d2bcadb41f14a80b7a3db9f05c4fb802190f84"
+  },
+  {
+   "file": "script/fixtures/S01/S01-invalid-number.json",
+   "id": "S01-invalid-number",
+   "sha256": "5345d97ea668cd3deba189ac1e085ef515eed32a6e0f1ef085db7a583bd57ff4"
+  },
+  {
+   "file": "script/fixtures/S01/S01-label-not-alone.json",
+   "id": "S01-label-not-alone",
+   "sha256": "fb8c7a3d901b0e67718ef8ec427d964cc1ffdb4cf0e683960b6cf8cb702aa739"
+  },
+  {
+   "file": "script/fixtures/S01/S01-line-numbers.json",
+   "id": "S01-line-numbers",
+   "sha256": "e543ce2b897115b46a75cc331a0cbd500bae2c907c0c401f1d24bed4020def18"
+  },
+  {
+   "file": "script/fixtures/S01/S01-line-too-long.json",
+   "id": "S01-line-too-long",
+   "sha256": "f56c6b8c2431e9d648816fa9d6bca0dc904013a9f532abab5d746548a0de180d"
+  },
+  {
+   "file": "script/fixtures/S01/S01-literal-types.json",
+   "id": "S01-literal-types",
+   "sha256": "23769daa0c725524cb085aadb71ab7a4a65e7f6dc30e61716ec8f40893d7a7df"
+  },
+  {
+   "file": "script/fixtures/S01/S01-missing-version.json",
+   "id": "S01-missing-version",
+   "sha256": "bec3c48ea642d19c16d6bb352616a70cab03ec9d7a7aba881ebee8fe58680bbc"
+  },
+  {
+   "file": "script/fixtures/S01/S01-nested-single-line-if.json",
+   "id": "S01-nested-single-line-if",
+   "sha256": "205a049cb5f06d84a36809e8b7f43d1051fdcf292bddf5250aca37d4a9226980"
+  },
+  {
+   "file": "script/fixtures/S01/S01-not-supported.json",
+   "id": "S01-not-supported",
+   "sha256": "08ce78be3a0a411ddba38256b623a6b4c05ecc3fc90fe280fa7b0009afb91d6a"
+  },
+  {
+   "file": "script/fixtures/S01/S01-reserved-word.json",
+   "id": "S01-reserved-word",
+   "sha256": "99065311c5cbba63ffc94d01ac0df5067620143795c72c60a06eca8fca6a0bb9"
+  },
+  {"file": "script/fixtures/S01/S01-strings.json", "id": "S01-strings", "sha256": "95f099c25699bf4fa452160d6b76f180963de3c45509b0110eb47973358677bf"},
+  {"file": "script/fixtures/S01/S01-type-suffix.json", "id": "S01-type-suffix", "sha256": "3a1af0459d9b5521e1146a92497a6335ab6c5bdecb6db0557396198b1715d2c1"},
+  {
+   "file": "script/fixtures/S01/S01-unsupported-version-major.json",
+   "id": "S01-unsupported-version-major",
+   "sha256": "8429e9b7eae775ce65bd058c5a2060f98fea978c256d4fa42d0865a107e6cee8"
+  },
+  {
+   "file": "script/fixtures/S01/S01-unsupported-version-minor.json",
+   "id": "S01-unsupported-version-minor",
+   "sha256": "8429e9b7eae775ce65bd058c5a2060f98fea978c256d4fa42d0865a107e6cee8"
+  },
+  {
+   "file": "script/fixtures/S01/S01-unsupported-version-zero.json",
+   "id": "S01-unsupported-version-zero",
+   "sha256": "8429e9b7eae775ce65bd058c5a2060f98fea978c256d4fa42d0865a107e6cee8"
+  },
+  {
+   "file": "script/fixtures/S01/S01-unterminated-string.json",
+   "id": "S01-unterminated-string",
+   "sha256": "094cfbc8a722d0e2c4c7dd9317d50a74d2e2658e2a54dbb23b8f6af180a7a36b"
+  },
+  {
+   "file": "script/fixtures/S01/S01-version-exponent.json",
+   "id": "S01-version-exponent",
+   "sha256": "45818b86bb6fe118e408de8deebe2317849d4801f37d48d2110372da47595ec2"
+  },
+  {
+   "file": "script/fixtures/S01/S01-version-forms.json",
+   "id": "S01-version-forms",
+   "sha256": "45818b86bb6fe118e408de8deebe2317849d4801f37d48d2110372da47595ec2"
+  },
+  {"file": "script/fixtures/S02/S02-call-forms.json", "id": "S02-call-forms", "sha256": "73a51f9b9ed327ff3d31afd33fd1de38403f8a7c148a23c4d4051ce27ce34cd0"},
+  {"file": "script/fixtures/S02/S02-if-block.json", "id": "S02-if-block", "sha256": "b4579c84338bea4c727b996742e08459b1d84be47f10cbbdd67bbfca0e92a568"},
+  {"file": "script/fixtures/S02/S02-literals.json", "id": "S02-literals", "sha256": "f620a2d5ab977dccb25ed497b03f2f8747f04f0941b5152551d94b18cf49988d"},
+  {"file": "script/fixtures/S02/S02-loops.json", "id": "S02-loops", "sha256": "e8e61dc13de07faa4c840e72a4a5b02bab4afc036b6ef38512bd0f7fbcd87739"},
+  {
+   "file": "script/fixtures/S02/S02-module-declarations.json",
+   "id": "S02-module-declarations",
+   "sha256": "1f208ab0aaa3d2dd37bf6ffe508ecfc22c374197fdca0c5ac822dbb1838ca78a"
+  },
+  {
+   "file": "script/fixtures/S02/S02-named-arguments.json",
+   "id": "S02-named-arguments",
+   "sha256": "ecf4047545362a5f4301ec9fee8cd2ef11acb81c74c980d7471a1040a733afdf"
+  },
+  {"file": "script/fixtures/S02/S02-positions.json", "id": "S02-positions", "sha256": "fa3cda8a13c42be44fa55a6db7123b4f0e98b8a6042db0706235eb4b07a59c6b"},
+  {"file": "script/fixtures/S02/S02-precedence.json", "id": "S02-precedence", "sha256": "f79dd3d4f047e4b9f30a7d7ad93c365d3b51fe43ab55851a06a56a990e7dcc25"},
+  {
+   "file": "script/fixtures/S02/S02-procedure-headers.json",
+   "id": "S02-procedure-headers",
+   "sha256": "4bd00cc3d57e2f7e6daf59fbfebd3292b99ff725a29b2f4a4cb1465aa7ca48f8"
+  },
+  {"file": "script/fixtures/S02/S02-select-case.json", "id": "S02-select-case", "sha256": "370d1853e6ab821be667bab9dd6897785b7c876aca87dc4a73ca45a31dbecd10"},
+  {
+   "file": "script/fixtures/S02/S02-simple-statements.json",
+   "id": "S02-simple-statements",
+   "sha256": "37e10a0c7516a2f891aaddf2763619cc50399cc793c4e07563777776ca5d0691"
+  },
+  {
+   "file": "script/fixtures/S02/S02-single-line-if.json",
+   "id": "S02-single-line-if",
+   "sha256": "b84dfa4cf0807a1952677705e7588ee4f1dc46836d97028521e898547bbac6b6"
+  },
+  {"file": "script/fixtures/S02/S02-spelling.json", "id": "S02-spelling", "sha256": "74116df67041d7e0fe735813a9a1b36843d0684e85abaf0f96bfd608014b1813"},
+  {
+   "file": "script/fixtures/S02/S02-with-parallel.json",
+   "id": "S02-with-parallel",
+   "sha256": "e6fa19578e1e2b1d448ba5fb67e9f3b4472143dc52fa79b16f854444b038f987"
+  },
+  {"file": "script/fixtures/S03/S03-arguments.json", "id": "S03-arguments", "sha256": "d560037144099dd093fb98ee708972f32dcffe674ac36f232175e3098c8b1c36"},
+  {
+   "file": "script/fixtures/S03/S03-array-and-record-byval.json",
+   "id": "S03-array-and-record-byval",
+   "sha256": "05a5431f877e162cb78fa754fda37f44fae093c5ab2d5aa75544050a6be37e2a"
+  },
+  {
+   "file": "script/fixtures/S03/S03-builtin-named-arguments.json",
+   "id": "S03-builtin-named-arguments",
+   "sha256": "9808619b14e3b7c99cf55220674fab027248084dc20673dd24b682464144be4f"
+  },
+  {
+   "file": "script/fixtures/S03/S03-byref-type-mismatch.json",
+   "id": "S03-byref-type-mismatch",
+   "sha256": "8aaf71cb253dacabf33d3f3644265fb6fb236ba7b5ebd985e32585a30411868c"
+  },
+  {"file": "script/fixtures/S03/S03-constants.json", "id": "S03-constants", "sha256": "93fa64a07010cc2b7713f5a2b9c1d7e653a8445ba3ce4d47f851e0a6c70f7d32"},
+  {
+   "file": "script/fixtures/S03/S03-duplicate-declaration.json",
+   "id": "S03-duplicate-declaration",
+   "sha256": "505a71eeffe14f79991e5197a0543a6aef3b899b1969572f1d545143dc8ad5bf"
+  },
+  {
+   "file": "script/fixtures/S03/S03-duplicate-procedure.json",
+   "id": "S03-duplicate-procedure",
+   "sha256": "d7a7843f92accadd27d3dc40dd8c0835f9ccdcdd560efa28638c9e5bc739720d"
+  },
+  {
+   "file": "script/fixtures/S03/S03-dynamic-name.json",
+   "id": "S03-dynamic-name",
+   "sha256": "dcdecbd631d25efc8c2c17be2918b4b0b4b364903542da862510044ef9d229a8"
+  },
+  {
+   "file": "script/fixtures/S03/S03-fixed-arrays.json",
+   "id": "S03-fixed-arrays",
+   "sha256": "8ed2da2175070d97041126b1db4d253ff829af11a77a06b5549eeeefd624d1b8"
+  },
+  {"file": "script/fixtures/S03/S03-handlers.json", "id": "S03-handlers", "sha256": "0dbbf4985943c37315b21be9c08e86f2b81d5d34a9481183eabcbabb39086080"},
+  {
+   "file": "script/fixtures/S03/S03-invalid-doevents.json",
+   "id": "S03-invalid-doevents",
+   "sha256": "ffc103f6627b2d96f4e21e75af95227ee4c7d4a781f5bf11ac47e5f3db963959"
+  },
+  {
+   "file": "script/fixtures/S03/S03-invalid-entry.json",
+   "id": "S03-invalid-entry",
+   "sha256": "04c9689f76f4539daa9152f36d586f99b3da3d953aa511c438bbbdb59a753695"
+  },
+  {
+   "file": "script/fixtures/S03/S03-invalid-exit.json",
+   "id": "S03-invalid-exit",
+   "sha256": "0984225446cc0af91bd79a24a46fe18c0b05c2d8c3be00151eff4170611637ec"
+  },
+  {"file": "script/fixtures/S03/S03-limits.json", "id": "S03-limits", "sha256": "5450c6cdefabd3613efe7a092089146da7ed44ab88dffd09278d91b928490618"},
+  {
+   "file": "script/fixtures/S03/S03-loop-variable-assigned.json",
+   "id": "S03-loop-variable-assigned",
+   "sha256": "03cf935353e6623de5a720c1ee4ccbf18d793914c7161b57fb722d4d66841688"
+  },
+  {
+   "file": "script/fixtures/S03/S03-missing-type.json",
+   "id": "S03-missing-type",
+   "sha256": "ae5b088d799bc5d659ab8716b5acd3b4a043ddefff0b947ac743c58a4f535193"
+  },
+  {
+   "file": "script/fixtures/S03/S03-parallel-event-twice.json",
+   "id": "S03-parallel-event-twice",
+   "sha256": "10f9f833df0cef6004d26c09287f056bad00744bc1b6ca1aa06ebdc5753c756f"
+  },
+  {
+   "file": "script/fixtures/S03/S03-parallel-rules.json",
+   "id": "S03-parallel-rules",
+   "sha256": "b31bee62f531a7d2f7e0300988972b4bf975e82281937956b217b7681992cde3"
+  },
+  {"file": "script/fixtures/S03/S03-read-only.json", "id": "S03-read-only", "sha256": "0b39a7bb054f08f9a742f5253151472d52a02c63bd63833a5a88003f86b090df"},
+  {
+   "file": "script/fixtures/S03/S03-recursive-type.json",
+   "id": "S03-recursive-type",
+   "sha256": "ca6db075a6a2543c910e2c2b8b6c9218e548aad6217ab021ea7d0a6a08269455"
+  },
+  {"file": "script/fixtures/S03/S03-resolution.json", "id": "S03-resolution", "sha256": "df380cd3f36dce0bd8a87d3604be2e4f7f5fcd32fdf62790de3f0649ecb8e674"},
+  {
+   "file": "script/fixtures/S03/S03-resolution-interface-checks.json",
+   "id": "S03-resolution-interface-checks",
+   "sha256": "86ea89ee47bdae9919226896f068cc252e528762bc21345712f552b661e8514e"
+  },
+  {"file": "script/fixtures/S03/S03-set-rules.json", "id": "S03-set-rules", "sha256": "0f535e19ecb07819142c029e12be0a2e29190751a2303197f1de959479c8967b"},
+  {
+   "file": "script/fixtures/S03/S03-shadowed-name.json",
+   "id": "S03-shadowed-name",
+   "sha256": "1a2bc44ce7cada5d3729a89cb15b4eedef5bc9e2b3cf933b45aee333cd88df7a"
+  },
+  {
+   "file": "script/fixtures/S03/S03-storage-limits.json",
+   "id": "S03-storage-limits",
+   "sha256": "f639c0cb47cc1fe4eead0bc9d96976d08a408fe8383da080210bfef8b7dd6aec"
+  },
+  {
+   "file": "script/fixtures/S03/S03-type-mismatch.json",
+   "id": "S03-type-mismatch",
+   "sha256": "ae2341fc881c28adbf08bb1fb16e4befed830fb3ad1de220a9552a45ae8e3f5c"
+  },
+  {
+   "file": "script/fixtures/S03/S03-unchecked-members.json",
+   "id": "S03-unchecked-members",
+   "sha256": "80b99c80ae6c760c0ca54dddcec220b84742125012b1fad53ae1ad407f498a5c"
+  },
+  {
+   "file": "script/fixtures/S03/S03-unknown-label.json",
+   "id": "S03-unknown-label",
+   "sha256": "c3b5ee92e3e25d9f981e9d8927945598f76ec4418f54efadeef2e527d770b621"
+  },
+  {
+   "file": "script/fixtures/S03/S03-unknown-name.json",
+   "id": "S03-unknown-name",
+   "sha256": "4d2b1abe16d2dabaedb07673e8d2c9dfede10b6a02d7ffb888b3c37be26ea267"
+  },
+  {
+   "file": "script/fixtures/S03/S03-unknown-type.json",
+   "id": "S03-unknown-type",
+   "sha256": "f8aa37ffb4eac6ffdfa232e47582568f167c45b40f85084771a04f2b5be5ccda"
+  },
+  {
+   "file": "script/fixtures/S03/S03-valid-script.json",
+   "id": "S03-valid-script",
+   "sha256": "9beeec8c318f0ed7c62895e0e6b3048b5e4e23facd3a1783ab7dfa32ef0d2d8e"
+  },
+  {"file": "script/fixtures/S03/S03-warnings.json", "id": "S03-warnings", "sha256": "405443c774bcac3448b1faded2ef5e0fca4d324f93b3e5ca00612693df21434a"},
+  {
+   "file": "script/fixtures/S03/S03-with-required.json",
+   "id": "S03-with-required",
+   "sha256": "755a7f38f32e3e2bd4cfd31eed5ce85893cbe88d4174e872087c695fffbba1c0"
+  },
+  {
+   "file": "script/fixtures/S04/S04-bitwise-types.json",
+   "id": "S04-bitwise-types",
+   "sha256": "15ae9c50b4f0fbada8230eba51921caf464bd67c015cf82c30cd576072c8a4bd"
+  },
+  {
+   "file": "script/fixtures/S04/S04-boolean-conversions.json",
+   "id": "S04-boolean-conversions",
+   "sha256": "981cae5945ad88921770321bbaea25a100ad468b675596fb6e74e99342b7b008"
+  },
+  {"file": "script/fixtures/S04/S04-comparison.json", "id": "S04-comparison", "sha256": "9d0aa14302f9cebfb1060228d3e6792e3034263665348aa761c75d10ddbb46b3"},
+  {
+   "file": "script/fixtures/S04/S04-concatenation-formatting.json",
+   "id": "S04-concatenation-formatting",
+   "sha256": "48b192d3bbd23e5ef1e975ce56c7af33b24e694e7e6ccfad322435e7c67e40e3"
+  },
+  {
+   "file": "script/fixtures/S04/S04-convert-to-byte.json",
+   "id": "S04-convert-to-byte",
+   "sha256": "01891f103e544bc6152759d493f076c44a14502019ab8a963d6496beaa2d1309"
+  },
+  {
+   "file": "script/fixtures/S04/S04-convert-to-integer.json",
+   "id": "S04-convert-to-integer",
+   "sha256": "3fe775b2cd20e197baa5b913806b2a321dc1a2a89113627cb35d62d1dcffeb79"
+  },
+  {
+   "file": "script/fixtures/S04/S04-convert-to-long.json",
+   "id": "S04-convert-to-long",
+   "sha256": "8abe4b3bb5c8f6b96722ab27bb1799cb8a8452fb308aa4f19cdf070282cfc28c"
+  },
+  {
+   "file": "script/fixtures/S04/S04-convert-to-single.json",
+   "id": "S04-convert-to-single",
+   "sha256": "8edacbdbcdd7e30b1054acb413968353a7298dc0361532d8e01ff8e51a093bd7"
+  },
+  {
+   "file": "script/fixtures/S04/S04-double-arithmetic.json",
+   "id": "S04-double-arithmetic",
+   "sha256": "f124a9fff6e2eceb7f15e72b4221507e2ed9b358fba6378faa169c1003116b35"
+  },
+  {
+   "file": "script/fixtures/S04/S04-entry-arguments.json",
+   "id": "S04-entry-arguments",
+   "sha256": "c74cd2fd0e975853653ccaab28c8d45ce15a0e78c86189c4aa43721fed88ed72"
+  },
+  {
+   "file": "script/fixtures/S04/S04-float-overflow.json",
+   "id": "S04-float-overflow",
+   "sha256": "ddf2ab91479d1ac925200076e1d0b594c0dd85df78b8006c3442177e7c2bf222"
+  },
+  {
+   "file": "script/fixtures/S04/S04-for-numerics.json",
+   "id": "S04-for-numerics",
+   "sha256": "91aa5bd704c69b402a3f6e489a50651bc3e63eae5666a9d57c9846ac268a6e6d"
+  },
+  {"file": "script/fixtures/S04/S04-formatting.json", "id": "S04-formatting", "sha256": "02e7357ae9c5cdbd40d41abbf2706f5090380a007701ef4f98d11faa1f2f08ec"},
+  {
+   "file": "script/fixtures/S04/S04-integer-boundaries.json",
+   "id": "S04-integer-boundaries",
+   "sha256": "f29a6959be6c42a673546199ef4755969143b954c321b2dd6ac382aea925b539"
+  },
+  {
+   "file": "script/fixtures/S04/S04-integer-division.json",
+   "id": "S04-integer-division",
+   "sha256": "edda5a6ad24d536074298c428bb46e9983215948614148df26cc936e590a1ade"
+  },
+  {
+   "file": "script/fixtures/S04/S04-integer-overflow.json",
+   "id": "S04-integer-overflow",
+   "sha256": "7dd87f08de9436a737521bfb3ca03f0c1fd13b836e2a102b9768f13fccf8d369"
+  },
+  {
+   "file": "script/fixtures/S04/S04-intermediate-overflow.json",
+   "id": "S04-intermediate-overflow",
+   "sha256": "ac693194183bb45bd466cccbbba40d525adb3d700c9111c50cdcbc57873a632c"
+  },
+  {
+   "file": "script/fixtures/S04/S04-literal-types.json",
+   "id": "S04-literal-types",
+   "sha256": "f4ab72c0546c4e35872b243ed37d00307b1538c131bfc7297a8a3373ffbd4efc"
+  },
+  {
+   "file": "script/fixtures/S04/S04-logic-bitwise.json",
+   "id": "S04-logic-bitwise",
+   "sha256": "1aa5ad1d4c803e72435d779f3e51059883a0385a4c4348ecc2671c7c3dd53b2c"
+  },
+  {
+   "file": "script/fixtures/S04/S04-mixed-comparisons.json",
+   "id": "S04-mixed-comparisons",
+   "sha256": "a90a08638de25d88ca6acf0b16e7fdfcd834eb0250df1c1cc153b3a62b201bc2"
+  },
+  {"file": "script/fixtures/S04/S04-narrowing.json", "id": "S04-narrowing", "sha256": "56f4394aecb0ef68d463046c3ea510774cec5ee68ffe1c7f497c80e9e3911d23"},
+  {"file": "script/fixtures/S04/S04-parsing.json", "id": "S04-parsing", "sha256": "3b33fd1bf79a59eaed8db877e7afc1694bc43fc66371069f9f0a53d137899333"},
+  {
+   "file": "script/fixtures/S04/S04-result-type-add.json",
+   "id": "S04-result-type-add",
+   "sha256": "980303d7fc90e0ec1d872bce4e1712d56ed24a527b4195a39940a531ddf0eb7a"
+  },
+  {
+   "file": "script/fixtures/S04/S04-result-type-divide.json",
+   "id": "S04-result-type-divide",
+   "sha256": "df1aeb86038678f40007252759830d5024be021b063838b57fbec4c411bd8b0f"
+  },
+  {
+   "file": "script/fixtures/S04/S04-result-type-integer-division.json",
+   "id": "S04-result-type-integer-division",
+   "sha256": "857e5e565ee39730566486a34e48e1dd7413a8d1dc73283b5c9eb14a04d86e4c"
+  },
+  {
+   "file": "script/fixtures/S04/S04-result-type-multiply.json",
+   "id": "S04-result-type-multiply",
+   "sha256": "980303d7fc90e0ec1d872bce4e1712d56ed24a527b4195a39940a531ddf0eb7a"
+  },
+  {
+   "file": "script/fixtures/S04/S04-result-type-subtract.json",
+   "id": "S04-result-type-subtract",
+   "sha256": "39929d4d29b4f7d1809157be881d08d30bd7aca7d5c5fda719593a30bb040527"
+  },
+  {
+   "file": "script/fixtures/S04/S04-result-types.json",
+   "id": "S04-result-types",
+   "sha256": "26fc2a11a977eeba0832b665b4a799646330bd94946bc872f9e5b4fa51a2d9e1"
+  },
+  {"file": "script/fixtures/S04/S04-signed-zero.json", "id": "S04-signed-zero", "sha256": "a1be76f0d8e80e6547c31a98a8078b1bb251a6db8d23e2342d3b5b8d59b89445"},
+  {
+   "file": "script/fixtures/S04/S04-single-arithmetic.json",
+   "id": "S04-single-arithmetic",
+   "sha256": "db3b4e883c0cacf2b685f6932c834352badea1c4ffcbe170e770ab563ac71d56"
+  },
+  {
+   "file": "script/fixtures/S04/S04-single-rounding.json",
+   "id": "S04-single-rounding",
+   "sha256": "87e9d6ffe588070e24281b3a87e7e05bc47cf7b164e8ec5aeb8c55733eacd531"
+  },
+  {"file": "script/fixtures/S04/S04-unary-minus.json", "id": "S04-unary-minus", "sha256": "51ec035c70b5618df9d92b04192eb8f44f72bc2e3c108a485dd7fca679f8589b"},
+  {"file": "script/fixtures/S05/S05-abs.json", "id": "S05-abs", "sha256": "6edb6fbea132a88caf1f5846f7b41a1ae4827ef24de182dfeee2107bc98796f9"},
+  {
+   "file": "script/fixtures/S05/S05-argument-conversion.json",
+   "id": "S05-argument-conversion",
+   "sha256": "1587cf518fc8bd5d2bc28cb42abacffd21da4d072295047e3e0aecd9f4394fa0"
+  },
+  {"file": "script/fixtures/S05/S05-atn.json", "id": "S05-atn", "sha256": "9125ec9b90c734f7e4015b9d4dc067916ef95e2386ae09eb27ae0090b422808f"},
+  {
+   "file": "script/fixtures/S05/S05-boundary-control-flow.json",
+   "id": "S05-boundary-control-flow",
+   "sha256": "063b808a6a65ceef49915bf156915de0bb96581b6434afa70aa8722701e60493"
+  },
+  {"file": "script/fixtures/S05/S05-cos.json", "id": "S05-cos", "sha256": "c8e066f0dd3511a937b6dd426eb614898810826ba468cff7bfcdba788049ff11"},
+  {"file": "script/fixtures/S05/S05-exp.json", "id": "S05-exp", "sha256": "aeddde925c2181e3bcfcb806868991046209e3eabd18bf1dc21f0825a0b92e0b"},
+  {
+   "file": "script/fixtures/S05/S05-exp-threshold.json",
+   "id": "S05-exp-threshold",
+   "sha256": "2ecb57833cb9e46866c23226bfe2451bf9ba85450722e4a59bd7ab3bf033e290"
+  },
+  {"file": "script/fixtures/S05/S05-int-fix.json", "id": "S05-int-fix", "sha256": "1dd571231bafa64848597d7275857a5c6b847c2d3ac1dac4dd8d0c0fefe2049a"},
+  {"file": "script/fixtures/S05/S05-log.json", "id": "S05-log", "sha256": "c67c6b0db907705d2b38ae2ba4a89ed5b84b870e2dcd960387e2990e6d7e3e57"},
+  {"file": "script/fixtures/S05/S05-log-domain.json", "id": "S05-log-domain", "sha256": "661d1193b20c0d323ffc3bc7259817bf7b347a417fd24699f6a2a77e24bb3bb2"},
+  {
+   "file": "script/fixtures/S05/S05-math-control-flow.json",
+   "id": "S05-math-control-flow",
+   "sha256": "ad7d739386e4e46b21c379ebd60c0c0882e189b9a565e2fa1834246118b839ad"
+  },
+  {"file": "script/fixtures/S05/S05-pi.json", "id": "S05-pi", "sha256": "c12285ed83b1a05c029d4f0f415fe592d723c0bb3009b6e49bcb22e8519a266d"},
+  {"file": "script/fixtures/S05/S05-power.json", "id": "S05-power", "sha256": "c5a38626abdd11fc6a35e05b59495bf4c890b03c6badf70da78e281f0e67613d"},
+  {
+   "file": "script/fixtures/S05/S05-power-domain.json",
+   "id": "S05-power-domain",
+   "sha256": "d82c9a9fa06c8744b6e6b5d8576de07db385ab93e6445937e3a22679a314ec4c"
+  },
+  {"file": "script/fixtures/S05/S05-randomize.json", "id": "S05-randomize", "sha256": "596964832a0886006000fe5c0ad657ba7265e12c41e8d60f85fc046ef977f50a"},
+  {
+   "file": "script/fixtures/S05/S05-randomize-values.json",
+   "id": "S05-randomize-values",
+   "sha256": "0b7c0b2820796c430eba3f5dcd6519c0619eeace4bc3a70476798794d533ddb8"
+  },
+  {"file": "script/fixtures/S05/S05-rnd-bits.json", "id": "S05-rnd-bits", "sha256": "4516c10094ed266d08a977905679ead10fce4b607093eb021d73a7a30e10a042"},
+  {
+   "file": "script/fixtures/S05/S05-rnd-default-seed.json",
+   "id": "S05-rnd-default-seed",
+   "sha256": "4157ddc9ee96cf5c48b3134ec3ef5bb05a226e98dbfe1661ee362285e5a31753"
+  },
+  {"file": "script/fixtures/S05/S05-rnd-dice.json", "id": "S05-rnd-dice", "sha256": "d146118e3538e1b859c8dbfdadc9c96da392ce46280ea9db631d7699678b9c79"},
+  {
+   "file": "script/fixtures/S05/S05-rnd-evaluation-order.json",
+   "id": "S05-rnd-evaluation-order",
+   "sha256": "d590f1122ebb58545c8619c71a0b29af662a3328fadcb0c524a0a4b585771ebf"
+  },
+  {"file": "script/fixtures/S05/S05-rnd-loop.json", "id": "S05-rnd-loop", "sha256": "a2e68947e1436c9407a6d574cffc0ae9a46be3cc147e6f00360490bdc3fa5680"},
+  {"file": "script/fixtures/S05/S05-rnd-seeded.json", "id": "S05-rnd-seeded", "sha256": "2d3a050eeaa95ecb661545f13813895ddf50c67578b639cef7f2792ba4e90137"},
+  {
+   "file": "script/fixtures/S05/S05-round-double.json",
+   "id": "S05-round-double",
+   "sha256": "7bcf9aaf33395316d57225ffffc9d7010ec757e3edad3715bf3d357fa73b6648"
+  },
+  {
+   "file": "script/fixtures/S05/S05-round-single.json",
+   "id": "S05-round-single",
+   "sha256": "fbcb5eb5d66353654409df30fbc31533a5c774cb43045a7fcfcc1525a89dd32d"
+  },
+  {
+   "file": "script/fixtures/S05/S05-rounding-functions.json",
+   "id": "S05-rounding-functions",
+   "sha256": "202526faad45558e83b23d7a25689fbc90799d7ef9446fff0495b3104ce616a1"
+  },
+  {"file": "script/fixtures/S05/S05-sgn.json", "id": "S05-sgn", "sha256": "6904e0b25f6126e2eca7adf8899c2c9e38ef04f64de340b11404cc878979ae96"},
+  {"file": "script/fixtures/S05/S05-sin.json", "id": "S05-sin", "sha256": "26747c46404faeda3a530935b8e0fc0991547b42caf0506b21797e36b7ea713d"},
+  {"file": "script/fixtures/S05/S05-sqr.json", "id": "S05-sqr", "sha256": "237c79ca77c30297c3eb1c0f0f474b919d7a77abf67e02ac47f68d7cc668ffea"},
+  {"file": "script/fixtures/S05/S05-sqr-types.json", "id": "S05-sqr-types", "sha256": "46154c0a442d9aa8ac42a61c1b1b50dbc9ec75f25841aa3c07c49a4fbbc70416"},
+  {"file": "script/fixtures/S05/S05-tan.json", "id": "S05-tan", "sha256": "51b95b83f9bccb02977c79bd6138c212a789a99299142898d49eac407908bec8"},
+  {"file": "script/fixtures/S05/S05-trig-limit.json", "id": "S05-trig-limit", "sha256": "68968ba1b4722607b28d5083a986568c0f1e9a2e24caf803e60ca8e3c2c2b439"},
+  {"file": "script/fixtures/S06/S06-asc-chr.json", "id": "S06-asc-chr", "sha256": "e35bfc8bdddd4e40271f16622d6ec136dc095a30aceee134db1180ea0666039b"},
+  {
+   "file": "script/fixtures/S06/S06-case-mapping.json",
+   "id": "S06-case-mapping",
+   "sha256": "8ff271271935ad1d43ca7d85090498f4b8a058b67b76eecfe034b63c929f6a35"
+  },
+  {
+   "file": "script/fixtures/S06/S06-case-special.json",
+   "id": "S06-case-special",
+   "sha256": "d3553552a24f0a6b39d087f6984043b5058e2249ba6090a1db7e45363fef3b30"
+  },
+  {"file": "script/fixtures/S06/S06-codes.json", "id": "S06-codes", "sha256": "38ed4e26c2d6eff5c0aba8f9e14f80f699392c11bbfd6d2da0f9122f5e996c19"},
+  {
+   "file": "script/fixtures/S06/S06-concatenation.json",
+   "id": "S06-concatenation",
+   "sha256": "d2cb4990987be11ec31dbbed5a34c8b5fe0982ad12044bfb91b609faa8dcab2e"
+  },
+  {"file": "script/fixtures/S06/S06-cstr-double.json", "id": "S06-cstr-double", "sha256": "05d9637145e3e2404e28551e1599c598afeb092d6aaa2dc4b935d64aa61f79e1"},
+  {"file": "script/fixtures/S06/S06-cstr-single.json", "id": "S06-cstr-single", "sha256": "ea25af404df2cc9061de1e2fcba9a347807ea15b5f11612c1d6c033246ff7830"},
+  {"file": "script/fixtures/S06/S06-hex-oct.json", "id": "S06-hex-oct", "sha256": "692d1e0f62591a714685b21fbb0d6c0a6d94b3d58db68532c6974e7a120c475e"},
+  {"file": "script/fixtures/S06/S06-instr.json", "id": "S06-instr", "sha256": "1ca5073fc1266664ccdaf412b122cd60ca57f5c0aead98620b7041aa0d28d2a9"},
+  {"file": "script/fixtures/S06/S06-instrrev.json", "id": "S06-instrrev", "sha256": "b7f06f3da7d8970785145b450dd2f53532267b3b4b32a67ec376ef7d7b6a8a5a"},
+  {"file": "script/fixtures/S06/S06-left-right.json", "id": "S06-left-right", "sha256": "f5e8690147b944b7572e618c517bc0a8ec85015fb3c1beeec3be2afa569b022b"},
+  {"file": "script/fixtures/S06/S06-len.json", "id": "S06-len", "sha256": "006040fb02d97885daffba8e3a0b7e9bb893a0b9ff11bff177848a4e362269db"},
+  {
+   "file": "script/fixtures/S06/S06-length-and-slices.json",
+   "id": "S06-length-and-slices",
+   "sha256": "48f6dde6fbae60394cc83b293d94433393c9d04e01f01b9345e88643ea0c70eb"
+  },
+  {"file": "script/fixtures/S06/S06-mid.json", "id": "S06-mid", "sha256": "ad9be30d43479e6d0faf4357ecde5d8f0b446a34c840ea80e939b2dbdaf10358"},
+  {"file": "script/fixtures/S06/S06-replace.json", "id": "S06-replace", "sha256": "e05e36e5d141ce0312b98882f84e2418b5641cc7bf5c36834b60cd9d1876a576"},
+  {
+   "file": "script/fixtures/S06/S06-replace-edges.json",
+   "id": "S06-replace-edges",
+   "sha256": "ac1cab5000f1361c132beb63063cebccd1fb150ae7fb020891466a168cec9c8b"
+  },
+  {"file": "script/fixtures/S06/S06-search.json", "id": "S06-search", "sha256": "a00b0ff840623e580486126f7a3ecb65dcd03bb736976d352516b4427bd59386"},
+  {
+   "file": "script/fixtures/S06/S06-space-string.json",
+   "id": "S06-space-string",
+   "sha256": "1de4d17cce9e65a4d1c3a182a01da7ec28409f28d2a5114630b38a45194776d1"
+  },
+  {"file": "script/fixtures/S06/S06-str.json", "id": "S06-str", "sha256": "34413112f0a9242d7b978e17e0fce6800a233b36cb8a3a13f09b9f09b940791b"},
+  {
+   "file": "script/fixtures/S06/S06-string-limit.json",
+   "id": "S06-string-limit",
+   "sha256": "76788ae3a23f83a0ad47c0018f105af1d21aeaaff6e756ca4dc6170f06e47403"
+  },
+  {"file": "script/fixtures/S06/S06-trim.json", "id": "S06-trim", "sha256": "990c226298c2a07c6e64adc1e1840567a632b75686bb3d499a2842e0d8516892"},
+  {
+   "file": "script/fixtures/S06/S06-trim-space-string.json",
+   "id": "S06-trim-space-string",
+   "sha256": "cf54432e29d6e0cde71318ef7101e85407fc2e712a5ec9a9557ef20fa36275dc"
+  },
+  {
+   "file": "script/fixtures/S06/S06-type-mismatch-13.json",
+   "id": "S06-type-mismatch-13",
+   "sha256": "5a74f1c0126c06dbf36ef365c9ec900c28f003eb1884f2deab1ec0c20e325841"
+  },
+  {"file": "script/fixtures/S06/S06-val.json", "id": "S06-val", "sha256": "d0959757ff237d43506d9273c69afd466a832630dab7189f5cf25e5d9758a5b2"},
+  {
+   "file": "script/fixtures/S07/S07-alias-element-and-array.json",
+   "id": "S07-alias-element-and-array",
+   "sha256": "c52987412996bb9e607f8a3c3fe96edf874b783537b97b145144b94c49f0a978"
+  },
+  {
+   "file": "script/fixtures/S07/S07-alias-record-field.json",
+   "id": "S07-alias-record-field",
+   "sha256": "0c91ecfbb0d641206f50cac8f3925a08f0a9d733ec40fd4389962d1de33091c4"
+  },
+  {"file": "script/fixtures/S07/S07-aliasing.json", "id": "S07-aliasing", "sha256": "f401ba0876e2c4361540b9b2f7d3926645d27776c7dccc16f4f1c2fafbbbc495"},
+  {
+   "file": "script/fixtures/S07/S07-argument-order.json",
+   "id": "S07-argument-order",
+   "sha256": "d63dde761cbf028f151534930cbcbcd3dfbe913683d0285093f3c56919dd9cd8"
+  },
+  {
+   "file": "script/fixtures/S07/S07-byref-default.json",
+   "id": "S07-byref-default",
+   "sha256": "21adbe3dce63bbb5d6a75ba92ddbee1e1d4a934c0bf4486ece6cb5565a8467e0"
+  },
+  {
+   "file": "script/fixtures/S07/S07-byval-conversion-errors.json",
+   "id": "S07-byval-conversion-errors",
+   "sha256": "5d9b631eebdb7f9ea6f1faf299c04c048136eb1ba58572fb98a7db8a49b8e12f"
+  },
+  {"file": "script/fixtures/S07/S07-call-forms.json", "id": "S07-call-forms", "sha256": "3975b33efebd38bb54309ea10ed5f66ef297952f3786d1d54aab29b569142137"},
+  {
+   "file": "script/fixtures/S07/S07-element-reference.json",
+   "id": "S07-element-reference",
+   "sha256": "d6d68061b453a5802e1c44cbfdc323531e7e5a55cfb5d071b4600f58e096b1e0"
+  },
+  {
+   "file": "script/fixtures/S07/S07-entry-case-insensitive.json",
+   "id": "S07-entry-case-insensitive",
+   "sha256": "20c0f2299cb9363c79b7f19d29d61f23194ab6f6c53ff26d799784c1badf50f6"
+  },
+  {
+   "file": "script/fixtures/S07/S07-entry-named-arguments.json",
+   "id": "S07-entry-named-arguments",
+   "sha256": "dc065c5543696635f650c1515883f286544c41c6f073d10fd4643f4822164f89"
+  },
+  {
+   "file": "script/fixtures/S07/S07-entry-refused-missing.json",
+   "id": "S07-entry-refused-missing",
+   "sha256": "039a50efa8c9a425518191bba49fcd4ac2ff4a47c4fa5f5b01ccc837ff6ed804"
+  },
+  {
+   "file": "script/fixtures/S07/S07-entry-refused-missing-main.json",
+   "id": "S07-entry-refused-missing-main",
+   "sha256": "60fd836b3e736b57a06722dc4813ad043134bd938a2ec251c7a23af3276e15a3"
+  },
+  {
+   "file": "script/fixtures/S07/S07-entry-refused-private.json",
+   "id": "S07-entry-refused-private",
+   "sha256": "60fd836b3e736b57a06722dc4813ad043134bd938a2ec251c7a23af3276e15a3"
+  },
+  {
+   "file": "script/fixtures/S07/S07-entry-refused-string.json",
+   "id": "S07-entry-refused-string",
+   "sha256": "ce01eb933fa3fea5b20e7eee78a5adfbe0bb3e49303b741de91756e4af732639"
+  },
+  {
+   "file": "script/fixtures/S07/S07-entry-refused-type.json",
+   "id": "S07-entry-refused-type",
+   "sha256": "ce01eb933fa3fea5b20e7eee78a5adfbe0bb3e49303b741de91756e4af732639"
+  },
+  {
+   "file": "script/fixtures/S07/S07-entry-refused-unknown-argument.json",
+   "id": "S07-entry-refused-unknown-argument",
+   "sha256": "e41e8112eeb1ad88c6d2cbedb816b17aa91fac27d13df1f5341c3a2512ec5a2f"
+  },
+  {
+   "file": "script/fixtures/S07/S07-fresh-locals.json",
+   "id": "S07-fresh-locals",
+   "sha256": "376597b23dca5f10074f3cad97be8ba2f29eed9e73f849eac5cfaf9700660b36"
+  },
+  {"file": "script/fixtures/S07/S07-functions.json", "id": "S07-functions", "sha256": "44ea329ab87118466d0749f5c98515491372df8ab9fae136005b72d828a3d792"},
+  {
+   "file": "script/fixtures/S07/S07-mutual-recursion.json",
+   "id": "S07-mutual-recursion",
+   "sha256": "226d4e80486572b5aeb86e95ec58965f0746d6079ec10c5420ac797effd20af9"
+  },
+  {
+   "file": "script/fixtures/S07/S07-named-arguments.json",
+   "id": "S07-named-arguments",
+   "sha256": "d99ed23f4ffd8b01e2acee20c7a6b845d5a42977bf88812dd1ad3462aacb95df"
+  },
+  {
+   "file": "script/fixtures/S07/S07-optional-defaults.json",
+   "id": "S07-optional-defaults",
+   "sha256": "cecc523059b4cbd7e693bfa748fde9727e14503526505eb75909e6cfa919d7ad"
+  },
+  {
+   "file": "script/fixtures/S07/S07-optional-named.json",
+   "id": "S07-optional-named",
+   "sha256": "3d158eac89f025c93996dbb29dd5002360102cb0984840121cbf63b0ca191abc"
+  },
+  {
+   "file": "script/fixtures/S07/S07-parenthesized-temporaries.json",
+   "id": "S07-parenthesized-temporaries",
+   "sha256": "aa16690f4900b4352c993d4b3203f6e5cb36023d580f65b454af3d2fc31a2a0a"
+  },
+  {"file": "script/fixtures/S07/S07-recursion.json", "id": "S07-recursion", "sha256": "e5a4c28a7b4114b4fb717d12f2b542fb25764ab869f9447a51faf4bcced0cc7b"},
+  {
+   "file": "script/fixtures/S07/S07-reference-across-sleep.json",
+   "id": "S07-reference-across-sleep",
+   "sha256": "b0d3a48679de5d314e82db1d573cc534440940950b9387bd0b20a7026c7d4ae6"
+  },
+  {
+   "file": "script/fixtures/S07/S07-static-locals.json",
+   "id": "S07-static-locals",
+   "sha256": "46074e94e6a9bdbf3705337445b52ed0830a87dd6b4e40f935dd2e96db085d09"
+  },
+  {
+   "file": "script/fixtures/S08/S08-allocation-limits.json",
+   "id": "S08-allocation-limits",
+   "sha256": "54edb33d6d8645e29eb6136e922237fd34d8f33ebf339c132e730b3eb97e94df"
+  },
+  {
+   "file": "script/fixtures/S08/S08-array-assignment.json",
+   "id": "S08-array-assignment",
+   "sha256": "5dc2875feb1c1da6102f2141bff9f51b80078c237d92e7defb5857d732957e17"
+  },
+  {
+   "file": "script/fixtures/S08/S08-array-parameters.json",
+   "id": "S08-array-parameters",
+   "sha256": "0646438d269b516c023b883d6668ce08843f9dd582bb21abc2aba9fd1d20c1bc"
+  },
+  {
+   "file": "script/fixtures/S08/S08-assignment-copies.json",
+   "id": "S08-assignment-copies",
+   "sha256": "2d44f42cbad615c87b90760b99b8bec72910c5ddcebc7f0fb1e7ce6c99779991"
+  },
+  {
+   "file": "script/fixtures/S08/S08-assignment-order.json",
+   "id": "S08-assignment-order",
+   "sha256": "76aaf40955a1f7dd23b1566de00821acbdf82f5c65d36f04c22f67ecb3e99527"
+  },
+  {
+   "file": "script/fixtures/S08/S08-bounds-per-dimension.json",
+   "id": "S08-bounds-per-dimension",
+   "sha256": "b89d935e49bc45dca465c96200b15a809b67d9c52caa2bc2510181582b52d7b1"
+  },
+  {"file": "script/fixtures/S08/S08-check-order.json", "id": "S08-check-order", "sha256": "549a169f526f847d4b5c995481582cda1dfcacf2c5c012d357ff841eef9c407d"},
+  {
+   "file": "script/fixtures/S08/S08-element-defaults.json",
+   "id": "S08-element-defaults",
+   "sha256": "68b1c57ae6bca35b06b601bd0fae16694f0675c9ce802394c8b2a84e9b2f5ed3"
+  },
+  {"file": "script/fixtures/S08/S08-erase.json", "id": "S08-erase", "sha256": "6c2cad63dbef89f8dadbf5a128009147a4a12822377505687d2e3b27cc4ce9c8"},
+  {"file": "script/fixtures/S08/S08-erase-forms.json", "id": "S08-erase-forms", "sha256": "0cf42bf1cff3cef1a3c5b1df2f4af29be2f6f441ffa5d82ce10efcc7bf4de019"},
+  {
+   "file": "script/fixtures/S08/S08-fixed-bounds.json",
+   "id": "S08-fixed-bounds",
+   "sha256": "54c7e781d559a9544057625d78f4ef4010cec108a68070d384acfdaa0940dd02"
+  },
+  {
+   "file": "script/fixtures/S08/S08-index-errors.json",
+   "id": "S08-index-errors",
+   "sha256": "53f28305c8cf61c333120867fe35404210be14a296225af84eb81bd2c6b73d02"
+  },
+  {"file": "script/fixtures/S08/S08-locks.json", "id": "S08-locks", "sha256": "58d6d883a7688014f8e3d94cc086b47407a37ff2e3eecedc2d71eb58d2a21103"},
+  {
+   "file": "script/fixtures/S08/S08-multidimensional.json",
+   "id": "S08-multidimensional",
+   "sha256": "6fbf7bb7274fafce0d47ccb06cf8d09a8f914ad145b2f1e6628d75e0cd578633"
+  },
+  {
+   "file": "script/fixtures/S08/S08-preserve-dimensions.json",
+   "id": "S08-preserve-dimensions",
+   "sha256": "829dd19c83145c5923f02af7a862747b16eb81fb957265a2e9f95ff66b988c0c"
+  },
+  {"file": "script/fixtures/S08/S08-redim.json", "id": "S08-redim", "sha256": "c65524dbae28fbd85c8b7a2fa9115d71887bdca0b01315046b3b595bcbfd187b"},
+  {
+   "file": "script/fixtures/S08/S08-redim-bounds.json",
+   "id": "S08-redim-bounds",
+   "sha256": "9d01f7f820e6119ff08cdf7f8f67156a5dd246c57e874cc185dfb3f3f626c8ab"
+  },
+  {
+   "file": "script/fixtures/S08/S08-redim-preserve.json",
+   "id": "S08-redim-preserve",
+   "sha256": "40e5f6a3493ec5030fd3cb4232f1510a90c0893f4c728661203e116cc0369829"
+  },
+  {"file": "script/fixtures/S09/S09-array-field.json", "id": "S09-array-field", "sha256": "4f06fbd1afdba9161804307748c6aba3d38af74fb04215326ef4ccca93fcf008"},
+  {"file": "script/fixtures/S09/S09-byref.json", "id": "S09-byref", "sha256": "23af97a6af22fdcc56d51ca519bb4c1a0b3485fd12eab362528ff20ec8672769"},
+  {
+   "file": "script/fixtures/S09/S09-defaults-and-copy.json",
+   "id": "S09-defaults-and-copy",
+   "sha256": "843bc64d41567196e8a7f17aa6708113ed0e6c32ba2c7f32c4b7b2cb3f86b89e"
+  },
+  {
+   "file": "script/fixtures/S09/S09-field-index-errors.json",
+   "id": "S09-field-index-errors",
+   "sha256": "598cee36377edba95e88c48ebea108542857bf7d130c1310a89b59abbe712319"
+  },
+  {
+   "file": "script/fixtures/S09/S09-function-result.json",
+   "id": "S09-function-result",
+   "sha256": "8912959553e00e46204f2615df76a8f07b4c983aa59896c7f740157684cd4079"
+  },
+  {
+   "file": "script/fixtures/S09/S09-function-result-temporary.json",
+   "id": "S09-function-result-temporary",
+   "sha256": "294a225bae8f232a08ca319ca2c37f756a3a4ff8a5b2eb0e38da21b8d6afc5f4"
+  },
+  {
+   "file": "script/fixtures/S09/S09-module-record.json",
+   "id": "S09-module-record",
+   "sha256": "a64c396d30ee02f9ad8d5fea0055693ed72c2ea131d95f6b767160784f61d3e3"
+  },
+  {"file": "script/fixtures/S09/S09-nested-copy.json", "id": "S09-nested-copy", "sha256": "0b05092960793b222689f9d0feba8e0a1c28ba41a109c52ac2e49a45b89500b2"},
+  {"file": "script/fixtures/S09/S09-public-type.json", "id": "S09-public-type", "sha256": "63c3f99c91c63f4d7928abf39d92cc27e5a0cb436d2083adfa1acd2499b74f43"},
+  {
+   "file": "script/fixtures/S09/S09-record-arrays.json",
+   "id": "S09-record-arrays",
+   "sha256": "2371da45c64265edb1cfb613628048fc500840114a7eb43cf4b9613d9039e769"
+  },
+  {
+   "file": "script/fixtures/S09/S09-record-limits.json",
+   "id": "S09-record-limits",
+   "sha256": "e564f048b19252c1a0f9fd9d5835647b1fdcc3fb7add16f8a5e6578bdf544a7a"
+  },
+  {
+   "file": "script/fixtures/S09/S09-record-strings-and-booleans.json",
+   "id": "S09-record-strings-and-booleans",
+   "sha256": "73a94cdbf577f5837ccc6e454a1903716b2264dd856ca2eab0ee8532919354ad"
+  },
+  {
+   "file": "script/fixtures/S09/S09-recursive-type-indirect.json",
+   "id": "S09-recursive-type-indirect",
+   "sha256": "dfe2666ea7d779c770aca83bf93133981b83241aab5bec4055a2997409ab3b78"
+  },
+  {
+   "file": "script/fixtures/S09/S09-storage-cells.json",
+   "id": "S09-storage-cells",
+   "sha256": "2a0854a90945381b6ae17b3b528e27fb72b1bdbb35d87fb2b06f57aa2f42b45f"
+  },
+  {"file": "script/fixtures/S09/S09-with-nested.json", "id": "S09-with-nested", "sha256": "6dea3b16a0eb3dd3b8ca6903b6679e4f64e8a0dc25e53695b7468ace8b1201d9"},
+  {
+   "file": "script/fixtures/S10/S10-advance-repeated.json",
+   "id": "S10-advance-repeated",
+   "sha256": "fd95534cc457a1acf193f52a14bd9780181eb26584e2f7a406d55520f6c5ca0b"
+  },
+  {
+   "file": "script/fixtures/S10/S10-cancel-awaited.json",
+   "id": "S10-cancel-awaited",
+   "sha256": "7fb08ed7fff85a27ce0f6ac9080cef68d8c858a4a23a41f50c2f6eb7908a14ae"
+  },
+  {
+   "file": "script/fixtures/S10/S10-debugger-freezes-time.json",
+   "id": "S10-debugger-freezes-time",
+   "sha256": "f6e88eabdc26a7a7997044a9a73777533f22817c6a8cf11ae66981aa7690b508"
+  },
+  {
+   "file": "script/fixtures/S10/S10-debugger-step-into-out.json",
+   "id": "S10-debugger-step-into-out",
+   "sha256": "112cd3a38b8f3a58b97a09a4781027c13851853c04675ef04285a87a00fe2323"
+  },
+  {
+   "file": "script/fixtures/S10/S10-debugger-step-over.json",
+   "id": "S10-debugger-step-over",
+   "sha256": "aaa7a94705232b831b01c006c4486778d781fa4ad4f1badfd460c50ef437b1a5"
+  },
+  {
+   "file": "script/fixtures/S10/S10-host-request-fifo.json",
+   "id": "S10-host-request-fifo",
+   "sha256": "f9b88356fa46b90e4be2751800d3b49dc310f5fa945f19f10aba4d9c9ba69c51"
+  },
+  {
+   "file": "script/fixtures/S10/S10-host-stop-1020.json",
+   "id": "S10-host-stop-1020",
+   "sha256": "2cbfdba36effd8d8adf384c99ad14476b37fd7c6c9377e544d72e74037020e1c"
+  },
+  {"file": "script/fixtures/S10/S10-load-unload.json", "id": "S10-load-unload", "sha256": "2f590a0b3c33a422e5c0aff08699a102ec6dc6b12ad7948084934c540d9711f4"},
+  {
+   "file": "script/fixtures/S10/S10-load-unresolved-1031.json",
+   "id": "S10-load-unresolved-1031",
+   "sha256": "e8ed9a5189d6dad1b80988f81ec9971485494982863b40b0c3f2016dc772d039"
+  },
+  {
+   "file": "script/fixtures/S10/S10-paused-agent.json",
+   "id": "S10-paused-agent",
+   "sha256": "ee19f5724e1ea4f7aad1a2e6bd731c16dccc6f09b09b38f9612b797686ddcaff"
+  },
+  {
+   "file": "script/fixtures/S10/S10-play-sequence.json",
+   "id": "S10-play-sequence",
+   "sha256": "458b461a15acd36622a276bb567788263fb2c799e10eff86ed57cc956ad2230b"
+  },
+  {
+   "file": "script/fixtures/S10/S10-playstate-preempted.json",
+   "id": "S10-playstate-preempted",
+   "sha256": "5decfb8f9ab46ac5e91bc03c733a30dea5a3ef177ddad7aa861b300767050245"
+  },
+  {
+   "file": "script/fixtures/S10/S10-request-failed-1001.json",
+   "id": "S10-request-failed-1001",
+   "sha256": "e96c7b788f07cf99609f154ddfd81c65b5f9128cad93485893fa8780332d3b3b"
+  },
+  {
+   "file": "script/fixtures/S10/S10-same-time-loop.json",
+   "id": "S10-same-time-loop",
+   "sha256": "6b866fc02a026bd3bcbdbd363bb5076cec8b8015cb1c2da22297849f3540d13c"
+  },
+  {
+   "file": "script/fixtures/S10/S10-sleep-and-yield.json",
+   "id": "S10-sleep-and-yield",
+   "sha256": "accc1e6212199d2c3aa1627911f3040630ce037331536da4cb8a1ad2372fb66c"
+  },
+  {
+   "file": "script/fixtures/S10/S10-sleep-out-of-range.json",
+   "id": "S10-sleep-out-of-range",
+   "sha256": "eb64735031b74e701520efc473dce6860ca2c6cf23b4a7ee6d07a71903549e83"
+  },
+  {
+   "file": "script/fixtures/S10/S10-two-characters.json",
+   "id": "S10-two-characters",
+   "sha256": "886c9ee22aef2ffdc8b147226d35cc3e3d898702d8b96fd9465f6b7802ce4844"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case1-queued.json",
+   "id": "S10-v1-case1-queued",
+   "sha256": "365d9abd01322c0e0fc181c1707cd80d0fcaecf7d9f4a31e1542611c22c2ed12"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case1-script.json",
+   "id": "S10-v1-case1-script",
+   "sha256": "458b461a15acd36622a276bb567788263fb2c799e10eff86ed57cc956ad2230b"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case10-queued.json",
+   "id": "S10-v1-case10-queued",
+   "sha256": "6a8d07c09ffc2592473749697da2787bdf891209d9e15543278c517381a33d13"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case10-script.json",
+   "id": "S10-v1-case10-script",
+   "sha256": "e53372f4d85bd0726fd2a358680e33033477b9728f2ccf0022e0c6680428ff8d"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case3-queued.json",
+   "id": "S10-v1-case3-queued",
+   "sha256": "5ada5745f236e18eea6c9664733e5fbae164e32cb155cf28145b31ca51f047ce"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case3-script.json",
+   "id": "S10-v1-case3-script",
+   "sha256": "daf7eaa5fb3499ed3d35b34191f12b648532901d2453556a2e18fcce3b7cfb69"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case4-queued.json",
+   "id": "S10-v1-case4-queued",
+   "sha256": "1d8e403732d3191b0e4f2694864d3d202518d7b800d5ad871aa74f3f63a07c6c"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case4-script.json",
+   "id": "S10-v1-case4-script",
+   "sha256": "7c9e87e3f6b577421e2c5cea926bc214eebcdba72de11179cb602b28b6ed4a91"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case5-queued.json",
+   "id": "S10-v1-case5-queued",
+   "sha256": "e4affe808e0db852a3c3afe8d3c19026af2e628173163976faf537b5df3b3e69"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case5-script.json",
+   "id": "S10-v1-case5-script",
+   "sha256": "f4e42c7f29689ef6a39e8dda28a2b8e53110ab2127ec051cc8503b7f496dc10f"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case8-queued.json",
+   "id": "S10-v1-case8-queued",
+   "sha256": "c81b1c942e74870ca08b9cc8de913a0dd79f72fd6f54e684e6536ba6c94acab8"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case8-script.json",
+   "id": "S10-v1-case8-script",
+   "sha256": "1719628aa5b9b9ab6b5ba201f57cb31aab224f8eb09176bd7210f1a0c68ec87d"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case9-queued.json",
+   "id": "S10-v1-case9-queued",
+   "sha256": "0f7f90efc243208a9f17d6e1b7cf22ad64adcc126901000b870a55f5af852e0e"
+  },
+  {
+   "file": "script/fixtures/S10/S10-v1-case9-script.json",
+   "id": "S10-v1-case9-script",
+   "sha256": "790034dd3d62fe82e054ebe3575de91ceb48e5432ad03023484932a1ebcad2c0"
+  },
+  {
+   "file": "script/fixtures/S11/S11-alias-element-1032.json",
+   "id": "S11-alias-element-1032",
+   "sha256": "a4ad48a409a7967c35df66c1e534bf063abf1c13b7bb5fa9d044bb8140386fcb"
+  },
+  {
+   "file": "script/fixtures/S11/S11-alias-field-1032.json",
+   "id": "S11-alias-field-1032",
+   "sha256": "a4ad48a409a7967c35df66c1e534bf063abf1c13b7bb5fa9d044bb8140386fcb"
+  },
+  {
+   "file": "script/fixtures/S11/S11-alias-static-1032.json",
+   "id": "S11-alias-static-1032",
+   "sha256": "37527404d8bfa11d3d4148ae7d34890994a3dcc1c101b244ed589c7b8e0b7ce2"
+  },
+  {
+   "file": "script/fixtures/S11/S11-aliased-writes-1032.json",
+   "id": "S11-aliased-writes-1032",
+   "sha256": "a4ad48a409a7967c35df66c1e534bf063abf1c13b7bb5fa9d044bb8140386fcb"
+  },
+  {
+   "file": "script/fixtures/S11/S11-any-cancels-owned-only.json",
+   "id": "S11-any-cancels-owned-only",
+   "sha256": "a4daed75c03a9fd5e186ac0eaf96369c0de386d97ac0f41c8ee37e6c280f6c58"
+  },
+  {
+   "file": "script/fixtures/S11/S11-branch-errors.json",
+   "id": "S11-branch-errors",
+   "sha256": "2f27db84f38954e771083b6e556d9091b8bf13dbbee113b9241331bdd4fc549f"
+  },
+  {"file": "script/fixtures/S11/S11-lease-1030.json", "id": "S11-lease-1030", "sha256": "defdfcb71d9b6b8117d44a3225ea6ad860b300b25fc3aaffabfa58b7bda6ef3d"},
+  {
+   "file": "script/fixtures/S11/S11-nested-lease.json",
+   "id": "S11-nested-lease",
+   "sha256": "251c2f5e6343d7aa0fe10a0c54eda4f46b55d763a7e076a171fef30cbecc2233"
+  },
+  {
+   "file": "script/fixtures/S11/S11-parallel-all.json",
+   "id": "S11-parallel-all",
+   "sha256": "c1b3a6005a86371ca85c9f390bd119002caf672f21e46596c2a15d01a04eec71"
+  },
+  {
+   "file": "script/fixtures/S11/S11-parallel-any.json",
+   "id": "S11-parallel-any",
+   "sha256": "021581662c281f17b01131b96bc709ac0db91a2adac9781ab3bf415b5b74079c"
+  },
+  {"file": "script/fixtures/S11/S11-shared-rnd.json", "id": "S11-shared-rnd", "sha256": "8cbda9d069e2c506ee2a67b8f4226b9a35c95f9a19d0505fec7db97951e4840f"},
+  {
+   "file": "script/fixtures/S11/S11-stop-from-branch.json",
+   "id": "S11-stop-from-branch",
+   "sha256": "ce93d3ba150d11a9e781b50d37b67bf9378b3c31cf3b54577dd01da678c63982"
+  },
+  {
+   "file": "script/fixtures/S12/S12-click-handler.json",
+   "id": "S12-click-handler",
+   "sha256": "1e37aaa974495fced96180ac99fa09fb3ae138737236decbf05bc94510ef6a64"
+  },
+  {"file": "script/fixtures/S12/S12-doevents.json", "id": "S12-doevents", "sha256": "b6b679fb6200509c9691f9ffb36fe6b7d810599b2cd95fca3fe4c80c4fafd284"},
+  {
+   "file": "script/fixtures/S12/S12-double-click.json",
+   "id": "S12-double-click",
+   "sha256": "eb4e0faa86d2b9c54215b120c388a9a02d8518164ee1eb3ecab989b3fc8796a8"
+  },
+  {
+   "file": "script/fixtures/S12/S12-event-during-host-call.json",
+   "id": "S12-event-during-host-call",
+   "sha256": "f03a61cc0005a5b2dc671a4e8b7c6289d430dc8967bda5d129305c56c7a0042e"
+  },
+  {
+   "file": "script/fixtures/S12/S12-failing-handler.json",
+   "id": "S12-failing-handler",
+   "sha256": "0d3183345c5744d1a8872964ad8ca26cebc543944d4e615135ccb7f3ce3d056a"
+  },
+  {
+   "file": "script/fixtures/S12/S12-queue-capacity.json",
+   "id": "S12-queue-capacity",
+   "sha256": "e26ff613b58a60ea42ba144bdf6a850b87eba3fd0c4ef8cf7618689011f57054"
+  },
+  {"file": "script/fixtures/S12/S12-raise-event.json", "id": "S12-raise-event", "sha256": "4886a12ba16ad5cf5624fd2c3bc9aaaa2856e1d7314f91eb90adefaabf99771c"},
+  {
+   "file": "script/fixtures/S12/S12-rebinding-discards.json",
+   "id": "S12-rebinding-discards",
+   "sha256": "8cf640860278dbd11a1f42e1dae796bfc6648bfa1815676155cfaba57f5211da"
+  },
+  {
+   "file": "script/fixtures/S12/S12-two-instances.json",
+   "id": "S12-two-instances",
+   "sha256": "89d245830f06d53b122b6e18cfcda9b20e77980eca88004d3e02d5bb61b71ee3"
+  },
+  {
+   "file": "script/fixtures/S12/S12-unload-keeps-queued.json",
+   "id": "S12-unload-keeps-queued",
+   "sha256": "8b96d0e5856a208f6479c1e39fe473d56550fa5134bd678a7a4a7c51eff4aa54"
+  },
+  {"file": "script/fixtures/S12/S12-wait-for.json", "id": "S12-wait-for", "sha256": "7a9ecfc7f1fcf7feda9543e67ebcdbcc6fd6f595d9222b8f652bebfcdc6fea43"},
+  {
+   "file": "script/fixtures/S13/S13-cancel-pending.json",
+   "id": "S13-cancel-pending",
+   "sha256": "08d832f2d50a2f6925a366370fb77bc7d0d174c3ff423fdfd0e26ee75075c010"
+  },
+  {
+   "file": "script/fixtures/S13/S13-completion-order.json",
+   "id": "S13-completion-order",
+   "sha256": "56812c07cc7ee2970b863cefed29db057ec010580da1819454956d6bd52d72c4"
+  },
+  {
+   "file": "script/fixtures/S13/S13-completion-twice.json",
+   "id": "S13-completion-twice",
+   "sha256": "3c5639e3d071c600807c15004fd7379be2e490c83d8c0b0b80b2854f9b00623b"
+  },
+  {
+   "file": "script/fixtures/S13/S13-deferred-call.json",
+   "id": "S13-deferred-call",
+   "sha256": "d7155189a4da2a83f1878852fc89c61bb12b6d289786e0f071b53aad02fdd1d6"
+  },
+  {"file": "script/fixtures/S13/S13-host-error.json", "id": "S13-host-error", "sha256": "92ed8230827df8525bdcd7c6eb2b1632daafff6debaa99bfc144e6eb6e9ae6f8"},
+  {
+   "file": "script/fixtures/S13/S13-host-error-1060.json",
+   "id": "S13-host-error-1060",
+   "sha256": "505ed23449e6a8a3275e8d14184d32bfc7d9ad93a8f201dcf0347dc6cf473260"
+  },
+  {
+   "file": "script/fixtures/S13/S13-optional-absent.json",
+   "id": "S13-optional-absent",
+   "sha256": "8b67f65b68b10e836dd6cee9b836e5a0f1ee89927033000853a738c7a7ab1129"
+  },
+  {"file": "script/fixtures/S13/S13-properties.json", "id": "S13-properties", "sha256": "1fb55df6ebf0364f2829f05705adcb62560f483d3ab4f48110c3b1ac697654f7"},
+  {"file": "script/fixtures/S13/S13-sync-call.json", "id": "S13-sync-call", "sha256": "09d08bbcc64e950960394ae66fbf82de16d13619e96ef0ad1ec89baddf027ac7"},
+  {
+   "file": "script/fixtures/S14/S14-block-headers.json",
+   "id": "S14-block-headers",
+   "sha256": "cad49da2d163b0cf63de508c8e76eda01a90a4ea7c1735e98028d033f367e6cc"
+  },
+  {"file": "script/fixtures/S14/S14-end.json", "id": "S14-end", "sha256": "b88175f2e960c53091a954b211913a469b669364aebbaf3b1f36265821374b5e"},
+  {"file": "script/fixtures/S14/S14-err-object.json", "id": "S14-err-object", "sha256": "8dc35658d8bcfd09186a4032b4de592d13f5cdea70395e6dfb014ad0ae068563"},
+  {
+   "file": "script/fixtures/S14/S14-err-raise-forms.json",
+   "id": "S14-err-raise-forms",
+   "sha256": "fa611daeb995e3ee21f9ab062175409a7c106b1fd002483aef68f5c053d61e64"
+  },
+  {
+   "file": "script/fixtures/S14/S14-error-in-handler.json",
+   "id": "S14-error-in-handler",
+   "sha256": "b48a165894b88c4a1e659834710eaee4d195a1194af19d808157ff1921df40ad"
+  },
+  {
+   "file": "script/fixtures/S14/S14-error-numbers.json",
+   "id": "S14-error-numbers",
+   "sha256": "a9551a9d8806b633f3a8ac3c19d58cc480f0badb00880f48289b156c98927504"
+  },
+  {
+   "file": "script/fixtures/S14/S14-exit-clears-err.json",
+   "id": "S14-exit-clears-err",
+   "sha256": "c00b8db9032d39bbd90a392d92c828a85ce1187b625eebb20c366097ef7364be"
+  },
+  {"file": "script/fixtures/S14/S14-fail-fast.json", "id": "S14-fail-fast", "sha256": "5050c49124efb6cebf91f196fc4fdccaa0f2cd62c78b4bba365bece0208b8d0f"},
+  {
+   "file": "script/fixtures/S14/S14-handler-raises-new-error.json",
+   "id": "S14-handler-raises-new-error",
+   "sha256": "3734421eb68eb5ef1bb070aeedc49c78b77ead6f400cc6530d87525ecab78115"
+  },
+  {
+   "file": "script/fixtures/S14/S14-on-error-clears-err.json",
+   "id": "S14-on-error-clears-err",
+   "sha256": "699eac8de953d351990259c1ea09ce4c02a2ab30be6eed595e3194c575084a95"
+  },
+  {
+   "file": "script/fixtures/S14/S14-on-error-goto.json",
+   "id": "S14-on-error-goto",
+   "sha256": "96f1f5ef563bbb2cb787091e54dbec44c930e8a0a53aa4ec5c98c73bbfafabc6"
+  },
+  {
+   "file": "script/fixtures/S14/S14-on-error-goto-0.json",
+   "id": "S14-on-error-goto-0",
+   "sha256": "41c2adb591c57368bd524c58600b96ceb15896e0084936b0ac866e60dc9ae052"
+  },
+  {
+   "file": "script/fixtures/S14/S14-partial-effects.json",
+   "id": "S14-partial-effects",
+   "sha256": "f7dc7c30059dcf96482eb454d19d4172efad4d6f8e32bfe50e8621e61d20daa1"
+  },
+  {
+   "file": "script/fixtures/S14/S14-propagation-chain.json",
+   "id": "S14-propagation-chain",
+   "sha256": "a2886d56bebbebb4a4563543bfdef8e9c4690b96628b04a8d1642315728c1d45"
+  },
+  {"file": "script/fixtures/S14/S14-recursion.json", "id": "S14-recursion", "sha256": "7e59f30d5f82c3d8c8e9b6a5532ab1bb64fb32312416ed8c6d71b5f58a3a55e3"},
+  {
+   "file": "script/fixtures/S14/S14-resume-label.json",
+   "id": "S14-resume-label",
+   "sha256": "414fe0b016b4338a42fd2b53a919b09e080a093dbf00694c1d39bfea05d74b8b"
+  },
+  {
+   "file": "script/fixtures/S14/S14-resume-label-retry.json",
+   "id": "S14-resume-label-retry",
+   "sha256": "8c229ff3cabf38ac9a28d769c3a9fb5f38a1d398973c821b0a7f9a00ba5959a2"
+  },
+  {
+   "file": "script/fixtures/S14/S14-resume-next-after-call.json",
+   "id": "S14-resume-next-after-call",
+   "sha256": "cabdb9a33c822479a24f856bb7b85499d88abbc474518dd13753ac63cc28dfc3"
+  },
+  {
+   "file": "script/fixtures/S14/S14-resume-next-loop.json",
+   "id": "S14-resume-next-loop",
+   "sha256": "779af267f0de1928e6d7d93ea7502345b08c2d4cdcac3dccba5818ab97ed72f0"
+  },
+  {
+   "file": "script/fixtures/S14/S14-resume-without-error.json",
+   "id": "S14-resume-without-error",
+   "sha256": "67d09198b7d7def1b3d4cba97d955f56f7468773773d50ba82a3304d613a0e47"
+  },
+  {
+   "file": "script/fixtures/S14/S14-unhandled-in-callee.json",
+   "id": "S14-unhandled-in-callee",
+   "sha256": "1a4e100027fcec19b2bdecdb378c253a0026db56e7a4db8446d07086353fba2d"
+  },
+  {
+   "file": "script/fixtures/S14/S14-unhandled-in-handler.json",
+   "id": "S14-unhandled-in-handler",
+   "sha256": "6e80b6a4b5555a6c952a1e51373fa44dfcefc7ff4ed6124c139f4a47d7679e91"
+  },
+  {
+   "file": "script/fixtures/S14/S14-unload-host-character-5.json",
+   "id": "S14-unload-host-character-5",
+   "sha256": "f3624dde9a3da2bd445bf78334b6a1d57718cd255df7069e972944c66914d462"
+  },
+  {
+   "file": "script/fixtures/S15/S15-array-elements-host-limit.json",
+   "id": "S15-array-elements-host-limit",
+   "sha256": "03b057d20772eab876296dcdee24e3c0a7d91d14f29e84bdf7eb6089e5c7bf0c"
+  },
+  {"file": "script/fixtures/S15/S15-call-depth.json", "id": "S15-call-depth", "sha256": "fa14b9fee859c8c9c9e30c0168921b94a9a7aae59e44cad64b1e97c6b7ba2679"},
+  {
+   "file": "script/fixtures/S15/S15-call-depth-arguments.json",
+   "id": "S15-call-depth-arguments",
+   "sha256": "2eb71a5cc7c1e24d5addb7dd3ec6a389aa960919f4c400f866f80037e23757f9"
+  },
+  {
+   "file": "script/fixtures/S15/S15-call-depth-host-limit.json",
+   "id": "S15-call-depth-host-limit",
+   "sha256": "a1cc8b57064729745a7e740f9a708dfc3d105610a9f2ae41ead44ca7e9e4b9da"
+  },
+  {
+   "file": "script/fixtures/S15/S15-call-depth-innermost-handler.json",
+   "id": "S15-call-depth-innermost-handler",
+   "sha256": "db4f889e52b7441671c76580d368a0ed45eef97101aa3da606caee07bcfbafdb"
+  },
+  {
+   "file": "script/fixtures/S15/S15-characters-limit.json",
+   "id": "S15-characters-limit",
+   "sha256": "2258853241bd8e96bb4df46abe50bd3d5e1404c38b77214b9804560ca26496cd"
+  },
+  {
+   "file": "script/fixtures/S15/S15-refused-module-storage.json",
+   "id": "S15-refused-module-storage",
+   "sha256": "0b54945cd3c06700c3a77b80c56323f8422447c5e6189713a4a500c4733c365e"
+  },
+  {
+   "file": "script/fixtures/S15/S15-refused-static-storage.json",
+   "id": "S15-refused-static-storage",
+   "sha256": "0b54945cd3c06700c3a77b80c56323f8422447c5e6189713a4a500c4733c365e"
+  },
+  {
+   "file": "script/fixtures/S15/S15-sleep-limits.json",
+   "id": "S15-sleep-limits",
+   "sha256": "8003850849a5746e85520872fbafbaa19002c4dc187ab95fe58e9ad36966b8d1"
+  },
+  {
+   "file": "script/fixtures/S15/S15-storage-cells.json",
+   "id": "S15-storage-cells",
+   "sha256": "ca102d45e29a3d923aea2d809afbe7c4c0d3f82116d2f64a14bb5154fd4234fa"
+  },
+  {
+   "file": "script/fixtures/S15/S15-storage-cells-host-limit.json",
+   "id": "S15-storage-cells-host-limit",
+   "sha256": "3e5f6ea22fcade57edef6cbabb873248fee06eeea9634cf7b27ff67a5e0ccde8"
+  },
+  {
+   "file": "script/fixtures/S15/S15-storage-exact-fit.json",
+   "id": "S15-storage-exact-fit",
+   "sha256": "b24eeb3a562df0875ffd60b61b260083f3a84e98a35968f003776257e63de508"
+  },
+  {
+   "file": "script/fixtures/S15/S15-storage-temporaries.json",
+   "id": "S15-storage-temporaries",
+   "sha256": "ef598549e0575f84233dc8e78b9dfe2bc0e3546de68266d1cdcde0ae986c6dfa"
+  },
+  {"file": "script/fixtures/S15/S15-string-data.json", "id": "S15-string-data", "sha256": "3e835c4bcd86da14a5ac2e6c17a183a89f2f402ccf3a6e86cea9f0ff70d45162"},
+  {
+   "file": "script/fixtures/S15/S15-string-data-host-limit.json",
+   "id": "S15-string-data-host-limit",
+   "sha256": "a98ccdf7587a02fd785d3f81f035fe7d925d24de71916afe117940c7824c18fd"
+  },
+  {
+   "file": "script/fixtures/S16/S16-load-res-string.json",
+   "id": "S16-load-res-string",
+   "sha256": "983c401430d710c7e13464c98db92c1ed07e1f14ad79ae461aff6ba634c92814"
+  },
+  {"file": "script/fixtures/S16/S16-mp3-speech.json", "id": "S16-mp3-speech", "sha256": "df59179c7ac4fa43f6e360b0d7858cbe4cde7c97527b5d1b894f3a3063a01252"},
+  {
+   "file": "script/fixtures/S16/S16-mp3-speech-cancelled.json",
+   "id": "S16-mp3-speech-cancelled",
+   "sha256": "033d9f911b6866c6a0fae9fc74face268bb35005d685b364819d4c57c2c2f543"
+  },
+  {
+   "file": "script/fixtures/S16/S16-resource-invalid-1042.json",
+   "id": "S16-resource-invalid-1042",
+   "sha256": "2beca8bce953e9786edf511f1cec3ecaf5a7a9515a6b0d96085003438e722e89"
+  },
+  {
+   "file": "script/fixtures/S16/S16-resource-missing-1040.json",
+   "id": "S16-resource-missing-1040",
+   "sha256": "e680450f99e034988770fa9b604c926d31b4d26e1090bd853ed5ed2b8d752979"
+  },
+  {
+   "file": "script/fixtures/S16/S16-resource-type-1041.json",
+   "id": "S16-resource-type-1041",
+   "sha256": "5c8e344ee756fbe6ddab890f01bfa0f119310bf59e23d605ae62b97ba694d778"
+  },
+  {"file": "script/fixtures/S16/S16-wav-speech.json", "id": "S16-wav-speech", "sha256": "283c67cec4d128a3a7060d7e7ad6d727ec8e0afcfa36cad8ae84a45e417fca87"}
+ ],
+ "format": "characterscript-conformance/1",
+ "inputs": [
+  {"file": "script/inputs/behavior.b64", "length": 5710, "name": "behavior", "sha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72"},
+  {"file": "script/inputs/runtime.b64", "length": 5118, "name": "runtime", "sha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908"}
+ ],
+ "suiteSha256": "74ced4d1f8f08d5435493f983c8117cbff3798ae40f5fe8674ac4efdf02d40ea"
+}

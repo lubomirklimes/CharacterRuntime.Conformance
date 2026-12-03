@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "invalid-path"},
+ "expectedSha256": "1692120023c37d7b5f2143ecd1b3f6c301090caedb2d2ee28c8d736c24abfd60",
+ "format": "characterpack-conformance/1",
+ "group": "P03",
+ "id": "P03-invalid-path-inner-parent-segment",
+ "input": {"archive": "pack-name-inner-parent-segment", "archiveSha256": "05d249419bf445adf8cfd5fa1455d2a5c9aff6d97d870b32af035224efefbb50"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §6.1", "CP §10.1"],
+ "title": "A parent reference inside the path (invalid-path)"
+}

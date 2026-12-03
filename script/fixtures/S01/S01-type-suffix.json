@@ -1,0 +1,21 @@
+{
+ "expected": {
+  "diagnostics": [
+   {"code": "type-suffix", "column": 10, "line": 6},
+   {"code": "type-suffix", "column": 10, "line": 7},
+   {"code": "type-suffix", "column": 10, "line": 8},
+   {"code": "type-suffix", "column": 10, "line": 9}
+  ]
+ },
+ "expectedSha256": "3a1af0459d9b5521e1146a92497a6335ab6c5bdecb6db0557396198b1715d2c1",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-type-suffix",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim x As Long\u000a    Dim s As String\u000a    s = Left$(\"abc\", 1) & Mid$(\"abc\", 2) & UCase$(s)\u000a    x = x%\u000a    x = 1&\u000a    x = 2#\u000a    s = s$\u000a    RaiseEvent Out(x)\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §4.1", "CS §4.2", "CS §16.3"],
+ "title": "Type suffixes after names and numbers are refused; $ only after the string-function names"
+}

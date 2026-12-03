@@ -1,0 +1,18 @@
+{
+ "expected": {
+  "characters": [{"id": "guide", "path": "characters/guide.acs", "size": 400}],
+  "digest": "f418fd2a0963aaeca0ec976027596199d52b7e47a6a768f565ade727cfca0aae",
+  "resources": [],
+  "scripts": [],
+  "warnings": []
+ },
+ "expectedSha256": "e6723abec6b80edf738e25c88b573c57fe2132598a310aab52f2f00468397d29",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-other-extra-fields-ignored",
+ "input": {"archive": "pack-extra-fields", "archiveSha256": "4ca382dc88490d1391bad33c5057f3803d89961523f93e5776a95e7382c770f5"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "Extra fields other than ZIP64 (local and central) are ignored"
+}

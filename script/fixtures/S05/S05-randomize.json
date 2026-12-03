@@ -1,0 +1,30 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Sngl", [["Single", "3ed4be80"]]],
+   ["Sngl", [["Single", "3ed6b51c"]]],
+   ["Sngl", [["Single", "3eb94a42"]]],
+   ["Sngl", [["Single", "3ed6b51c"]]],
+   ["Sngl", [["Single", "3de3c7b8"]]],
+   ["Sngl", [["Single", "3f14a766"]]],
+   ["Sngl", [["Single", "3e81780e"]]],
+   ["Sngl", [["Single", "3ed4be80"]]],
+   ["Sngl", [["Single", "3e2645c4"]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "596964832a0886006000fe5c0ad657ba7265e12c41e8d60f85fc046ef977f50a",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-randomize",
+ "input": {
+  "seed": 99,
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    RaiseEvent Sngl(Rnd)\u000a    Randomize 7\u000a    RaiseEvent Sngl(Rnd)\u000a    RaiseEvent Sngl(Rnd)\u000a    Call Randomize(7)\u000a    RaiseEvent Sngl(Rnd)\u000a    Randomize -1\u000a    RaiseEvent Sngl(Rnd)\u000a    RaiseEvent Sngl(Rnd)\u000a    Randomize 2.5\u000a    RaiseEvent Sngl(Rnd)\u000a    Randomize\u000a    RaiseEvent Sngl(Rnd)\u000a    RaiseEvent Sngl(Rnd)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.5", "RT §3"],
+ "title": "Randomize n restarts the sequence of seed CLng(n) (64-bit two's complement); Randomize alone restarts the instance seed"
+}

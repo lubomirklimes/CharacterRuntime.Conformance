@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "duplicate-id"},
+ "expectedSha256": "519c22535e9f00d65dc0028a46a35d542638019c3d10aac3d9078fe2155a51b0",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-duplicate-neutral-variant",
+ "input": {"archive": "pack-duplicate-neutral-variant", "archiveSha256": "20fcc1b87ab0a41b0801e735543d48f484226c25375e3a6fe834b6a2f320a5d7"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.4", "CP §5.5"],
+ "title": "Two language-neutral variants of one resource id"
+}

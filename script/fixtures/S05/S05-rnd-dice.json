@@ -1,0 +1,31 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Intg", [["Integer", 5]]],
+   ["Intg", [["Integer", 1]]],
+   ["Intg", [["Integer", 5]]],
+   ["Intg", [["Integer", 1]]],
+   ["Intg", [["Integer", 5]]],
+   ["Intg", [["Integer", 1]]],
+   ["Intg", [["Integer", 6]]],
+   ["Intg", [["Integer", 2]]],
+   ["Intg", [["Integer", 3]]],
+   ["Intg", [["Integer", 3]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "d146118e3538e1b859c8dbfdadc9c96da392ce46280ea9db631d7699678b9c79",
+ "format": "characterscript-conformance/1",
+ "group": "S05",
+ "id": "S05-rnd-dice",
+ "input": {
+  "seed": 5,
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim k As Integer\u000a    For k = 1 To 10\u000a        RaiseEvent Intg(Int(Rnd * 6) + 1)\u000a    Next\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §11.5", "RT §3"],
+ "title": "Int(Rnd * 6) + 1 (Single arithmetic) in statement order"
+}

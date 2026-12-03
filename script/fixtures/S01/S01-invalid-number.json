@@ -1,0 +1,14 @@
+{
+ "expected": {"diagnostics": [{"code": "invalid-number", "column": 9, "line": 5}, {"code": "invalid-number", "column": 9, "line": 6}]},
+ "expectedSha256": "5345d97ea668cd3deba189ac1e085ef515eed32a6e0f1ef085db7a583bd57ff4",
+ "format": "characterscript-conformance/1",
+ "group": "S01",
+ "id": "S01-invalid-number",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim d As Double\u000a    d = 1.7976931348623157E+308\u000a    d = 1.8E+308\u000a    d = 1E400\u000a    RaiseEvent Out(CLng(d))\u000aEnd Sub\u000a\u000aEvent Out(ByVal V As Long)\u000aEvent Say(ByVal V As String)\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §4.1", "CS §4.2", "CS §16.3"],
+ "title": "A floating literal that rounds to infinity is invalid-number; the largest finite one is accepted"
+}

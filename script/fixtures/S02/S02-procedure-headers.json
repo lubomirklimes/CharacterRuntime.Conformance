@@ -1,0 +1,105 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "access": "Private",
+     "body": [],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 2,
+     "name": "P",
+     "parameters": [
+      {"array": true, "column": 15, "default": null, "kind": "Parameter", "line": 2, "name": "B", "optional": false, "passing": "ByRef", "type": "Long"},
+      {"array": false, "column": 34, "default": null, "kind": "Parameter", "line": 2, "name": "C", "optional": false, "passing": null, "type": "Character"},
+      {"array": false, "column": 50, "default": null, "kind": "Parameter", "line": 2, "name": "E", "optional": false, "passing": "ByVal", "type": "Single"},
+      {
+       "array": false,
+       "column": 69,
+       "default": {"column": 99, "kind": "UnaryExpression", "line": 2, "operand": {"column": 100, "kind": "LiteralExpression", "line": 2, "type": "Integer", "value": 1}, "operator": "-"},
+       "kind": "Parameter",
+       "line": 2,
+       "name": "A",
+       "optional": true,
+       "passing": "ByVal",
+       "type": "Integer"
+      },
+      {
+       "array": false,
+       "column": 103,
+       "default": {
+        "column": 126,
+        "kind": "BinaryExpression",
+        "left": {"column": 126, "kind": "LiteralExpression", "line": 2, "type": "String", "value": "x"},
+        "line": 2,
+        "operator": "&",
+        "right": {"column": 132, "kind": "LiteralExpression", "line": 2, "type": "String", "value": "y"}
+       },
+       "kind": "Parameter",
+       "line": 2,
+       "name": "D",
+       "optional": true,
+       "passing": null,
+       "type": "String"
+      }
+     ]
+    },
+    {
+     "access": "Public",
+     "body": [
+      {
+       "column": 5,
+       "id": 0,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 6,
+       "target": {"column": 5, "kind": "NameExpression", "line": 6, "name": "F"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 6, "type": "Double", "value": "1.5"}
+      }
+     ],
+     "column": 1,
+     "kind": "FunctionProcedure",
+     "line": 5,
+     "name": "F",
+     "parameters": [],
+     "returnType": "Double"
+    },
+    {
+     "access": null,
+     "body": [
+      {
+       "column": 5,
+       "id": 1,
+       "kind": "AssignmentStatement",
+       "let": false,
+       "line": 10,
+       "target": {"column": 5, "kind": "NameExpression", "line": 10, "name": "G"},
+       "value": {"column": 9, "kind": "LiteralExpression", "line": 10, "type": "String", "value": "n"}
+      }
+     ],
+     "column": 1,
+     "kind": "FunctionProcedure",
+     "line": 9,
+     "name": "G",
+     "parameters": [{"array": false, "column": 12, "default": null, "kind": "Parameter", "line": 9, "name": "n", "optional": false, "passing": "ByVal", "type": "Long"}],
+     "returnType": "String"
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "4bd00cc3d57e2f7e6daf59fbfebd3292b99ff725a29b2f4a4cb1465aa7ca48f8",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-procedure-headers",
+ "input": {
+  "source": "Version 1.0\u000aPrivate Sub P(ByRef B() As Long, C As Character, ByVal E As single, Optional ByVal A As Integer = -1, Optional D As String = \"x\" & \"y\")\u000aEnd Sub\u000a\u000aPublic Function F() As Double\u000a    F = 1.5\u000aEnd Function\u000a\u000aFunction G(ByVal n As long) As string\u000a    G = \"n\"\u000aEnd Function\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.2", "CS §7.3"],
+ "title": "Sub and Function headers: access, every parameter form (Optional, ByVal/ByRef/none, array, default expression), type keywords in canonical spelling, other type names as written"
+}

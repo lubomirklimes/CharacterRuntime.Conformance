@@ -1,0 +1,19 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [{"handled": true, "number": 9, "statement": 12}, {"handled": true, "number": 9, "statement": 15}],
+  "raised": [["Lng", [["Long", 0]]], ["Bool", [["Boolean", true]]], ["Lng", [["Long", 2]]], ["Lng", [["Long", 9]]], ["Lng", [["Long", 9]]], ["Lng", [["Long", 0]]]],
+  "status": "completed"
+ },
+ "expectedSha256": "6c2cad63dbef89f8dadbf5a128009147a4a12822377505687d2e3b27cc4ce9c8",
+ "format": "characterscript-conformance/1",
+ "group": "S08",
+ "id": "S08-erase",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    Dim a(2) As Long\u000a    Dim s(1) As String\u000a    Dim d() As Long\u000a    Dim x As Long\u000a    a(1) = 5\u000a    s(1) = \"x\"\u000a    ReDim d(3)\u000a    Erase a, s, d\u000a    RaiseEvent Lng(a(1))\u000a    RaiseEvent Bool(s(1) = \"\")\u000a    RaiseEvent Lng(UBound(a))\u000a    On Error Resume Next\u000a    x = UBound(d): RaiseEvent Lng(Err.Number): Err.Clear '@e1\u000a    x = d(0): RaiseEvent Lng(Err.Number): Err.Clear '@e2\u000a    Erase d: RaiseEvent Lng(Err.Number): Err.Clear '@e3\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §5.2"],
+ "title": "Erase resets a fixed-size array and releases a dynamic one"
+}

@@ -1,0 +1,14 @@
+{
+ "expected": {"error": null, "errors": [{"handled": true, "number": 5000, "statement": 4}], "raised": [["Lng", [["Long", 102]]], ["Lng", [["Long", 3]]]], "status": "completed"},
+ "expectedSha256": "7e59f30d5f82c3d8c8e9b6a5532ab1bb64fb32312416ed8c6d71b5f58a3a55e3",
+ "format": "characterscript-conformance/1",
+ "group": "S14",
+ "id": "S14-recursion",
+ "input": {
+  "source": "Version 1.0\u000aPublic Sub Main()\u000a    R 3\u000aEnd Sub\u000a\u000aPrivate Sub R(ByVal N As Long)\u000a    If N = 2 Then On Error GoTo H\u000a    If N = 0 Then Err.Raise 5000 '@raise\u000a    R N - 1\u000a    RaiseEvent Lng(N)\u000a    Exit Sub\u000aH:\u000a    RaiseEvent Lng(100 + N + Err.Number - 5000)\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §12.2"],
+ "title": "Each activation has its own handler state; the innermost enabled handler catches"
+}

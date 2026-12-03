@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "manifest-syntax"},
+ "expectedSha256": "f971d18007b12ebbb2dbc7795e89e78d0abed8a28e09a7eee884b8e9b6c8d40c",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-manifest-exponent-number",
+ "input": {"archive": "pack-manifest-exponent", "archiveSha256": "98610dc8892bb371131b148e01b054937aa1e650eb9a72dcb9ea86f7132bcce5"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.1"],
+ "title": "A number with an exponent (size 4E2)"
+}

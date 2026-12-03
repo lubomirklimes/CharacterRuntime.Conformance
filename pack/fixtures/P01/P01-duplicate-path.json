@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "duplicate-path"},
+ "expectedSha256": "a118f35670d9210ef1a2c52dc4a22b00f4cc66916319785ec27d24512f256395",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-duplicate-path",
+ "input": {"archive": "pack-duplicate-path", "archiveSha256": "8a2eaa190af82eb6152b7332d9ee307c827eaa96f1e578b719db16bb7b0e2229"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.5", "CP §10.3"],
+ "title": "Two resources declaring the same path"
+}

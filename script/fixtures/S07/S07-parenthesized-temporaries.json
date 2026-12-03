@@ -1,0 +1,27 @@
+{
+ "expected": {
+  "error": null,
+  "errors": [],
+  "raised": [
+   ["Txt", [["String", "2,1"]]],
+   ["Txt", [["String", "2,2"]]],
+   ["Txt", [["String", "2,2"]]],
+   ["Txt", [["String", "9,9"]]],
+   ["Txt", [["String", "2,9"]]],
+   ["Lng", [["Long", 4]]],
+   ["Intg", [["Integer", 9]]]
+  ],
+  "status": "completed"
+ },
+ "expectedSha256": "aa16690f4900b4352c993d4b3203f6e5cb36023d580f65b454af3d2fc31a2a0a",
+ "format": "characterscript-conformance/1",
+ "group": "S07",
+ "id": "S07-parenthesized-temporaries",
+ "input": {
+  "source": "Version 1.0\u000aConst K As Long = 4\u000aPublic Sub Main()\u000a    Dim x As Integer\u000a    Dim y As Integer\u000a    Dim a(1) As Integer\u000a    x = 1: y = 2\u000a    Swap x, y\u000a    RaiseEvent Txt(x & \",\" & y)\u000a    Swap (x), y\u000a    RaiseEvent Txt(x & \",\" & y)\u000a    Call Swap((x), (y))\u000a    RaiseEvent Txt(x & \",\" & y)\u000a    a(1) = 9\u000a    Swap (a(1)), x\u000a    RaiseEvent Txt(a(1) & \",\" & x)\u000a    Swap a(1), y\u000a    RaiseEvent Txt(a(1) & \",\" & y)\u000a    Inc K\u000a    RaiseEvent Lng(K)\u000a    Inc Twice(3)\u000a    Inc CLng(x)\u000a    RaiseEvent Intg(x)\u000aEnd Sub\u000a\u000aPrivate Sub Swap(A As Integer, B As Integer)\u000a    Dim T As Integer\u000a    T = A: A = B: B = T\u000aEnd Sub\u000a\u000aPrivate Sub Inc(N As Long)\u000a    N = N + 1\u000aEnd Sub\u000a\u000aPrivate Function Twice(ByVal N As Long) As Long\u000a    Twice = 2 * N\u000aEnd Function\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §7.3", "CS §7.4"],
+ "title": "Parenthesized arguments, constants, function results, elements in parentheses and expressions pass temporaries"
+}

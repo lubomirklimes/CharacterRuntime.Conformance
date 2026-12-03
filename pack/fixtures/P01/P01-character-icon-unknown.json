@@ -1,0 +1,12 @@
+{
+ "expected": {"error": "unknown-id"},
+ "expectedSha256": "7d6ba2dcc61f2be32e7c1d73654560640e25d58d019d9e0c76dc5a61748b815e",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-character-icon-unknown",
+ "input": {"archive": "pack-character-icon-unknown", "archiveSha256": "e644642175ad4fb5fcce15fb16b49a2f3852ed203278282637343ce1749f636c"},
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §5.3", "CP §10.3"],
+ "title": "A character icon that names no resource"
+}

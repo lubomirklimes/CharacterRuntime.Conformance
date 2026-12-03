@@ -1,0 +1,15 @@
+{
+ "expected": {"error": null, "errors": [], "raised": [["Lng", [["Long", 49]]]], "status": "completed"},
+ "expectedSha256": "b24eeb3a562df0875ffd60b61b260083f3a84e98a35968f003776257e63de508",
+ "format": "characterscript-conformance/1",
+ "group": "S15",
+ "id": "S15-storage-exact-fit",
+ "input": {
+  "limits": {"storageCells": 101},
+  "source": "Version 1.0\u000aDim A(49) As Long\u000aPublic Sub Main()\u000a    RaiseEvent Lng(UBound(A))\u000aEnd Sub\u000a\u000aPrivate Sub NeverCalled()\u000a    Static B(50) As Long\u000a    B(0) = 1\u000aEnd Sub\u000a\u000aEvent Byt(ByVal V As Byte)\u000aEvent Intg(ByVal V As Integer)\u000aEvent Lng(ByVal V As Long)\u000aEvent Sngl(ByVal V As Single)\u000aEvent Dbl(ByVal V As Double)\u000aEvent Bool(ByVal V As Boolean)\u000aEvent Txt(ByVal V As String)\u000a"
+ },
+ "kind": "script-eval",
+ "label": "characterscript",
+ "rules": ["CS §17", "CS §17.1", "CF §13.1"],
+ "title": "Module variables and Static locals exactly at the host's storageCells limit are accepted"
+}

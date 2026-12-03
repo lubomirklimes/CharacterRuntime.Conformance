@@ -1,0 +1,153 @@
+{
+ "expected": {
+  "tree": {
+   "column": 1,
+   "kind": "Script",
+   "line": 1,
+   "members": [
+    {
+     "access": "Public",
+     "body": [
+      {
+       "body": [
+        {
+         "column": 9,
+         "id": 1,
+         "kind": "AssignmentStatement",
+         "let": false,
+         "line": 5,
+         "target": {"column": 9, "kind": "MemberAccess", "line": 5, "member": "X", "target": null},
+         "value": {
+          "column": 14,
+          "kind": "BinaryExpression",
+          "left": {"column": 14, "kind": "MemberAccess", "line": 5, "member": "Y", "target": null},
+          "line": 5,
+          "operator": "+",
+          "right": {"column": 19, "kind": "LiteralExpression", "line": 5, "type": "Integer", "value": 1}
+         }
+        },
+        {
+         "body": [
+          {
+           "column": 13,
+           "id": 3,
+           "kind": "AssignmentStatement",
+           "let": false,
+           "line": 7,
+           "target": {"column": 13, "kind": "MemberAccess", "line": 7, "member": "Z", "target": null},
+           "value": {
+            "column": 18,
+            "kind": "MemberAccess",
+            "line": 7,
+            "member": "X",
+            "target": {"column": 18, "kind": "MemberAccess", "line": 7, "member": "Position", "target": {"column": 18, "kind": "NameExpression", "line": 7, "name": "Owl"}}
+           }
+          }
+         ],
+         "column": 9,
+         "expression": {"column": 14, "kind": "MemberAccess", "line": 6, "member": "Inner", "target": null},
+         "id": 2,
+         "kind": "WithBlock",
+         "line": 6
+        }
+       ],
+       "column": 5,
+       "expression": {
+        "arguments": [{"column": 28, "kind": "Argument", "line": 4, "name": null, "value": {"column": 28, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 1}}],
+        "column": 10,
+        "kind": "InvocationExpression",
+        "line": 4,
+        "target": {
+         "column": 10,
+         "kind": "MemberAccess",
+         "line": 4,
+         "member": "Corners",
+         "target": {
+          "arguments": [{"column": 17, "kind": "Argument", "line": 4, "name": null, "value": {"column": 17, "kind": "LiteralExpression", "line": 4, "type": "Integer", "value": 2}}],
+          "column": 10,
+          "kind": "InvocationExpression",
+          "line": 4,
+          "target": {"column": 10, "kind": "NameExpression", "line": 4, "name": "Shapes"}
+         }
+        }
+       },
+       "id": 0,
+       "kind": "WithBlock",
+       "line": 4
+      },
+      {
+       "any": false,
+       "branches": [
+        {
+         "body": [
+          {
+           "arguments": [{"column": 18, "kind": "Argument", "line": 12, "name": null, "value": {"column": 18, "kind": "LiteralExpression", "line": 12, "type": "String", "value": "Wave"}}],
+           "call": false,
+           "callee": {"column": 9, "kind": "MemberAccess", "line": 12, "member": "Play", "target": {"column": 9, "kind": "NameExpression", "line": 12, "name": "Owl"}},
+           "column": 9,
+           "id": 6,
+           "kind": "CallStatement",
+           "line": 12
+          }
+         ],
+         "column": 5,
+         "id": 5,
+         "kind": "BranchClause",
+         "line": 11
+        },
+        {
+         "body": [
+          {"captures": [], "column": 9, "event": "Done", "id": 8, "kind": "WaitForStatement", "line": 14, "object": "Owl"},
+          {"column": 9, "duration": {"column": 15, "kind": "LiteralExpression", "line": 15, "type": "Integer", "value": 10}, "id": 9, "kind": "SleepStatement", "line": 15}
+         ],
+         "column": 5,
+         "id": 7,
+         "kind": "BranchClause",
+         "line": 13
+        }
+       ],
+       "column": 5,
+       "id": 4,
+       "kind": "ParallelBlock",
+       "line": 10
+      },
+      {
+       "any": true,
+       "branches": [
+        {"body": [], "column": 5, "id": 11, "kind": "BranchClause", "line": 18},
+        {
+         "body": [{"column": 9, "duration": {"column": 15, "kind": "LiteralExpression", "line": 20, "type": "Integer", "value": 1}, "id": 13, "kind": "SleepStatement", "line": 20}],
+         "column": 5,
+         "id": 12,
+         "kind": "BranchClause",
+         "line": 19
+        }
+       ],
+       "column": 5,
+       "id": 10,
+       "kind": "ParallelBlock",
+       "line": 17
+      }
+     ],
+     "column": 1,
+     "kind": "SubProcedure",
+     "line": 3,
+     "name": "Main",
+     "parameters": []
+    }
+   ],
+   "version": {"column": 1, "kind": "VersionDirective", "line": 1, "major": 1, "minor": 0}
+  }
+ },
+ "expectedSha256": "e6fa19578e1e2b1d448ba5fb67e9f3b4472143dc52fa79b16f854444b038f987",
+ "format": "characterscript-conformance/1",
+ "group": "S02",
+ "id": "S02-with-parallel",
+ "input": {
+  "source": "Version 1.0\u000a\u000aPublic Sub Main()\u000a    With Shapes(2).Corners(1)\u000a        .X = .Y + 1\u000a        With .Inner\u000a            .Z = Owl.Position.X\u000a        End With\u000a    End With\u000a    Parallel\u000a    Branch\u000a        Owl.Play \"Wave\"\u000a    Branch\u000a        Wait For Owl.Done\u000a        Sleep 10\u000a    End Parallel\u000a    Parallel Any\u000a    Branch\u000a    Branch\u000a        Sleep 1\u000a    End Parallel\u000aEnd Sub\u000a"
+ },
+ "kind": "script-parse",
+ "label": "characterscript",
+ "rules": ["CS §16.1", "CS §16.5", "CS §15.3", "CS §9.4", "decision G.1"],
+ "title": "With on a designator, .member inside With (target null) and nested With; Parallel and Parallel Any with Branch clauses (each with an id)"
+}
