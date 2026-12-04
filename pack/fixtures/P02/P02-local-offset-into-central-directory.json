@@ -1,0 +1,16 @@
+{
+ "expected": {"error": "archive-structure"},
+ "expectedSha256": "d6d0309e491429a91ae207f89d98eef9efb0e539da48f76015cbd9aed29083aa",
+ "format": "characterpack-conformance/1",
+ "group": "P02",
+ "id": "P02-local-offset-into-central-directory",
+ "input": {
+  "archive": "pack-small",
+  "archiveSha256": "0f6dc727752ff086fdf157dbbd1ab803f137ab4f7c322d017840200150eb2f25",
+  "mutations": [{"offset": 1318, "op": "u32", "value": 1150}]
+ },
+ "kind": "pack-open",
+ "label": "characterpack",
+ "rules": ["CP §10.1"],
+ "title": "A local header offset 4 bytes into the central directory: no local header there"
+}

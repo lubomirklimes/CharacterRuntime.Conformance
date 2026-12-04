@@ -266,8 +266,11 @@ there is no first-weight gate. Walk the records in order; the first i with s < p
 * **Release exit**: the end of a held Moving or Speaking animation (§4.1) follows an explicit exit target only and is not silent
   (cause `release-exit`, **CR**).
 * **Bounds** (**CR**): a frame reached again on an exit path without a random draw in between, or more than 256 exit transitions, ends
-  the path with an `exit-cycle` runtime error. Microsoft Agent never ends such a cycle (a native defect, not reproduced). The total
-  transition limit (100,000) and the per-update limit (2,048) still apply (§19).
+  the path with an `exit-cycle` runtime error. Microsoft Agent never ends such a cycle (a native defect, not reproduced). The error's
+  time is that of the refused transition: the end (deadline) of the frame the path would leave, where the request's next frame or
+  animation starts — never that frame's start, however the host's ticks fall (§2). A `random-sample` failure (§4.2) of a branch draw
+  is likewise at the end of the frame being left. The total transition limit (100,000) and the per-update limit (2,048) still apply
+  (§19).
 
 ## 7. Presentation (N)
 

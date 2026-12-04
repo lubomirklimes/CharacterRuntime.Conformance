@@ -65,19 +65,20 @@ and hashes as long as the baseline is listed. `manifest.baselines` lists them:
 
 ```json
 "baselines": [{"name": "runtime-1.0", "groups": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "C14"],
-               "fixtures": 371, "suiteSha256": "05487d93fbadd80dbce423ee9569382a6daead572cd44b1813e1acf072231ccf"}]
+               "fixtures": 371, "suiteSha256": "9c0f5d4dda9b8fb821fe5c079517816471fc1d15201810abf4230e733b6cb320"}]
 ```
 
 A baseline's digest is computed exactly like `suiteSha256` (one line `<id> <expectedSha256>` + LF per fixture, ordinal id order), over
 the fixtures whose `group` is one of the baseline's groups only; `fixtures` is their count. A manifest whose baseline count or digest
 does not match its fixtures is invalid. `runtime-1.0` is the runtime suite as published before the extensions R1–R3 (Runtime.md §4.6,
-§4.7, §16.5): adding groups C15–C17 (now 55 fixtures) changed `suiteSha256` but not this baseline. Runners report every baseline (§8).
+§4.7, §16.5): adding groups C15–C17 (now 59 fixtures) changed `suiteSha256` but not this baseline. Runners report every baseline (§8).
 Until the correction of mouth-cue timing (Runtime.md §15.3; Stage 14F.1, which corrected the expectation of
-`C10-balloon-wrap-and-scroll`) the `runtime-1.0` digest was `a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510`; the
-corrected digest above is authoritative.
+`C10-balloon-wrap-and-scroll`) the `runtime-1.0` digest was `a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510`, and
+until the correction of the `exit-cycle` time (Runtime.md §6; Stage 14E.1, which corrected the expectation of `C14-exit-path-limit`) it
+was `05487d93fbadd80dbce423ee9569382a6daead572cd44b1813e1acf072231ccf`; the corrected digest above is authoritative.
 
-The current runtime suite has 426 fixtures (C1–C17) and `suiteSha256`
-`0dbd5e9aa999ef0f626b6f357da2cfe3cbdd37534855ffb3ab6457d24a156991`; the manifest is authoritative.
+The current runtime suite has 430 fixtures (C1–C17) and `suiteSha256`
+`1ad305cb5a4676cfa3b58072afb8309862804fb7e0681cfb0e23b1b3816e8680`; the manifest is authoritative.
 
 ## 3. Canonical values
 
@@ -442,7 +443,7 @@ Nothing else is excluded: an unexpected member or event is a difference.
 | C13 | Pause/resume and catch-up | `script` | 16 | the same script at 10/70/250/1,000 ms ticks, pause of animation, move, speech, balloon and idle, late and skipped sound cues, large gaps |
 | C14 | Limits | `script`, `parse` | 10 | queue limit, per-update limit, exit-path limit, branch count, return type, move cap, character size |
 | C15 | Timed wait (R1) | `script` | 17 | Runtime.md §4.6: a timed wait alone, after a request, hidden, `Wait(0)` inside the call and behind a running request, the range 0…600,000 ms (misuse outside), the queue limit, cancellation, interrupting and interrupted waits, `StopAll` (default mask and a mask without Wait), `Reset`, pause and submission while paused, idle suppression, host ticks of 10 and 333 ms |
-| C16 | Scheduling query (R2) | `script` | 20 | Runtime.md §4.7 and §12: idle timed from an agent's creation (agent member `at`); recorded mouth cues after a fractional start (Runtime.md §15.3) at due times and in 1 ms steps; `nextDue` for frame ends and a sound clip a request waits for, movement, idle, a hidden agent, think and the balloon hide time, a timed wait, a paused agent, each agent and the host, work due at the processed time (undelivered events, a cancellation that starts the next request, a finished asynchronous synthesis, a cross-agent wait); `runDue` reproducing the events of 1 ms stepping (the scripts of C13-tick-0010 and C13-large-gap-idle, exit paths and returns, speech with pause, two agents) |
+| C16 | Scheduling query (R2) | `script` | 24 | Runtime.md §4.7 and §12: idle timed from an agent's creation (agent member `at`); recorded mouth cues after a fractional start (Runtime.md §15.3) at due times and in 1 ms steps; `nextDue` for frame ends and a sound clip a request waits for, movement, idle, a hidden agent, think and the balloon hide time, a timed wait, a paused agent, each agent and the host, work due at the processed time (undelivered events, a cancellation that starts the next request, a finished asynchronous synthesis, a cross-agent wait); `runDue` reproducing the events of 1 ms stepping (the scripts of C13-tick-0010 and C13-large-gap-idle, exit paths and returns, speech with pause, two agents); the exit-path limit of C14-exit-path-limit at a coarse tick, a split tick, due times and 1 ms steps, whose `exit-cycle` record is at the same time in all four |
 | C17 | Encoded recorded speech (R3) | `script` | 18 | Runtime.md §16.5: timing by the declared duration with approximate lip-sync and no word marks, estimated mouth cues at fractional offsets (Runtime.md §15.3) at due times and in 1 ms steps, decoded audio longer or shorter than the declaration, a zero duration, a hidden agent, the Speaking state, cancellation, interruption, pause and resume, late starts (from an offset, skipped), an output that cannot play the type, a decoder or playback error (one `speech-audio` error per speech), misuse (another media type, a duration outside 0…600,000 ms, text over the limit), `runDue` |
 
 C1–C14 form the baseline `runtime-1.0` (§2.1); C15–C17 test the extensions R1–R3.
@@ -785,8 +786,8 @@ Pack suite (`pack-open`, `pack-read`, `pack-validate`):
 
 | Group | Subject | Covers |
 |---|---|---|
-| P01 | Manifest, references and languages | required members, types, version rules, unknown members by minor version, `requires` with scripts, ids, defaults, variant rules (same entries, host requirements and type; listed languages; no `und`), language selection, prose rules beyond the schema |
-| P02 | Archive structure and inflation | stored and deflate; data descriptors of 12 and 16 bytes, including the ambiguous form; local fields under flag bit 3; comments, a comment containing the end signature, trailing data after the end record; the end record is the last end signature (signatures overlapping the comment length, an end record as the comment, end signatures in extra fields, a comment of the maximum length); ZIP64 and encryption refused; exact tiling; truncated DEFLATE, trailing bytes after the final block, bombs stopped at the declared size (V-5) |
+| P01 | Manifest, references and languages | required members, types, version rules, unknown members by minor version, `requires` with scripts, ids, defaults, variant rules (same entries, host requirements and type; listed languages; no `und`), language selection, prose rules beyond the schema; malformed preferred tags (a range that shrinks to nothing never selects the neutral variant) |
+| P02 | Archive structure and inflation | stored and deflate; data descriptors of 12 and 16 bytes, including the ambiguous form; local fields under flag bit 3; comments, a comment containing the end signature, trailing data after the end record; the end record is the last end signature (signatures overlapping the comment length, an end record as the comment, end signatures in extra fields, a comment of the maximum length); ZIP64 and encryption refused; exact tiling; truncated DEFLATE, trailing bytes after the final block, bombs stopped at the declared size (V-5); local-header offsets outside the entry ranges (into the central directory, at a central record or the end record, past the archive) and entries whose header or data reach the central directory |
 | P03 | Security | traversal-like names, uppercase, device names, symlinks, duplicates, `path-collision`, overlaps, undeclared entries in 1.0 and in a newer minor version, `signatures/`; file types under every made-by host (symlinks, devices, FIFOs, sockets, the MS-DOS directory attribute, ordinary writers' attributes) and the Unicode Path extra field (central, local, aliases, traversal, invalid UTF-8) |
 | P04 | Integrity and invalid entries | size, CRC-32 and SHA-256 mismatches; content checks on every read; one invalid entry leaving the rest usable |
 | P05 | Validation levels and the script checker | `structure`, `content`, `deep`; `valid`, `invalid`, `valid-unchecked`; without a checker and with an older checker (`script-unchecked`); `script-version`, `script-entries`, `script-requirements`, `script-reference`, `script-variant-mismatch`; host interfaces supplied or not |

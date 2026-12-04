@@ -1,0 +1,42 @@
+{
+ "expected": {
+  "reads": [
+   {"id": "farewell", "language": "cs", "sha256": "f9e8713f0adc8bcc07019104711b142c3c984944fe305e1a4d1f775208dacdf8", "type": "text/plain"},
+   {"id": "farewell", "language": "cs", "sha256": "f9e8713f0adc8bcc07019104711b142c3c984944fe305e1a4d1f775208dacdf8", "type": "text/plain"},
+   {"id": "farewell", "language": "cs", "sha256": "f9e8713f0adc8bcc07019104711b142c3c984944fe305e1a4d1f775208dacdf8", "type": "text/plain"},
+   {"id": "farewell", "language": "cs", "sha256": "f9e8713f0adc8bcc07019104711b142c3c984944fe305e1a4d1f775208dacdf8", "type": "text/plain"},
+   {"id": "farewell", "language": null, "sha256": "128901223aac8df3b89cd75d7ec644f9924ed9dcd01e0c65ae99334a3cf9273a", "type": "text/plain"},
+   {"id": "farewell", "language": "cs", "sha256": "f9e8713f0adc8bcc07019104711b142c3c984944fe305e1a4d1f775208dacdf8", "type": "text/plain"},
+   {"id": "farewell", "language": "cs", "sha256": "f9e8713f0adc8bcc07019104711b142c3c984944fe305e1a4d1f775208dacdf8", "type": "text/plain"},
+   {"id": "farewell", "language": null, "sha256": "128901223aac8df3b89cd75d7ec644f9924ed9dcd01e0c65ae99334a3cf9273a", "type": "text/plain"},
+   {"id": "farewell", "language": null, "sha256": "128901223aac8df3b89cd75d7ec644f9924ed9dcd01e0c65ae99334a3cf9273a", "type": "text/plain"},
+   {"id": "greeting", "language": "de-AT", "sha256": "510e4f3dafa2568c59d94787030292f81a37e5a4baf6a727cd5274db79d0b17d", "type": "text/plain"},
+   {"id": "greeting", "language": "en", "sha256": "185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969", "type": "text/plain"}
+  ]
+ },
+ "expectedSha256": "56cca3f6d61fd76a8dce5d4ab73249994e5e86faa7bc4b3a68009e28a5ee1de1",
+ "format": "characterpack-conformance/1",
+ "group": "P01",
+ "id": "P01-language-malformed-preferences",
+ "input": {
+  "archive": "pack-languages",
+  "archiveSha256": "80af3144e5242a729eea860b4b1176945422aaf4896520852d6dcc1a4ec0ebd8",
+  "reads": [
+   {"id": "farewell", "kind": "resource", "languages": ["-cs", "cs"]},
+   {"id": "farewell", "kind": "resource", "languages": ["-", "cs"]},
+   {"id": "farewell", "kind": "resource", "languages": ["--", "-x-cs", "cs"]},
+   {"id": "farewell", "kind": "resource", "languages": ["", "cs"]},
+   {"id": "farewell", "kind": "resource", "languages": ["-cs"]},
+   {"id": "farewell", "kind": "resource", "languages": ["cs-"]},
+   {"id": "farewell", "kind": "resource", "languages": ["cs-abcdefghijklmnopqrstuvwxyz"]},
+   {"id": "farewell", "kind": "resource", "languages": ["cs_CZ", "c"]},
+   {"id": "farewell", "kind": "resource", "languages": ["čs", "CŠ"]},
+   {"id": "greeting", "kind": "resource", "languages": ["-de", "de-AT-"]},
+   {"id": "greeting", "kind": "resource", "languages": ["-de"]}
+  ]
+ },
+ "kind": "pack-read",
+ "label": "characterpack",
+ "rules": ["CP §9", "CP §12"],
+ "title": "Malformed preferred tags are looked up as given; a range left empty never matches the neutral variant"
+}

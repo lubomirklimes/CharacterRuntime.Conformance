@@ -354,6 +354,10 @@ Hosts open scripts and resources with an ordered list of preferred BCP 47 tags (
 3. Otherwise the variant whose language appears first in the package's `languages`.
 4. Otherwise `unknown-id`.
 
+Preferred tags are host input and are not validated: each is looked up as given, comparing only ASCII letters case-insensitively. The
+language-neutral variant has no language, so step 1 never selects it: a range that shrinks to nothing (from a malformed tag such as `-`
+or `-cs`) matches nothing, and lookup goes on with the next preferred tag.
+
 A script instance resolves `LoadResource` and `LoadResString` with the language of the script variant that is running, falling back by
 the same steps.
 
@@ -361,7 +365,9 @@ the same steps.
 
 ### 10.1 Archive structure
 
-A reader must verify, in this order, and fail with the first violated code:
+A reader must verify, in this order, and fail with the first violated code. Each row is checked before the next; a condition that a
+later row checks is never reported early by an earlier one (an entry's data or descriptor running into the central directory or past
+the archive is found by row 11 or 12, not by row 10):
 
 | Check | Code |
 |---|---|
@@ -374,9 +380,9 @@ A reader must verify, in this order, and fail with the first violated code:
 | No two records with the same name | `duplicate-entry` |
 | Declared uncompressed size at most the per-entry limit; sum at most the total limit | `size-limit` |
 | No path is both a file and a directory: no entry name equals a proper prefix (up to a `/`) of another entry's name, and a directory entry `a/` coexists with no file `a` | `path-collision` |
-| Local header at the offset the central record gives: signature; the name bytes, method and general-purpose flags equal to the central record; CRC-32 and both sizes equal to the central record; no ZIP64 (0x0001) or Unicode Path (0x7075) extra field, else `unsupported-archive-feature`. When flag bit 3 is set, each of these three local fields is either 0 or equal to the central record (writers differ) | `archive-structure` |
+| Local header at the offset the central record gives: its 30 fixed bytes, name and extra field lie before the central directory (at an offset inside the central directory or the end record, or past the archive, there is no local header, whatever bytes are there); signature; the name bytes, method and general-purpose flags equal to the central record; CRC-32 and both sizes equal to the central record; no ZIP64 (0x0001) or Unicode Path (0x7075) extra field, else `unsupported-archive-feature`. When flag bit 3 is set, each of these three local fields is either 0 or equal to the central record (writers differ) | `archive-structure` |
 | Data descriptor (flag bit 3): allowed for stored and deflated entries; it follows the compressed data, whose length is the central record's compressed size. It is 16 bytes (signature `50 4B 07 08`, CRC-32, two 4-byte sizes) or 12 bytes (no signature), and its CRC-32 and sizes equal the central record. The form is the one whose fields match **and** whose end is where the next range begins (the next local header or the central directory); if neither or both qualify, the archive is rejected. A 24-byte ZIP64 descriptor is not allowed. Without bit 3 there is no descriptor | `archive-structure` |
-| Entry ranges: an entry's range runs from its local header to the end of its data and descriptor. Ranges must not overlap each other or the central directory, and, sorted by offset, they must tile the bytes before the central directory exactly: the first starts at offset 0 and each next one starts where the previous ends (no gaps, no hidden data) | `overlapping-entries` / `archive-structure` |
+| Entry ranges: an entry's range runs from its local header to the end of its data and descriptor. Ranges must not overlap each other or the central directory, and, sorted by offset, they must tile the bytes before the central directory exactly: the first starts at offset 0 and each next one starts where the previous ends (no gaps, no hidden data). Checked in offset order (equal offsets in central-directory order), the first finding is reported: a range starting before the previous one ends is `overlapping-entries`, one starting after it (or a first range not at offset 0) `archive-structure`; then a last range ending after the start of the central directory is `overlapping-entries`, one ending before it `archive-structure` | `overlapping-entries` / `archive-structure` |
 
 Entry names are reported in diagnostics as text: ASCII as is, other bytes decoded as UTF-8 with U+FFFD for invalid sequences (such a
 name is never a valid path). An extra field is read as blocks of a 2-byte id and a 2-byte data size from its first byte; a block header that starts at least 4 bytes before the end of the field counts even when its data runs past it. The Unicode Path field is refused, not compared: names are ASCII, so no compliant writer needs it, and readers that honour it (libarchive from the local header, others from the central record) would see another path. Other blocks (including Unicode Comment 0x6375) and the archive comment are ignored. The central directory is authoritative for sizes; the local header

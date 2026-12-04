@@ -4,7 +4,7 @@
    "fixtures": 371,
    "groups": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "C14"],
    "name": "runtime-1.0",
-   "suiteSha256": "05487d93fbadd80dbce423ee9569382a6daead572cd44b1813e1acf072231ccf"
+   "suiteSha256": "9c0f5d4dda9b8fb821fe5c079517816471fc1d15201810abf4230e733b6cb320"
   }
  ],
  "fixtures": [
@@ -1516,7 +1516,7 @@
   {
    "file": "fixtures/C14/C14-exit-path-limit.json",
    "id": "C14-exit-path-limit",
-   "sha256": "4c39052b026af3c6d8e453d5b8c0b8a1a8cc568d90a34c4937076e82c02dc289"
+   "sha256": "25bde3068ce531d0a242dc6c4ad5ac4c6dec54e0fa454bf0c9cfbc414b0cafd8"
   },
   {
    "file": "fixtures/C14/C14-frame-count-over-block.json",
@@ -1619,6 +1619,26 @@
    "file": "fixtures/C15/C15-timed-wait-zero-inside-call.json",
    "id": "C15-timed-wait-zero-inside-call",
    "sha256": "36c5740a2e128aeab9cff1da2c2da71143e5abf563266512aa5a80d80f733ccf"
+  },
+  {
+   "file": "fixtures/C16/C16-exit-path-limit-coarse-tick.json",
+   "id": "C16-exit-path-limit-coarse-tick",
+   "sha256": "e6db6c72d9435d1448fc1bf3fe3af4204a8896f2369a0aa0316000fabc9e5878"
+  },
+  {
+   "file": "fixtures/C16/C16-exit-path-limit-run-due.json",
+   "id": "C16-exit-path-limit-run-due",
+   "sha256": "f94c1f1168132ec455bb8cc180bee4aa4667ead28107dcdd3787a9b3578b01a9"
+  },
+  {
+   "file": "fixtures/C16/C16-exit-path-limit-split-tick.json",
+   "id": "C16-exit-path-limit-split-tick",
+   "sha256": "33003f85ad5a40dada6a9f3de699ae5894dc5b7099b2e5f59d71d8e444153f0e"
+  },
+  {
+   "file": "fixtures/C16/C16-exit-path-limit-step-1ms.json",
+   "id": "C16-exit-path-limit-step-1ms",
+   "sha256": "cf2fa1b9c0648979326d5b676018e2063bcf93840ad25cfbc09dbb6f4cb365f6"
   },
   {
    "file": "fixtures/C16/C16-idle-from-creation.json",
@@ -1829,5 +1849,5 @@
   {"file": "inputs/show-missing.b64", "length": 482, "name": "show-missing", "sha256": "91d176b0187cb296fdec7a96463ec3bc9b436c19d0401ee72652315e465c887b"},
   {"file": "inputs/state-case.b64", "length": 400, "name": "state-case", "sha256": "bcb636f5a95feffd00ad580a76722b3f120156592e60eff303ec37d681b4d43b"}
  ],
- "suiteSha256": "0dbd5e9aa999ef0f626b6f357da2cfe3cbdd37534855ffb3ab6457d24a156991"
+ "suiteSha256": "1ad305cb5a4676cfa3b58072afb8309862804fb7e0681cfb0e23b1b3816e8680"
 }

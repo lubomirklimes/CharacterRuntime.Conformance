@@ -269,7 +269,7 @@
    {"agent": "a", "animation": 29, "frame": 1, "request": 2, "resting": false, "return": true, "t": 2790000, "type": "frame"},
    {"agent": "a", "animation": 29, "frame": 1, "request": 2, "resting": false, "return": true, "t": 2800000, "type": "frame"},
    {"agent": "a", "animation": 29, "frame": 1, "request": 2, "resting": false, "return": true, "t": 2810000, "type": "frame"},
-   {"agent": "a", "source": "exit-cycle", "t": 2810000, "type": "runtime-error"},
+   {"agent": "a", "source": "exit-cycle", "t": 2820000, "type": "runtime-error"},
    {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 2, "t": 2820000, "type": "animation-started"},
    {"agent": "a", "animation": 0, "frame": 0, "request": 2, "resting": false, "return": false, "t": 2820000, "type": "frame"},
    {"agent": "a", "animation": 0, "frame": 1, "request": 2, "resting": false, "return": false, "t": 2920000, "type": "frame"},
@@ -293,7 +293,7 @@
    {"agent": "a", "code": null, "ended": 3020000, "id": 2, "kind": "play", "reason": "completed", "started": 250000, "status": "completed"}
   ]
  },
- "expectedSha256": "4c39052b026af3c6d8e453d5b8c0b8a1a8cc568d90a34c4937076e82c02dc289",
+ "expectedSha256": "25bde3068ce531d0a242dc6c4ad5ac4c6dec54e0fa454bf0c9cfbc414b0cafd8",
  "format": "characterruntime-conformance/1",
  "group": "C14",
  "id": "C14-exit-path-limit",
