@@ -1,0 +1,206 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1000000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 0, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 0, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 0, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "b", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "b", "animation": 1, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "b", "animation": 1, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "b", "animation": 1, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "b", "animation": 1, "frame": 1, "request": 1, "resting": false, "return": false, "t": 100000, "type": "frame"},
+   {"agent": "a", "animation": 0, "frame": 2, "request": 1, "resting": false, "return": false, "t": 200000, "type": "frame"},
+   {"agent": "b", "kind": "play", "request": 1, "t": 200000, "type": "request-completed"},
+   {"agent": "a", "kind": "play", "request": 1, "t": 300000, "type": "request-completed"}
+  ],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {
+   "a": {"active": null, "animation": 0, "balloon": false, "blank": false, "frame": 2, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0},
+   "b": {"active": null, "animation": 1, "balloon": false, "blank": false, "frame": 1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [
+   {"agent": "a", "animation": 0, "blank": false, "frame": 0, "image": "0/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "b", "animation": 1, "blank": false, "frame": 0, "image": "1/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 1, "image": "0/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "b", "animation": 1, "blank": false, "frame": 1, "image": "1/1", "mouth": null, "t": 100000, "visible": true, "x": 0, "y": 0},
+   {"agent": "a", "animation": 0, "blank": false, "frame": 2, "image": "0/2", "mouth": null, "t": 200000, "visible": true, "x": 0, "y": 0}
+  ],
+  "images": {
+   "a": {
+    "0/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1",
+    "0/2": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"
+   },
+   "b": {"1/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1", "1/1": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}
+  },
+  "inspections": [
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Main", "statement": 4}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 4,
+      "suspension": false,
+      "until": null,
+      "wait": "branches"
+     },
+     {
+      "branch": [5],
+      "callStack": [{"procedure": "Main", "statement": 6}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 1, "statement": 4},
+      "parent": [],
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 6,
+      "suspension": false,
+      "until": null,
+      "wait": "request"
+     },
+     {
+      "branch": [7],
+      "callStack": [{"procedure": "Main", "statement": 9}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 2, "statement": 4},
+      "parent": [],
+      "procedure": "Main",
+      "state": "suspended",
+      "statement": 9,
+      "suspension": true,
+      "until": null,
+      "wait": null
+     },
+     {
+      "branch": [10],
+      "callStack": [{"procedure": "Main", "statement": 11}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 3, "statement": 4},
+      "parent": [],
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 11,
+      "suspension": false,
+      "until": null,
+      "wait": "request"
+     }
+    ],
+    "elements": [],
+    "frames": [
+     {
+      "branch": [5],
+      "execution": 1,
+      "frames": [
+       {
+        "procedure": "Main",
+        "statement": 6,
+        "variables": [{"category": "local", "column": 9, "line": 6, "name": "Total", "passing": null, "type": "Long", "value": ["Long", 5], "withEvents": false}]
+       }
+      ]
+     },
+     {
+      "branch": [7],
+      "execution": 1,
+      "frames": [
+       {
+        "procedure": "Main",
+        "statement": 9,
+        "variables": [{"category": "local", "column": 9, "line": 6, "name": "Total", "passing": null, "type": "Long", "value": ["Long", 5], "withEvents": false}]
+       }
+      ]
+     }
+    ],
+    "module": [
+     {"category": "module", "column": 5, "line": 2, "name": "A", "passing": null, "type": "Character", "value": {"character": "a"}, "withEvents": false},
+     {"category": "module", "column": 5, "line": 3, "name": "B", "passing": null, "type": "Character", "value": {"character": "b"}, "withEvents": false}
+    ],
+    "step": 4,
+    "suspendPending": false,
+    "suspended": true
+   },
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Main", "statement": 12}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Main",
+      "state": "suspended",
+      "statement": 12,
+      "suspension": true,
+      "until": null,
+      "wait": null
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 7,
+    "suspendPending": false,
+    "suspended": true
+   },
+   {"contexts": [], "elements": [], "frames": [], "module": null, "step": 10, "suspendPending": false, "suspended": false}
+  ],
+  "requests": [
+   {"agent": "a", "code": null, "ended": 300000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"},
+   {"agent": "b", "code": null, "ended": 200000, "id": 1, "kind": "play", "reason": "completed", "started": 0, "status": "completed"}
+  ],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"agent": "a", "execution": 1, "request": 1, "statement": 6, "t": 0, "type": "script-submitted"},
+   {"agent": "b", "execution": 1, "request": 1, "statement": 11, "t": 0, "type": "script-submitted"},
+   {"branch": [7], "callStack": [{"procedure": "Main", "statement": 9}], "execution": 1, "reason": "breakpoint", "statement": 9, "t": 100000, "type": "script-paused"},
+   {"arguments": [["String", "two"]], "event": "Out", "execution": 1, "t": 100000, "type": "script-raised"},
+   {"agent": "b", "code": null, "execution": 1, "request": 1, "status": "completed", "t": 200000, "type": "script-request-ended"},
+   {"agent": "a", "code": null, "execution": 1, "request": 1, "status": "completed", "t": 300000, "type": "script-request-ended"},
+   {"branch": [], "callStack": [{"procedure": "Main", "statement": 12}], "execution": 1, "reason": "step", "statement": 12, "t": 300000, "type": "script-paused"},
+   {"arguments": [["String", "done"]], "event": "Out", "execution": 1, "t": 300000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 300000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "f2b074aba696934058978693b33cccfffdacd7651f2e7c94fe43dd76b09bfb2a",
+ "format": "characterscript-conformance/1",
+ "group": "S17",
+ "id": "S17-contexts-parallel",
+ "input": {
+  "agents": [
+   {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"},
+   {"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "b"}
+  ],
+  "bindings": {"characters": {"a": "a", "b": "b"}},
+  "source": "Version 1.0\u000aDim A As Character\u000aDim B As Character\u000aEvent Out(ByVal S As String)\u000aPublic Sub Main()\u000a    Dim Total As Long\u000a    Set A = HostCharacter(\"a\")\u000a    Set B = HostCharacter(\"b\")\u000a    Total = 5\u000a    Parallel\u000a    Branch\u000a        A.Play \"Greet\"\u000a    Branch\u000a        Sleep 100\u000a        RaiseEvent Out(\"two\")\u000a    Branch\u000a        B.Play \"Wave\"\u000a    End Parallel\u000a    RaiseEvent Out(\"done\")\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"op": "debugBreakpoints", "statements": [9]},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 1000},
+   {"frames": [{"branch": [5], "execution": 1}, {"branch": [7], "execution": 1}], "module": true, "op": "debugInspect"},
+   {"mode": "over", "op": "debugStep"},
+   {"op": "advance", "target": 1000},
+   {"op": "debugInspect"},
+   {"op": "debugResume"},
+   {"op": "advance", "target": 1000},
+   {"op": "debugInspect"}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §16.6", "CS §16.4", "CF §13.5"],
+ "title": "The contexts of a Parallel: identity, kind, parent, position, state and blocking point; the suspended branch"
+}

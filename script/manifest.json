@@ -821,17 +821,17 @@
   {
    "file": "script/fixtures/S10/S10-debugger-freezes-time.json",
    "id": "S10-debugger-freezes-time",
-   "sha256": "f6e88eabdc26a7a7997044a9a73777533f22817c6a8cf11ae66981aa7690b508"
+   "sha256": "730eecab2fbff77c321c968c92f867fd4a032a5f042802b57ad758e29cf79222"
   },
   {
    "file": "script/fixtures/S10/S10-debugger-step-into-out.json",
    "id": "S10-debugger-step-into-out",
-   "sha256": "112cd3a38b8f3a58b97a09a4781027c13851853c04675ef04285a87a00fe2323"
+   "sha256": "0acb4c11a10cb22173416ca5f2cc679c9a17c43f6012a681400dfdbcd6416e13"
   },
   {
    "file": "script/fixtures/S10/S10-debugger-step-over.json",
    "id": "S10-debugger-step-over",
-   "sha256": "aaa7a94705232b831b01c006c4486778d781fa4ad4f1badfd460c50ef437b1a5"
+   "sha256": "d20398794eba0aa18c2e255a533b91403b06d4bcdde7bebde79af2e585ddb223"
   },
   {
    "file": "script/fixtures/S10/S10-host-request-fifo.json",
@@ -1344,12 +1344,77 @@
    "id": "S16-resource-type-1041",
    "sha256": "5c8e344ee756fbe6ddab890f01bfa0f119310bf59e23d605ae62b97ba694d778"
   },
-  {"file": "script/fixtures/S16/S16-wav-speech.json", "id": "S16-wav-speech", "sha256": "283c67cec4d128a3a7060d7e7ad6d727ec8e0afcfa36cad8ae84a45e417fca87"}
+  {"file": "script/fixtures/S16/S16-wav-speech.json", "id": "S16-wav-speech", "sha256": "283c67cec4d128a3a7060d7e7ad6d727ec8e0afcfa36cad8ae84a45e417fca87"},
+  {
+   "file": "script/fixtures/S17/S17-contexts-nested.json",
+   "id": "S17-contexts-nested",
+   "sha256": "0750e51ee8bfdf8d25ab3e8bb915eec8db033fea9a3b294fd204d7556da04df4"
+  },
+  {
+   "file": "script/fixtures/S17/S17-contexts-parallel.json",
+   "id": "S17-contexts-parallel",
+   "sha256": "f2b074aba696934058978693b33cccfffdacd7651f2e7c94fe43dd76b09bfb2a"
+  },
+  {
+   "file": "script/fixtures/S17/S17-contexts-waits-and-handler.json",
+   "id": "S17-contexts-waits-and-handler",
+   "sha256": "0406de47fe9f07c0971eafbeea49c8e44003825a8941bc0e54acae82db30e1ad"
+  },
+  {
+   "file": "script/fixtures/S17/S17-pause-next-execution.json",
+   "id": "S17-pause-next-execution",
+   "sha256": "c61ed83f7feedd040043574f95ed29e8c57fd59a61199c87119a741f61dc0d3c"
+  },
+  {
+   "file": "script/fixtures/S17/S17-pause-reasons.json",
+   "id": "S17-pause-reasons",
+   "sha256": "7ec159efadc39b37463ec864b2003db2c363b83f298e895766cd5e725b31df51"
+  },
+  {
+   "file": "script/fixtures/S17/S17-pause-withdraw.json",
+   "id": "S17-pause-withdraw",
+   "sha256": "54233789bb40e8723cacd5ea353c5bd2a2735b8ab798daaab5c649e0ce527ce6"
+  },
+  {
+   "file": "script/fixtures/S17/S17-semantic-builtins.json",
+   "id": "S17-semantic-builtins",
+   "sha256": "85a2cf76bc4ad3bf97ad3887a364a8187b28dfadc51f828982e22a45bcd61f20"
+  },
+  {
+   "file": "script/fixtures/S17/S17-semantic-incomplete.json",
+   "id": "S17-semantic-incomplete",
+   "sha256": "38094eeab9b74d9befe7592fe9e489096ffb1529712100cf0ac3fc43c1fced96"
+  },
+  {
+   "file": "script/fixtures/S17/S17-semantic-invalid.json",
+   "id": "S17-semantic-invalid",
+   "sha256": "1d053233409c43b45f03abfc18dff1960ef3afd773ea547556519463730612ad"
+  },
+  {
+   "file": "script/fixtures/S17/S17-semantic-scopes.json",
+   "id": "S17-semantic-scopes",
+   "sha256": "e3e2da8a59576a4cd394eb3e2352af5246240e0c8a4ce3d5cfae2276b5d1dd52"
+  },
+  {
+   "file": "script/fixtures/S17/S17-semantic-signatures.json",
+   "id": "S17-semantic-signatures",
+   "sha256": "93593258844d71beb3c2b9e4060d432ebb700de4198f05646d79b017e66d38a4"
+  },
+  {
+   "file": "script/fixtures/S17/S17-suspension-holds-branches.json",
+   "id": "S17-suspension-holds-branches",
+   "sha256": "4562d1f5b2217d1dde08fec8f9811553e49deff63e716222db95e35dece51363"
+  },
+  {
+   "file": "script/fixtures/S17/S17-variables-and-arrays.json",
+   "id": "S17-variables-and-arrays",
+   "sha256": "77935f019a07ff73dab44858c2d31f9f694c811c4f5a9d2c2634078b29158504"
+  }
  ],
  "format": "characterscript-conformance/1",
  "inputs": [
   {"file": "script/inputs/behavior.b64", "length": 5710, "name": "behavior", "sha256": "1fadb6548df3928a0520aee57453ce2a627fb22b99341fa3e859d2c93294dc72"},
   {"file": "script/inputs/runtime.b64", "length": 5118, "name": "runtime", "sha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908"}
  ],
- "suiteSha256": "361376a2ad4a4ae4456039568ae34ff101b192b91e26e2e2839b053c9f733517"
+ "suiteSha256": "a19f5c23ab5c0b37e5a44a42d84011953084d51ef01ea2a76202eab50c9b32c8"
 }

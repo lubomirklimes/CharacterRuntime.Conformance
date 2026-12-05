@@ -1,0 +1,190 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1000000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "inspections": [
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Main", "statement": 0}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 0,
+      "suspension": false,
+      "until": 100000,
+      "wait": "sleep"
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 4,
+    "suspendPending": true,
+    "suspended": false
+   },
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Main", "statement": 1}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Main",
+      "state": "suspended",
+      "statement": 1,
+      "suspension": true,
+      "until": null,
+      "wait": null
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 6,
+    "suspendPending": false,
+    "suspended": true
+   },
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Helper", "statement": 4}, {"procedure": "Main", "statement": 2}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Helper",
+      "state": "suspended",
+      "statement": 4,
+      "suspension": true,
+      "until": null,
+      "wait": null
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 12,
+    "suspendPending": false,
+    "suspended": true
+   },
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Helper", "statement": 4}, {"procedure": "Main", "statement": 2}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Helper",
+      "state": "runnable",
+      "statement": 4,
+      "suspension": false,
+      "until": null,
+      "wait": null
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 16,
+    "suspendPending": true,
+    "suspended": false
+   },
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Main", "statement": 3}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Main",
+      "state": "suspended",
+      "statement": 3,
+      "suspension": true,
+      "until": null,
+      "wait": null
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 18,
+    "suspendPending": false,
+    "suspended": true
+   }
+  ],
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"branch": [], "callStack": [{"procedure": "Main", "statement": 1}], "execution": 1, "reason": "pause", "statement": 1, "t": 100000, "type": "script-paused"},
+   {"arguments": [["String", "a"]], "event": "Out", "execution": 1, "t": 100000, "type": "script-raised"},
+   {"branch": [], "callStack": [{"procedure": "Main", "statement": 2}], "execution": 1, "reason": "step", "statement": 2, "t": 100000, "type": "script-paused"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Helper", "statement": 4}, {"procedure": "Main", "statement": 2}],
+    "execution": 1,
+    "reason": "step",
+    "statement": 4,
+    "t": 100000,
+    "type": "script-paused"
+   },
+   {"arguments": [["String", "h"]], "event": "Out", "execution": 1, "t": 100000, "type": "script-raised"},
+   {"branch": [], "callStack": [{"procedure": "Main", "statement": 3}], "execution": 1, "reason": "breakpoint", "statement": 3, "t": 100000, "type": "script-paused"},
+   {"arguments": [["String", "b"]], "event": "Out", "execution": 1, "t": 100000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 100000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "7ec159efadc39b37463ec864b2003db2c363b83f298e895766cd5e725b31df51",
+ "format": "characterscript-conformance/1",
+ "group": "S17",
+ "id": "S17-pause-reasons",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aEvent Out(ByVal S As String)\u000aPublic Sub Main()\u000a    Sleep 100\u000a    RaiseEvent Out(\"a\")\u000a    Helper\u000a    RaiseEvent Out(\"b\")\u000aEnd Sub\u000aSub Helper()\u000a    RaiseEvent Out(\"h\")\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 50},
+   {"op": "debugSuspend"},
+   {"op": "debugInspect"},
+   {"op": "advance", "target": 1000},
+   {"op": "debugInspect"},
+   {"mode": "into", "op": "debugStep"},
+   {"op": "advance", "target": 1000},
+   {"mode": "into", "op": "debugStep"},
+   {"op": "advance", "target": 1000},
+   {"op": "debugSuspend"},
+   {"op": "debugInspect"},
+   {"op": "debugBreakpoints", "statements": [3]},
+   {"op": "debugResume"},
+   {"op": "debugSuspend"},
+   {"op": "debugInspect"},
+   {"op": "advance", "target": 1000},
+   {"op": "debugInspect"},
+   {"op": "debugResume"},
+   {"op": "advance", "target": 1000}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §16.6"],
+ "title": "An explicit pause has reason pause; steps have reason step; a breakpoint wins over a pending pause at the same statement"
+}

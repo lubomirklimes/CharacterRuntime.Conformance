@@ -24,7 +24,7 @@ in groups C1–C17, digest `1ad305cb5a4676cfa3b58072afb8309862804fb7e0681cfb0e23
 `9c0f5d4dda9b8fb821fe5c079517816471fc1d15201810abf4230e733b6cb320` since the `exit-cycle` timing correction of Stage 14E.1 (before it: `05487d93fbadd80dbce423ee9569382a6daead572cd44b1813e1acf072231ccf`, and before the mouth-cue timing
 correction of Stage 14F.1: `a4a3d5af393b5b75080afd2358dee28be5d812adb16122c7ada3376acd0e7510`; [Conformance.md §2.1](specifications/Conformance.md#21-baselines)).
 
-The CharacterScript suite is in `script/` (`script/manifest.json`, groups S01–S16; currently 341 fixtures, digest `361376a2ad4a4ae4456039568ae34ff101b192b91e26e2e2839b053c9f733517`) and the CharacterPack suite in `pack/`
+The CharacterScript suite is in `script/` (`script/manifest.json`, groups S01–S17; currently 354 fixtures, digest `a19f5c23ab5c0b37e5a44a42d84011953084d51ef01ea2a76202eab50c9b32c8`) and the CharacterPack suite in `pack/`
 (`pack/manifest.json`, groups P01–P06; currently 259 fixtures, digest `dd720b4b6e38f531e5e5e5098d75d337c0d7c3d2d91fe4c00488d70c8f30cfd9`; synthetic archives in `pack/inputs/`). Each has its own digest, so an implementation can conform
 to the runtime without the optional modules ([Conformance.md §12](specifications/Conformance.md#12-the-characterscript-and-characterpack-suites)).
 `vectors/MathVectors.json` (format `characterscript-math-vectors/1`) holds the bit-exact fdlibm 5.3 vectors of the CharacterScript

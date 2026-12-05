@@ -1,0 +1,219 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 1000000,
+  "events": [
+   {"agent": "a", "kind": "play", "request": 1, "t": 0, "type": "request-queued"},
+   {"agent": "a", "animation": 19, "kind": "play", "request": 1, "t": 0, "type": "request-started"},
+   {"agent": "a", "animation": 19, "cause": "animation", "frame": 0, "request": 1, "t": 0, "type": "animation-started"},
+   {"agent": "a", "animation": 19, "frame": 0, "request": 1, "resting": false, "return": false, "t": 0, "type": "frame"},
+   {"agent": "a", "kind": "play", "reason": "cancelled-by-caller", "request": 1, "t": 80000, "type": "request-cancelled"}
+  ],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {
+   "a": {"active": null, "animation": 19, "balloon": false, "blank": false, "frame": 0, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": 19, "blank": false, "frame": 0, "image": "19/0", "mouth": null, "t": 0, "visible": true, "x": 0, "y": 0}],
+  "images": {"a": {"19/0": "371ba72ab947bf5dae06507103d316928cf7fae93ee4f931c58adb58077061c1"}},
+  "inspections": [
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Main", "statement": 1}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 1,
+      "suspension": false,
+      "until": null,
+      "wait": "branches"
+     },
+     {
+      "branch": [2],
+      "callStack": [{"procedure": "Main", "statement": 3}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": true, "index": 1, "statement": 1},
+      "parent": [],
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 3,
+      "suspension": false,
+      "until": null,
+      "wait": "request"
+     },
+     {
+      "branch": [4],
+      "callStack": [{"procedure": "Main", "statement": 5}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": true, "index": 2, "statement": 1},
+      "parent": [],
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 5,
+      "suspension": false,
+      "until": null,
+      "wait": "branches"
+     },
+     {
+      "branch": [4, 6],
+      "callStack": [{"procedure": "Main", "statement": 8}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 1, "statement": 5},
+      "parent": [4],
+      "procedure": "Main",
+      "state": "suspended",
+      "statement": 8,
+      "suspension": true,
+      "until": null,
+      "wait": null
+     },
+     {
+      "branch": [4, 9],
+      "callStack": [{"procedure": "Main", "statement": 10}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 2, "statement": 5},
+      "parent": [4],
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 10,
+      "suspension": false,
+      "until": 80000,
+      "wait": "sleep"
+     }
+    ],
+    "elements": [],
+    "frames": [{"branch": [4, 6], "execution": 1, "frames": [{"procedure": "Main", "statement": 8, "variables": []}]}],
+    "module": null,
+    "step": 4,
+    "suspendPending": false,
+    "suspended": true
+   },
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Main", "statement": 1}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 1,
+      "suspension": false,
+      "until": null,
+      "wait": "branches"
+     },
+     {
+      "branch": [2],
+      "callStack": [{"procedure": "Main", "statement": 3}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": true, "index": 1, "statement": 1},
+      "parent": [],
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 3,
+      "suspension": false,
+      "until": null,
+      "wait": "request"
+     },
+     {
+      "branch": [4],
+      "callStack": [{"procedure": "Main", "statement": 5}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": true, "index": 2, "statement": 1},
+      "parent": [],
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 5,
+      "suspension": false,
+      "until": null,
+      "wait": "branches"
+     },
+     {
+      "branch": [4, 6],
+      "callStack": [],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 1, "statement": 5},
+      "parent": [4],
+      "procedure": null,
+      "state": "completed",
+      "statement": null,
+      "suspension": false,
+      "until": null,
+      "wait": null
+     },
+     {
+      "branch": [4, 9],
+      "callStack": [{"procedure": "Main", "statement": 10}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 2, "statement": 5},
+      "parent": [4],
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 10,
+      "suspension": false,
+      "until": 80000,
+      "wait": "sleep"
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 8,
+    "suspendPending": false,
+    "suspended": false
+   },
+   {"contexts": [], "elements": [], "frames": [], "module": null, "step": 10, "suspendPending": false, "suspended": false}
+  ],
+  "requests": [{"agent": "a", "code": null, "ended": 80000, "id": 1, "kind": "play", "reason": "cancelled-by-caller", "started": 0, "status": "cancelled"}],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"agent": "a", "execution": 1, "request": 1, "statement": 3, "t": 0, "type": "script-submitted"},
+   {"branch": [4, 6], "callStack": [{"procedure": "Main", "statement": 8}], "execution": 1, "reason": "breakpoint", "statement": 8, "t": 50000, "type": "script-paused"},
+   {"arguments": [["String", "inner"]], "event": "Out", "execution": 1, "t": 50000, "type": "script-raised"},
+   {"agent": "a", "code": null, "execution": 1, "request": 1, "status": "cancelled", "t": 80000, "type": "script-request-ended"},
+   {"arguments": [["String", "after"]], "event": "Out", "execution": 1, "t": 80000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 80000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "0750e51ee8bfdf8d25ab3e8bb915eec8db033fea9a3b294fd204d7556da04df4",
+ "format": "characterscript-conformance/1",
+ "group": "S17",
+ "id": "S17-contexts-nested",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {"characters": {"a": "a"}},
+  "source": "Version 1.0\u000aDim A As Character\u000aEvent Out(ByVal S As String)\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    Parallel Any\u000a    Branch\u000a        A.Play \"Forever\"\u000a    Branch\u000a        Parallel\u000a        Branch\u000a            Sleep 50\u000a            RaiseEvent Out(\"inner\")\u000a        Branch\u000a            Sleep 80\u000a        End Parallel\u000a    End Parallel\u000a    RaiseEvent Out(\"after\")\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"op": "debugBreakpoints", "statements": [8]},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 1000},
+   {"frames": [{"branch": [4, 6], "execution": 1}], "op": "debugInspect"},
+   {"op": "debugBreakpoints", "statements": []},
+   {"op": "debugResume"},
+   {"op": "advance", "target": 60},
+   {"op": "debugInspect"},
+   {"op": "advance", "target": 1000},
+   {"op": "debugInspect"}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §16.6", "CS §9.4"],
+ "title": "Nested branch paths in pre-order; a finished branch stays while its Parallel runs; Parallel Any cancels the loser"
+}

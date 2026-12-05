@@ -1,0 +1,99 @@
+{
+ "expected": {
+  "complete": true,
+  "queries": [
+   null,
+   {
+    "access": null,
+    "bounds": null,
+    "column": 5,
+    "container": null,
+    "entry": null,
+    "handler": null,
+    "kind": "module-variable",
+    "line": 2,
+    "name": "Total",
+    "parameters": null,
+    "request": null,
+    "type": "Long",
+    "value": null,
+    "withEvents": false,
+    "writable": null
+   },
+   null,
+   null,
+   [{"kind": "local", "name": "Count"}, {"kind": "module-variable", "name": "Total"}, {"kind": "sub", "name": "Main"}]
+  ],
+  "symbols": [
+   {
+    "access": null,
+    "bounds": null,
+    "column": 5,
+    "container": null,
+    "entry": null,
+    "handler": null,
+    "kind": "module-variable",
+    "line": 2,
+    "name": "Total",
+    "parameters": null,
+    "request": null,
+    "type": "Long",
+    "value": null,
+    "withEvents": false,
+    "writable": null
+   },
+   {
+    "access": "Public",
+    "bounds": null,
+    "column": 12,
+    "container": null,
+    "entry": true,
+    "handler": null,
+    "kind": "sub",
+    "line": 4,
+    "name": "Main",
+    "parameters": [],
+    "request": null,
+    "type": null,
+    "value": null,
+    "withEvents": null,
+    "writable": null
+   },
+   {
+    "access": null,
+    "bounds": null,
+    "column": 9,
+    "container": "Main",
+    "entry": null,
+    "handler": null,
+    "kind": "local",
+    "line": 6,
+    "name": "Count",
+    "parameters": null,
+    "request": null,
+    "type": "Long",
+    "value": null,
+    "withEvents": null,
+    "writable": null
+   }
+  ]
+ },
+ "expectedSha256": "1d053233409c43b45f03abfc18dff1960ef3afd773ea547556519463730612ad",
+ "format": "characterscript-conformance/1",
+ "group": "S17",
+ "id": "S17-semantic-invalid",
+ "input": {
+  "queries": [
+   {"column": 13, "line": 7, "op": "symbol"},
+   {"column": 23, "line": 7, "op": "symbol"},
+   {"column": 5, "line": 3, "op": "symbol"},
+   {"column": 9, "line": 5, "op": "symbol"},
+   {"column": 5, "line": 7, "op": "visible"}
+  ],
+  "source": "Version 1.0\u000aDim Total As Long\u000aDim Total As Integer\u000aPublic Sub Main()\u000a    Dim Total As Long\u000a    Dim Count As Long\u000a    Count = Missing + Total\u000aEnd Sub\u000a"
+ },
+ "kind": "script-semantic",
+ "label": "characterscript",
+ "rules": ["CS §16.7", "CS §5.1"],
+ "title": "Rejected declarations are not symbols and unresolved names have none"
+}

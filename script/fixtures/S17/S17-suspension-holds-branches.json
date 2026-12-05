@@ -1,0 +1,97 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 100000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "inspections": [
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Main", "statement": 0}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 0,
+      "suspension": false,
+      "until": null,
+      "wait": "branches"
+     },
+     {
+      "branch": [1],
+      "callStack": [{"procedure": "Main", "statement": 2}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 1, "statement": 0},
+      "parent": [],
+      "procedure": "Main",
+      "state": "suspended",
+      "statement": 2,
+      "suspension": true,
+      "until": null,
+      "wait": null
+     },
+     {
+      "branch": [5],
+      "callStack": [],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 2, "statement": 0},
+      "parent": [],
+      "procedure": null,
+      "state": "not-started",
+      "statement": null,
+      "suspension": false,
+      "until": null,
+      "wait": null
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 4,
+    "suspendPending": false,
+    "suspended": true
+   }
+  ],
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"branch": [1], "callStack": [{"procedure": "Main", "statement": 2}], "execution": 1, "reason": "breakpoint", "statement": 2, "t": 0, "type": "script-paused"},
+   {"arguments": [["String", "one"]], "event": "Out", "execution": 1, "t": 0, "type": "script-raised"},
+   {"arguments": [["String", "two"]], "event": "Out", "execution": 1, "t": 0, "type": "script-raised"},
+   {"arguments": [["String", "one later"]], "event": "Out", "execution": 1, "t": 10000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 10000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "4562d1f5b2217d1dde08fec8f9811553e49deff63e716222db95e35dece51363",
+ "format": "characterscript-conformance/1",
+ "group": "S17",
+ "id": "S17-suspension-holds-branches",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aEvent Out(ByVal S As String)\u000aPublic Sub Main()\u000a    Parallel\u000a    Branch\u000a        RaiseEvent Out(\"one\")\u000a        Sleep 10\u000a        RaiseEvent Out(\"one later\")\u000a    Branch\u000a        RaiseEvent Out(\"two\")\u000a    End Parallel\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"op": "debugBreakpoints", "statements": [2]},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 0},
+   {"op": "debugInspect"},
+   {"op": "debugResume"},
+   {"op": "advance", "target": 100}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §16.6", "CS §9.4"],
+ "title": "A suspension in the first branch stops the Parallel from starting the next branch until the first one blocks after resuming"
+}

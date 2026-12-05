@@ -1,0 +1,143 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 100000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}, {"entry": "A_Click", "error": null, "execution": 2, "status": "completed"}],
+  "final": {
+   "a": {"active": null, "animation": -1, "balloon": false, "blank": false, "frame": -1, "idleLevel": 1, "paused": false, "queued": 0, "visibility": "visible", "x": 0, "y": 0}
+  },
+  "frames": [{"agent": "a", "animation": -1, "blank": false, "frame": -1, "image": null, "mouth": null, "t": 10000, "visible": true, "x": 0, "y": 0}],
+  "images": {},
+  "inspections": [
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Main", "statement": 2}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 2,
+      "suspension": false,
+      "until": null,
+      "wait": "branches"
+     },
+     {
+      "branch": [3],
+      "callStack": [{"procedure": "Main", "statement": 4}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 1, "statement": 2},
+      "parent": [],
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 4,
+      "suspension": false,
+      "until": null,
+      "wait": "host-call"
+     },
+     {
+      "branch": [5],
+      "callStack": [{"procedure": "Main", "statement": 6}],
+      "execution": 1,
+      "kind": "branch",
+      "parallel": {"any": false, "index": 2, "statement": 2},
+      "parent": [],
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 6,
+      "suspension": false,
+      "until": null,
+      "wait": "event"
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 3,
+    "suspendPending": false,
+    "suspended": false
+   },
+   {"contexts": [], "elements": [], "frames": [], "module": null, "step": 7, "suspendPending": false, "suspended": false},
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "A_Click", "statement": 7}],
+      "execution": 2,
+      "kind": "handler",
+      "parallel": null,
+      "parent": null,
+      "procedure": "A_Click",
+      "state": "waiting",
+      "statement": 7,
+      "suspension": false,
+      "until": 40000,
+      "wait": "sleep"
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 10,
+    "suspendPending": false,
+    "suspended": false
+   }
+  ],
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [], "call": 1, "execution": 1, "member": "Ask", "object": "ed", "statement": 4, "t": 0, "type": "script-host-call"},
+   {"call": 1, "result": null, "t": 10000, "type": "script-host-result"},
+   {"arguments": [], "event": "Done", "source": "ed", "t": 10000, "type": "script-event-queued"},
+   {"arguments": [], "by": "wait-for", "event": "Done", "execution": 1, "source": "ed", "statement": 6, "t": 10000, "type": "script-event-taken"},
+   {"error": null, "execution": 1, "status": "completed", "t": 10000, "type": "script-ended"},
+   {"arguments": [], "event": "Click", "source": "a", "t": 20000, "type": "script-event-queued"},
+   {"arguments": [], "by": "handler", "event": "Click", "execution": 2, "source": "a", "t": 20000, "type": "script-event-taken"},
+   {"arguments": [], "entry": "A_Click", "execution": 2, "t": 20000, "type": "script-started"},
+   {"error": null, "execution": 2, "status": "completed", "t": 40000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "0406de47fe9f07c0971eafbeea49c8e44003825a8941bc0e54acae82db30e1ad",
+ "format": "characterscript-conformance/1",
+ "group": "S17",
+ "id": "S17-contexts-waits-and-handler",
+ "input": {
+  "agents": [{"character": "runtime", "characterSha256": "c4b972d0173311d7362b083f0612e597598649284e70d41555bffc395744e908", "id": "a"}],
+  "bindings": {
+   "characters": {"a": "a"},
+   "hostObjects": [
+    {
+     "behavior": {"Ask": {"defer": true}},
+     "interface": {"events": [{"name": "Done", "parameters": []}], "interface": "Editor", "members": [{"kind": "sub", "name": "Ask", "parameters": []}]},
+     "name": "ed",
+     "properties": {}
+    }
+   ]
+  },
+  "source": "Version 1.0\u000aDim WithEvents A As Character\u000aDim WithEvents Ed As Editor\u000aPublic Sub Main()\u000a    Set A = HostCharacter(\"a\")\u000a    Set Ed = HostObject(\"ed\")\u000a    Parallel\u000a    Branch\u000a        Ed.Ask\u000a    Branch\u000a        Wait For Ed.Done\u000a    End Parallel\u000aEnd Sub\u000aPrivate Sub A_Click()\u000a    Sleep 20\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 10},
+   {"op": "debugInspect"},
+   {"call": 1, "op": "hostCallComplete", "result": null},
+   {"arguments": [], "event": "Done", "object": "ed", "op": "hostEvent"},
+   {"op": "advance", "target": 20},
+   {"op": "debugInspect"},
+   {"agent": "a", "op": "reportClick"},
+   {"op": "advance", "target": 25},
+   {"op": "debugInspect"},
+   {"op": "advance", "target": 100}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §16.6", "CS §9.5"],
+ "title": "Blocking points host-call and event; a handler execution has kind handler"
+}

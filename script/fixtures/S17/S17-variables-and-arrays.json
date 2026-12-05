@@ -1,0 +1,235 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [],
+  "end": 10000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "inspections": [
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Depth", "statement": 13}, {"procedure": "Depth", "statement": 11}, {"procedure": "Depth", "statement": 11}, {"procedure": "Main", "statement": 5}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Depth",
+      "state": "suspended",
+      "statement": 13,
+      "suspension": true,
+      "until": null,
+      "wait": null
+     }
+    ],
+    "elements": [
+     [
+      {"category": "element", "column": null, "line": null, "name": "(499999)", "passing": null, "type": "Long", "value": ["Long", 0], "withEvents": false},
+      {"category": "element", "column": null, "line": null, "name": "(500000)", "passing": null, "type": "Long", "value": ["Long", 7], "withEvents": false}
+     ],
+     [
+      {"category": "element", "column": null, "line": null, "name": "(-1, 2)", "passing": null, "type": "Integer", "value": ["Integer", 0], "withEvents": false},
+      {"category": "element", "column": null, "line": null, "name": "(-1, 3)", "passing": null, "type": "Integer", "value": ["Integer", 0], "withEvents": false},
+      {"category": "element", "column": null, "line": null, "name": "(0, 2)", "passing": null, "type": "Integer", "value": ["Integer", 0], "withEvents": false},
+      {"category": "element", "column": null, "line": null, "name": "(0, 3)", "passing": null, "type": "Integer", "value": ["Integer", 0], "withEvents": false},
+      {"category": "element", "column": null, "line": null, "name": "(1, 2)", "passing": null, "type": "Integer", "value": ["Integer", 0], "withEvents": false},
+      {"category": "element", "column": null, "line": null, "name": "(1, 3)", "passing": null, "type": "Integer", "value": ["Integer", 4], "withEvents": false}
+     ],
+     [
+      {
+       "category": "element",
+       "column": null,
+       "line": null,
+       "name": "(2)",
+       "passing": null,
+       "type": "Point",
+       "value": {
+        "fields": [
+         {"category": "field", "column": 5, "line": 3, "name": "X", "passing": null, "type": "Long", "value": ["Long", 9], "withEvents": false},
+         {"category": "field", "column": 5, "line": 4, "name": "Y", "passing": null, "type": "Long", "value": ["Long", 0], "withEvents": false}
+        ]
+       },
+       "withEvents": false
+      }
+     ],
+     [],
+     [{"category": "element", "column": null, "line": null, "name": "(1)", "passing": null, "type": "Long", "value": ["Long", 0], "withEvents": false}]
+    ],
+    "frames": [
+     {
+      "branch": [],
+      "execution": 1,
+      "frames": [
+       {
+        "procedure": "Depth",
+        "statement": 13,
+        "variables": [
+         {"category": "parameter", "column": 22, "line": 20, "name": "N", "passing": "ByVal", "type": "Long", "value": ["Long", 1], "withEvents": false},
+         {"category": "parameter", "column": 33, "line": 20, "name": "Acc", "passing": "ByRef", "type": "Long", "value": ["Long", 0], "withEvents": false},
+         {
+          "category": "parameter",
+          "column": 46,
+          "line": 20,
+          "name": "Values",
+          "passing": "array",
+          "type": "Long()",
+          "value": {"array": {"allocated": true, "bounds": [[1, 500000]], "count": 500000, "elementType": "Long", "fixed": false, "rank": 1}},
+          "withEvents": false
+         },
+         {"category": "result", "column": 10, "line": 20, "name": "Depth", "passing": null, "type": "Long", "value": ["Long", 0], "withEvents": false},
+         {"category": "local", "column": 9, "line": 22, "name": "Here", "passing": null, "type": "Long", "value": ["Long", 10], "withEvents": false},
+         {"category": "static", "column": 12, "line": 21, "name": "Calls", "passing": null, "type": "Long", "value": ["Long", 3], "withEvents": false}
+        ]
+       },
+       {
+        "procedure": "Depth",
+        "statement": 11,
+        "variables": [
+         {"category": "parameter", "column": 22, "line": 20, "name": "N", "passing": "ByVal", "type": "Long", "value": ["Long", 2], "withEvents": false},
+         {"category": "parameter", "column": 33, "line": 20, "name": "Acc", "passing": "ByRef", "type": "Long", "value": ["Long", 0], "withEvents": false},
+         {
+          "category": "parameter",
+          "column": 46,
+          "line": 20,
+          "name": "Values",
+          "passing": "array",
+          "type": "Long()",
+          "value": {"array": {"allocated": true, "bounds": [[1, 500000]], "count": 500000, "elementType": "Long", "fixed": false, "rank": 1}},
+          "withEvents": false
+         },
+         {"category": "result", "column": 10, "line": 20, "name": "Depth", "passing": null, "type": "Long", "value": ["Long", 0], "withEvents": false},
+         {"category": "local", "column": 9, "line": 22, "name": "Here", "passing": null, "type": "Long", "value": ["Long", 20], "withEvents": false},
+         {"category": "static", "column": 12, "line": 21, "name": "Calls", "passing": null, "type": "Long", "value": ["Long", 3], "withEvents": false}
+        ]
+       },
+       {
+        "procedure": "Depth",
+        "statement": 11,
+        "variables": [
+         {"category": "parameter", "column": 22, "line": 20, "name": "N", "passing": "ByVal", "type": "Long", "value": ["Long", 3], "withEvents": false},
+         {"category": "parameter", "column": 33, "line": 20, "name": "Acc", "passing": "ByRef", "type": "Long", "value": ["Long", 0], "withEvents": false},
+         {
+          "category": "parameter",
+          "column": 46,
+          "line": 20,
+          "name": "Values",
+          "passing": "array",
+          "type": "Long()",
+          "value": {"array": {"allocated": true, "bounds": [[1, 500000]], "count": 500000, "elementType": "Long", "fixed": false, "rank": 1}},
+          "withEvents": false
+         },
+         {"category": "result", "column": 10, "line": 20, "name": "Depth", "passing": null, "type": "Long", "value": ["Long", 0], "withEvents": false},
+         {"category": "local", "column": 9, "line": 22, "name": "Here", "passing": null, "type": "Long", "value": ["Long", 30], "withEvents": false},
+         {"category": "static", "column": 12, "line": 21, "name": "Calls", "passing": null, "type": "Long", "value": ["Long", 3], "withEvents": false}
+        ]
+       },
+       {
+        "procedure": "Main",
+        "statement": 5,
+        "variables": [{"category": "local", "column": 9, "line": 13, "name": "Total", "passing": null, "type": "Long", "value": ["Long", 0], "withEvents": false}]
+       }
+      ]
+     }
+    ],
+    "module": [
+     {
+      "category": "module",
+      "column": 5,
+      "line": 6,
+      "name": "Path",
+      "passing": null,
+      "type": "Point()",
+      "value": {"array": {"allocated": true, "bounds": [[1, 3]], "count": 3, "elementType": "Point", "fixed": true, "rank": 1}},
+      "withEvents": false
+     },
+     {
+      "category": "module",
+      "column": 5,
+      "line": 7,
+      "name": "Big",
+      "passing": null,
+      "type": "Long()",
+      "value": {"array": {"allocated": true, "bounds": [[1, 500000]], "count": 500000, "elementType": "Long", "fixed": false, "rank": 1}},
+      "withEvents": false
+     },
+     {
+      "category": "module",
+      "column": 5,
+      "line": 8,
+      "name": "Grid",
+      "passing": null,
+      "type": "Integer()",
+      "value": {"array": {"allocated": true, "bounds": [[-1, 1], [2, 3]], "count": 6, "elementType": "Integer", "fixed": true, "rank": 2}},
+      "withEvents": false
+     },
+     {
+      "category": "module",
+      "column": 5,
+      "line": 9,
+      "name": "Pending",
+      "passing": null,
+      "type": "String()",
+      "value": {"array": {"allocated": false, "bounds": null, "count": 0, "elementType": "String", "fixed": false, "rank": 0}},
+      "withEvents": false
+     },
+     {"category": "module", "column": 16, "line": 10, "name": "Owl", "passing": null, "type": "Character", "value": null, "withEvents": true}
+    ],
+    "step": 4,
+    "suspendPending": false,
+    "suspended": true
+   }
+  ],
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {
+    "branch": [],
+    "callStack": [{"procedure": "Depth", "statement": 13}, {"procedure": "Depth", "statement": 11}, {"procedure": "Depth", "statement": 11}, {"procedure": "Main", "statement": 5}],
+    "execution": 1,
+    "reason": "breakpoint",
+    "statement": 13,
+    "t": 0,
+    "type": "script-paused"
+   },
+   {"arguments": [["String", "bottom"]], "event": "Out", "execution": 1, "t": 0, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 0, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "77935f019a07ff73dab44858c2d31f9f694c811c4f5a9d2c2634078b29158504",
+ "format": "characterscript-conformance/1",
+ "group": "S17",
+ "id": "S17-variables-and-arrays",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aPrivate Type Point\u000a    X As Long\u000a    Y As Long\u000aEnd Type\u000aDim Path(1 To 3) As Point\u000aDim Big() As Long\u000aDim Grid(-1 To 1, 2 To 3) As Integer\u000aDim Pending() As String\u000aDim WithEvents Owl As Character\u000aEvent Out(ByVal S As String)\u000aPublic Sub Main()\u000a    Dim Total As Long\u000a    ReDim Big(1 To 500000)\u000a    Big(500000) = 7\u000a    Grid(1, 3) = 4\u000a    Path(2).X = 9\u000a    Total = Depth(3, Total, Big)\u000aEnd Sub\u000aFunction Depth(ByVal N As Long, Acc As Long, Values() As Long) As Long\u000a    Static Calls As Long\u000a    Dim Here As Long\u000a    Calls = Calls + 1\u000a    Here = N * 10\u000a    If N > 1 Then\u000a        Depth = Depth(N - 1, Acc, Values) + Here\u000a    Else\u000a        RaiseEvent Out(\"bottom\")\u000a        Depth = Here\u000a    End If\u000aEnd Function\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"op": "debugBreakpoints", "statements": [13]},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 0},
+   {
+    "elements": [
+     {"count": 5, "start": 499998, "variable": "Big"},
+     {"count": 10, "start": 0, "variable": "Grid"},
+     {"count": 1, "start": 1, "variable": "Path"},
+     {"count": 3, "start": 0, "variable": "Pending"},
+     {"branch": [], "count": 1, "execution": 1, "frame": 0, "start": 0, "variable": "Values"}
+    ],
+    "frames": [{"branch": [], "execution": 1}],
+    "module": true,
+    "op": "debugInspect"
+   },
+   {"op": "debugResume"},
+   {"op": "advance", "target": 10}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §16.6", "CF §13.5"],
+ "title": "Variable categories and passing, recursion frames, Static locals, array metadata and element pages"
+}

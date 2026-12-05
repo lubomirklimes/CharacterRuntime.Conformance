@@ -493,7 +493,7 @@ pinned.
 
 ```
 script/manifest.json                  {"format", "suiteSha256", "fixtures":[{"id","file","sha256"}], "inputs":[{"name","file","sha256","length"}]}
-script/fixtures/S01 … S16/<id>.json   one fixture per file
+script/fixtures/S01 … S17/<id>.json   one fixture per file
 script/inputs/<name>.b64              the runtime suite's synthetic characters the script fixtures use, encoded as in inputs/ (§2)
 pack/manifest.json                    the same members
 pack/fixtures/P01 … P06/<id>.json     one fixture per file
@@ -505,12 +505,12 @@ pack/inputs/<name>.b64                small synthetic package archives, encoded 
 | `format` | `"characterscript-conformance/1"` (script suite), `"characterpack-conformance/1"` (pack suite) |
 | `file` members | paths relative to the repository root (for example `script/fixtures/S04/S04-rounding.json`, `inputs/runtime.b64`, `pack/inputs/pack-minimal.b64`), as in the runtime manifest |
 | `inputs` | every input the suite's fixtures name, with its `name` (unique in the manifest), `file`, `sha256` and `length` of the decoded bytes. Characters are copies of runtime-suite characters in `script/inputs/` (`runtime`, `behavior`), with the same names and bytes; archives are in `pack/inputs/` |
-| `suiteSha256` | computed by the rule of §2 and §8 over the suite's own fixtures. The script suite currently has 341 fixtures, digest `361376a2ad4a4ae4456039568ae34ff101b192b91e26e2e2839b053c9f733517`; the manifest is authoritative |
+| `suiteSha256` | computed by the rule of §2 and §8 over the suite's own fixtures. The script suite currently has 354 fixtures, digest `a19f5c23ab5c0b37e5a44a42d84011953084d51ef01ea2a76202eab50c9b32c8`; the manifest is authoritative |
 | Independence | the suites do not change the runtime manifest or its digest; each suite has its own result file and digest |
 
 ### 12.2 Fixtures
 
-A fixture has the members of §4: `format` (the suite's format), `id` (`S<nn>-<name>` or `P<nn>-<name>`), `group` (`S01` … `S16`,
+A fixture has the members of §4: `format` (the suite's format), `id` (`S<nn>-<name>` or `P<nn>-<name>`), `group` (`S01` … `S17`,
 `P01` … `P06`, §15), `kind` (§13, §14), `title`, `rules` (`CS §n` = [CharacterScript.md](CharacterScript.md), `CP §n` =
 [CharacterPack.md](CharacterPack.md), `RT §n`, `CF §n`, `ACS §n`), `label` (`characterscript` or `characterpack`, §1), `input`,
 `expected` and `expectedSha256`. Named inputs, their hashes (`characterSha256`, `archiveSha256`, `inputSha256`) and `mutations`
@@ -635,7 +635,7 @@ When validation reports an error the result is `{"diagnostics": …}` as in §13
  "expected": {"status": "completed", "raised": [["Out", [["String", "2 4 -1  5 -4"]]]], "errors": [], "error": null}}
 ```
 
-### 13.5 `script-run` (S10–S16)
+### 13.5 `script-run` (S10–S17)
 
 Execution with the runtime and the script host (CS §9.3), on agents created as in §6.1.
 
@@ -669,6 +669,9 @@ again after `Unload` by the id followed by `#` and its load number (`owl`, `owl#
 | `debugBreakpoints` | `statements`, `instance` | `setBreakpoints(statements)` |
 | `debugResume` | `instance` | `resume` |
 | `debugStep` | `mode` (`into`, `over`, `out`), `instance` | `stepInto` / `stepOver` / `stepOut` |
+| `debugSuspend` | `instance` | `suspend` (CS §16.6) |
+| `debugCancelSuspend` | `instance` | `cancelSuspend`; the boolean result is recorded in `calls` |
+| `debugInspect` | `instance`, `frames`, `module`, `elements` | the inspection operations of CS §16.6, recorded in `inspections` (below) |
 
 `instance` is required in fixtures with several instances and absent otherwise. A refusal of `scriptCreate` or `scriptRun` (CS §10.1)
 is recorded in `calls` as `{step, op, refused: [codes]}` (sorted); misuse (an `advance` to an earlier time, a step on a disposed
@@ -691,6 +694,28 @@ outside `Parallel`); `callStack` is a list of `{procedure, statement}`, innermos
 recorded (conformance runs without tracing); `script-paused` is recorded (debugger steps above), and a resumption shows only
 through the events that follow.
 
+**Inspection.** A result has the member `inspections` only when the fixture has a `debugInspect` step: one record per such step, in step
+order. The step's members say what is read besides the contexts: `frames`, a list of contexts `{execution, branch}` whose
+`frames(context)` are recorded; `module` (boolean, default false) to record `moduleVariables()`; `elements`, a list of element pages
+`{execution, branch, frame, variable, fields, start, count}` — the array is the variable named `variable` of frame `frame` (0 = innermost)
+of the context `{execution, branch}`, or the module variable when `execution` is absent, followed through the record fields named in
+`fields` (default `[]`), and `elements(array, start, count)` is recorded. A record is:
+
+| Member | Content |
+|---|---|
+| `step` | the step index |
+| `suspended`, `suspendPending` | the instance is suspended; a pause is pending |
+| `contexts` | `contexts()` in order, each `{execution, branch, kind, parent, parallel, state, wait, until, procedure, statement, suspension, callStack}`: `parent` the parent's branch path or `null`; `parallel` `{statement, any, index}` or `null`; `wait` a string or `null`; `until` in microseconds or `null`; `procedure` and `statement` `null` when the context has no frame; `callStack` as in script events |
+| `frames` | per requested context `{execution, branch, frames}`, each frame `{procedure, statement, variables}` |
+| `module` | the module variables, or `null` when not requested |
+| `elements` | per requested page, its list of elements |
+
+A variable is `{name, type, category, passing, withEvents, line, column, value}`: `passing` `null` except for parameters; `line` and
+`column` of the declared name, `null` for elements; `value` a typed value (§12.3) for a scalar, `null` for `Nothing`,
+`{"character": agent}` (the fixture agent id, as for `source`), `{"resource": id}` or `{"hostObject": name}` for an object,
+`{"fields": [variables]}` for a record, and `{"array": {elementType, allocated, fixed, rank, bounds, count}}` for an array, with `bounds`
+a list of `[lower, upper]` pairs (`null` without storage).
+
 ### 13.6 The four-granularity rule
 
 Every `script-run` fixture whose steps contain no host input (`reportClick`, `reportDoubleClick`, `hostEvent`, `hostCallComplete`) is
@@ -702,7 +727,7 @@ run four times:
 | `step10`, `step70` | each `advance {target}` is replaced by calls `advance(min(T + k·10, target))` (or 70), k = 1, 2, …, ending exactly at `target`, where T is the processed time before the step; each call is repeated as in §13.5 `advance` (until `reachedTarget` or a debugger suspension), and the remaining calls of a step after a suspension return no events |
 | `oracle` | each `advance` as written, with the script host in its test mode: in the loop of CS §9.3 each R2 candidate `agentHost.NextDueTime()` later than T is replaced by T + 1 ms, so the clock moves one millisecond at a time without R2; work already due at T (a candidate equal to T) is processed at T as in the normal algorithm. Work due at a non-integral time is therefore processed at the next whole millisecond (RT §4.7) |
 
-All four must give the same `script`, `executions`, `requests`, `calls` (step indexes refer to the original steps), `final` and
+All four must give the same `script`, `executions`, `requests`, `calls` (step indexes refer to the original steps), `inspections`, `final` and
 `end`, and, **per agent**, the same `events` and the same `audio` (each agent's subsequence, in order and with its times; the
 interleaving of different agents' records depends on how the runtime advances, RT §17.2). `frames` and `images` are excluded. Sound
 cues are selected per advance (RT §9), so the effect clips sent can depend on the stepping when frames with sounds play while no
@@ -712,6 +737,22 @@ with `expected`; the other variants are compared with the as-written result. Thi
 (CS §9.1, §9.3), and the oracle checks that the R2-driven algorithm never skips a time at which something happens. Fixtures run in
 the four variants have only integral due times (the fixture generator checks this), because RT §4.7 states the equivalence of R2
 stepping and 1 ms stepping for integral due times only.
+
+### 13.7 `script-semantic` (S17)
+
+The semantic model of CS §16.7. Input: the source, optional `limits`, an optional `environment` (§13.3), `builtins` (boolean, default
+false) and `queries`, a list of `{op, line, column}` with `op` ∈ `scope`, `visible`, `symbol`, `signature` (a position, §13.1), or
+`{"op": "members", "type": name}`. The runner parses the source and analyses the tree with the environment.
+
+Result: `{"complete": boolean, "symbols": [...], "queries": [...]}`, plus `"builtins": [...]` when requested; when parsing returns no tree
+the result is `{"diagnostics": …}` as in §13.2. A symbol (also a built-in name or a member) is
+`{name, kind, type, container, line, column, access, entry, handler, parameters, value, withEvents, bounds, writable, request}`, every
+member present and `null` where it does not apply (`line` and `column` for built-ins and members; `entry` and `withEvents` are booleans
+only for procedures and module variables, `writable` only for properties and `request` only for methods); `parameters` is a list of
+`{name, type, passing, optional, default}` (`passing` `null` for built-ins and members, `default` a typed value or `null`); `value` a
+typed value; `bounds` a list of `[lower, upper]` pairs. Query results: `scope` → `{"procedure": name}` (`null` at module level);
+`visible` → a list of `{name, kind}`; `symbol` → a symbol or `null`; `signature` → `{"callee": symbol, "argument": n}` or `null`;
+`members` → a list of symbols or `null` (an unknown or undescribed type). Names in results are declared spellings.
 
 ## 14. Pack fixtures
 
@@ -752,7 +793,7 @@ path}]}`, every diagnostic of CP §15, duplicates kept (no fixture finds more th
 and is sorted after `code` by it; CharacterScript warnings are reported with their own code and severity `warning` at the script's
 entry path, and `unchecked-member` and `unchecked-name` make the result at best `valid-unchecked`.
 
-## 15. Catalogue S01–S16 and P01–P06
+## 15. Catalogue S01–S17 and P01–P06
 
 Script suite (`script-parse`, `script-validate`, `script-eval`, `script-run`):
 
@@ -774,8 +815,9 @@ Script suite (`script-parse`, `script-validate`, `script-eval`, `script-run`):
 | S14 | Errors and cancellation | `On Error GoTo`, `Resume Next` (the resumption statement, block headers as a whole), `Resume label`, `On Error GoTo 0`, `Err` and `Err.Raise`; propagation through calls and recursion; errors after `ByRef` writes; no partial assignment; errors from host calls, requests (1001–1012, 1020) and blocking points; handled errors still reported; fail-fast; `Unload`, `End`; cancellation not being an error |
 | S15 | Limits | work units at one logical time (1050; the same-time loop is in S10), bulk units of string built-ins (argument lengths summed before flooring, scalar lengths, per-call floors, the 65,536 limit, nested and repeated calls), call depth (28), storage cells and string data (7, CS §17.1), string length (14), requests per execution, characters per instance, queued events |
 | S16 | Resources and recorded speech | `LoadResString` and errors 1040, 1041 and 1042; `Speak … Audio:=` with WAV (the length of its audio) and MP3 (R3: exactly `durationMs`, the next request starts then); cancellation of MP3 speech |
+| S17 | Debugger and tooling (CS §16.6, §16.7) | `script-run` with `debugInspect`: execution contexts (an entry, a handler, `Parallel` branches, nested branch paths, `Parallel Any` losers, states and blocking points), the suspended context in `script-paused`, frames of a selected context, the reasons `breakpoint`, `step` and `pause` and their precedence, pending pauses (withdrawal, persistence after the execution ends, no effect while suspended), no branch starting while suspended, variable categories, array metadata and element pages, recursion; `script-semantic`: scopes, visible symbols, resolution ignoring case, declarations, signatures, record and object members, built-in names, invalid and incomplete source, UTF-16 positions with CR LF and supplementary characters |
 
-The script-run fixtures are 70 in S10–S13 and S16 (S10 31, S11 12, S12 11, S13 9, S16 7), plus one each in S14 and S15 (72 in all).
+The script-run fixtures are 70 in S10–S13 and S16 (S10 31, S11 12, S12 11, S13 9, S16 7), one each in S14 and S15, and 8 in S17 (80 in all); S17 also has 5 `script-semantic` fixtures.
 
 **V-1 twins.** Each V-1 case of S10 is a pair of fixtures: in the *queued* twin the requests are queued together; in the *script*
 twin a script submits them one by one at each end time. The per-agent runtime events must be identical, except the

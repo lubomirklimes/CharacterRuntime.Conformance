@@ -44,13 +44,13 @@
    {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
    {"agent": "a", "execution": 1, "request": 1, "statement": 1, "t": 0, "type": "script-submitted"},
    {"agent": "a", "code": null, "execution": 1, "request": 1, "status": "completed", "t": 300000, "type": "script-request-ended"},
-   {"callStack": [{"procedure": "Main", "statement": 2}], "execution": 1, "reason": "breakpoint", "statement": 2, "t": 300000, "type": "script-paused"},
+   {"branch": [], "callStack": [{"procedure": "Main", "statement": 2}], "execution": 1, "reason": "breakpoint", "statement": 2, "t": 300000, "type": "script-paused"},
    {"agent": "a", "execution": 1, "request": 2, "statement": 2, "t": 300000, "type": "script-submitted"},
    {"agent": "a", "code": null, "execution": 1, "request": 2, "status": "completed", "t": 500000, "type": "script-request-ended"},
    {"error": null, "execution": 1, "status": "completed", "t": 500000, "type": "script-ended"}
   ]
  },
- "expectedSha256": "f6e88eabdc26a7a7997044a9a73777533f22817c6a8cf11ae66981aa7690b508",
+ "expectedSha256": "730eecab2fbff77c321c968c92f867fd4a032a5f042802b57ad758e29cf79222",
  "format": "characterscript-conformance/1",
  "group": "S10",
  "id": "S10-debugger-freezes-time",

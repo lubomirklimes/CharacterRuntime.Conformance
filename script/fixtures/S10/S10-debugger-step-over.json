@@ -42,16 +42,16 @@
   ],
   "script": [
    {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
-   {"callStack": [{"procedure": "Main", "statement": 1}], "execution": 1, "reason": "breakpoint", "statement": 1, "t": 0, "type": "script-paused"},
+   {"branch": [], "callStack": [{"procedure": "Main", "statement": 1}], "execution": 1, "reason": "breakpoint", "statement": 1, "t": 0, "type": "script-paused"},
    {"agent": "a", "execution": 1, "request": 1, "statement": 1, "t": 0, "type": "script-submitted"},
    {"agent": "a", "code": null, "execution": 1, "request": 1, "status": "completed", "t": 300000, "type": "script-request-ended"},
-   {"callStack": [{"procedure": "Main", "statement": 2}], "execution": 1, "reason": "step", "statement": 2, "t": 300000, "type": "script-paused"},
+   {"branch": [], "callStack": [{"procedure": "Main", "statement": 2}], "execution": 1, "reason": "step", "statement": 2, "t": 300000, "type": "script-paused"},
    {"agent": "a", "execution": 1, "request": 2, "statement": 2, "t": 300000, "type": "script-submitted"},
    {"agent": "a", "code": null, "execution": 1, "request": 2, "status": "completed", "t": 500000, "type": "script-request-ended"},
    {"error": null, "execution": 1, "status": "completed", "t": 500000, "type": "script-ended"}
   ]
  },
- "expectedSha256": "aaa7a94705232b831b01c006c4486778d781fa4ad4f1badfd460c50ef437b1a5",
+ "expectedSha256": "d20398794eba0aa18c2e255a533b91403b06d4bcdde7bebde79af2e585ddb223",
  "format": "characterscript-conformance/1",
  "group": "S10",
  "id": "S10-debugger-step-over",

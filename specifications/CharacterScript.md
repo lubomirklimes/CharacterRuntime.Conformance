@@ -769,7 +769,7 @@ T moves only inside `advance`; every `advance` settles at T first, even when tar
 | Host call completion | the same as host input: the waiting statement resumes in the next `settle` round at T. A host that completes inside the call resumes the statement immediately |
 | Idle | idle requests are runtime work like any other; the script host does not treat them specially. When no execution waits for a request, the script host jumps directly to the next Sleep deadline or the target and lets the runtime process everything in between with its own exact pump |
 | Cancellation | the host's `cancel()` takes effect at once at time T: the execution's requests are cancelled through the runtime at T (§9.6); nothing waits for the next `advance` |
-| Paused execution (debugger) | when a breakpoint or a completed step suspends an instance during `settle`, that `settle` finishes (the other instances run as usual; the suspended one runs nothing more) and `advance` returns at once with T unchanged and `reachedTarget` false, also when T equals the target. While an instance is suspended, `advance` returns no events and T does not move, so no agent of the script host advances (the preview freezes). Resuming continues from T; the time spent suspended does not exist logically. Agent `Pause` (RT §2) is different: a paused agent's requests do not progress, `NextDueTime` ignores it, and a script waiting for its request waits until it resumes |
+| Paused execution (debugger) | when a breakpoint or a completed step suspends an instance during `settle`, that `settle` finishes (the other instances run as usual; the suspended one runs nothing more) and `advance` returns at once with T unchanged and `reachedTarget` false, also when T equals the target. While an instance is suspended, `advance` returns no events and T does not move, so no agent of the script host advances (the preview freezes). Resuming continues from T; the time spent suspended does not exist logically. Nothing of the suspended instance runs while it is suspended, also not the remaining branches of a `Parallel` that was starting its branches (§16.6 *Suspension points*). Agent `Pause` (RT §2) is different: a paused agent's requests do not progress, `NextDueTime` ignores it, and a script waiting for its request waits until it resumes |
 | Repeated updates at the same time | `advance(T)` with target = T runs `settle` (taking host input) and returns; calling it any number of times is harmless |
 | Event delivery during settle | after every `settle` round the script host calls `agentHost.Advance()` at T (above), so the runtime events recorded by the round's statements are delivered at once: the runtime's bounded event buffer cannot overflow from script activity, and the trace is in execution order |
 | Infinite same-time processing | an execution may run at most **100,000 work units at one logical time** (§17, *Work units*); exceeding it fails that execution with error 1050 (*Limit exceeded*). The count is kept per execution (a handler run is an execution of its own) and resets when T advances; other executions are unaffected. A loop of zero-duration requests or of `Sleep 0` therefore fails instead of freezing the host. An error 1050 from this limit fails the execution: `On Error` does not catch it (other errors 1050, §17, can be handled) |
@@ -949,7 +949,8 @@ Language-neutral operations; each SDK uses its own naming conventions and idioms
 | `instance.reportClick(agent)`, `instance.reportDoubleClick(agent)` | character input events from the player (§8.3), delivered as host input (§9.3) |
 | `instance.dispose()` | as `End` (§9.7) |
 | `scriptHost.advance(target)` | §9.3; returns the events, the processed time T ≤ target and `reachedTarget`, false when the per-advance budget stopped the advance before the target (*Partial advance*), when an instance is suspended by the debugger (*Paused execution*) or when the script host was disposed during the advance |
-| debugger hooks | `setBreakpoints(statementIds)`, `suspend`, `resume`, `stepInto`, `stepOver`, `stepOut`, `frames(execution)`, `variables(frame)` (§16.2) |
+| debugger hooks | `setBreakpoints(statementIds)`, `suspend`, `cancelSuspend`, `suspendPending`, `resume`, `stepInto`, `stepOver`, `stepOut`, `contexts()`, `frames(execution)`, `frames(context)`, `moduleVariables()`, `elements(array, start, count)` (§16.2, §16.6) |
+| `analyze(tree, environment?) → model` | the semantic model of a parsed tree for editors and other tools (§16.7); never runs the script |
 
 | Execution member | Meaning |
 |---|---|
@@ -1579,12 +1580,13 @@ literal        = INTEGER | FLOAT | STRING | "True" | "False" | "Nothing" ;
 | Need | Provided by |
 |---|---|
 | Highlighting | the lexer's token kinds (keyword, type name, identifier, member, literal kinds, operator, comment, label) |
-| Completion | the binder's symbol tables, record fields, and the member lists of `Character`, `Resource` and interfaces |
+| Completion, navigation, signatures | the semantic model (§16.7): the binder's symbols and resolutions, record fields, the member lists of `Character`, `Resource` and interfaces, and the built-in names |
 | Formatting | concrete tree plus the canonical spelling rules; VB6 indentation conventions |
 | Source-preserving edits | concrete tree with trivia and spans |
 | Breakpoints | statement ids; a breakpoint suspends the instance before the statement (event `script-paused`, §16.4); logical time does not advance while suspended (§9.3). `Dim`, `Static` and `Const` statements inside procedures have ids (§16.1) but are not executed: breakpoints and steps never stop there |
+| Pause | `suspend` requests a pause that takes effect at the next suspension point (§16.6); `cancelSuspend` withdraws it while it is pending |
 | Step Into / Over / Out | a completed step suspends the instance again (`script-paused` with reason `step`); execution frames: Into enters a called procedure; Over runs a call to completion; Out runs to the caller. Inside `Parallel`, stepping follows the selected branch; other branches run only at their blocking points |
-| Variables and call stack | each execution has a call stack per branch (a branch path such as `Main › Parallel@12 › Branch 2`); each frame lists parameters (with `ByRef` targets shown), locals and `Static` locals; arrays and records expand; module variables per instance |
+| Variables and call stack | each execution context (the implicit branch of an execution, or a `Branch`, §16.6) has its own call stack; each frame lists parameters, the function result, locals and `Static` locals, classified; records expand; arrays give their dimensions and element count and are read in pages; module variables per instance (§16.6) |
 
 ### 16.3 Diagnostics
 
@@ -1688,7 +1690,7 @@ conformance is CF §13.5.
 | `script-event-taken` | `event`, `source`, `arguments`, `execution` (the taking execution), `by` (`handler` or `wait-for`), and for `wait-for` the `statement` of the `Wait For` |
 | `script-event-removed` | `event`, `source`, `arguments`, `by` (`rebinding` or `end`) |
 | `script-error` | `execution`, `branch`, `statement` (§12.2: the innermost statement; none for a frame that could not be allocated), `number`, `source` (`Err.Source`), `handled`, `callStack` |
-| `script-paused` | `execution`, `statement` (the statement it is suspended before), `reason` (`breakpoint` or `step`), `callStack` — when the debugger suspends the instance (§16.2); resumption has no event of its own and shows in the events that follow |
+| `script-paused` | `execution`, `branch` (the branch path of the suspended execution context, §16.6), `statement` (the statement it is suspended before), `reason` (`breakpoint`, `step` or `pause`, §16.6), `callStack` — when the debugger suspends the instance (§16.2), all captured at the suspension point; resumption has no event of its own and shows in the events that follow |
 | `script-ended` | `execution`, `status`, `error` |
 
 `event` is the event name in its declared spelling; `source` of an event is the object that raised it (the character or the host
@@ -1780,6 +1782,197 @@ A `body` is the list of statements and `Label` nodes in source order.
 
 The tree records the source structure only: precedence is visible in the nesting of `BinaryExpression` and `UnaryExpression` (§6.7),
 and no conversion, binding or constant folding is represented.
+
+### 16.6 Debugger and inspection
+
+This section states what every SDK's debugger and inspection operations (§10.1) observe and guarantee. The operation names are
+language-neutral: each SDK names and represents them in its own idiom; the capabilities and their meaning are the same. The debugger
+adds no syntax and changes no rule of execution: a program behaves identically with and without it, except that a suspension stops
+the instance (§9.3 *Paused execution*).
+
+**Suspension points.** The debugger suspends an instance only before a statement or clause that has an id (§16.1), when an execution
+context (below) reaches it; `Dim`, `Static` and `Const` statements inside procedures are not suspension points. A context waiting at a
+blocking point (§9.2) reaches no suspension point until it resumes: a suspension never interrupts a statement, a request submission, a
+host call or a runtime advance. Nothing of a suspended instance runs while it is suspended. In particular, when a suspension occurs
+while a `Parallel` statement is starting its branches (§9.4 *Creation*), the remaining branches are started after the instance is
+resumed, immediately after the branch that was being started has reached its next blocking point or finished, exactly as they would
+have been started without the suspension, and before any other context runs. *Correction:* earlier SDKs started the remaining
+branches while the instance was suspended.
+
+**Reasons.** At a suspension point the instance suspends when (a) the statement id is a breakpoint (`breakpoint`); (b) an active step
+completes there (`step`, §16.2); (c) a pause is pending (`pause`). When several hold at the same point the reason is the first of
+`breakpoint`, `step`, `pause`, whatever order an implementation tests them in. Every suspension ends the active step and satisfies (clears)
+a pending pause, whatever its reason. The suspension is reported by `script-paused` (§16.4) with the reason, the execution and
+branch path of the suspended context, the statement and the call stack, all captured at the suspension point. *Correction:* earlier
+SDKs reported an explicit pause with reason `step`.
+
+**Pause requests.**
+
+| Operation | Rule |
+|---|---|
+| `suspend()` | when the instance is not suspended, a pause becomes pending (requesting it again changes nothing); when it is suspended, nothing happens: no pause becomes pending, so resuming does not suspend again at once. *Correction:* earlier SDKs left such a request pending |
+| `cancelSuspend()` | withdraws a pending pause and returns true; returns false when no pause is pending. It changes nothing else: a suspended instance stays suspended, an active step keeps its target, and breakpoints, executions, requests, events and time are untouched |
+| `suspendPending` | true while a pause is pending: requested, not yet taken effect and not withdrawn |
+
+A pending pause belongs to the instance, not to an execution: it takes effect at the next suspension point any context of the instance
+reaches, also in an execution started later (an entry the host runs, a handler). It stays pending while every context waits (logical time
+advances as usual until it takes effect) and when the execution that was running completes, fails or is cancelled; it is cleared by a
+suspension (above), by `cancelSuspend`, by `End` and by disposal. Requesting or withdrawing a pause never moves time, runs statements or
+changes request ownership.
+
+**Execution contexts.** An *execution context* is one cooperative thread of an execution (§3.3, §9.4): the implicit branch of an
+execution, or one `Branch` of a running `Parallel`. Its identity is the pair (execution number, branch path); the branch path is the list
+of statement ids of the enclosing `Branch` clauses, outermost first (`[]` for the implicit branch), the `branch` of `script-statement`,
+`script-error` and `script-paused`. No two contexts of an instance have the same identity at the same time (a context runs at most one
+`Parallel` at a time, and the branches of one `Parallel` have different ids).
+
+`contexts()` returns the contexts of an instance in this order: the executions that have not finished, in start order (§10.1); within an
+execution its implicit branch, then the branches of its running `Parallel` in source order, each immediately followed by its own nested
+contexts (pre-order, depth first). Each context has:
+
+| Member | Meaning |
+|---|---|
+| `execution`, `branch` | the identity |
+| `kind` | `execution` (the implicit branch of an entry), `handler` (the implicit branch of a handler execution, §9.5) or `branch` |
+| `parent` | for a branch, the branch path of the context that runs its `Parallel` (in the same execution); none for an implicit branch |
+| `parallel` | for a branch: the statement id of its `Parallel`, whether it is `Parallel Any`, and its position (1 for the first `Branch`) |
+| `state` | `not-started`, `running`, `runnable`, `waiting`, `suspended`, `completed`, `failed` or `cancelled` (below) |
+| `wait` | for a `runnable` or `waiting` context, its blocking point: `request` (a request method), `host-call` (a host member call), `sleep`, `event` (`Wait For`), `branches` (`End Parallel`), `handlers` (`DoEvents`) or `budget` (stopped by the per-advance budget, §9.3 *Partial advance*); none otherwise |
+| `until` | for `wait` = `sleep`, its deadline |
+| `procedure`, `statement` | the procedure (declared spelling) and the current statement of the context's innermost frame; none when the context has no frame (not started or finished) |
+| `suspension` | true for the context the instance is suspended in |
+| `callStack` | the call stack as in `script-error` (§16.4): innermost first, continuing through the frames of the enclosing contexts |
+
+| State | Meaning |
+|---|---|
+| `not-started` | created and not yet run: an execution before its first `settle`, or a branch its `Parallel` has not started yet (the per-advance budget stopped the block) |
+| `running` | executing a statement; observable only from a host callback during `settle` |
+| `runnable` | at a blocking point whose condition is satisfied, or stopped by the per-advance budget: it continues in the next `settle` |
+| `waiting` | at a blocking point whose condition is not satisfied |
+| `suspended` | the context the debugger suspended |
+| `completed`, `failed`, `cancelled` | a finished branch of a `Parallel` that is still executing; a losing `Parallel Any` branch is `cancelled` |
+
+A finished branch stays listed only while the context that runs its `Parallel` is still executing that statement; it disappears when
+that context leaves the statement. A finished execution has no contexts. Nothing else is retained, so completed history is not
+inspectable. The contexts, their order and every member depend only on the program, its inputs and the timeline (§9.8).
+
+**Frames and variables.** `frames(context)` returns the frames of a live context, innermost first, continuing through the frames of the
+enclosing contexts (a branch shares the frame of the procedure that contains its `Parallel` with the context that runs it); no frames for a
+context that has not started, has finished or no longer exists. `frames(execution)` returns the frames of the suspended context when the
+instance is suspended in that execution, else of the execution's implicit branch. Frames and variables can be read at any time between
+two operations of the host, not only while the instance is suspended; values are those at the moment of the call.
+
+A frame has its procedure, its current statement and its variables: the parameters in declaration order, the function result (of a
+`Function`), the local variables in declaration order and the procedure's `Static` locals in declaration order. `moduleVariables()`
+returns the module variables in declaration order. A variable has:
+
+| Member | Meaning |
+|---|---|
+| `name` | the declared spelling (the result has the function's name) |
+| `type` | the type name: a scalar type keyword, `Character`, `Resource`, a record or interface name, or `T()` for an array of `T` |
+| `category` | `parameter`, `result`, `local`, `static`, `module`; `field` and `element` inside records and arrays |
+| `passing` | for a parameter: `ByVal`, `ByRef` or `array` (an array parameter, always a reference, §5.2); none otherwise |
+| `withEvents` | true for a module variable declared `WithEvents` |
+| declaration | the position (§4.1) of the declared name; none for elements |
+| value | below |
+
+Constants are not storage and are not variables; their values come from the semantic model (§16.7). A `ByRef` parameter shows the value
+of the location it refers to and remains a parameter. Each frame of a recursive procedure shows its own invocation's parameters and
+locals; the procedure's `Static` locals are the same storage in all its frames.
+
+A value is: a scalar's typed value; for an object variable, `Nothing` or the object (a character, a resource by its id, a host object by
+its binding name); for a record, its fields as variables in declaration order; for an array, its **array metadata** without elements:
+
+| Member | Meaning |
+|---|---|
+| `elementType` | the element type name |
+| `allocated` | the array has storage (a dynamic array before `ReDim` or after `Erase` has none) |
+| `fixed` | a fixed-size array (§5.2); for an array parameter, the fixedness of the array it refers to |
+| `rank` | the number of dimensions; 0 without storage |
+| `bounds` | the lower and upper bound of each dimension; none without storage |
+| `count` | the number of elements, the product of the dimension lengths; 0 without storage |
+
+`elements(array, start, count)` returns at most `count` elements of an inspected array, from the 0-based position `start`, in
+index-tuple order with the last index varying fastest (`(1, 1)`, `(1, 2)`, …, `(2, 1)`). Each element is a variable named by its index
+tuple (`(3)`, `(1, 2)`) with category `element`. A `start` at or after the element count gives no elements; a negative `start` or `count`
+is misuse; an SDK may return fewer than `count` elements, but never fewer than 1,000 when that many remain. Elements are read from the
+array's storage at the time of the call (after a `ReDim` the pages follow the new shape). Arrays inside elements and fields again give
+their metadata only. Inspection never materializes more elements than the requested page.
+
+**Guarantees.** Inspection (`contexts`, `frames`, `moduleVariables`, `elements`, `suspendPending`) is read-only: it does not advance
+logical time, run statements, evaluate expressions, call procedures or host members, draw random numbers, submit or cancel requests, take
+or queue events, change the scheduling order, the step target or the suspension, or change the storage accounting (§17.1). Its results
+are copies: they never give access to interpreter storage and never change afterwards. They describe the instance at the moment of the
+call and are stale as soon as the instance runs again (an `advance`, `resume`, a step, a cancellation, a disposal). A run with any amount
+of inspection between host operations produces the same trace, requests, values, random numbers and results as the same run without
+it. Inspecting a disposed instance is misuse.
+
+### 16.7 Semantic model
+
+`analyze(tree, environment?)` returns the **semantic model** of a parsed tree: the symbols the binder declares and the resolutions it
+makes (§16.1 *Binding*), for editors and other tools. It is computed by the same binder as `validate` with the same environment, without
+running anything. The model is immutable and belongs to that tree, one source snapshot: it can be queried any number of times and from
+any thread, and a changed text needs a new tree and a new model.
+
+**Completeness.** The model of a tree without parse errors is *complete*. A tree with parse errors (§16.3) also has a model, but it is
+incomplete: it contains only the declarations and resolutions of the lines that parsed (an `InvalidStatement` contributes nothing), and a
+tool must not treat it as a valid program. Static errors never produce invented symbols: a rejected declaration (`duplicate-declaration`,
+`shadowed-name`) is not a symbol, and a reference that does not resolve (`unknown-name`, `unknown-member`) has no symbol.
+
+**Symbols.** `symbols()` lists the declared symbols in the order of their declared names in the text:
+
+| Kind | Declared by | `container` |
+|---|---|---|
+| `sub`, `function` | procedures | none |
+| `parameter` | parameters | the procedure |
+| `local`, `static` | `Dim` and `Static` in a procedure | the procedure |
+| `module-variable` | module-level `Dim` | none |
+| `constant` | `Const` | the procedure, or none at module level |
+| `record` | `Type` | none |
+| `field` | the fields of a `Type` | the record |
+| `event` | `Event` | none |
+| `label` | labels | the procedure |
+
+A symbol has `name` (declared spelling), `kind`, `type` (the type name as for variables in §16.6; for a `function` its result type; none
+for `sub`, `event`, `label` and `record`), `container`, the position of its declared name (§4.1), and, where they apply: `access`
+(`Public` or `Private` for procedures, `Private` when not written), `entry` (an entry point, §3.2), `handler` (the event a handler handles,
+`variable.Event`, §9.5), `parameters` (of procedures and events: `name`, `type`, `passing` `ByVal`, `ByRef` or `array`, `optional` and
+`default`, the typed default value), `value` (a constant's typed value; none when its evaluation failed), `withEvents`, and `bounds` (the
+constant bounds of a fixed-size array).
+
+**Built-in names and members.** `builtins()` lists the names of the language that are not declarations, the same for every script, in
+this order and with these parameters (types: a scalar keyword, `numeric` for any numeric type, `scalar` for any scalar type, `array` for
+any array; `[ ]` marks optional parameters, with their default when they have one):
+
+| Kind | Names |
+|---|---|
+| `builtin-function` | `Len(s As String) As Long`; `Left$(s As String, n As Long) As String`; `Right$(s As String, n As Long) As String`; `Mid$(s As String, start As Long, [length As Long]) As String`; `InStr([start As Long = 1], s As String, find As String) As Long`; `InStrRev(s As String, find As String, [start As Long = -1]) As Long`; `UCase$(s As String) As String`; `LCase$(s As String) As String`; `Trim$(s As String) As String`; `LTrim$(s As String) As String`; `RTrim$(s As String) As String`; `Space$(n As Long) As String`; `String$(n As Long, c As scalar) As String`; `Replace(s As String, find As String, repl As String, [start As Long = 1], [count As Long = -1]) As String`; `Asc(s As String) As Long`; `Chr$(n As Long) As String`; `Str$(x As numeric) As String`; `Val(s As String) As Double`; `Hex$(n As Long) As String`; `Oct$(n As Long) As String`; `Abs(x As numeric) As numeric`; `Sgn(x As numeric) As Integer`; `Int(x As numeric) As numeric`; `Fix(x As numeric) As numeric`; `Round(x As numeric, [digits As Long = 0]) As numeric`; `Sqr(x As Double) As Double`; `Sin(x As Double) As Double`; `Cos(x As Double) As Double`; `Tan(x As Double) As Double`; `Atn(x As Double) As Double`; `Log(x As Double) As Double`; `Exp(x As Double) As Double`; `CByte(x As scalar) As Byte`; `CInt(x As scalar) As Integer`; `CLng(x As scalar) As Long`; `CSng(x As scalar) As Single`; `CDbl(x As scalar) As Double`; `CBool(x As scalar) As Boolean`; `CStr(x As scalar) As String`; `Rnd() As Single`; `LBound(a As array, [d As Long = 1]) As Long`; `UBound(a As array, [d As Long = 1]) As Long`; `LoadCharacter(id As String) As Character`; `HostCharacter(name As String) As Character`; `HostObject(name As String)` (its type is the type of the variable it is `Set` to, §10.2); `LoadResource(id As String) As Resource`; `LoadResString(id As String) As String` |
+| `builtin-sub` | `Randomize([seed As Long])` |
+| `builtin-constant` | `Pi As Double`; `vbCrLf As String`; `vbLf As String`; `vbTab As String` |
+| `builtin-object` | `Err` (members below) |
+| `builtin-type` | `Byte`, `Integer`, `Long`, `Single`, `Double`, `Boolean`, `String`, `Character`, `Resource` |
+
+`members(type)` lists the members of a type: the fields of a record (kind `field`); the members of `Character` in the order of §8.3 and of
+`Resource` (§10.3); the members and then the events of a described interface (§10.2), in the order of its description; and for `Err`
+(§12.2) the read-only properties `Number As Long`, `Description As String`, `Source As String` and the methods `Clear()` and
+`Raise(number As Long, [source As String], [description As String])`. A member has the symbol members above with kind `method` (no value),
+`function` (a host function), `property`, `event` or `field`, its `container` (the type name), `type` (a property's, function's or
+field's value type), `parameters`, `writable` (properties) and `request` (character request methods, §8.3). `Character` has the events
+`Click` and `DoubleClick` (§8.3). An undescribed interface has no member list (none, not an empty list).
+
+**Queries.** Positions are source positions of §4.1 (UTF-16 offsets, or lines and columns; LF and CR LF end lines, and a
+supplementary character counts two code units). Names are compared ignoring case.
+
+| Query | Result |
+|---|---|
+| `scopeAt(p)` | the procedure whose declaration, from its first token to the end of its `End Sub` or `End Function` line, contains p; else the module |
+| `visibleAt(p)` | the declared symbols a name at p can denote (no block scope, §5.1): in a procedure, its parameters, local variables, `Static` locals, constants and labels, then the module's procedures, variables, constants, records and events; at module level the module's symbols only; each group in the order of `symbols()`. Fields are reached through `members`, built-in names through `builtins()` |
+| `symbolAt(p)` | the symbol the identifier at p declares or refers to — a declared name, a name in an expression or a statement (a `For` variable, a `Wait For` variable or capture, a `RaiseEvent` event, a label after `GoTo` or `Resume`), a record field or a member after `.`, or a built-in name — or none when it is not resolved. The identifier at p is the identifier token whose span contains p (start ≤ p < end), else the one that ends at p |
+| `signatureAt(p)` | when p is inside the argument list of a call of a procedure, a built-in, a member or a `RaiseEvent`: the callee and the 0-based index of the argument p is in (the number of separating commas of that list before p); none elsewhere |
+| `members(type)` | as above |
+
+Animation, state and resource names are not language symbols: they depend on the characters and packages a host binds, and editors
+complete them from those bindings, outside this model.
 
 ## 17. Security and limits
 
@@ -1904,7 +2097,7 @@ them.
 
 ## 18. Conformance
 
-The conformance suites are specified in CF: the CharacterScript suite (`script/`, groups S01–S16, CF §12–§13, §15) tests this
+The conformance suites are specified in CF: the CharacterScript suite (`script/`, groups S01–S17, CF §12–§13, §15) tests this
 document. The runtime extensions R1–R3 are tested by new groups of the runtime suite (CF §10, C15–C17), while the original runtime
 fixtures remain the `runtime-1.0` baseline with an unchanged digest (CF §2.1). An implementation of CharacterScript conforms when it
 passes the script suite and the runtime suite with R1–R3.

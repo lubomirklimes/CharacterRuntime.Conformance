@@ -1,0 +1,67 @@
+{
+ "expected": {
+  "audio": [],
+  "calls": [{"op": "debugCancelSuspend", "result": true, "step": 4}, {"op": "debugCancelSuspend", "result": false, "step": 5}],
+  "end": 1000000,
+  "events": [],
+  "executions": [{"entry": "Main", "error": null, "execution": 1, "status": "completed"}],
+  "final": {},
+  "frames": [],
+  "images": {},
+  "inspections": [
+   {
+    "contexts": [
+     {
+      "branch": [],
+      "callStack": [{"procedure": "Main", "statement": 0}],
+      "execution": 1,
+      "kind": "execution",
+      "parallel": null,
+      "parent": null,
+      "procedure": "Main",
+      "state": "waiting",
+      "statement": 0,
+      "suspension": false,
+      "until": 100000,
+      "wait": "sleep"
+     }
+    ],
+    "elements": [],
+    "frames": [],
+    "module": null,
+    "step": 6,
+    "suspendPending": false,
+    "suspended": false
+   }
+  ],
+  "requests": [],
+  "script": [
+   {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
+   {"arguments": [["String", "a"]], "event": "Out", "execution": 1, "t": 100000, "type": "script-raised"},
+   {"error": null, "execution": 1, "status": "completed", "t": 100000, "type": "script-ended"}
+  ]
+ },
+ "expectedSha256": "54233789bb40e8723cacd5ea353c5bd2a2735b8ab798daaab5c649e0ce527ce6",
+ "format": "characterscript-conformance/1",
+ "group": "S17",
+ "id": "S17-pause-withdraw",
+ "input": {
+  "agents": [],
+  "bindings": {"characters": {}},
+  "source": "Version 1.0\u000aEvent Out(ByVal S As String)\u000aPublic Sub Main()\u000a    Sleep 100\u000a    RaiseEvent Out(\"a\")\u000aEnd Sub\u000a",
+  "steps": [
+   {"op": "scriptCreate", "seed": 0},
+   {"entry": "Main", "op": "scriptRun"},
+   {"op": "advance", "target": 50},
+   {"op": "debugSuspend"},
+   {"op": "debugCancelSuspend"},
+   {"op": "debugCancelSuspend"},
+   {"op": "debugInspect"},
+   {"op": "advance", "target": 1000}
+  ]
+ },
+ "kind": "script-run",
+ "label": "characterscript",
+ "rules": ["CS §16.6", "CF §13.5"],
+ "title": "cancelSuspend withdraws a pending pause (true), then has nothing to withdraw (false); no pause happens"
+}

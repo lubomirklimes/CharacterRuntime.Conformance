@@ -51,8 +51,9 @@
   ],
   "script": [
    {"arguments": [], "entry": "Main", "execution": 1, "t": 0, "type": "script-started"},
-   {"callStack": [{"procedure": "Main", "statement": 1}], "execution": 1, "reason": "breakpoint", "statement": 1, "t": 0, "type": "script-paused"},
+   {"branch": [], "callStack": [{"procedure": "Main", "statement": 1}], "execution": 1, "reason": "breakpoint", "statement": 1, "t": 0, "type": "script-paused"},
    {
+    "branch": [],
     "callStack": [{"procedure": "Greet", "statement": 3}, {"procedure": "Main", "statement": 1}],
     "execution": 1,
     "reason": "step",
@@ -63,6 +64,7 @@
    {"agent": "a", "execution": 1, "request": 1, "statement": 3, "t": 0, "type": "script-submitted"},
    {"agent": "a", "code": null, "execution": 1, "request": 1, "status": "completed", "t": 300000, "type": "script-request-ended"},
    {
+    "branch": [],
     "callStack": [{"procedure": "Greet", "statement": 4}, {"procedure": "Main", "statement": 1}],
     "execution": 1,
     "reason": "step",
@@ -72,13 +74,13 @@
    },
    {"agent": "a", "execution": 1, "request": 2, "statement": 4, "t": 300000, "type": "script-submitted"},
    {"agent": "a", "code": null, "execution": 1, "request": 2, "status": "completed", "t": 500000, "type": "script-request-ended"},
-   {"callStack": [{"procedure": "Main", "statement": 2}], "execution": 1, "reason": "step", "statement": 2, "t": 500000, "type": "script-paused"},
+   {"branch": [], "callStack": [{"procedure": "Main", "statement": 2}], "execution": 1, "reason": "step", "statement": 2, "t": 500000, "type": "script-paused"},
    {"agent": "a", "execution": 1, "request": 3, "statement": 2, "t": 500000, "type": "script-submitted"},
    {"agent": "a", "code": null, "execution": 1, "request": 3, "status": "completed", "t": 700000, "type": "script-request-ended"},
    {"error": null, "execution": 1, "status": "completed", "t": 700000, "type": "script-ended"}
   ]
  },
- "expectedSha256": "112cd3a38b8f3a58b97a09a4781027c13851853c04675ef04285a87a00fe2323",
+ "expectedSha256": "0acb4c11a10cb22173416ca5f2cc679c9a17c43f6012a681400dfdbcd6416e13",
  "format": "characterscript-conformance/1",
  "group": "S10",
  "id": "S10-debugger-step-into-out",
